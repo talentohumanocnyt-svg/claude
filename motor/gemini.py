@@ -24,7 +24,7 @@ def modelos():
             n = m["name"].split("/")[-1]
             if "generateContent" not in m.get("supportedGenerationMethods", []):
                 continue
-            if "flash" not in n or any(x in n for x in ["lite", "image", "tts", "live", "audio", "exp", "thinking", "8b", "embed", "omni", "computer", "robotics"]):
+            if "flash" not in n or any(x in n for x in ["image", "tts", "live", "audio", "exp", "thinking", "8b", "embed", "omni", "computer", "robotics"]):
                 continue
             lista.append(n)
     except Exception as e:
@@ -36,9 +36,10 @@ def modelos():
         return (v, "preview" not in n, "latest" in n)
 
     lista.sort(key=orden, reverse=True)
-    estables = [n for n in lista if "preview" not in n and orden(n)[0] > 0]
-    prueba = [n for n in lista if "preview" in n]
-    _modelos = list(dict.fromkeys(["gemini-2.5-flash"] + estables + ["gemini-flash-latest"] + prueba))
+    estables = [n for n in lista if "preview" not in n and orden(n)[0] > 0 and "lite" not in n]
+    prueba = [n for n in lista if "preview" in n and "lite" not in n]
+    lite = [n for n in lista if "lite" in n]
+    _modelos = list(dict.fromkeys(["gemini-2.5-flash"] + estables + ["gemini-flash-latest"] + lite + prueba))
     log("Modelos Gemini:", _modelos[:4])
     return _modelos
 
@@ -101,13 +102,22 @@ def _generar(prompt, json_mode, buscar, temperatura, intentos):
                 _ultima[0] = time.time()
                 r = requests.post(f"{BASE}/models/{modelo}:generateContent", params={"key": clave()},
                                   json=cuerpo, timeout=180)
-                if r.status_code == 429 and ("limit: 0" in r.text or "free_tier" in r.text.lower()):
-                    _muertos.add((modelo, buscar))
-                    ultimo = f"{modelo}: sin cupo gratis"
+                if r.status_code == 429:
+                    t = r.text
+                    if "limit: 0" in t or "PerDay" in t or "per day" in t.lower():
+                        _muertos.add((modelo, buscar))  # cupo del día agotado en este modelo: paso al siguiente
+                        ultimo = f"{modelo}: cupo diario agotado"
+                        break
+                    m = re.search(r'"retryDelay":\s*"(\d+)', t)
+                    espera = min(35, int(m.group(1)) + 1) if m else 10
+                    ultimo = f"{modelo}: 429 por minuto"
+                    if k == 0:
+                        time.sleep(espera)
+                        continue
                     break
-                if r.status_code in (429, 500, 503):
+                if r.status_code in (500, 503):
                     ultimo = f"{modelo}: {r.status_code} {r.text[:200]}"
-                    time.sleep(8 * (k + 1))
+                    time.sleep(6 * (k + 1))
                     continue
                 if r.status_code in (400, 403, 404):
                     ultimo = f"{modelo}: {r.status_code} {r.text[:300]}"

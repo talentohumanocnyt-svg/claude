@@ -346,3 +346,97 @@ def escena(visual, texto, n, carpeta, idx0, modo_canal, repertorio=None, largo=2
     while len(tomas) < n:
         tomas.append(conseguir(visual, carpeta, idx0 + len(tomas), modo_canal, repertorio, largo, alterna=len(tomas)))
     return tomas
+
+
+# ---------------- selección por lote: UNA sola consulta a la IA por video ----------------
+def preparar(visual, modo_canal, largo):
+    tipo = (visual.get("tipo") or "video").lower()
+    if modo_canal == "stock" and tipo == "ia":
+        tipo = "video"
+    if modo_canal == "ia" and tipo in ("video", "foto"):
+        tipo = "ia"
+    busq = visual.get("busqueda") or "cinematic landscape"
+    cands = []
+    if PEXELS and tipo != "ia":
+        try:
+            cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo == "foto" else (_cands_video(busq, largo) + _cands_foto(busq))
+        except Exception as e:
+            log("Pexels falló:", str(e)[:120])
+    return {"tipo": tipo, "cands": cands[:7]}
+
+
+def elegir_lote(escenas):
+    """escenas: [{"texto", "n", "cands", "gancho"}] -> por escena: (orden, ninguna_sirve)."""
+    from . import gemini
+    sin = [(list(range(len(e["cands"]))), False) for e in escenas]
+    if not gemini.clave() or "vision" in _apagado or not any(len(e["cands"]) > 1 for e in escenas):
+        return sin
+    partes, mapa = [], []
+    for k, e in enumerate(escenas):
+        validos = []
+        if len(e["cands"]) <= 1:
+            mapa.append(validos)
+            continue
+        partes.append({"text": f"\nESCENA {k}{' (GANCHO: lo más impactante)' if e.get('gancho') else ''}: «{e['texto']}» — necesito {e['n']} toma(s)."})
+        for i, c in enumerate(e["cands"]):
+            try:
+                partes += [{"text": f"{k}-{len(validos)}"}, {"inline_data": {"mime_type": "image/jpeg", "data": _miniatura_b64(c["thumb"])}}]
+                validos.append(i)
+            except Exception:
+                continue
+        mapa.append(validos)
+    instr = ("Eres editor de shorts virales verticales. Para cada ESCENA hay opciones de imagen etiquetadas 'escena-opción'. "
+             "Elige para cada escena las que mejor muestran LITERALMENTE lo que dice su frase, nítidas, sin texto ni logos, "
+             "que se vean bien en vertical; ordénalas de mejor a peor. Si ninguna tiene relación real con la frase, marca ninguna_sirve. "
+             'Responde SOLO JSON: {"escenas":[{"escena":0,"elegidas":[2,0],"ninguna_sirve":false}]}')
+    try:
+        res = gemini.generar([{"text": instr}] + partes, json_mode=True, temperatura=0.2, intentos=2)
+        out = list(sin)
+        for item in res.get("escenas", []):
+            k = int(item.get("escena", -1))
+            if not 0 <= k < len(escenas) or not mapa[k]:
+                continue
+            el = [mapa[k][int(x)] for x in item.get("elegidas", []) if str(x).isdigit() and int(x) < len(mapa[k])]
+            el = list(dict.fromkeys(el))
+            out[k] = (el + [i for i in range(len(escenas[k]["cands"])) if i not in el], bool(item.get("ninguna_sirve")) and not el)
+        log(f"La IA eligió las tomas de {len(res.get('escenas', []))} escenas")
+        return out
+    except Exception as e:
+        log("La IA no pudo elegir tomas (uso el orden del buscador):", str(e)[:150])
+        _apagado.add("vision")
+        return sin
+
+
+def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, repertorio=None, largo=2.0):
+    carpeta = Path(carpeta)
+    busq = visual.get("busqueda") or "cinematic landscape"
+    prompt = visual.get("prompt_ia") or busq
+    tomas = []
+    variantes = ["", ", different angle, close-up", ", wide establishing shot", ", detail shot, shallow depth of field", ", dramatic low angle"]
+    if (visual.get("tipo") or "").lower() == "repertorio" and repertorio:
+        r = conseguir(visual, carpeta, idx0, modo_canal, repertorio, largo)
+        if r.get("credito") == "repertorio":
+            tomas.append(r)
+    if prep["tipo"] == "ia" or ninguna:
+        for k in range(n - len(tomas)):
+            r = ia(prompt + variantes[k % 5], carpeta / f"toma_{idx0 + len(tomas):03d}.jpg", 1000 + (idx0 + k) * 7)
+            if not r:
+                break
+            _exitos.append(r)
+            tomas.append(r)
+    for i in orden:
+        if len(tomas) >= n:
+            break
+        c = prep["cands"][i]
+        destino = carpeta / f"toma_{idx0 + len(tomas):03d}{'.mp4' if c['tipo'] == 'video' else '.jpg'}"
+        try:
+            _bajar(c["url"], destino)
+            _usados.add(c["clave"])
+            r = {"tipo": c["tipo"], "ruta": str(destino), "dur": c.get("dur", 0), "credito": c["credito"]}
+            _exitos.append(r)
+            tomas.append(r)
+        except Exception as e:
+            log("No bajó una toma:", str(e)[:100])
+    while len(tomas) < n:
+        tomas.append(conseguir(visual, carpeta, idx0 + len(tomas), modo_canal, repertorio, largo, alterna=len(tomas)))
+    return tomas

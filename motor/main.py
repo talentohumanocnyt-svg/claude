@@ -139,17 +139,25 @@ def producir(canal, idea, demo=False):
     voz_total = np.concatenate(pistas)
     log(f"Voz lista: {total:.1f} s, {len(palabras)} palabras")
 
-    # 3. Visuales (varias tomas por escena según el ritmo de la plantilla)
+    # 3. Visuales: candidatos de cada escena -> la IA elige en una sola consulta -> descarga
     tomas, eventos = [], []
     modo_visual = canal.get("visual", "auto")
+    plan = []
     for i, esc in enumerate(g["escenas"]):
         ini, d = escenas_t[i]
         n = max(1, int(round(d / ed["ritmo"])))
         if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3:
             n = 2
+        prep = visuales.preparar(esc.get("visual", {}), modo_visual, d / n)
+        plan.append((ini, d, n, prep))
+    elecciones = visuales.elegir_lote([{"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0}
+                                       for i, esc in enumerate(g["escenas"])])
+    for i, esc in enumerate(g["escenas"]):
+        ini, d, n, prep = plan[i]
         largo = d / n
-        vs = visuales.escena(esc.get("visual", {}), esc["texto"], n, carpeta, len(tomas), modo_visual, rep["visuales"],
-                             largo=largo, gancho=(i == 0))
+        orden, ninguna = elecciones[i]
+        vs = visuales.materializar(esc.get("visual", {}), prep, orden, ninguna, n, carpeta, len(tomas), modo_visual,
+                                   rep["visuales"], largo)
         for k, v in enumerate(vs):
             tomas.append({**v, "largo": largo})
             tc = ini + k * largo
