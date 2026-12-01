@@ -1,0 +1,6 @@
+edge-tts>=7.0.0
+requests
+numpy
+scipy
+Pillow
+gdown

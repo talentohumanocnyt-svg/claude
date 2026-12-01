@@ -1,0 +1,338 @@
+"""Fábrica de Shorts — motor.
+Uso (lo llama GitHub Actions):
+  ACCION=producir CANAL=<id|vacío> IDEA=<id|texto libre|vacío> CANTIDAD=1 python -m motor.main
+  ACCION=radar CANAL=<id> python -m motor.main
+  ACCION=diario python -m motor.main      (todos los canales con 'auto')
+  ACCION=demo python -m motor.main        (prueba sin claves)
+"""
+import datetime, json, os, re, shutil, subprocess, sys, time, traceback, uuid
+from pathlib import Path
+import numpy as np
+from . import guion as G, voz, visuales, subtitulos, edicion, sonido, repertorio
+from .util import RAIZ, DATA, SR, log, leer_json, guardar_json, plantillas, slug, run
+
+TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica"
+REPO = os.environ.get("GITHUB_REPOSITORY", "local/fabrica")
+OPC = None
+
+
+def canales():
+    return leer_json(DATA / "canales.json", {"canales": []}).get("canales", [])
+
+
+def config():
+    return leer_json(DATA / "config.json", {})
+
+
+def ideas_de(cid):
+    return leer_json(DATA / "ideas" / f"{cid}.json", {"ideas": []})
+
+
+def guardar_ideas(cid, d):
+    guardar_json(DATA / "ideas" / f"{cid}.json", d)
+
+
+# ---------- estilo ----------
+def _num(v, a, b, defecto):
+    try:
+        return max(a, min(b, float(v)))
+    except Exception:
+        return defecto
+
+
+def _hex(v, defecto):
+    return v if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v) else defecto
+
+
+def validar_estilo(sub, ed, base_sub, base_ed):
+    o = plantillas()["opciones"]
+    s = dict(base_sub)
+    s.update({k: v for k, v in (sub or {}).items() if v is not None})
+    s["modo"] = s["modo"] if s.get("modo") in o["modos"] else base_sub["modo"]
+    s["fuente"] = s["fuente"] if s.get("fuente") in o["fuentes"] else base_sub["fuente"]
+    s["anim"] = s["anim"] if s.get("anim") in o["anims"] else "pop"
+    s["tam"] = int(_num(s.get("tam"), 56, 170, base_sub["tam"]))
+    s["palabras"] = int(_num(s.get("palabras"), 1, 8, base_sub["palabras"]))
+    s["pos"] = _num(s.get("pos"), 0.4, 0.84, base_sub["pos"])
+    s["grosor"] = _num(s.get("grosor"), 0, 14, base_sub["grosor"])
+    s["sombra"] = _num(s.get("sombra"), 0, 10, base_sub["sombra"])
+    s["caja_opacidad"] = _num(s.get("caja_opacidad"), 0, 1, 0.55)
+    for k in ("color", "resalte", "borde", "caja_color"):
+        s[k] = _hex(s.get(k), base_sub.get(k, "#FFFFFF"))
+    e = dict(base_ed)
+    e.update({k: v for k, v in (ed or {}).items() if v is not None})
+    e["movimiento"] = e["movimiento"] if e.get("movimiento") in o["movimientos"] else base_ed["movimiento"]
+    e["transicion"] = e["transicion"] if e.get("transicion") in o["transiciones"] else base_ed["transicion"]
+    e["sfx"] = e["sfx"] if e.get("sfx") in o["sfx"] else base_ed["sfx"]
+    e["musica"] = e["musica"] if e.get("musica") in o["musicas"] else base_ed["musica"]
+    e["ritmo"] = _num(e.get("ritmo"), 1.3, 6, base_ed["ritmo"])
+    e["trans_dur"] = _num(e.get("trans_dur"), 0.08, 0.7, base_ed["trans_dur"])
+    e["contraste"] = _num(e.get("contraste"), 0.85, 1.3, 1.05)
+    e["saturacion"] = _num(e.get("saturacion"), 0.3, 1.5, 1.0)
+    e["calidez"] = _num(e.get("calidez"), -0.15, 0.15, 0)
+    e["grano"] = int(_num(e.get("grano"), 0, 30, 0))
+    e["musica_vol"] = _num(e.get("musica_vol"), 0.05, 0.35, 0.2)
+    return s, e
+
+
+def estilos_canal(canal, g):
+    pl = plantillas()
+    p = canal.get("plantilla", {})
+    base_sub = pl["subtitulos"].get(p.get("subtitulos", "karaoke"), pl["subtitulos"]["karaoke"])
+    base_ed = pl["edicion"].get(p.get("edicion", "dinamica"), pl["edicion"]["dinamica"])
+    sub, ed, nombre = {}, {}, f"{base_sub['nombre']} + {base_ed['nombre']}"
+    if p.get("creativa"):
+        est = (g or {}).get("estilo") or p.get("estilo_ia") or {}
+        sub, ed = est.get("subtitulos", {}), est.get("edicion", {})
+        nombre = "Creativa IA: " + est.get("nombre", "estilo único")
+    elif p.get("estilo_ia") and p.get("usar_guardado"):
+        sub, ed = p["estilo_ia"].get("subtitulos", {}), p["estilo_ia"].get("edicion", {})
+        nombre = p["estilo_ia"].get("nombre", nombre)
+    s, e = validar_estilo(sub, ed, base_sub, base_ed)
+    return s, e, nombre
+
+
+# ---------- producción ----------
+def _norm(w):
+    return re.sub(r"[^\w]", "", w.lower())
+
+
+def producir(canal, idea, demo=False):
+    t0 = time.time()
+    cid = canal["id"]
+    carpeta = TMP / f"{cid}-{uuid.uuid4().hex[:6]}"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    rep = repertorio.cargar(canal.get("repertorio") or config().get("repertorio"), carpeta)
+    nombres_rep = [Path(r).name for r in rep["visuales"]]
+    log(f"▶ {canal['nombre']}: {idea.get('titulo')}")
+
+    # 1. Guion
+    if demo:
+        g = json.loads(json.dumps(G.GUION_DEMO))
+    else:
+        g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
+    guardar_json(carpeta / "guion.json", g)
+    sub, ed, nombre_estilo = estilos_canal(canal, g)
+    log(f"Guion listo: {len(g['escenas'])} escenas · estilo {nombre_estilo}")
+
+    # 2. Voz
+    idioma = canal.get("idioma", "es")
+    pl = plantillas()
+    voz_id = canal.get("voz") or pl["voces"].get(idioma, pl["voces"]["es"])[0][0]
+    velocidad = canal.get("velocidad", "+8%")
+    pausa = 0.14
+    pistas, palabras, escenas_t, t = [], [], [], 0.0
+    for i, esc in enumerate(g["escenas"]):
+        audio, pals = voz.sintetizar(esc["texto"], idioma, voz_id, velocidad, carpeta, i)
+        enf = {_norm(w) for frase in esc.get("enfasis", []) for w in str(frase).split()}
+        for p in pals:
+            palabras.append({"w": p["w"], "s": t + p["s"], "e": t + p["e"], "escena": i, "enfasis": _norm(p["w"]) in enf})
+        extra = pausa if i < len(g["escenas"]) - 1 else 0.7
+        d = len(audio) / SR + extra
+        pistas.append(np.concatenate([audio, np.zeros(int(extra * SR), dtype=np.float32)]))
+        escenas_t.append((t, d))
+        t += d
+    total = t
+    voz_total = np.concatenate(pistas)
+    log(f"Voz lista: {total:.1f} s, {len(palabras)} palabras")
+
+    # 3. Visuales (varias tomas por escena según el ritmo de la plantilla)
+    tomas, eventos = [], []
+    modo_visual = canal.get("visual", "auto")
+    for i, esc in enumerate(g["escenas"]):
+        ini, d = escenas_t[i]
+        n = max(1, int(round(d / ed["ritmo"])))
+        if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3:
+            n = 2
+        largo = d / n
+        for k in range(n):
+            v = visuales.conseguir(esc.get("visual", {}), carpeta, len(tomas), modo_visual, rep["visuales"],
+                                   min_dur=largo, alterna=k)
+            tomas.append({**v, "largo": largo})
+            tc = ini + k * largo
+            if k > 0 and ed["sfx"] != "ninguno":
+                eventos.append((tc, ed["sfx"], {"whoosh": 0.22, "suave": 0.18, "estatica": 0.3, "pop": 0.3}.get(ed["sfx"], 0.2)))
+        sx = esc.get("sfx", "ninguno")
+        if i == 0:
+            eventos.append((0.0, "boom", 0.55))
+        elif sx in ("whoosh", "boom", "pop", "riser", "ding"):
+            eventos.append((ini, sx, 0.45 if sx != "boom" else 0.4))
+        elif ed["sfx"] != "ninguno":
+            eventos.append((ini, ed["sfx"], 0.3))
+    log(f"Visuales listos: {len(tomas)} tomas")
+
+    # 4. Sonido
+    musica = None
+    if rep["musica"] and canal.get("musica", "auto") != "generada":
+        import random
+        musica = sonido.cargar_audio(random.Random(cid).choice(rep["musica"]), total + 0.2)
+    elif ed.get("musica", "ninguna") != "ninguna" and canal.get("musica", "auto") != "ninguna":
+        musica = sonido.musica(ed["musica"], total + 0.2, semilla=len(idea.get("titulo", "")))
+    propios = {}
+    for nombre in ("whoosh", "boom", "pop", "riser", "ding", "estatica"):
+        r = repertorio.sonido_para(rep, nombre)
+        if r:
+            propios[nombre] = voz.decodificar(r)
+    audio_wav = sonido.mezclar(voz_total, eventos, musica, ed["musica_vol"], carpeta / "mezcla.wav", propios)
+
+    # 5. Subtítulos + edición
+    ass = subtitulos.generar(palabras, sub, g.get("texto_gancho", ""), total, ed, carpeta / "subs.ass", idioma)
+    base = edicion.montar(tomas, ed, carpeta, carpeta / "base.mp4")
+    nombre_archivo = slug(g.get("titulo", "video"))
+    salida = carpeta / f"{nombre_archivo}.mp4"
+    edicion.final(base, audio_wav, ass, ed, salida, total, carpeta)
+    mini = edicion.miniatura(salida, carpeta / "miniatura.jpg", min(0.8, total / 2))
+    log(f"✔ Video listo en {time.time()-t0:.0f} s: {salida.name}")
+
+    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", ""), "hashtags": g.get("hashtags", []),
+            "comentario_fijado": g.get("comentario_fijado", ""), "guion": " ".join(e["texto"] for e in g["escenas"]),
+            "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
+            "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
+            "canal": cid, "idea": idea.get("id"), "voz": voz_id}
+    guardar_json(carpeta / "info.json", info)
+    return salida, mini, carpeta / "info.json", info
+
+
+def publicar(canal, salida, mini, info_path, info):
+    ahora = datetime.datetime.utcnow()
+    tag = f"{canal['id']}-{ahora:%Y%m%d-%H%M%S}"
+    url = f"https://github.com/{REPO}/releases/download/{tag}"
+    registro = {"tag": tag, "canal": canal["id"], "canal_nombre": canal["nombre"], "titulo": info["titulo"],
+                "fecha": ahora.isoformat() + "Z", "video": f"{url}/{salida.name}", "miniatura": f"{url}/miniatura.jpg",
+                "descripcion": info["descripcion"], "hashtags": info["hashtags"], "comentario_fijado": info["comentario_fijado"],
+                "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma")}
+    if os.environ.get("GITHUB_ACTIONS"):
+        cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
+                  f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
+        run(["gh", "release", "create", tag, str(salida), str(mini), str(info_path), "--title",
+             f"{canal['nombre']} · {info['titulo']}"[:120], "--notes", cuerpo, "--repo", REPO])
+    else:
+        dest = RAIZ / "salidas" / tag
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in (salida, mini, info_path):
+            shutil.copy(f, dest)
+        log("Copia local en", dest)
+    vids = leer_json(DATA / "videos.json", {"videos": []})
+    vids["videos"].insert(0, registro)
+    guardar_json(DATA / "videos.json", vids)
+    return registro
+
+
+def git_guardar(msg):
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    for k in range(5):
+        try:
+            subprocess.run(["git", "add", "data"], check=True)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+                return
+            subprocess.run(["git", "commit", "-m", msg], check=True, capture_output=True)
+            subprocess.run(["git", "pull", "--rebase", "-X", "theirs", "-q"], check=True, capture_output=True)
+            subprocess.run(["git", "push", "-q"], check=True, capture_output=True)
+            return
+        except subprocess.CalledProcessError as e:
+            log("git reintento", k, (e.stderr or b"")[-200:])
+            subprocess.run(["git", "rebase", "--abort"], capture_output=True)
+            time.sleep(3 + k * 3)
+
+
+def hacer_radar(canal):
+    d = ideas_de(canal["id"])
+    ideas, fuentes = G.radar(canal, [i["titulo"] for i in d["ideas"]])
+    hoy = datetime.datetime.utcnow().strftime("%Y%m%d")
+    for k, i in enumerate(ideas):
+        i["id"] = f"{hoy}-{uuid.uuid4().hex[:6]}"
+        i["estado"] = "pendiente"
+        i["creada"] = datetime.datetime.utcnow().isoformat() + "Z"
+        i["fuentes"] = fuentes[:6]
+        d["ideas"].append(i)
+    guardar_ideas(canal["id"], d)
+    log(f"Radar: {len(ideas)} ideas nuevas para {canal['nombre']}")
+    return d
+
+
+def elegir_idea(canal, idea_arg):
+    d = ideas_de(canal["id"])
+    if idea_arg:
+        for i in d["ideas"]:
+            if i.get("id") == idea_arg:
+                return i, d
+        nueva = {"id": f"libre-{uuid.uuid4().hex[:6]}", "titulo": idea_arg, "angulo": idea_arg, "estado": "pendiente",
+                 "creada": datetime.datetime.utcnow().isoformat() + "Z", "puntaje": 100, "referencia": "idea propia"}
+        d["ideas"].append(nueva)
+        return nueva, d
+    pend = [i for i in d["ideas"] if i.get("estado", "pendiente") == "pendiente"]
+    if not pend:
+        d = hacer_radar(canal)
+        pend = [i for i in d["ideas"] if i.get("estado") == "pendiente"]
+    pend.sort(key=lambda i: -float(i.get("puntaje", 0) or 0))
+    return pend[0], d
+
+
+def trabajo_canal(canal, idea_arg, cantidad, demo=False):
+    hechos = 0
+    for n in range(cantidad):
+        try:
+            if demo:
+                idea, d = {"id": "demo", "titulo": G.GUION_DEMO["titulo"]}, None
+            else:
+                idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
+                idea["estado"] = "en_produccion"
+                guardar_ideas(canal["id"], d)
+            salida, mini, info_p, info = producir(canal, idea, demo)
+            reg = publicar(canal, salida, mini, info_p, info)
+            if d is not None:
+                idea["estado"] = "hecho"
+                idea["video"] = reg["tag"]
+                guardar_ideas(canal["id"], d)
+            git_guardar(f"🎬 {canal['nombre']}: {info['titulo']}")
+            hechos += 1
+        except Exception as e:
+            traceback.print_exc()
+            if not demo and "idea" in locals() and d is not None:
+                idea["estado"] = "error"
+                idea["error"] = str(e)[:400]
+                guardar_ideas(canal["id"], d)
+                git_guardar(f"⚠ error en {canal['nombre']}")
+    return hechos
+
+
+def main():
+    accion = (os.environ.get("ACCION") or "producir").strip() or "producir"
+    cid = (os.environ.get("CANAL") or "").strip()
+    idea_arg = (os.environ.get("IDEA") or "").strip()
+    cantidad = max(1, min(10, int((os.environ.get("CANTIDAD") or "1").strip() or 1)))
+    if os.environ.get("EVENTO") == "schedule":
+        accion = "diario"
+    if os.environ.get("EVENTO") == "push":
+        accion = "demo" if not os.environ.get("GEMINI_API_KEY") else (os.environ.get("ACCION_PRUEBA") or "demo")
+    todos = canales()
+    log(f"Acción={accion} canal={cid or '-'} cantidad={cantidad} canales={len(todos)}")
+    if accion == "demo":
+        c = (todos[0] if todos else {"id": "demo", "nombre": "Demo", "idioma": "es", "plantilla": {}})
+        c = {**c, "id": "demo", "nombre": "Demo"}
+        ok = trabajo_canal(c, "", 1, demo=True)
+        sys.exit(0 if ok else 1)
+    if accion == "radar":
+        for c in todos:
+            if c["id"] == cid or not cid:
+                hacer_radar(c)
+        git_guardar("💡 radar de ideas")
+        return
+    elegidos = [c for c in todos if (c["id"] == cid) or (not cid and (accion != "diario" or c.get("auto")))]
+    if accion == "diario":
+        elegidos = [c for c in todos if c.get("auto")]
+    if not elegidos:
+        log("No hay canales para producir. Crea uno en el panel.")
+        return
+    total = 0
+    for c in elegidos:
+        n = int(c.get("por_dia", 1)) if accion == "diario" else cantidad
+        total += trabajo_canal(c, idea_arg if c["id"] == cid else "", n)
+    log(f"Terminado: {total} video(s)")
+    if total == 0:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

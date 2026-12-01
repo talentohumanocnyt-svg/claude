@@ -1,0 +1,133 @@
+"""Guiones, ideas virales y estilo creativo con Gemini."""
+import json, datetime
+from . import gemini
+from .util import plantillas, log
+
+IDIOMAS = {"es": "español latino neutro", "en": "English (US)", "pt": "português do Brasil",
+           "de": "Deutsch", "fr": "français", "it": "italiano"}
+PALABRAS_POR_SEG = {"es": 2.55, "en": 2.6, "pt": 2.5, "de": 2.2, "fr": 2.6, "it": 2.5}
+
+
+def _canal_txt(c):
+    return (f"Canal: {c.get('nombre')}\nTema/nicho: {c.get('tema')}\n"
+            f"Público: {c.get('publico') or 'general'}\nIdioma de publicación: {IDIOMAS.get(c.get('idioma','es'))}\n"
+            f"Estrategia: {'replicar formatos que YA funcionan en otros idiomas/canales' if c.get('estrategia','replicar')=='replicar' else 'ideas novedosas y creativas, ángulos que nadie está haciendo'}\n"
+            f"Notas del dueño: {c.get('notas') or '-'}")
+
+
+def radar(canal, existentes, n=8):
+    """Busca en internet lo que se está haciendo viral y lo adapta al canal."""
+    hoy = datetime.date.today().isoformat()
+    prompt = f"""Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es {hoy}.
+{_canal_txt(canal)}
+
+Investiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.
+Luego propone {n} ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).
+No repitas estas ideas ya existentes: {json.dumps(existentes[:60], ensure_ascii=False)}
+
+Responde SOLO con JSON válido, sin texto extra, con esta forma:
+{{"ideas":[{{"titulo":"título del short en el idioma del canal (máx 70 caracteres)",
+"gancho":"primera frase exacta que se dice en el segundo 0 (en el idioma del canal)",
+"angulo":"de qué trata y cómo se cuenta, 1-2 frases en español",
+"referencia":"qué canal/video/tendencia lo inspira y en qué idioma",
+"por_que":"por qué va a funcionar, en español, 1 frase",
+"formato":"lista|historia|dato curioso|antes y después|misterio|ranking|explicación|reto",
+"puntaje":0-100}}]}}"""
+    res = gemini.generar(prompt, buscar=True, temperatura=1.0)
+    ideas = res.get("ideas", res if isinstance(res, list) else [])
+    fuentes = res.get("_fuentes", []) if isinstance(res, dict) else []
+    return ideas, fuentes
+
+
+def guion(canal, idea, estilo_creativo=False, repertorio=None):
+    idioma = canal.get("idioma", "es")
+    dur = int(canal.get("duracion", 45))
+    palabras = int(dur * PALABRAS_POR_SEG.get(idioma, 2.5))
+    pl = plantillas()
+    visual = canal.get("visual", "auto")
+    reglas_visual = {
+        "auto": "elige para cada escena la mejor fuente: 'video' (stock real), 'foto' (stock real) o 'ia' (imagen generada, ideal para historia, fantasía, cosas que no existen en stock).",
+        "stock": "usa solo 'video' o 'foto' (stock real).",
+        "ia": "usa solo 'ia' (imágenes generadas).",
+        "mixto": "alterna 'video' e 'ia'.",
+    }[visual if visual in ("auto", "stock", "ia", "mixto") else "auto"]
+    rep = ""
+    if repertorio:
+        rep = ("\nRepertorio propio disponible (puedes usar tipo 'repertorio' con el nombre exacto del archivo cuando encaje MUY bien):\n"
+               + "\n".join(f"- {r}" for r in repertorio[:80]))
+    estilo = ""
+    if estilo_creativo:
+        o = pl["opciones"]
+        estilo = f"""
+Además diseña un ESTILO VISUAL ÚNICO para este video según su tema y emoción, en "estilo":
+"estilo":{{"subtitulos":{{"modo":uno de {o['modos']},"fuente":una de {o['fuentes']},"tam":60-160,"mayus":true/false,
+"color":"#hex","resalte":"#hex","borde":"#hex","grosor":0-12,"sombra":0-8,"palabras":1-7,"anim":uno de {o['anims']},
+"pos":0.45-0.82,"caja":true/false,"caja_color":"#hex","caja_opacidad":0-1,"rotar":true/false}},
+"edicion":{{"ritmo":1.5-5,"movimiento":uno de {o['movimientos']},"transicion":una de {o['transiciones']},"trans_dur":0.1-0.6,
+"contraste":0.9-1.25,"saturacion":0.5-1.4,"calidez":-0.1-0.12,"grano":0-25,"vineta":true/false,"vhs":true/false,"rec":true/false,
+"sfx":uno de {o['sfx']},"sacudida_gancho":true/false,"musica":una de {o['musicas']},"musica_vol":0.1-0.3}},
+"nombre":"nombre corto y creativo del estilo","explicacion":"por qué este estilo encaja (español, 1 frase)"}}
+Reglas: legible en móvil (contraste alto entre color y borde), coherente con la emoción del tema."""
+    prompt = f"""Eres guionista de shorts virales (YouTube Shorts/TikTok/Reels) con millones de vistas.
+{_canal_txt(canal)}
+
+IDEA A PRODUCIR:
+{json.dumps(idea, ensure_ascii=False)}
+
+Escribe el guion narrado en {IDIOMAS.get(idioma)} de unas {palabras} palabras (~{dur} segundos).
+Reglas de retención:
+- La primera frase es el gancho: se entiende en 1,5 segundos y abre una pregunta que solo se cierra al final.
+- Frases cortas, ritmo hablado, cero relleno, cero "hola amigos", cero "en este video".
+- Cada 2-3 frases un giro, dato sorprendente o micro-suspenso.
+- Final que cierra el bucle y empuja a comentar o a ver de nuevo (sin pedir 'suscríbete' de forma genérica).{(' Cierre: ' + canal['cta']) if canal.get('cta') else ''}
+- Números escritos como se pronuncian si son ambiguos. Sin emojis ni hashtags en la narración.
+Divide el guion en escenas (una escena = 1 a 3 frases, un cambio visual). Para los visuales {reglas_visual}
+"busqueda" va en INGLÉS, 2-4 palabras concretas y filmables (ej. "ancient roman soldiers", "storm ocean night").
+"prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}
+{estilo}
+Responde SOLO JSON:
+{{"titulo":"título para publicar (máx 70 caracteres, curiosidad)","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",
+"escenas":[{{"texto":"narración de la escena","visual":{{"tipo":"video|foto|ia|repertorio","busqueda":"...","prompt_ia":"...","archivo":""}},
+"enfasis":["1-2 palabras clave exactas del texto"],"sfx":"ninguno|whoosh|boom|pop|riser|ding"}}],
+"descripcion":"descripción para publicar con 1-2 frases + llamada a comentar","hashtags":["#..."],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
+    g = gemini.generar(prompt, json_mode=True, temperatura=0.95)
+    if not g.get("escenas"):
+        raise RuntimeError("El guion vino vacío")
+    return g
+
+
+def estilo_creativo(canal, idea=None):
+    """Solo el estilo (lo usa el panel para la vista previa y el motor si el guion no lo trae)."""
+    o = plantillas()["opciones"]
+    prompt = f"""Diseña un estilo de subtítulos y edición único para shorts de este canal.
+{_canal_txt(canal)}
+Idea: {json.dumps(idea or {}, ensure_ascii=False)}
+Responde SOLO JSON: {{"nombre":"...","explicacion":"...","subtitulos":{{"modo":{o['modos']},"fuente":{o['fuentes']},"tam":60-160,"mayus":bool,"color":"#hex","resalte":"#hex","borde":"#hex","grosor":0-12,"sombra":0-8,"palabras":1-7,"anim":{o['anims']},"pos":0.45-0.82,"caja":bool,"caja_color":"#hex","caja_opacidad":0-1,"rotar":bool}},
+"edicion":{{"ritmo":1.5-5,"movimiento":{o['movimientos']},"transicion":{o['transiciones']},"trans_dur":0.1-0.6,"contraste":0.9-1.25,"saturacion":0.5-1.4,"calidez":-0.1-0.12,"grano":0-25,"vineta":bool,"vhs":bool,"rec":bool,"sfx":{o['sfx']},"sacudida_gancho":bool,"musica":{o['musicas']},"musica_vol":0.1-0.3}}}}"""
+    return gemini.generar(prompt, json_mode=True, temperatura=1.1)
+
+
+GUION_DEMO = {
+    "titulo": "El faro que nadie se atreve a apagar",
+    "texto_gancho": "NADIE LO APAGA",
+    "escenas": [
+        {"texto": "Este faro lleva ciento veinte años encendido… y nadie sabe quién lo prende.",
+         "visual": {"tipo": "ia", "busqueda": "lighthouse storm night", "prompt_ia": "old lonely lighthouse on a cliff at night during a storm, beam of light, cinematic, dramatic clouds, vertical"},
+         "enfasis": ["faro", "nadie"], "sfx": "boom"},
+        {"texto": "El último guardián desapareció en mil novecientos cuatro.",
+         "visual": {"tipo": "foto", "busqueda": "old lighthouse keeper", "prompt_ia": "vintage photograph of a lighthouse keeper, 1900s, sepia, mysterious"},
+         "enfasis": ["desapareció"], "sfx": "whoosh"},
+        {"texto": "Desde entonces la puerta está soldada, pero cada noche, a las ocho en punto, la luz vuelve a girar.",
+         "visual": {"tipo": "video", "busqueda": "lighthouse light beam", "prompt_ia": "lighthouse beam rotating in fog at night, cinematic"},
+         "enfasis": ["soldada", "ocho"], "sfx": "riser"},
+        {"texto": "Los pescadores dicen que si la miras demasiado, la luz te sigue.",
+         "visual": {"tipo": "ia", "busqueda": "fishing boat night sea", "prompt_ia": "small fishing boat at night on dark sea, a beam of light pointing at it, eerie, cinematic"},
+         "enfasis": ["te", "sigue"], "sfx": "whoosh"},
+        {"texto": "¿Tú te quedarías una noche dentro? Te leo en los comentarios.",
+         "visual": {"tipo": "video", "busqueda": "waves crashing rocks night", "prompt_ia": "waves crashing at the foot of a lighthouse, night, moody"},
+         "enfasis": ["noche"], "sfx": "ding"},
+    ],
+    "descripcion": "Un faro que se enciende solo desde 1904. ¿Te quedarías una noche dentro?",
+    "hashtags": ["#misterio", "#historias", "#faro", "#shorts", "#leyendas"],
+    "comentario_fijado": "¿Cuánto pagarían para quedarse una noche ahí?",
+}

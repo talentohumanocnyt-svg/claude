@@ -1,0 +1,107 @@
+"""Cliente mínimo de Gemini (gratis con la clave de AI Studio).
+Elige solo el mejor modelo 'flash' disponible y cambia de modelo si uno se queda sin cupo."""
+import json, os, re, time
+import requests
+from .util import log
+
+BASE = "https://generativelanguage.googleapis.com/v1beta"
+_modelos = None
+
+
+def clave():
+    return os.environ.get("GEMINI_API_KEY", "").strip()
+
+
+def modelos():
+    global _modelos
+    if _modelos:
+        return _modelos
+    lista = []
+    try:
+        r = requests.get(f"{BASE}/models", params={"key": clave(), "pageSize": 200}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            n = m["name"].split("/")[-1]
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            if "flash" not in n or any(x in n for x in ["lite", "image", "tts", "live", "audio", "exp", "thinking", "8b", "embed"]):
+                continue
+            lista.append(n)
+    except Exception as e:
+        log("No pude listar modelos de Gemini:", e)
+
+    def orden(n):
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        v = float(m.group(1)) if m else 0.0
+        return (v, "preview" not in n, "latest" in n)
+
+    lista.sort(key=orden, reverse=True)
+    lista += ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+    _modelos = list(dict.fromkeys(lista))
+    log("Modelos Gemini:", _modelos[:4])
+    return _modelos
+
+
+def extraer_json(txt):
+    txt = txt.strip()
+    txt = re.sub(r"^```(?:json)?", "", txt).strip()
+    txt = re.sub(r"```$", "", txt).strip()
+    try:
+        return json.loads(txt)
+    except Exception:
+        pass
+    for a, b in (("{", "}"), ("[", "]")):
+        i, j = txt.find(a), txt.rfind(b)
+        if i != -1 and j > i:
+            try:
+                return json.loads(txt[i:j + 1])
+            except Exception:
+                continue
+    raise ValueError("Gemini no devolvió JSON válido:\n" + txt[:800])
+
+
+def generar(prompt, json_mode=True, buscar=False, temperatura=0.9, intentos=3):
+    if not clave():
+        raise RuntimeError("Falta la clave de Gemini (GEMINI_API_KEY). Ponla en Ajustes del panel.")
+    cuerpo = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperatura},
+    }
+    if buscar:
+        cuerpo["tools"] = [{"google_search": {}}]
+    elif json_mode:
+        cuerpo["generationConfig"]["responseMimeType"] = "application/json"
+    ultimo = None
+    for modelo in modelos():
+        for k in range(intentos):
+            try:
+                r = requests.post(f"{BASE}/models/{modelo}:generateContent", params={"key": clave()},
+                                  json=cuerpo, timeout=180)
+                if r.status_code in (429, 500, 503):
+                    ultimo = f"{modelo}: {r.status_code} {r.text[:200]}"
+                    time.sleep(8 * (k + 1))
+                    continue
+                if r.status_code in (400, 403, 404):
+                    ultimo = f"{modelo}: {r.status_code} {r.text[:300]}"
+                    break
+                r.raise_for_status()
+                d = r.json()
+                partes = d["candidates"][0]["content"]["parts"]
+                texto = "".join(p.get("text", "") for p in partes)
+                fuentes = []
+                gm = d["candidates"][0].get("groundingMetadata", {})
+                for c in gm.get("groundingChunks", []):
+                    w = c.get("web", {})
+                    if w.get("uri"):
+                        fuentes.append({"titulo": w.get("title", ""), "url": w["uri"]})
+                res = extraer_json(texto) if (json_mode or buscar) else texto
+                if buscar and isinstance(res, dict):
+                    res.setdefault("_fuentes", fuentes)
+                return res
+            except (ValueError, KeyError) as e:
+                ultimo = f"{modelo}: {e}"
+                time.sleep(3)
+            except requests.RequestException as e:
+                ultimo = f"{modelo}: {e}"
+                time.sleep(5)
+    raise RuntimeError("Gemini falló en todos los modelos. Último error: " + str(ultimo))

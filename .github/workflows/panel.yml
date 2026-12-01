@@ -1,0 +1,19 @@
+name: Publicar panel
+on:
+  push:
+    branches: [main]
+    paths: ["panel/**", "plantillas/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar panel a gh-pages
+        run: |
+          mkdir -p /tmp/sitio && cp -r panel/* /tmp/sitio/ && cp plantillas/plantillas.json /tmp/sitio/ && touch /tmp/sitio/.nojekyll
+          cd /tmp/sitio && git init -q -b gh-pages && git add -A
+          git -c user.name="Fábrica" -c user.email="fabrica@users.noreply.github.com" commit -qm "panel"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
