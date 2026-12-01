@@ -1,6 +1,27 @@
 {
   "videos": [
     {
+      "tag": "demo-20261201-031925",
+      "canal": "demo",
+      "canal_nombre": "Demo",
+      "titulo": "El objeto romano que la ciencia no puede explicar",
+      "fecha": "2026-12-01T03:19:25.999615Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-031925/el-objeto-romano-que-la-ciencia-no-puede.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-031925/miniatura.jpg",
+      "descripcion": "Un artefacto hallado por toda Europa mantiene desconcertados a los arqueólogos. Deja tu hipótesis en los comentarios.\n\nMúsica: \"Ghost Story\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#misterioshistoricos",
+        "#historiaoculta",
+        "#arqueologia",
+        "#datoscuriosos"
+      ],
+      "comentario_fijado": "¿Cuál es tu teoría sobre para qué servía este objeto romano?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 27.2,
+      "idea": "demo",
+      "idioma": "es"
+    },
+    {
       "tag": "demo-20261201-031515",
       "canal": "demo",
       "canal_nombre": "Demo",
