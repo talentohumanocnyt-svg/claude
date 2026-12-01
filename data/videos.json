@@ -1,6 +1,27 @@
 {
   "videos": [
     {
+      "tag": "demo-20261201-031515",
+      "canal": "demo",
+      "canal_nombre": "Demo",
+      "titulo": "El misterioso objeto romano que la ciencia no puede explicar",
+      "fecha": "2026-12-01T03:15:15.487374Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-031515/el-misterioso-objeto-romano-que-la-cienc.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-031515/miniatura.jpg",
+      "descripcion": "El dodecaedro romano sigue siendo uno de los mayores enigmas de la arqueología mundial. Ningún texto de la época lo menciona.\n\nMúsica: \"Long Note Four\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#misterios",
+        "#historia",
+        "#datoscuriosos",
+        "#arqueologia"
+      ],
+      "comentario_fijado": "¿Crees que era una herramienta cotidiana o un objeto de magia prohibida? Deja tu teoría abajo.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 29.4,
+      "idea": "demo",
+      "idioma": "es"
+    },
+    {
       "tag": "demo-20261201-030959",
       "canal": "demo",
       "canal_nombre": "Demo",
