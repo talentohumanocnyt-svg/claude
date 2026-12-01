@@ -24,7 +24,7 @@ def modelos():
             n = m["name"].split("/")[-1]
             if "generateContent" not in m.get("supportedGenerationMethods", []):
                 continue
-            if "flash" not in n or any(x in n for x in ["lite", "image", "tts", "live", "audio", "exp", "thinking", "8b", "embed"]):
+            if "flash" not in n or any(x in n for x in ["lite", "image", "tts", "live", "audio", "exp", "thinking", "8b", "embed", "omni", "computer", "robotics"]):
                 continue
             lista.append(n)
     except Exception as e:
@@ -36,8 +36,9 @@ def modelos():
         return (v, "preview" not in n, "latest" in n)
 
     lista.sort(key=orden, reverse=True)
-    lista += ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
-    _modelos = list(dict.fromkeys(lista))
+    estables = [n for n in lista if "preview" not in n and orden(n)[0] > 0]
+    prueba = [n for n in lista if "preview" in n]
+    _modelos = list(dict.fromkeys(["gemini-2.5-flash"] + estables + ["gemini-flash-latest"] + prueba))
     log("Modelos Gemini:", _modelos[:4])
     return _modelos
 
@@ -60,7 +61,20 @@ def extraer_json(txt):
     raise ValueError("Gemini no devolvió JSON válido:\n" + txt[:800])
 
 
+_muertos = set()
+
+
 def generar(prompt, json_mode=True, buscar=False, temperatura=0.9, intentos=3):
+    if buscar:
+        try:
+            return _generar(prompt, json_mode, True, temperatura, 2)
+        except RuntimeError as e:
+            log("Sin cupo de búsqueda; uso el conocimiento de la IA:", str(e)[:200])
+            return _generar(prompt + "\n(Usa tu conocimiento más reciente.)", True, False, temperatura, intentos)
+    return _generar(prompt, json_mode, False, temperatura, intentos)
+
+
+def _generar(prompt, json_mode, buscar, temperatura, intentos):
     if not clave():
         raise RuntimeError("Falta la clave de Gemini (GEMINI_API_KEY). Ponla en Ajustes del panel.")
     cuerpo = {
@@ -73,10 +87,16 @@ def generar(prompt, json_mode=True, buscar=False, temperatura=0.9, intentos=3):
         cuerpo["generationConfig"]["responseMimeType"] = "application/json"
     ultimo = None
     for modelo in modelos():
+        if (modelo, buscar) in _muertos:
+            continue
         for k in range(intentos):
             try:
                 r = requests.post(f"{BASE}/models/{modelo}:generateContent", params={"key": clave()},
                                   json=cuerpo, timeout=180)
+                if r.status_code == 429 and ("limit: 0" in r.text or "free_tier" in r.text.lower()):
+                    _muertos.add((modelo, buscar))
+                    ultimo = f"{modelo}: sin cupo gratis"
+                    break
                 if r.status_code in (429, 500, 503):
                     ultimo = f"{modelo}: {r.status_code} {r.text[:200]}"
                     time.sleep(8 * (k + 1))

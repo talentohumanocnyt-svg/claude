@@ -69,16 +69,19 @@ async function lanzar(inputs) {
 
 // ---------- Gemini ----------
 let MODELOS = null;
+const MUERTOS = new Set();
 async function modelos() {
   if (MODELOS) return MODELOS;
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${cfg.gemini}`);
   if (!r.ok) throw new Error('La clave de Gemini no funciona (' + r.status + ')');
   const d = await r.json();
   const ver = n => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? +m[1] : 0; };
-  MODELOS = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.split('/').pop())
-    .filter(n => n.includes('flash') && !/lite|image|tts|live|audio|exp|thinking|8b|embed/.test(n))
-    .sort((a, b) => ver(b) - ver(a) || (a.includes('preview') - b.includes('preview')));
-  MODELOS = [...new Set([...MODELOS, 'gemini-2.5-flash', 'gemini-flash-latest'])];
+  const todos = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.split('/').pop())
+    .filter(n => n.includes('flash') && !/lite|image|tts|live|audio|exp|thinking|8b|embed|omni|computer|robotics/.test(n));
+  // primero los estables (tienen cupo gratis), luego los de prueba
+  const estables = todos.filter(n => !n.includes('preview') && ver(n) > 0).sort((a, b) => ver(b) - ver(a));
+  const prueba = todos.filter(n => n.includes('preview')).sort((a, b) => ver(b) - ver(a));
+  MODELOS = [...new Set(['gemini-2.5-flash', ...estables, 'gemini-flash-latest', ...prueba].filter(n => todos.includes(n) || n === 'gemini-flash-latest'))];
   return MODELOS;
 }
 function sacarJSON(t) {
@@ -89,24 +92,37 @@ function sacarJSON(t) {
 }
 async function gemini(prompt, { buscar = false, temp = 0.9 } = {}) {
   if (!cfg.gemini) { irA('ajustes'); throw new Error('Falta tu clave de Gemini en Ajustes'); }
-  const cuerpo = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: temp } };
-  if (buscar) cuerpo.tools = [{ google_search: {} }]; else cuerpo.generationConfig.responseMimeType = 'application/json';
-  let ultimo = '';
-  for (const m of await modelos()) {
-    for (let k = 0; k < 2; k++) {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${cfg.gemini}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
-      if (r.status === 429 || r.status >= 500) { ultimo = `${m} ${r.status}`; await sleep(4000 * (k + 1)); continue; }
-      if (!r.ok) { ultimo = `${m} ${r.status}`; break; }
-      const d = await r.json();
-      try {
-        const c = d.candidates[0];
-        const res = sacarJSON(c.content.parts.map(p => p.text || '').join(''));
-        const fuentes = (c.groundingMetadata?.groundingChunks || []).map(x => x.web).filter(Boolean).map(w => ({ titulo: w.title, url: w.uri }));
-        return { res, fuentes };
-      } catch (e) { ultimo = e.message; }
+  const errores = [];
+  // 1º con búsqueda en Google (si se pidió); si no hay cupo, 2º con el conocimiento de la IA
+  for (const conBusqueda of buscar ? [true, false] : [false]) {
+    const cuerpo = { contents: [{ role: 'user', parts: [{ text: conBusqueda ? prompt : prompt + '\n(Usa tu conocimiento más reciente.)' }] }], generationConfig: { temperature: temp } };
+    if (conBusqueda) cuerpo.tools = [{ google_search: {} }]; else cuerpo.generationConfig.responseMimeType = 'application/json';
+    for (const m of await modelos()) {
+      if (MUERTOS.has(m + conBusqueda)) continue;
+      for (let k = 0; k < 2; k++) {
+        let r;
+        try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${cfg.gemini}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }); }
+        catch (e) { errores.push(`${m}: sin conexión`); break; }
+        if (r.ok) {
+          const d = await r.json();
+          try {
+            const c = d.candidates[0];
+            const res = sacarJSON(c.content.parts.map(p => p.text || '').join(''));
+            const fuentes = (c.groundingMetadata?.groundingChunks || []).map(x => x.web).filter(Boolean).map(w => ({ titulo: w.title, url: w.uri }));
+            if (buscar && !conBusqueda) toast('ℹ Hoy no queda cupo de búsqueda en Google; la IA usó su propio conocimiento.', 6000);
+            return { res, fuentes };
+          } catch (e) { errores.push(`${m}: respuesta incompleta`); continue; }
+        }
+        const txt = await r.text();
+        errores.push(`${m}: ${r.status}`);
+        if (r.status === 429 && /limit: 0|limit":0|free_tier/i.test(txt)) { MUERTOS.add(m + conBusqueda); break; }
+        if (r.status === 429 || r.status >= 500) { if (k === 0) { await sleep(5000); continue; } break; }
+        break;
+      }
     }
   }
-  throw new Error('Gemini no respondió: ' + ultimo);
+  console.warn('Gemini:', errores);
+  throw new Error('Gemini sin cupo ahora mismo (' + errores.slice(-3).join(' · ') + '). Espera un minuto y vuelve a intentar.');
 }
 const IDIOMA_TXT = { es: 'español latino neutro', en: 'English (US)', pt: 'português do Brasil', de: 'Deutsch', fr: 'français', it: 'italiano' };
 const canalTxt = c => `Canal: ${c.nombre}\nTema/nicho: ${c.tema}\nPúblico: ${c.publico || 'general'}\nIdioma de publicación: ${IDIOMA_TXT[c.idioma] || c.idioma}\nEstrategia: ${c.estrategia === 'creativa' ? 'ideas novedosas y creativas, ángulos que nadie está haciendo' : 'replicar formatos que YA funcionan en otros idiomas/canales'}\nNotas del dueño: ${c.notas || '-'}`;
