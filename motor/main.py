@@ -159,7 +159,12 @@ def producir(canal, idea, demo=False):
             eventos.append((ini, sx, 0.45 if sx != "boom" else 0.4))
         elif ed["sfx"] != "ninguno":
             eventos.append((ini, ed["sfx"], 0.3))
-    log(f"Visuales listos: {len(tomas)} tomas")
+    buenas = [t for t in tomas if not t.get("respaldo")]
+    for i, t in enumerate(tomas):
+        if t.get("respaldo") and buenas:
+            tomas[i] = {**buenas[(i * 3) % len(buenas)], "largo": t["largo"]}
+    tomas[-1]["largo"] += 0.1
+    log(f"Visuales listos: {len(tomas)} tomas ({len(tomas) - len(buenas)} de respaldo)")
 
     # 4. Sonido
     musica = None

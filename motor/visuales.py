@@ -78,26 +78,80 @@ def pexels_foto(busqueda, destino):
 
 
 _ultima_ia = [0.0]
+_apagado = set()
+_exitos = []
+_gem_modelos = None
 
 
-def ia(prompt, destino, semilla):
-    """Pollinations (gratis, sin clave)."""
+def _gemini_imagen(prompt, destino):
+    """Imagen con la misma clave gratis de Gemini (si la cuenta tiene cupo de imágenes)."""
+    global _gem_modelos
+    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not clave or "gemini" in _apagado:
+        return None
+    base = "https://generativelanguage.googleapis.com/v1beta"
+    if _gem_modelos is None:
+        try:
+            r = requests.get(f"{base}/models", params={"key": clave, "pageSize": 200}, timeout=30)
+            _gem_modelos = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+                            if "image" in m["name"] and "generateContent" in m.get("supportedGenerationMethods", [])]
+            _gem_modelos.sort(key=lambda n: ("preview" in n, n), reverse=False)
+            log("Modelos de imagen Gemini:", _gem_modelos[:3])
+        except Exception:
+            _gem_modelos = []
+    texto = prompt + ". Vertical 9:16 composition, cinematic, photorealistic or painterly, no text, no letters, no watermark."
+    for m in _gem_modelos:
+        for cfg in ({"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "9:16"}},
+                    {"responseModalities": ["TEXT", "IMAGE"]}):
+            try:
+                r = requests.post(f"{base}/models/{m}:generateContent", params={"key": clave}, timeout=120,
+                                  json={"contents": [{"parts": [{"text": texto}]}], "generationConfig": cfg})
+                if r.status_code == 400:
+                    continue
+                if r.status_code in (403, 404, 429):
+                    log(f"Imagen Gemini {m}: {r.status_code}")
+                    break
+                r.raise_for_status()
+                for parte in r.json()["candidates"][0]["content"]["parts"]:
+                    datos = parte.get("inlineData") or parte.get("inline_data")
+                    if datos and datos.get("data"):
+                        import base64
+                        Path(destino).write_bytes(base64.b64decode(datos["data"]))
+                        Image.open(destino).verify()
+                        return {"tipo": "foto", "ruta": str(destino), "credito": "IA (Gemini)"}
+            except Exception as e:
+                log(f"Imagen Gemini {m} falló:", str(e)[:120])
+                break
+    _apagado.add("gemini")
+    return None
+
+
+def _pollinations(prompt, destino, semilla):
+    if "pollinations" in _apagado:
+        return None
     p = prompt.strip()[:900] + ", vertical composition, highly detailed, no text, no watermark"
     url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(p) +
            f"?width={W}&height={H}&nologo=true&seed={semilla}&model=flux")
-    for k in range(3):
-        espera = 6 - (time.time() - _ultima_ia[0])
+    for k in range(2):
+        espera = 8 - (time.time() - _ultima_ia[0])
         if espera > 0:
             time.sleep(espera)
         try:
             _ultima_ia[0] = time.time()
-            _bajar(url, destino, timeout=240)
+            _bajar(url, destino, timeout=150)
             Image.open(destino).verify()
             return {"tipo": "foto", "ruta": str(destino), "credito": "IA (Pollinations)"}
         except Exception as e:
-            log(f"IA falló intento {k+1}:", str(e)[:120])
-            time.sleep(10 * (k + 1))
+            log(f"Pollinations falló:", str(e)[:90])
+            if "402" in str(e) or "401" in str(e) or "403" in str(e):
+                _apagado.add("pollinations")
+                return None
+            time.sleep(6)
     return None
+
+
+def ia(prompt, destino, semilla):
+    return _gemini_imagen(prompt, destino) or _pollinations(prompt, destino, semilla)
 
 
 def tarjeta(texto, destino, semilla):
@@ -115,7 +169,7 @@ def tarjeta(texto, destino, semilla):
         d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 255, 255), width=rr.randint(2, 8))
     im = im.filter(ImageFilter.GaussianBlur(3))
     im.save(destino, quality=92)
-    return {"tipo": "foto", "ruta": str(destino), "credito": ""}
+    return {"tipo": "foto", "ruta": str(destino), "credito": "", "respaldo": True}
 
 
 def conseguir(visual, carpeta, idx, modo_canal, repertorio=None, min_dur=2.0, alterna=0):
@@ -150,7 +204,11 @@ def conseguir(visual, carpeta, idx, modo_canal, repertorio=None, min_dur=2.0, al
             else:
                 r = ia(prompt, base.with_suffix(".jpg"), 1000 + idx * 7)
             if r:
+                _exitos.append(r)
                 return r
         except Exception as e:
             log(f"Proveedor {o} falló:", str(e)[:150])
+    if _exitos:
+        log("Reutilizo una imagen anterior para esta toma")
+        return dict(random.Random(idx).choice(_exitos))
     return tarjeta(busq, base.with_suffix(".jpg"), idx)

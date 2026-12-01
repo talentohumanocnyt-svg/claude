@@ -1,0 +1,526 @@
+/* Fábrica de Shorts — panel. Todo corre en tu navegador; los datos viven en tu repositorio de GitHub. */
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- repositorio ----------
+const REPO = (() => {
+  const h = location.hostname.match(/^([\w-]+)\.github\.io$/);
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return h ? { o: h[1], r: seg || `${h[1]}.github.io` } : { o: 'talentohumanocnyt-svg', r: 'claude' };
+})();
+const LS = {
+  get: k => { try { return localStorage.getItem('fabrica.' + k) || ''; } catch { return ''; } },
+  set: (k, v) => { try { localStorage.setItem('fabrica.' + k, v); } catch { } },
+};
+const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels') };
+let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
+
+function toast(msg, ms = 3200) {
+  const t = $('#toast'); t.innerHTML = msg; t.classList.add('ver');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('ver'), ms);
+}
+
+async function gh(path, { method = 'GET', body } = {}) {
+  const r = await fetch(`https://api.github.com${path}`, {
+    method, body: body ? JSON.stringify(body) : undefined,
+    headers: { Accept: 'application/vnd.github+json', ...(cfg.token ? { Authorization: `Bearer ${cfg.token}` } : {}), 'X-GitHub-Api-Version': '2022-11-28' },
+  });
+  if (!r.ok) { const e = new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
+
+async function leer(path, defecto) {
+  try {
+    if (cfg.token) {
+      const d = await gh(`/repos/${REPO.o}/${REPO.r}/contents/${path}?ref=main&t=${Date.now()}`);
+      return { data: JSON.parse(b64d(d.content)), sha: d.sha };
+    }
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO.o}/${REPO.r}/main/${path}?t=${Date.now()}`);
+    if (!r.ok) throw new Error(r.status);
+    return { data: await r.json(), sha: null };
+  } catch (e) { return { data: defecto, sha: null }; }
+}
+
+// lee lo último, aplica el cambio y guarda (reintenta si el motor escribió al mismo tiempo)
+async function cambiar(path, defecto, fn, msg) {
+  if (!cfg.token) { irA('ajustes'); throw new Error('Primero conecta tu GitHub en Ajustes'); }
+  for (let k = 0; k < 4; k++) {
+    let sha = null, data = defecto;
+    try { const d = await gh(`/repos/${REPO.o}/${REPO.r}/contents/${path}?ref=main&t=${Date.now()}`); sha = d.sha; data = JSON.parse(b64d(d.content)); } catch (e) { if (e.status !== 404) throw e; }
+    const nuevo = fn(structuredClone(data)) ?? data;
+    try {
+      await gh(`/repos/${REPO.o}/${REPO.r}/contents/${path}`, { method: 'PUT', body: { message: msg, content: b64e(JSON.stringify(nuevo, null, 2)), sha: sha || undefined, branch: 'main' } });
+      return nuevo;
+    } catch (e) { if (![409, 422].includes(e.status)) throw e; await sleep(800 * (k + 1)); }
+  }
+  throw new Error('No pude guardar (conflicto). Intenta de nuevo.');
+}
+
+async function lanzar(inputs) {
+  if (!cfg.token) { irA('ajustes'); throw new Error('Conecta tu GitHub en Ajustes'); }
+  await gh(`/repos/${REPO.o}/${REPO.r}/actions/workflows/fabrica.yml/dispatches`, { method: 'POST', body: { ref: 'main', inputs } });
+  setTimeout(cargarRuns, 2500); setTimeout(cargarRuns, 7000);
+}
+
+// ---------- Gemini ----------
+let MODELOS = null;
+async function modelos() {
+  if (MODELOS) return MODELOS;
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${cfg.gemini}`);
+  if (!r.ok) throw new Error('La clave de Gemini no funciona (' + r.status + ')');
+  const d = await r.json();
+  const ver = n => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? +m[1] : 0; };
+  MODELOS = (d.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.split('/').pop())
+    .filter(n => n.includes('flash') && !/lite|image|tts|live|audio|exp|thinking|8b|embed/.test(n))
+    .sort((a, b) => ver(b) - ver(a) || (a.includes('preview') - b.includes('preview')));
+  MODELOS = [...new Set([...MODELOS, 'gemini-2.5-flash', 'gemini-flash-latest'])];
+  return MODELOS;
+}
+function sacarJSON(t) {
+  t = t.trim().replace(/^```(?:json)?/, '').replace(/```$/, '').trim();
+  try { return JSON.parse(t); } catch { }
+  for (const [a, b] of [['{', '}'], ['[', ']']]) { const i = t.indexOf(a), j = t.lastIndexOf(b); if (i >= 0 && j > i) try { return JSON.parse(t.slice(i, j + 1)); } catch { } }
+  throw new Error('La IA no devolvió datos válidos, intenta otra vez');
+}
+async function gemini(prompt, { buscar = false, temp = 0.9 } = {}) {
+  if (!cfg.gemini) { irA('ajustes'); throw new Error('Falta tu clave de Gemini en Ajustes'); }
+  const cuerpo = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: temp } };
+  if (buscar) cuerpo.tools = [{ google_search: {} }]; else cuerpo.generationConfig.responseMimeType = 'application/json';
+  let ultimo = '';
+  for (const m of await modelos()) {
+    for (let k = 0; k < 2; k++) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${cfg.gemini}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+      if (r.status === 429 || r.status >= 500) { ultimo = `${m} ${r.status}`; await sleep(4000 * (k + 1)); continue; }
+      if (!r.ok) { ultimo = `${m} ${r.status}`; break; }
+      const d = await r.json();
+      try {
+        const c = d.candidates[0];
+        const res = sacarJSON(c.content.parts.map(p => p.text || '').join(''));
+        const fuentes = (c.groundingMetadata?.groundingChunks || []).map(x => x.web).filter(Boolean).map(w => ({ titulo: w.title, url: w.uri }));
+        return { res, fuentes };
+      } catch (e) { ultimo = e.message; }
+    }
+  }
+  throw new Error('Gemini no respondió: ' + ultimo);
+}
+const IDIOMA_TXT = { es: 'español latino neutro', en: 'English (US)', pt: 'português do Brasil', de: 'Deutsch', fr: 'français', it: 'italiano' };
+const canalTxt = c => `Canal: ${c.nombre}\nTema/nicho: ${c.tema}\nPúblico: ${c.publico || 'general'}\nIdioma de publicación: ${IDIOMA_TXT[c.idioma] || c.idioma}\nEstrategia: ${c.estrategia === 'creativa' ? 'ideas novedosas y creativas, ángulos que nadie está haciendo' : 'replicar formatos que YA funcionan en otros idiomas/canales'}\nNotas del dueño: ${c.notas || '-'}`;
+
+// ---------- imágenes para vistas previas ----------
+const IMG_CACHE = {};
+async function imagenes(tema = 'cinematic') {
+  const k = tema.toLowerCase();
+  if (IMG_CACHE[k]) return IMG_CACHE[k];
+  let urls = [];
+  if (cfg.pexels) {
+    try {
+      const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(tema)}&orientation=portrait&per_page=8`, { headers: { Authorization: cfg.pexels } });
+      if (r.ok) urls = (await r.json()).photos.map(p => p.src.portrait);
+    } catch { }
+  }
+  if (!urls.length) urls = [0, 1, 2, 3, 4, 5].map(i => `https://picsum.photos/seed/${encodeURIComponent(k)}${i}/540/960`);
+  return IMG_CACHE[k] = urls;
+}
+
+// ---------- datos ----------
+const canal = () => CANALES.find(c => c.id === activo) || CANALES[0];
+async function cargarTodo() {
+  const pl = await fetch('plantillas.json?t=' + Date.now()).catch(() => null);
+  PL = pl && pl.ok ? await pl.json() : (await leer('plantillas/plantillas.json', {})).data;
+  CANALES = (await leer('data/canales.json', { canales: [] })).data.canales || [];
+  VIDEOS = (await leer('data/videos.json', { videos: [] })).data.videos || [];
+  CONFIG = (await leer('data/config.json', {})).data || {};
+  if (!CANALES.find(c => c.id === activo) && CANALES[0]) activo = CANALES[0].id;
+  pintarSelector();
+}
+function pintarSelector() {
+  const s = $('#selcanal');
+  s.innerHTML = CANALES.length ? CANALES.map(c => `<option value="${c.id}" ${c.id === activo ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('') : '<option>Sin canales</option>';
+  s.disabled = !CANALES.length;
+}
+
+async function cargarRuns() {
+  if (!cfg.token) return;
+  try {
+    const d = await gh(`/repos/${REPO.o}/${REPO.r}/actions/workflows/fabrica.yml/runs?per_page=12`);
+    const antes = RUNS.filter(r => r.status !== 'completed').map(r => r.id);
+    RUNS = d.workflow_runs || [];
+    const terminados = RUNS.filter(r => antes.includes(r.id) && r.status === 'completed');
+    if (terminados.length) {
+      VIDEOS = (await leer('data/videos.json', { videos: [] })).data.videos || [];
+      terminados.forEach(r => toast(r.conclusion === 'success' ? '🎬 ¡Video listo! Míralo en <b>Videos</b>' : '⚠ Una producción falló. Revisa el detalle.', 6000));
+    }
+    pintarPill();
+    if (vistaActual === 'producir') pintarCola();
+  } catch (e) { console.warn(e); }
+}
+function pintarPill() {
+  const p = $('#pill'), vivos = RUNS.filter(r => r.status !== 'completed');
+  if (!cfg.token) { p.className = 'pill mal'; p.innerHTML = '<span class="pt"></span>Sin conectar'; return; }
+  if (vivos.length) { p.className = 'pill vivo'; p.innerHTML = `<span class="pt"></span>Produciendo ${vivos.length}`; }
+  else { p.className = 'pill ok'; p.innerHTML = '<span class="pt"></span>Listo'; }
+}
+setInterval(() => { if (RUNS.some(r => r.status !== 'completed') || vistaActual === 'producir') cargarRuns(); }, 9000);
+
+// ---------- navegación ----------
+let vistaActual = 'producir', VISTAS_VIVAS = [];
+const VISTAS = { producir: verProducir, ideas: verIdeas, canales: verCanales, plantillas: verPlantillas, videos: verVideos, ajustes: verAjustes };
+function irA(v) {
+  vistaActual = v;
+  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === v));
+  VISTAS_VIVAS.forEach(x => x.destruir()); VISTAS_VIVAS = [];
+  VISTAS[v]();
+  window.scrollTo(0, 0);
+}
+function vista(el, opts) { const v = crearVista(el, opts); VISTAS_VIVAS.push(v); return v; }
+async function conCarga(btn, fn) {
+  const txt = btn.innerHTML; btn.disabled = true; btn.classList.add('girando');
+  try { return await fn(); } catch (e) { toast('⚠ ' + esc(e.message), 7000); console.error(e); } finally { btn.disabled = false; btn.classList.remove('girando'); btn.innerHTML = txt; }
+}
+const nombreSub = c => c.plantilla?.creativa ? 'Creativa IA' : (c.plantilla?.usar_guardado && c.plantilla?.estilo_ia ? (c.plantilla.estilo_ia.nombre || 'Estilo fijo') : (PL.subtitulos[c.plantilla?.subtitulos]?.nombre || 'Karaoke Viral'));
+const nombreEd = c => c.plantilla?.creativa || (c.plantilla?.usar_guardado && c.plantilla?.estilo_ia) ? '' : (PL.edicion[c.plantilla?.edicion]?.nombre || 'Dinámica Viral');
+function estilosDe(c) {
+  const p = c?.plantilla || {};
+  let s = PL.subtitulos[p.subtitulos] || PL.subtitulos.karaoke, e = PL.edicion[p.edicion] || PL.edicion.dinamica;
+  if ((p.creativa || p.usar_guardado) && p.estilo_ia) { s = { ...s, ...p.estilo_ia.subtitulos }; e = { ...e, ...p.estilo_ia.edicion }; }
+  return { s, e };
+}
+
+// ================= PRODUCIR =================
+function verProducir() {
+  const m = $('main');
+  if (!CANALES.length) {
+    m.innerHTML = `${avisoConexion()}<div class="vacio"><h2>Tu fábrica está lista para arrancar</h2><p>Crea tu primer canal: tú eliges el tema, el idioma, la voz y las plantillas. O deja que la IA te muestre nichos con buen RPM y poca competencia.</p>
+    <div class="fila" style="justify-content:center;margin-top:18px"><button class="btn pri gde" id="nuevo">＋ Crear canal</button><button class="btn gde" id="descubrir">🧭 Descubrir nichos con IA</button></div></div>`;
+    $('#nuevo').onclick = () => editarCanal(null);
+    $('#descubrir').onclick = () => { irA('canales'); setTimeout(() => $('#btn-desc')?.click(), 50); };
+    return;
+  }
+  const c = canal();
+  m.innerHTML = `${avisoConexion()}
+  <div class="tarjeta resalta canal-hero">
+    <div><div class="sub" style="margin:0 0 4px">Canal activo</div><h1>${esc(c.nombre)}</h1>
+      <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip">${esc(c.tema)}</span>
+      <span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}
+      <span class="chip ${c.estrategia === 'creativa' ? 'a' : ''}">${c.estrategia === 'creativa' ? 'Ideas creativas' : 'Replica lo viral'}</span>
+      ${c.auto ? `<span class="chip a">Automático ${c.por_dia || 1}/día</span>` : ''}</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:240px">
+      <button class="btn pri gde" id="crear">🎬 Crear video ahora</button>
+      <div class="fila"><select id="cant" style="width:auto"><option value="1">1 video</option><option value="2">2 videos</option><option value="3">3 videos</option><option value="5">5 videos</option></select>
+      <button class="btn" id="mi-idea" style="flex:1">✍ Con mi idea</button></div>
+    </div>
+  </div>
+  <div id="caja-idea" class="tarjeta oculto" style="margin-top:12px"><label style="margin-top:0">¿De qué quieres el video? (un tema o una idea, como se la dirías a un editor)</label>
+    <textarea id="txt-idea" placeholder="Ej: la verdadera razón por la que los faraones tenían mascotas"></textarea>
+    <div class="fila" style="margin-top:10px"><button class="btn pri" id="crear-idea">Crear este video</button></div></div>
+  <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>
+  <h2>Otros canales</h2><div class="grid" id="otros"></div>`;
+  $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
+  $('#mi-idea').onclick = () => $('#caja-idea').classList.toggle('oculto');
+  $('#crear-idea').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea').value.trim(); if (!t) throw new Error('Escribe la idea'); await lanzar({ accion: 'producir', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); $('#txt-idea').value = ''; toast('🚀 Produciendo tu idea'); });
+  $('#otros').innerHTML = CANALES.filter(x => x.id !== c.id).map(x => `<div class="tarjeta"><h3>${esc(x.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span><span class="chip v">${esc(nombreSub(x))}</span></div>
+    <div class="fila"><button class="btn mini pri" data-crear="${x.id}">🎬 Crear video</button><button class="btn mini" data-activar="${x.id}">Abrir</button></div></div>`).join('') || '<div class="sub">Solo tienes este canal. Crea más en la pestaña Canales.</div>';
+  $$('[data-crear]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: b.dataset.crear, idea: '', cantidad: '1' }); toast('🚀 En producción'); }));
+  $$('[data-activar]').forEach(b => b.onclick = () => { activo = b.dataset.activar; LS.set('canal', activo); pintarSelector(); irA('producir'); });
+  pintarCola(); cargarRuns();
+}
+function avisoConexion() {
+  if (cfg.token && cfg.gemini) return '';
+  return `<div class="aviso">Falta conectar ${!cfg.token ? 'GitHub' : ''}${!cfg.token && !cfg.gemini ? ' y ' : ''}${!cfg.gemini ? 'Gemini' : ''}. Toma 2 minutos: <a href="#" onclick="irA('ajustes');return false">ir a Ajustes</a>.</div>`;
+}
+function pintarCola() {
+  const el = $('#cola'); if (!el) return;
+  if (!cfg.token) { el.innerHTML = '<div class="sub">Conecta GitHub en Ajustes para ver las producciones.</div>'; return; }
+  if (!RUNS.length) { el.innerHTML = '<div class="sub">Todavía no hay producciones. Dale a «Crear video ahora».</div>'; return; }
+  el.innerHTML = RUNS.slice(0, 8).map(r => {
+    const vivo = r.status !== 'completed', ok = r.conclusion === 'success';
+    const ini = new Date(r.run_started_at || r.created_at), min = Math.max(0, (Date.now() - ini) / 60000);
+    const partes = (r.display_title || '').split(' ');
+    const cn = CANALES.find(c => c.id === partes[1]);
+    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
+    const estado = vivo ? (r.status === 'queued' ? 'En cola' : `Produciendo · ${min.toFixed(0)} min`) : ok ? 'Listo ✔' : r.conclusion === 'cancelled' ? 'Cancelado' : 'Falló';
+    return `<div class="trabajo"><div class="info"><b>${esc(titulo)}</b><small>${ini.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })} · ${estado}</small>
+      ${vivo ? `<div class="barrita"><i style="width:${Math.min(95, 8 + min * 14)}%"></i></div>` : ''}</div>
+      ${ok ? `<button class="btn mini" onclick="irA('videos')">Ver</button>` : ''}<a class="btn mini" href="${r.html_url}" target="_blank" rel="noopener">Detalle</a></div>`;
+  }).join('');
+}
+
+// ================= IDEAS =================
+async function verIdeas() {
+  const m = $('main');
+  if (!CANALES.length) { m.innerHTML = '<div class="vacio"><h2>Primero crea un canal</h2></div>'; return; }
+  const c = canal();
+  m.innerHTML = `<h1>Radar viral</h1><p class="sub">La IA busca en internet qué está explotando ahora en canales de inglés y otros idiomas sobre <b>${esc(c.tema)}</b> y lo adapta a <b>${esc(c.nombre)}</b>.</p>
+  <div class="fila"><button class="btn pri gde" id="radar">🔎 Buscar ideas virales ahora</button><select id="filtro" style="width:auto"><option value="pendiente">Pendientes</option><option value="todas">Todas</option><option value="hecho">Hechas</option><option value="error">Con error</option></select></div>
+  <div id="lista" class="grid" style="margin-top:18px;grid-template-columns:1fr"></div>`;
+  let datos = (await leer(`data/ideas/${c.id}.json`, { ideas: [] })).data;
+  const pintar = () => {
+    const f = $('#filtro').value;
+    const ls = datos.ideas.filter(i => f === 'todas' || (i.estado || 'pendiente') === f || (f === 'pendiente' && i.estado === 'en_produccion')).sort((a, b) => (b.puntaje || 0) - (a.puntaje || 0));
+    $('#lista').innerHTML = ls.length ? ls.map(i => `<div class="tarjeta idea"><div class="puntaje ${i.puntaje >= 80 ? 'alto' : ''}">${i.puntaje ?? '–'}</div><div>
+      <div class="fila" style="justify-content:space-between"><h3 style="margin:0">${esc(i.titulo)}</h3><span class="estado ${i.estado || ''}">${esc((i.estado || 'pendiente').replace('_', ' '))}</span></div>
+      ${i.gancho ? `<div class="gancho">“${esc(i.gancho)}”</div>` : ''}<p>${esc(i.angulo || '')}</p>
+      ${i.referencia ? `<p>📈 <b>Inspiración:</b> ${esc(i.referencia)}</p>` : ''}${i.por_que ? `<p>💡 ${esc(i.por_que)}</p>` : ''}
+      ${i.error ? `<p style="color:var(--rojo)">⚠ ${esc(i.error)}</p>` : ''}
+      <div class="fuentes">${(i.fuentes || []).slice(0, 4).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">↗ ${esc((f.titulo || 'fuente').slice(0, 40))}</a>`).join('')}</div>
+      <div class="fila" style="margin-top:8px">${i.estado === 'hecho' ? `<button class="btn mini" onclick="irA('videos')">Ver video</button>` : `<button class="btn mini pri" data-prod="${i.id}">🎬 Producir esta</button>`}
+      ${i.estado !== 'hecho' ? `<button class="btn mini" data-desc="${i.id}">Descartar</button>` : ''}</div></div></div>`).join('')
+      : '<div class="vacio">No hay ideas aquí. Dale a «Buscar ideas virales ahora».</div>';
+    $$('[data-prod]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: b.dataset.prod, cantidad: '1' }); toast('🚀 Produciendo esa idea'); }));
+    $$('[data-desc]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => {
+      datos = await cambiar(`data/ideas/${c.id}.json`, { ideas: [] }, d => { d.ideas.forEach(i => { if (i.id === b.dataset.desc) i.estado = 'descartada'; }); return d; }, 'Idea descartada'); pintar();
+    }));
+  };
+  $('#filtro').onchange = pintar; pintar();
+  $('#radar').onclick = e => conCarga(e.currentTarget, async () => {
+    toast('🔎 Investigando tendencias… (20-60 s)', 60000);
+    const hoy = new Date().toISOString().slice(0, 10);
+    const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","puntaje":0-100}]}`;
+    const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
+    const nuevas = (res.ideas || res || []).map(i => ({ ...i, id: hoy.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8), estado: 'pendiente', creada: new Date().toISOString(), fuentes: fuentes.slice(0, 6) }));
+    datos = await cambiar(`data/ideas/${c.id}.json`, { ideas: [] }, d => { d.ideas.push(...nuevas); return d; }, `💡 ${nuevas.length} ideas para ${c.nombre}`);
+    $('#filtro').value = 'pendiente'; pintar(); toast(`💡 ${nuevas.length} ideas nuevas`);
+  });
+}
+
+// ================= CANALES =================
+function verCanales() {
+  const m = $('main');
+  m.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>Canales</h1><p class="sub">Cada canal tiene su tema, idioma, voz, estrategia y plantillas. Todo el contenido se hace según el canal.</p></div>
+  <div class="fila"><button class="btn" id="btn-desc">🧭 Descubrir nichos con IA</button><button class="btn pri" id="nuevo">＋ Nuevo canal</button></div></div>
+  <div class="grid" id="lista"></div><div id="nichos"></div>`;
+  $('#lista').innerHTML = CANALES.map(c => `<div class="tarjeta ${c.id === activo ? 'resalta' : ''}"><h3>${esc(c.nombre)}</h3><div class="sub" style="margin:0">${esc(c.tema)}</div>
+    <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}</div>
+    <div class="fila"><button class="btn mini" data-ed="${c.id}">Editar</button><button class="btn mini" data-act="${c.id}">Usar este</button></div></div>`).join('') || '<div class="sub">Aún no tienes canales.</div>';
+  $('#nuevo').onclick = () => editarCanal(null);
+  $$('[data-ed]').forEach(b => b.onclick = () => editarCanal(CANALES.find(c => c.id === b.dataset.ed)));
+  $$('[data-act]').forEach(b => b.onclick = () => { activo = b.dataset.act; LS.set('canal', activo); pintarSelector(); irA('producir'); });
+  $('#btn-desc').onclick = e => conCarga(e.currentTarget, descubrir);
+}
+async function descubrir() {
+  toast('🧭 Buscando oportunidades… (20-60 s)', 60000);
+  const prompt = `Eres analista de YouTube Shorts/TikTok. Hoy es ${new Date().toISOString().slice(0, 10)}. El dueño habla español pero puede publicar en cualquier idioma con voz IA.
+Investiga con Google: nichos de shorts "faceless" (solo narración + imágenes/stock/IA) que están creciendo, qué formatos ya funcionan en inglés, y en qué idiomas hay buen RPM (Shorts/TikTok Creator Rewards/Facebook) y POCA competencia (ej. alemán, francés, portugués, italiano, español).
+Propón 6 oportunidades distintas y concretas. Responde SOLO JSON:
+{"nichos":[{"nombre":"nombre de canal sugerido, pegajoso","tema":"nicho específico","idioma":"es|en|pt|de|fr|it","rpm":"rango estimado en USD por 1000 vistas","competencia":"baja|media|alta","por_que":"1-2 frases: por qué es oportunidad","referencia":"canales/formatos que ya lo prueban (en otros idiomas)","publico":"para quién","estrategia":"replicar|creativa","subtitulos":"karaoke|palabra|documental","edicion":"dinamica|documental|cinta","visual":"auto|stock|ia|mixto"}]}`;
+  const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
+  const ns = res.nichos || [];
+  $('#nichos').innerHTML = `<h2>Oportunidades encontradas</h2><div class="grid">${ns.map((n, i) => `<div class="tarjeta nicho"><div class="rpm">${esc(n.rpm || '')}<span style="font-size:13px;color:var(--suave)"> RPM</span></div>
+    <h3>${esc(n.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[n.idioma] || n.idioma)}</span><span class="chip ${n.competencia === 'baja' ? 'v' : 'a'}">Competencia ${esc(n.competencia)}</span></div>
+    <p style="margin:0;color:var(--suave)">${esc(n.tema)}</p><p style="margin:0;font-size:14px">${esc(n.por_que)}</p><p style="margin:0;font-size:13px;color:var(--tenue)">📈 ${esc(n.referencia || '')}</p>
+    <button class="btn mini pri" data-n="${i}" style="align-self:flex-start;margin-top:6px">Crear este canal</button></div>`).join('')}</div>
+    <div class="fuentes" style="margin-top:10px">${fuentes.slice(0, 6).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">↗ ${esc((f.titulo || '').slice(0, 40))}</a>`).join('')}</div>
+    <p class="ayuda">Los RPM son estimados de la IA a partir de lo que encontró publicado; tómalos como referencia, no como garantía.</p>`;
+  $$('[data-n]').forEach(b => b.onclick = () => {
+    const n = ns[+b.dataset.n];
+    editarCanal({ nombre: n.nombre, tema: n.tema, idioma: PL.idiomas[n.idioma] ? n.idioma : 'es', publico: n.publico, estrategia: n.estrategia === 'creativa' ? 'creativa' : 'replicar', visual: n.visual || 'auto', notas: `Oportunidad: ${n.por_que} Referencia: ${n.referencia}`, plantilla: { subtitulos: PL.subtitulos[n.subtitulos] ? n.subtitulos : 'karaoke', edicion: PL.edicion[n.edicion] ? n.edicion : 'dinamica' } }, true);
+  });
+  toast('🧭 Listo');
+}
+
+function editarCanal(c, nuevo = !c) {
+  c = structuredClone(c || {});
+  c.idioma ||= 'es'; c.plantilla ||= {}; c.plantilla.subtitulos ||= 'karaoke'; c.plantilla.edicion ||= 'dinamica';
+  c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto';
+  const existe = !!(c.id && CANALES.find(x => x.id === c.id));
+  const capa = document.createElement('div'); capa.className = 'capa-modal';
+  const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${c[nombre] === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
+  capa.innerHTML = `<div class="modal"><div class="modal-cab"><h1 style="font-size:24px">${existe ? 'Editar canal' : 'Nuevo canal'}</h1><button class="btn mini" id="cerrar">✕</button></div>
+  <div class="editor"><div>
+    <div class="dos"><div><label>Nombre del canal</label><input type="text" id="f-nombre" value="${esc(c.nombre || '')}" placeholder="Ej: Historia Bestia"></div>
+    <div><label>Idioma de publicación</label><select id="f-idioma">${Object.entries(PL.idiomas).map(([k, v]) => `<option value="${k}" ${c.idioma === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div>
+    <label>Tema / nicho (sé específico)</label><input type="text" id="f-tema" value="${esc(c.tema || '')}" placeholder="Ej: misterios reales de la historia antigua">
+    <div class="dos"><div><label>Público</label><input type="text" id="f-publico" value="${esc(c.publico || '')}" placeholder="Ej: hombres 18-34 que aman los datos curiosos"></div>
+    <div><label>Voz</label><select id="f-voz"></select></div></div>
+    <label>Estrategia de ideas</label><div class="opciones">${op('estrategia', 0, [['replicar', '📈 Replicar lo viral', 'Toma lo que ya funciona en otros idiomas y lo adapta'], ['creativa', '✨ Creativa', 'Ángulos nuevos que nadie está haciendo']])}</div>
+    <label>Plantilla de subtítulos</label><div class="opciones">${Object.entries(PL.subtitulos).map(([k, v]) => `<div class="opcion ${c.plantilla.subtitulos === k && !c.plantilla.creativa ? 'sel' : ''}" data-pl="subtitulos" data-val="${k}"><b>${v.nombre}</b></div>`).join('')}</div>
+    <label>Tipo de edición</label><div class="opciones">${Object.entries(PL.edicion).map(([k, v]) => `<div class="opcion ${c.plantilla.edicion === k && !c.plantilla.creativa ? 'sel' : ''}" data-pl="edicion" data-val="${k}"><b>${v.nombre}</b></div>`).join('')}</div>
+    <label class="interruptor"><input type="checkbox" id="f-creativa" ${c.plantilla.creativa ? 'checked' : ''}><span></span><div><b>Plantilla creativa IA</b><div class="ayuda" style="margin:0">La IA inventa subtítulos y edición distintos para cada video según su tema y emoción.</div></div></label>
+    ${c.plantilla.estilo_ia ? `<label class="interruptor"><input type="checkbox" id="f-fijo" ${c.plantilla.usar_guardado ? 'checked' : ''}><span></span><div><b>Usar mi estilo fijo «${esc(c.plantilla.estilo_ia.nombre || '')}»</b><div class="ayuda" style="margin:0">El que guardaste desde Plantillas.</div></div></label>` : ''}
+    <div class="dos"><div><label>Duración: <b id="v-dur">${c.duracion}</b> s</label><input type="range" id="f-dur" min="20" max="90" step="5" value="${c.duracion}" style="width:100%"></div>
+    <div><label>Velocidad de voz: <b id="v-vel">${c.velocidad}</b></label><input type="range" id="f-vel" min="-10" max="25" step="1" value="${parseInt(c.velocidad)}" style="width:100%"></div></div>
+    <label>Imágenes del video</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Todo generado'], ['mixto', 'Mixto', 'Alterna']])}</div>
+    <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'De tu Drive o generada'], ['generada', 'Generada', 'Siempre la del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
+    <label>Cierre / llamado a la acción (opcional)</label><input type="text" id="f-cta" value="${esc(c.cta || '')}" placeholder="Ej: Sígueme para la parte 2">
+    <label>Carpeta de repertorio en Drive (opcional, si este canal usa una distinta)</label><input type="url" id="f-rep" value="${esc(c.repertorio || '')}" placeholder="https://drive.google.com/drive/folders/…">
+    <label>Notas para la IA (tono, cosas a evitar, referencias)</label><textarea id="f-notas">${esc(c.notas || '')}</textarea>
+    <label class="interruptor"><input type="checkbox" id="f-auto" ${c.auto ? 'checked' : ''}><span></span><div><b>Producción automática diaria</b><div class="ayuda" style="margin:0">Todos los días a las 7:37 a. m. hace los videos solo, con las mejores ideas.</div></div></label>
+    <div id="caja-pordia" class="${c.auto ? '' : 'oculto'}"><label>Videos por día</label><select id="f-pordia" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${+c.por_dia === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="fila" style="margin-top:22px;justify-content:space-between"><div>${existe ? `<button class="btn peligro" id="borrar">Borrar canal</button>` : ''}</div>
+      <div class="fila"><button class="btn" id="cancelar">Cancelar</button><button class="btn pri" id="guardar">Guardar canal</button></div></div>
+  </div><div class="lado"><div class="sub" style="margin:0 0 8px">Vista previa</div><div id="prev"></div><p class="ayuda" id="prev-txt"></p></div></div></div>`;
+  document.body.appendChild(capa);
+  const cerrar = () => { pv.destruir(); capa.remove(); };
+  $('#cerrar', capa).onclick = $('#cancelar', capa).onclick = cerrar;
+  const voces = () => { const l = PL.voces[$('#f-idioma', capa).value] || []; $('#f-voz', capa).innerHTML = l.map(([v, n]) => `<option value="${v}" ${c.voz === v ? 'selected' : ''}>${n}</option>`).join(''); };
+  voces(); $('#f-idioma', capa).onchange = voces;
+  const pv = crearVista($('#prev', capa), {});
+  const refrescar = async () => {
+    const { s, e } = estilosDe(c);
+    const cre = c.plantilla.creativa;
+    $('#prev-txt', capa).textContent = cre ? 'Con la plantilla creativa cada video tendrá un estilo propio; esto es solo una muestra.' : `${s.nombre || ''} · ${e.nombre || ''}`;
+    pv.actualizar({ sub: s, ed: e, imagenes: await imagenes($('#f-tema', capa).value || 'cinematic') });
+  };
+  refrescar();
+  $$('.opcion[data-campo]', capa).forEach(o => o.onclick = () => { c[o.dataset.campo] = o.dataset.val; $$(`.opcion[data-campo="${o.dataset.campo}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); });
+  $$('.opcion[data-pl]', capa).forEach(o => o.onclick = () => {
+    c.plantilla[o.dataset.pl] = o.dataset.val; c.plantilla.creativa = false; c.plantilla.usar_guardado = false; $('#f-creativa', capa).checked = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false;
+    $$(`.opcion[data-pl="${o.dataset.pl}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); refrescar();
+  });
+  $('#f-creativa', capa).onchange = e => { c.plantilla.creativa = e.target.checked; if (e.target.checked) { c.plantilla.usar_guardado = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false; } $$('.opcion[data-pl]', capa).forEach(x => x.classList.toggle('sel', !c.plantilla.creativa && c.plantilla[x.dataset.pl] === x.dataset.val)); refrescar(); };
+  if ($('#f-fijo', capa)) $('#f-fijo', capa).onchange = e => { c.plantilla.usar_guardado = e.target.checked; if (e.target.checked) { c.plantilla.creativa = false; $('#f-creativa', capa).checked = false; } refrescar(); };
+  $('#f-tema', capa).onchange = refrescar;
+  $('#f-dur', capa).oninput = e => $('#v-dur', capa).textContent = e.target.value;
+  $('#f-vel', capa).oninput = e => $('#v-vel', capa).textContent = (e.target.value >= 0 ? '+' : '') + e.target.value + '%';
+  $('#f-auto', capa).onchange = e => $('#caja-pordia', capa).classList.toggle('oculto', !e.target.checked);
+  if ($('#borrar', capa)) $('#borrar', capa).onclick = e => {
+    const b = e.currentTarget;
+    if (!b.dataset.seguro) { b.dataset.seguro = 1; b.textContent = '¿Seguro? Toca otra vez para borrar'; return; }
+    conCarga(b, async () => {
+      const d = await cambiar('data/canales.json', { canales: [] }, d => { d.canales = d.canales.filter(x => x.id !== c.id); return d; }, `Canal borrado: ${c.nombre}`);
+      CANALES = d.canales; if (activo === c.id) activo = CANALES[0]?.id || ''; LS.set('canal', activo); pintarSelector(); cerrar(); irA(vistaActual); toast('Canal borrado');
+    });
+  };
+  $('#guardar', capa).onclick = e => conCarga(e.currentTarget, async () => {
+    c.nombre = $('#f-nombre', capa).value.trim(); c.tema = $('#f-tema', capa).value.trim();
+    if (!c.nombre || !c.tema) throw new Error('Ponle nombre y tema al canal');
+    Object.assign(c, { idioma: $('#f-idioma', capa).value, voz: $('#f-voz', capa).value, publico: $('#f-publico', capa).value.trim(), duracion: +$('#f-dur', capa).value,
+      velocidad: $('#v-vel', capa).textContent, cta: $('#f-cta', capa).value.trim(), repertorio: $('#f-rep', capa).value.trim(), notas: $('#f-notas', capa).value.trim(),
+      auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value });
+    if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
+    const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
+    CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
+    toast(existe ? '✔ Canal guardado' : '✔ Canal creado. Ya puedes crear su primer video.');
+  });
+}
+
+// ================= PLANTILLAS =================
+async function verPlantillas() {
+  const m = $('main'); const c = canal();
+  const imgs = await imagenes(c?.tema || 'cinematic night');
+  m.innerHTML = `<h1>Plantillas</h1><p class="sub">Así se mueven de verdad. Toca «Usar» y queda aplicada a <b>${esc(c?.nombre || 'tu canal')}</b>.</p>
+  <h2>Subtítulos</h2><div class="vitrina" id="v-sub"></div><h2>Edición</h2><div class="vitrina" id="v-ed"></div>
+  <h2>Creativa IA</h2><div class="vitrina"><div class="plantilla ${c?.plantilla?.creativa ? 'sel' : ''}" style="grid-column:span 1"><div id="v-cre"></div><b id="cre-nombre">Totalmente creativa</b><p id="cre-txt">La IA lee el tema y la emoción de cada video y diseña sus propios subtítulos, colores, ritmo, transiciones y música.</p>
+  <div class="fila"><button class="btn mini" id="cre-gen">✨ Generar una muestra</button><button class="btn mini pri" id="cre-usar">Usar creativa</button></div><button class="btn mini oculto" id="cre-fijar">📌 Fijar este estilo para el canal</button></div></div>`;
+  const texto = c?.idioma === 'en' ? 'This lighthouse has been on for one hundred and twenty years and nobody knows who turns it on' : undefined;
+  const sel = c?.plantilla || {};
+  for (const [tipo, cont] of [['subtitulos', '#v-sub'], ['edicion', '#v-ed']]) {
+    $(cont).innerHTML = Object.entries(PL[tipo]).map(([k, v]) => `<div class="plantilla ${!sel.creativa && !sel.usar_guardado && sel[tipo] === k ? 'sel' : ''}"><div data-pv="${tipo}:${k}"></div><b>${v.nombre}</b><p>${v.descripcion}</p><button class="btn mini pri" data-usar="${tipo}:${k}">Usar</button></div>`).join('');
+  }
+  $$('[data-pv]').forEach(el => {
+    const [tipo, k] = el.dataset.pv.split(':');
+    const s = tipo === 'subtitulos' ? PL.subtitulos[k] : PL.subtitulos[sel.subtitulos] || PL.subtitulos.karaoke;
+    const e = tipo === 'edicion' ? PL.edicion[k] : PL.edicion[sel.edicion || 'dinamica'];
+    vista(el, { sub: s, ed: e, imagenes: imgs, texto });
+  });
+  let muestra = sel.estilo_ia || null;
+  const vc = vista($('#v-cre'), { sub: muestra?.subtitulos ? { ...PL.subtitulos.karaoke, ...muestra.subtitulos } : { ...PL.subtitulos.palabra, fuente: 'Bangers', resalte: '#FF4FD8' }, ed: muestra?.edicion ? { ...PL.edicion.dinamica, ...muestra.edicion } : { ...PL.edicion.dinamica, transicion: 'zoomin', trans_dur: .3, saturacion: 1.35 }, imagenes: imgs, texto });
+  if (muestra) { $('#cre-nombre').textContent = muestra.nombre || 'Estilo guardado'; $('#cre-txt').textContent = muestra.explicacion || ''; }
+  $$('[data-usar]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => {
+    if (!c) throw new Error('Crea un canal primero');
+    const [tipo, k] = b.dataset.usar.split(':');
+    await guardarPlantilla(c, p => { p[tipo] = k; p.creativa = false; p.usar_guardado = false; });
+    toast(`✔ ${PL[tipo][k].nombre} aplicada`); irA('plantillas');
+  }));
+  $('#cre-usar').onclick = e => conCarga(e.currentTarget, async () => { if (!c) throw new Error('Crea un canal primero'); await guardarPlantilla(c, p => { p.creativa = true; p.usar_guardado = false; }); toast('✔ Plantilla creativa activada'); irA('plantillas'); });
+  $('#cre-gen').onclick = e => conCarga(e.currentTarget, async () => {
+    if (!c) throw new Error('Crea un canal primero');
+    const o = PL.opciones;
+    const prompt = `Diseña un estilo de subtítulos y edición ÚNICO y llamativo para shorts de este canal, coherente con la emoción de su tema y legible en móvil.\n${canalTxt(c)}\nResponde SOLO JSON: {"nombre":"nombre creativo corto","explicacion":"por qué encaja (1 frase, español)","subtitulos":{"modo":${JSON.stringify(o.modos)},"fuente":${JSON.stringify(o.fuentes)},"tam":60-160,"mayus":bool,"color":"#hex","resalte":"#hex","borde":"#hex","grosor":0-12,"sombra":0-8,"palabras":1-7,"anim":${JSON.stringify(o.anims)},"pos":0.45-0.82,"caja":bool,"caja_color":"#hex","caja_opacidad":0-1,"rotar":bool},"edicion":{"ritmo":1.5-5,"movimiento":${JSON.stringify(o.movimientos)},"transicion":${JSON.stringify(o.transiciones)},"trans_dur":0.1-0.6,"contraste":0.9-1.25,"saturacion":0.5-1.4,"calidez":-0.1-0.12,"grano":0-25,"vineta":bool,"vhs":bool,"rec":bool,"sfx":${JSON.stringify(o.sfx)},"sacudida_gancho":bool,"musica":${JSON.stringify(o.musicas)},"musica_vol":0.1-0.3}}`;
+    const { res } = await gemini(prompt, { temp: 1.15 });
+    muestra = res;
+    vc.actualizar({ sub: { ...PL.subtitulos.karaoke, ...res.subtitulos }, ed: { ...PL.edicion.dinamica, ...res.edicion } });
+    $('#cre-nombre').textContent = res.nombre || 'Estilo creativo'; $('#cre-txt').textContent = res.explicacion || ''; $('#cre-fijar').classList.remove('oculto');
+  });
+  $('#cre-fijar').onclick = e => conCarga(e.currentTarget, async () => { await guardarPlantilla(c, p => { p.estilo_ia = muestra; p.usar_guardado = true; p.creativa = false; }); toast(`📌 «${esc(muestra.nombre)}» fijado para ${esc(c.nombre)}`); irA('plantillas'); });
+}
+async function guardarPlantilla(c, fn) {
+  const d = await cambiar('data/canales.json', { canales: [] }, d => { const x = d.canales.find(x => x.id === c.id); if (x) { x.plantilla ||= {}; fn(x.plantilla); } return d; }, `Plantilla de ${c.nombre}`);
+  CANALES = d.canales;
+}
+
+// ================= VIDEOS =================
+async function verVideos() {
+  const m = $('main');
+  VIDEOS = (await leer('data/videos.json', { videos: [] })).data.videos || [];
+  m.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>Videos</h1><p class="sub">Listos para descargar y subir. Título, descripción y comentario fijado incluidos.</p></div>
+  <select id="fv" style="width:auto"><option value="">Todos los canales</option>${CANALES.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</select></div><div class="videos" id="lv"></div>`;
+  const pintar = () => {
+    const f = $('#fv').value, ls = VIDEOS.filter(v => !f || v.canal === f);
+    $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}"></video><div class="cuerpo">
+      <b>${esc(v.titulo)}</b><div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span></div>
+      <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a><button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')
+      : '<div class="vacio">Aún no hay videos. Ve a Producir y dale a «Crear video ahora».</div>';
+    $$('[data-cp]').forEach(b => b.onclick = async () => {
+      const [i, k] = b.dataset.cp.split(':'), v = ls[+i];
+      const txt = k === 't' ? v.titulo : k === 'd' ? `${v.descripcion}\n\n${(v.hashtags || []).join(' ')}` : v.comentario_fijado;
+      try { await navigator.clipboard.writeText(txt); toast('📋 Copiado'); } catch { prompt('Copia:', txt); }
+    });
+  };
+  $('#fv').onchange = pintar; pintar();
+}
+
+// ================= AJUSTES =================
+function verAjustes() {
+  const m = $('main');
+  const enlaceToken = `https://github.com/settings/tokens/new?scopes=repo,workflow&description=${encodeURIComponent('Fábrica de Shorts')}`;
+  m.innerHTML = `<h1>Ajustes</h1><p class="sub">Se guardan en este navegador. Las claves de Gemini y Pexels también se guardan cifradas en GitHub para que el motor trabaje solo.</p>
+  <div class="tarjeta" style="max-width:720px">
+    <div class="paso ${cfg.token ? 'listo' : ''}"><div class="n">1</div><div><b>Conectar GitHub</b><div class="ayuda">Abre <a href="${enlaceToken}" target="_blank" rel="noopener">este enlace</a>, en «Expiration» elige <b>No expiration</b>, baja y toca <b>Generate token</b>. Copia el código (empieza por ghp_) y pégalo aquí.</div>
+      <input type="password" id="a-token" placeholder="ghp_…" value="${esc(cfg.token)}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.gemini ? 'listo' : ''}"><div class="n">2</div><div><b>Clave de Gemini</b><div class="ayuda">La de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (gratis).</div>
+      <input type="password" id="a-gemini" placeholder="AIza…" value="${esc(cfg.gemini)}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.pexels ? 'listo' : ''}"><div class="n">3</div><div><b>Clave de Pexels</b><div class="ayuda">La de <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">pexels.com/api</a> (gratis). Sin ella el motor usa solo imágenes IA.</div>
+      <input type="password" id="a-pexels" value="${esc(cfg.pexels)}" style="margin-top:8px"></div></div>
+    <div class="paso"><div class="n">4</div><div><b>Carpeta de repertorio en Drive</b><div class="ayuda">Sonidos, música, memes y clips tuyos. En Drive: clic derecho a la carpeta → Compartir → «Cualquier persona con el enlace» (Lector). Si una subcarpeta se llama <i>musica</i>, sus audios se usan de fondo; los sonidos con nombre <i>whoosh, boom, pop</i>… reemplazan los del motor.</div>
+      <input type="url" id="a-rep" value="${esc(CONFIG.repertorio || '')}" style="margin-top:8px"></div></div>
+    <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
+    <div id="a-res" style="margin-top:14px"></div>
+  </div>
+  <h2>Motor</h2><div class="tarjeta" style="max-width:720px"><p style="margin-top:0">Haz un video de prueba con un guion de ejemplo (no gasta ideas).</p><button class="btn" id="a-demo">🧪 Probar el motor</button>
+  <p class="ayuda">Repositorio: <a href="https://github.com/${REPO.o}/${REPO.r}" target="_blank" rel="noopener">${REPO.o}/${REPO.r}</a></p></div>`;
+  $('#a-demo').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'demo', canal: '', idea: '', cantidad: '1' }); toast('🧪 Prueba en marcha. Mírala en Producir.'); });
+  $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
+    const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
+    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim();
+    LS.set('token', cfg.token); LS.set('gemini', cfg.gemini); LS.set('pexels', cfg.pexels); MODELOS = null;
+    let repoOk = false;
+    try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
+    if (cfg.gemini) { try { const ms = await modelos(); ok(true, `Gemini funciona (${ms[0]})`); } catch (er) { ok(false, 'Gemini: ' + er.message); } }
+    if (cfg.pexels) { try { const r = await fetch('https://api.pexels.com/v1/search?query=ocean&per_page=1', { headers: { Authorization: cfg.pexels } }); ok(r.ok, r.ok ? 'Pexels funciona' : 'Pexels: clave inválida'); } catch { ok(false, 'Pexels no respondió'); } }
+    if (repoOk) {
+      try {
+        const pk = await gh(`/repos/${REPO.o}/${REPO.r}/actions/secrets/public-key`);
+        const llave = Uint8Array.from(atob(pk.key), c => c.charCodeAt(0));
+        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels]]) {
+          if (!v) continue;
+          const cif = cajaSellada(new TextEncoder().encode(v), llave);
+          let s = ''; cif.forEach(x => s += String.fromCharCode(x));
+          await gh(`/repos/${REPO.o}/${REPO.r}/actions/secrets/${n}`, { method: 'PUT', body: { encrypted_value: btoa(s), key_id: pk.key_id } });
+        }
+        ok(true, 'Claves guardadas cifradas para el motor');
+      } catch (er) { ok(false, 'No pude guardar las claves en GitHub: ' + er.message); }
+      const rep = $('#a-rep').value.trim();
+      if (rep !== (CONFIG.repertorio || '')) { try { CONFIG = await cambiar('data/config.json', {}, d => { d.repertorio = rep; return d; }, 'Repertorio'); ok(true, 'Carpeta de repertorio guardada'); } catch (er) { ok(false, er.message); } }
+    }
+    $('#a-res').innerHTML = res.join('');
+    await cargarTodo(); pintarPill(); cargarRuns();
+  });
+}
+
+// ---------- arranque ----------
+document.addEventListener('DOMContentLoaded', async () => {
+  $$('nav button').forEach(b => b.onclick = () => irA(b.dataset.v));
+  $('#selcanal').onchange = e => { activo = e.target.value; LS.set('canal', activo); irA(vistaActual); };
+  $('main').innerHTML = '<div class="sub">Cargando tu fábrica…</div>';
+  await cargarTodo();
+  pintarPill();
+  irA(!cfg.token ? 'ajustes' : 'producir');
+  cargarRuns();
+});
+window.irA = irA;

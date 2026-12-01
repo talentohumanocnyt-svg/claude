@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fábrica de Shorts</title>
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237CFF4F'/><path d='M12 9l11 7-11 7z' fill='%230b0c0f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Lilita+One&family=Luckiest+Guy&family=Permanent+Marker&family=Poppins:wght@600;800&family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="barra">
+    <div class="logo"><i></i>Fábrica de Shorts</div>
+    <div class="esp"></div>
+    <select id="selcanal" class="selcanal" aria-label="Canal activo"></select>
+    <span id="pill" class="pill"><span class="pt"></span>…</span>
+  </div>
+  <nav>
+    <button data-v="producir" class="activo">🎬 Producir</button>
+    <button data-v="ideas">🔎 Ideas virales</button>
+    <button data-v="canales">📺 Canales</button>
+    <button data-v="plantillas">🎨 Plantillas</button>
+    <button data-v="videos">🎞 Videos</button>
+    <button data-v="ajustes">⚙ Ajustes</button>
+  </nav>
+</header>
+<main></main>
+<div id="toast"></div>
+<script src="vendor/sellado.js"></script>
+<script src="vista.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
