@@ -1,6 +1,27 @@
 {
   "videos": [
     {
+      "tag": "demo-20261201-030959",
+      "canal": "demo",
+      "canal_nombre": "Demo",
+      "titulo": "La plaga mortal de 1518 que la ciencia no explica",
+      "fecha": "2026-12-01T03:09:59.648891Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-030959/la-plaga-mortal-de-1518-que-la-ciencia-n.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-030959/miniatura.jpg",
+      "descripcion": "En 1518, cientos de personas bailaron sin parar hasta colapsar. ¿Qué causó este aterrador fenómeno histórico? Déjame tu opinión en los comentarios.\n\nMúsica: \"Darkest Child\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#misterioshistoricos",
+        "#datoscuriosos",
+        "#historiareal",
+        "#casossinresolver"
+      ],
+      "comentario_fijado": "¿Qué crees que provocó esta epidemia: histeria, veneno o algo más?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.0,
+      "idea": "demo",
+      "idioma": "es"
+    },
+    {
       "tag": "demo-20261201-022324",
       "canal": "demo",
       "canal_nombre": "Demo",
