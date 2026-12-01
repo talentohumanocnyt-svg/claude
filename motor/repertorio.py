@@ -17,7 +17,10 @@ def cargar(url, carpeta):
     destino = Path(carpeta) / "repertorio"
     try:
         import gdown
-        gdown.download_folder(url=url, output=str(destino), quiet=True, use_cookies=False, remaining_ok=True)
+        try:
+            gdown.download_folder(url=url, output=str(destino), quiet=True, use_cookies=False, remaining_ok=True)
+        except TypeError:
+            gdown.download_folder(url=url, output=str(destino), quiet=True, use_cookies=False)
     except Exception as e:
         log("No pude bajar el repertorio de Drive (¿está compartido con enlace?):", str(e)[:200])
         _cache[url] = vacio
