@@ -357,9 +357,9 @@ def preparar(visual, modo_canal, largo):
         tipo = "ia"
     busq = visual.get("busqueda") or "cinematic landscape"
     cands = []
-    if PEXELS and tipo != "ia":
+    if PEXELS:  # también para escenas de IA: si la imagen IA no sale, ya hay tomas de stock elegidas
         try:
-            cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo == "foto" else (_cands_video(busq, largo) + _cands_foto(busq))
+            cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo in ("foto", "ia") else (_cands_video(busq, largo) + _cands_foto(busq))
         except Exception as e:
             log("Pexels falló:", str(e)[:120])
     return {"tipo": tipo, "cands": cands[:7]}
