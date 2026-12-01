@@ -1,0 +1,11 @@
+name: Diagnóstico
+on:
+  push:
+    branches: [main]
+    paths: [".github/diag.txt"]
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python tools/diag_musica.py
