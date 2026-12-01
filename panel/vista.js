@@ -11,21 +11,23 @@
     el.classList.add('telefono');
     el.innerHTML = `<div class="tv-capa tv-a"><img alt=""></div><div class="tv-capa tv-b"><img alt=""></div>
       <canvas class="tv-grano" width="90" height="160"></canvas><div class="tv-vineta"></div><div class="tv-lineas"></div>
-      <div class="tv-negro"></div><div class="tv-flash"></div><div class="tv-gancho"></div><div class="tv-sub"></div>
+      <div class="tv-negro"></div><div class="tv-flash"></div><div class="tv-gancho"></div><div class="tv-golpe"></div><div class="tv-sub"></div>
       <div class="tv-rec"><span class="tv-dot">●</span> REC</div><div class="tv-play">PLAY ▶</div><div class="tv-hora"></div>`;
     const $ = s => el.querySelector(s);
     const A = $('.tv-a'), B = $('.tv-b'), imgA = A.querySelector('img'), imgB = B.querySelector('img');
-    const sub = $('.tv-sub'), gan = $('.tv-gancho'), flash = $('.tv-flash'), negro = $('.tv-negro');
+    const sub = $('.tv-sub'), gan = $('.tv-gancho'), golpe = $('.tv-golpe'), flash = $('.tv-flash'), negro = $('.tv-negro');
     const grano = $('.tv-grano'), gctx = grano.getContext('2d');
-    let o = {}, palabras = [], L = 10, raf = 0, t0 = performance.now(), vivo = true;
+    let o = {}, palabras = [], golpes = [], L = 10, raf = 0, t0 = performance.now(), vivo = true;
 
     function config(n) {
       o = Object.assign({}, o, n);
       o.texto ||= 'Este faro lleva ciento veinte años encendido y nadie sabe quién lo prende'; o.gancho ??= 'NADIE LO APAGA'; o.imagenes ||= [];
       const ws = o.texto.split(/\s+/).filter(Boolean);
-      const enf = new Set((o.enfasis || ['faro', 'nadie', 'prende']).map(x => x.toLowerCase()));
+      const enf = new Set((o.enfasis || ['faro', 'nadie', 'prende', 'encendido']).map(x => x.toLowerCase()));
       palabras = ws.map((w, i) => ({ w, s: 0.35 + i * 0.31, e: 0.35 + (i + 1) * 0.31 - 0.03, enf: enf.has(w.toLowerCase().replace(/[^\wáéíóúñü]/g, '')) }));
       L = palabras.length * 0.31 + 1.4;
+      golpes = []; let ult = -9;
+      palabras.forEach(p => { if (p.enf && p.s >= 2.6 && p.s - ult >= 3.2) { golpes.push(p); ult = p.s; } });
       const s = o.sub || {}, e = o.ed || {};
       el.querySelector('.tv-vineta').style.opacity = e.vineta ? 1 : 0;
       el.querySelector('.tv-lineas').style.opacity = e.vhs ? 1 : 0;
@@ -119,13 +121,23 @@
           html = g.map((p, i) => {
             if (modo === 'bloque') return p.enf ? span(p.w, res) : T(p.w);
             if (modo === 'maquina' && i > act) return span(p.w, col, 'opacity:0');
-            if (i === act) return span(p.w, res, `display:inline-block;transform:scale(${i ? 1.06 + .1 * Math.max(0, 1 - (t - p.s) / .1) : 1})`);
-            return p.enf ? span(p.w, res) : T(p.w);
+            const raya = s.subrayado && p.enf && t >= p.s ? `;background:linear-gradient(${res},${res}) no-repeat 0 100%/${Math.min(100, (t - p.s) / .26 * 100)}% ${Math.max(3, 7 * kk)}px;padding-bottom:${4 * kk}px` : '';
+            if (i === act) return span(p.w, res, `display:inline-block;transform:scale(${i ? 1.06 + .1 * Math.max(0, 1 - (t - p.s) / .1) : 1})${raya}`);
+            return p.enf ? span(p.w, res, raya ? 'display:inline-block' + raya : '') : T(p.w);
           }).join(' ');
           if (s.caja) html = `<span style="${cajaCss}">${html}</span>`;
         }
       }
       sub.innerHTML = `<div style="transform:${animar(u0, s)};opacity:${s.anim === 'fade' ? cl(u0 / .14) : 1}">${html}</div>`;
+      // golpes: palabra clave gigante + destello
+      const gp = s.golpes && (s.modo || 'karaoke') !== 'palabra' ? golpes.find(p => t >= p.s && t < p.s + .8) : null;
+      if (gp) {
+        const u = t - gp.s, k = u < .11 ? 1.9 - .98 * u / .11 : .92 + .08 * cl((u - .11) / .08);
+        golpe.style.cssText = `font-family:${fam(s.fuente || 'Anton')};font-size:${Math.min(210, (s.tam || 100) * 1.8) * kk}px;color:${res};-webkit-text-stroke:${Math.max(10, (s.grosor || 8) + 3) * 2 * kk}px ${s.borde || '#000'};transform:translate(-50%,-50%) rotate(-3deg) scale(${k});opacity:${u > .64 ? 1 - (u - .64) / .16 : 1}`;
+        golpe.textContent = T(gp.w.replace(/[.,;:!?…¡¿]/g, ''));
+        if (u < .22) flash.style.opacity = Math.max(+flash.style.opacity || 0, .56 * (1 - u / .22));
+        if (u < .3) { const f = 1 - u / .3; A.style.transform += ` translate(${16 * Math.sin(u * 97) * f * kk}px,${12 * Math.sin(u * 71) * f * kk}px)`; }
+      } else golpe.style.opacity = 0;
       // gancho
       const g = o.gancho || '';
       if (g && t < 2.4) {

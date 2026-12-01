@@ -212,3 +212,137 @@ def conseguir(visual, carpeta, idx, modo_canal, repertorio=None, min_dur=2.0, al
         log("Reutilizo una imagen anterior para esta toma")
         return dict(random.Random(idx).choice(_exitos))
     return tarjeta(busq, base.with_suffix(".jpg"), idx)
+
+
+# ---------------- selección inteligente por escena ----------------
+def _cands_video(busq, min_dur):
+    out = []
+    for q in dict.fromkeys([busq, " ".join(busq.split()[:2])]):
+        d = _pexels("videos/search", {"query": q, "orientation": "portrait", "per_page": 30, "size": "medium"}) or {}
+        for v in d.get("videos", []):
+            if ("v", v["id"]) in _usados or v.get("duration", 0) < min(min_dur, 4):
+                continue
+            arch = [f for f in v.get("video_files", []) if f.get("height") and f.get("width") and f["height"] >= f["width"]
+                    and f["height"] >= 1280 and f.get("file_type") == "video/mp4"]
+            if not arch or not v.get("image"):
+                continue
+            arch.sort(key=lambda f: abs(f["height"] - 1920))
+            out.append({"tipo": "video", "clave": ("v", v["id"]), "thumb": v["image"], "url": arch[0]["link"],
+                        "dur": v.get("duration", 0), "credito": f"Pexels: {v.get('user', {}).get('name', '')}"})
+        if len(out) >= 8:
+            break
+    return out[:10]
+
+
+def _cands_foto(busq):
+    out = []
+    for q in dict.fromkeys([busq, " ".join(busq.split()[:2])]):
+        d = _pexels("v1/search", {"query": q, "orientation": "portrait", "per_page": 30}) or {}
+        for p in d.get("photos", []):
+            if ("f", p["id"]) in _usados:
+                continue
+            out.append({"tipo": "foto", "clave": ("f", p["id"]), "thumb": p["src"].get("medium") or p["src"]["small"],
+                        "url": p["src"].get("large2x") or p["src"]["original"], "credito": f"Pexels: {p.get('photographer', '')}"})
+        if len(out) >= 8:
+            break
+    return out[:10]
+
+
+def _miniatura_b64(url):
+    import base64, io
+    r = requests.get(url, timeout=30)
+    r.raise_for_status()
+    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+    im.thumbnail((200, 360))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=72)
+    return base64.b64encode(b.getvalue()).decode()
+
+
+def elegir_con_ia(texto, busq, cands, n, gancho=False):
+    """Gemini mira las opciones y elige las que mejor muestran lo que dice la frase."""
+    from . import gemini
+    if not gemini.clave() or len(cands) <= 1 or "vision" in _apagado:
+        return list(range(len(cands))), False
+    partes, validos = [], []
+    for i, c in enumerate(cands):
+        try:
+            partes += [{"text": f"Opción {len(validos)}:"}, {"inline_data": {"mime_type": "image/jpeg", "data": _miniatura_b64(c["thumb"])}}]
+            validos.append(i)
+        except Exception:
+            continue
+    if len(validos) <= 1:
+        return validos or list(range(len(cands))), False
+    instr = (f"Eres editor de shorts virales verticales. Frase que se narra en esta toma: «{texto}». "
+             f"{'Es el GANCHO del video (primeros 2 segundos): prioriza la imagen más impactante y llamativa que siga siendo fiel a la frase. ' if gancho else ''}"
+             f"Mira las {len(validos)} opciones y elige las {n} que mejor muestran LITERALMENTE lo que dice la frase, "
+             "que se vean bien en vertical, nítidas, sin texto ni logos, sin gente posando sin motivo. Ordénalas de mejor a peor. "
+             "Si ninguna tiene relación real con la frase, pon ninguna_sirve en true. "
+             'Responde SOLO JSON: {"elegidas":[números de opción], "ninguna_sirve": false}')
+    try:
+        res = gemini.generar([{"text": instr}] + partes, json_mode=True, temperatura=0.2, intentos=2)
+        el = [validos[int(x)] for x in res.get("elegidas", []) if str(x).isdigit() and int(x) < len(validos)]
+        el = list(dict.fromkeys(el))
+        resto = [i for i in validos if i not in el]
+        return el + resto, bool(res.get("ninguna_sirve")) and not el
+    except Exception as e:
+        log("La IA no pudo elegir tomas (sigo con el orden del buscador):", str(e)[:150])
+        if "429" in str(e) or "cupo" in str(e):
+            _apagado.add("vision")
+        return list(range(len(cands))), False
+
+
+def escena(visual, texto, n, carpeta, idx0, modo_canal, repertorio=None, largo=2.0, gancho=False):
+    """Devuelve n tomas para una escena, elegidas por la IA entre varias opciones."""
+    carpeta = Path(carpeta)
+    tipo = (visual.get("tipo") or "video").lower()
+    if modo_canal == "stock" and tipo == "ia":
+        tipo = "video"
+    if modo_canal == "ia" and tipo in ("video", "foto"):
+        tipo = "ia"
+    busq = visual.get("busqueda") or "cinematic landscape"
+    prompt = visual.get("prompt_ia") or busq
+    tomas = []
+    if tipo == "repertorio" and repertorio:
+        r = conseguir(visual, carpeta, idx0, modo_canal, repertorio, largo)
+        if r.get("credito") == "repertorio":
+            tomas.append(r)
+        tipo = "video"
+    variantes = ["", ", different angle, close-up", ", wide establishing shot", ", detail shot, shallow depth of field", ", dramatic low angle"]
+    if tipo == "ia":
+        for k in range(n - len(tomas)):
+            r = ia(prompt + variantes[k % 5], carpeta / f"toma_{idx0 + len(tomas):03d}.jpg", 1000 + (idx0 + k) * 7)
+            if not r:
+                break
+            _exitos.append(r)
+            tomas.append(r)
+        if len(tomas) >= n:
+            return tomas
+    cands = []
+    if PEXELS and len(tomas) < n:
+        cands = _cands_foto(busq) + _cands_video(busq, largo) if tipo == "foto" else _cands_video(busq, largo) + _cands_foto(busq)
+        cands = cands[:12]
+    if cands:
+        orden, ninguna = elegir_con_ia(texto, busq, cands, n - len(tomas), gancho)
+        if ninguna and tipo != "ia":
+            log(f"Ninguna toma de stock encaja con «{texto[:40]}…»; pruebo imagen IA")
+            r = ia(prompt, carpeta / f"toma_{idx0 + len(tomas):03d}.jpg", 1000 + idx0 * 7)
+            if r:
+                _exitos.append(r)
+                tomas.append(r)
+        for i in orden:
+            if len(tomas) >= n:
+                break
+            c = cands[i]
+            destino = carpeta / f"toma_{idx0 + len(tomas):03d}{'.mp4' if c['tipo'] == 'video' else '.jpg'}"
+            try:
+                _bajar(c["url"], destino)
+                _usados.add(c["clave"])
+                r = {"tipo": c["tipo"], "ruta": str(destino), "dur": c.get("dur", 0), "credito": c["credito"]}
+                _exitos.append(r)
+                tomas.append(r)
+            except Exception as e:
+                log("No bajó una toma:", str(e)[:100])
+    while len(tomas) < n:
+        tomas.append(conseguir(visual, carpeta, idx0 + len(tomas), modo_canal, repertorio, largo, alterna=len(tomas)))
+    return tomas

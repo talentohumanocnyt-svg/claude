@@ -9,10 +9,12 @@ PALABRAS_POR_SEG = {"es": 2.55, "en": 2.6, "pt": 2.5, "de": 2.2, "fr": 2.6, "it"
 
 
 def _canal_txt(c):
+    from .main import rendimiento
+    extra = rendimiento(c.get("id", ""))
     return (f"Canal: {c.get('nombre')}\nTema/nicho: {c.get('tema')}\n"
             f"Público: {c.get('publico') or 'general'}\nIdioma de publicación: {IDIOMAS.get(c.get('idioma','es'))}\n"
             f"Estrategia: {'replicar formatos que YA funcionan en otros idiomas/canales' if c.get('estrategia','replicar')=='replicar' else 'ideas novedosas y creativas, ángulos que nadie está haciendo'}\n"
-            f"Notas del dueño: {c.get('notas') or '-'}")
+            f"Notas del dueño: {c.get('notas') or '-'}" + (f"\n\n{extra}" if extra else ""))
 
 
 def radar(canal, existentes, n=8):
@@ -62,7 +64,7 @@ def guion(canal, idea, estilo_creativo=False, repertorio=None):
 Además diseña un ESTILO VISUAL ÚNICO para este video según su tema y emoción, en "estilo":
 "estilo":{{"subtitulos":{{"modo":uno de {o['modos']},"fuente":una de {o['fuentes']},"tam":60-160,"mayus":true/false,
 "color":"#hex","resalte":"#hex","borde":"#hex","grosor":0-12,"sombra":0-8,"palabras":1-7,"anim":uno de {o['anims']},
-"pos":0.45-0.82,"caja":true/false,"caja_color":"#hex","caja_opacidad":0-1,"rotar":true/false}},
+"pos":0.45-0.72,"caja":true/false,"caja_color":"#hex","caja_opacidad":0-1,"rotar":true/false,"subrayado":true/false,"golpes":true/false}},
 "edicion":{{"ritmo":1.5-5,"movimiento":uno de {o['movimientos']},"transicion":una de {o['transiciones']},"trans_dur":0.1-0.6,
 "contraste":0.9-1.25,"saturacion":0.5-1.4,"calidez":-0.1-0.12,"grano":0-25,"vineta":true/false,"vhs":true/false,"rec":true/false,
 "sfx":uno de {o['sfx']},"sacudida_gancho":true/false,"musica":una de {o['musicas']},"musica_vol":0.1-0.3}},
@@ -89,7 +91,7 @@ Responde SOLO JSON:
 {{"titulo":"título para publicar (máx 70 caracteres, curiosidad)","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",
 "escenas":[{{"texto":"narración de la escena","visual":{{"tipo":"video|foto|ia|repertorio","busqueda":"...","prompt_ia":"...","archivo":""}},
 "enfasis":["1-2 palabras clave exactas del texto"],"sfx":"ninguno|whoosh|boom|pop|riser|ding"}}],
-"descripcion":"descripción para publicar con 1-2 frases + llamada a comentar","hashtags":["#..."],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
+"musica":"energia|epica|misterio|tension|lofi|divertida (la emoción de la música de fondo)","descripcion":"descripción para publicar con 1-2 frases + llamada a comentar","hashtags":["#..."],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
     g = gemini.generar(prompt, json_mode=True, temperatura=0.95)
     if not g.get("escenas"):
         raise RuntimeError("El guion vino vacío")
@@ -102,7 +104,7 @@ def estilo_creativo(canal, idea=None):
     prompt = f"""Diseña un estilo de subtítulos y edición único para shorts de este canal.
 {_canal_txt(canal)}
 Idea: {json.dumps(idea or {}, ensure_ascii=False)}
-Responde SOLO JSON: {{"nombre":"...","explicacion":"...","subtitulos":{{"modo":{o['modos']},"fuente":{o['fuentes']},"tam":60-160,"mayus":bool,"color":"#hex","resalte":"#hex","borde":"#hex","grosor":0-12,"sombra":0-8,"palabras":1-7,"anim":{o['anims']},"pos":0.45-0.82,"caja":bool,"caja_color":"#hex","caja_opacidad":0-1,"rotar":bool}},
+Responde SOLO JSON: {{"nombre":"...","explicacion":"...","subtitulos":{{"modo":{o['modos']},"fuente":{o['fuentes']},"tam":60-160,"mayus":bool,"color":"#hex","resalte":"#hex","borde":"#hex","grosor":0-12,"sombra":0-8,"palabras":1-7,"anim":{o['anims']},"pos":0.45-0.72,"caja":bool,"caja_color":"#hex","caja_opacidad":0-1,"rotar":bool,"subrayado":bool,"golpes":bool}},
 "edicion":{{"ritmo":1.5-5,"movimiento":{o['movimientos']},"transicion":{o['transiciones']},"trans_dur":0.1-0.6,"contraste":0.9-1.25,"saturacion":0.5-1.4,"calidez":-0.1-0.12,"grano":0-25,"vineta":bool,"vhs":bool,"rec":bool,"sfx":{o['sfx']},"sacudida_gancho":bool,"musica":{o['musicas']},"musica_vol":0.1-0.3}}}}"""
     return gemini.generar(prompt, json_mode=True, temperatura=1.1)
 

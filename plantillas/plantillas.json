@@ -1,66 +1,327 @@
 {
   "subtitulos": {
+    "pro": {
+      "nombre": "Editor Pro",
+      "descripcion": "El estilo de las ediciones a mano: letras gruesas arena y verde fósforo, subrayado dibujado a mano y palabras clave que golpean la pantalla.",
+      "modo": "karaoke",
+      "fuente": "Archivo Black",
+      "tam": 88,
+      "mayus": true,
+      "color": "#E8D9A0",
+      "resalte": "#7CFF4F",
+      "borde": "#111111",
+      "grosor": 9,
+      "sombra": 0,
+      "palabras": 3,
+      "anim": "pop",
+      "pos": 0.64,
+      "caja": false,
+      "caja_color": "#000000",
+      "caja_opacidad": 0.6,
+      "rotar": false,
+      "subrayado": true,
+      "golpes": true
+    },
     "karaoke": {
       "nombre": "Karaoke Viral",
       "descripcion": "3 palabras grandes, la que suena se ilumina y salta. El estilo de los shorts que más retienen.",
-      "modo": "karaoke", "fuente": "Anton", "tam": 118, "mayus": true,
-      "color": "#FFFFFF", "resalte": "#FFE14D", "borde": "#000000", "grosor": 9, "sombra": 5,
-      "palabras": 3, "anim": "pop", "pos": 0.63, "caja": false, "caja_color": "#000000", "caja_opacidad": 0.6, "rotar": false
+      "modo": "karaoke",
+      "fuente": "Anton",
+      "tam": 118,
+      "mayus": true,
+      "color": "#FFFFFF",
+      "resalte": "#FFE14D",
+      "borde": "#000000",
+      "grosor": 9,
+      "sombra": 5,
+      "palabras": 3,
+      "anim": "pop",
+      "pos": 0.63,
+      "caja": false,
+      "caja_color": "#000000",
+      "caja_opacidad": 0.6,
+      "rotar": false,
+      "subrayado": false,
+      "golpes": true
     },
     "palabra": {
       "nombre": "Palabra Bomba",
       "descripcion": "Una palabra a la vez, gigante, rebotando al ritmo de la voz. Energía máxima.",
-      "modo": "palabra", "fuente": "Luckiest Guy", "tam": 150, "mayus": true,
-      "color": "#FFFFFF", "resalte": "#7CFF4F", "borde": "#000000", "grosor": 11, "sombra": 7,
-      "palabras": 1, "anim": "rebote", "pos": 0.56, "caja": false, "caja_color": "#000000", "caja_opacidad": 0.6, "rotar": true
+      "modo": "palabra",
+      "fuente": "Luckiest Guy",
+      "tam": 150,
+      "mayus": true,
+      "color": "#FFFFFF",
+      "resalte": "#7CFF4F",
+      "borde": "#000000",
+      "grosor": 11,
+      "sombra": 7,
+      "palabras": 1,
+      "anim": "rebote",
+      "pos": 0.56,
+      "caja": false,
+      "caja_color": "#000000",
+      "caja_opacidad": 0.6,
+      "rotar": true,
+      "subrayado": false,
+      "golpes": false
     },
     "documental": {
       "nombre": "Documental Limpio",
       "descripcion": "Frases completas en una franja elegante. Para historia, misterio y datos.",
-      "modo": "bloque", "fuente": "Poppins SemiBold", "tam": 66, "mayus": false,
-      "color": "#FFFFFF", "resalte": "#FFD166", "borde": "#000000", "grosor": 0, "sombra": 0,
-      "palabras": 7, "anim": "fade", "pos": 0.79, "caja": true, "caja_color": "#000000", "caja_opacidad": 0.55, "rotar": false
+      "modo": "bloque",
+      "fuente": "Poppins SemiBold",
+      "tam": 66,
+      "mayus": false,
+      "color": "#FFFFFF",
+      "resalte": "#FFD166",
+      "borde": "#000000",
+      "grosor": 0,
+      "sombra": 0,
+      "palabras": 7,
+      "anim": "fade",
+      "pos": 0.7,
+      "caja": true,
+      "caja_color": "#000000",
+      "caja_opacidad": 0.55,
+      "rotar": false,
+      "subrayado": false,
+      "golpes": false
     }
   },
   "edicion": {
     "dinamica": {
       "nombre": "Dinámica Viral",
       "descripcion": "Cortes cada 2 segundos, zoom de golpe, destellos y whoosh en cada cambio.",
-      "ritmo": 2.2, "movimiento": "punch", "transicion": "flash", "trans_dur": 0.14,
-      "contraste": 1.08, "saturacion": 1.2, "calidez": 0.0, "grano": 0, "vineta": false,
-      "vhs": false, "rec": false, "sfx": "whoosh", "sacudida_gancho": true, "musica": "energia", "musica_vol": 0.20
+      "ritmo": 2.2,
+      "movimiento": "punch",
+      "transicion": "flash",
+      "trans_dur": 0.14,
+      "contraste": 1.08,
+      "saturacion": 1.2,
+      "calidez": 0.0,
+      "grano": 0,
+      "vineta": false,
+      "vhs": false,
+      "rec": false,
+      "sfx": "whoosh",
+      "sacudida_gancho": true,
+      "musica": "energia",
+      "musica_vol": 0.2
     },
     "documental": {
       "nombre": "Documental Cine",
       "descripcion": "Movimiento lento tipo Ken Burns, fundidos, grano de película y color cálido.",
-      "ritmo": 4.0, "movimiento": "kenburns", "transicion": "fade", "trans_dur": 0.45,
-      "contraste": 1.05, "saturacion": 0.88, "calidez": 0.06, "grano": 9, "vineta": true,
-      "vhs": false, "rec": false, "sfx": "suave", "sacudida_gancho": false, "musica": "epica", "musica_vol": 0.22
+      "ritmo": 4.0,
+      "movimiento": "kenburns",
+      "transicion": "fade",
+      "trans_dur": 0.45,
+      "contraste": 1.05,
+      "saturacion": 0.88,
+      "calidez": 0.06,
+      "grano": 9,
+      "vineta": true,
+      "vhs": false,
+      "rec": false,
+      "sfx": "suave",
+      "sacudida_gancho": false,
+      "musica": "epica",
+      "musica_vol": 0.22
     },
     "cinta": {
       "nombre": "Cinta Encontrada",
       "descripcion": "VHS: líneas, ruido, color corrido, REC parpadeando y cortes con glitch.",
-      "ritmo": 3.0, "movimiento": "mano", "transicion": "glitch", "trans_dur": 0.18,
-      "contraste": 1.12, "saturacion": 0.72, "calidez": -0.03, "grano": 22, "vineta": true,
-      "vhs": true, "rec": true, "sfx": "estatica", "sacudida_gancho": true, "musica": "misterio", "musica_vol": 0.22
+      "ritmo": 3.0,
+      "movimiento": "mano",
+      "transicion": "glitch",
+      "trans_dur": 0.18,
+      "contraste": 1.12,
+      "saturacion": 0.72,
+      "calidez": -0.03,
+      "grano": 22,
+      "vineta": true,
+      "vhs": true,
+      "rec": true,
+      "sfx": "estatica",
+      "sacudida_gancho": true,
+      "musica": "misterio",
+      "musica_vol": 0.22
     }
   },
   "opciones": {
-    "fuentes": ["Anton", "Archivo Black", "Bebas Neue", "Poppins ExtraBold", "Poppins SemiBold", "Bangers", "Permanent Marker", "VT323", "Lilita One", "Special Elite", "Luckiest Guy", "Rubik Mono One"],
-    "modos": ["karaoke", "palabra", "bloque", "maquina"],
-    "anims": ["pop", "rebote", "slide", "fade"],
-    "movimientos": ["punch", "kenburns", "mano", "estatico"],
-    "transiciones": ["corte", "flash", "glitch", "negro", "fade", "slideleft", "slideup", "zoomin", "circleopen", "smoothleft", "radial", "hblur", "pixelize", "distance"],
-    "sfx": ["whoosh", "suave", "estatica", "pop", "ninguno"],
-    "musicas": ["energia", "epica", "misterio", "tension", "lofi", "ninguna"]
+    "fuentes": [
+      "Anton",
+      "Archivo Black",
+      "Bebas Neue",
+      "Poppins ExtraBold",
+      "Poppins SemiBold",
+      "Bangers",
+      "Permanent Marker",
+      "VT323",
+      "Lilita One",
+      "Special Elite",
+      "Luckiest Guy",
+      "Rubik Mono One"
+    ],
+    "modos": [
+      "karaoke",
+      "palabra",
+      "bloque",
+      "maquina"
+    ],
+    "anims": [
+      "pop",
+      "rebote",
+      "slide",
+      "fade"
+    ],
+    "movimientos": [
+      "punch",
+      "kenburns",
+      "mano",
+      "estatico"
+    ],
+    "transiciones": [
+      "corte",
+      "flash",
+      "glitch",
+      "negro",
+      "fade",
+      "slideleft",
+      "slideup",
+      "zoomin",
+      "circleopen",
+      "smoothleft",
+      "radial",
+      "hblur",
+      "pixelize",
+      "distance"
+    ],
+    "sfx": [
+      "whoosh",
+      "suave",
+      "estatica",
+      "pop",
+      "ninguno"
+    ],
+    "musicas": [
+      "energia",
+      "epica",
+      "misterio",
+      "tension",
+      "lofi",
+      "divertida",
+      "ninguna"
+    ]
   },
   "voces": {
-    "es": [["es-CO-GonzaloNeural", "Gonzalo (Colombia)"], ["es-MX-JorgeNeural", "Jorge (México)"], ["es-ES-AlvaroNeural", "Álvaro (España)"], ["es-CO-SalomeNeural", "Salomé (Colombia)"], ["es-MX-DaliaNeural", "Dalia (México)"], ["es-AR-TomasNeural", "Tomás (Argentina)"]],
-    "en": [["en-US-AndrewMultilingualNeural", "Andrew (US)"], ["en-US-GuyNeural", "Guy (US)"], ["en-US-ChristopherNeural", "Christopher (US)"], ["en-US-AriaNeural", "Aria (US)"], ["en-GB-RyanNeural", "Ryan (UK)"]],
-    "pt": [["pt-BR-AntonioNeural", "Antonio (Brasil)"], ["pt-BR-FranciscaNeural", "Francisca (Brasil)"], ["pt-PT-DuarteNeural", "Duarte (Portugal)"]],
-    "de": [["de-DE-ConradNeural", "Conrad"], ["de-DE-KatjaNeural", "Katja"], ["de-DE-FlorianMultilingualNeural", "Florian"]],
-    "fr": [["fr-FR-HenriNeural", "Henri"], ["fr-FR-DeniseNeural", "Denise"], ["fr-FR-RemyMultilingualNeural", "Rémy"]],
-    "it": [["it-IT-DiegoNeural", "Diego"], ["it-IT-ElsaNeural", "Elsa"]]
+    "es": [
+      [
+        "es-CO-GonzaloNeural",
+        "Gonzalo (Colombia)"
+      ],
+      [
+        "es-MX-JorgeNeural",
+        "Jorge (México)"
+      ],
+      [
+        "es-ES-AlvaroNeural",
+        "Álvaro (España)"
+      ],
+      [
+        "es-CO-SalomeNeural",
+        "Salomé (Colombia)"
+      ],
+      [
+        "es-MX-DaliaNeural",
+        "Dalia (México)"
+      ],
+      [
+        "es-AR-TomasNeural",
+        "Tomás (Argentina)"
+      ]
+    ],
+    "en": [
+      [
+        "en-US-AndrewMultilingualNeural",
+        "Andrew (US)"
+      ],
+      [
+        "en-US-GuyNeural",
+        "Guy (US)"
+      ],
+      [
+        "en-US-ChristopherNeural",
+        "Christopher (US)"
+      ],
+      [
+        "en-US-AriaNeural",
+        "Aria (US)"
+      ],
+      [
+        "en-GB-RyanNeural",
+        "Ryan (UK)"
+      ]
+    ],
+    "pt": [
+      [
+        "pt-BR-AntonioNeural",
+        "Antonio (Brasil)"
+      ],
+      [
+        "pt-BR-FranciscaNeural",
+        "Francisca (Brasil)"
+      ],
+      [
+        "pt-PT-DuarteNeural",
+        "Duarte (Portugal)"
+      ]
+    ],
+    "de": [
+      [
+        "de-DE-ConradNeural",
+        "Conrad"
+      ],
+      [
+        "de-DE-KatjaNeural",
+        "Katja"
+      ],
+      [
+        "de-DE-FlorianMultilingualNeural",
+        "Florian"
+      ]
+    ],
+    "fr": [
+      [
+        "fr-FR-HenriNeural",
+        "Henri"
+      ],
+      [
+        "fr-FR-DeniseNeural",
+        "Denise"
+      ],
+      [
+        "fr-FR-RemyMultilingualNeural",
+        "Rémy"
+      ]
+    ],
+    "it": [
+      [
+        "it-IT-DiegoNeural",
+        "Diego"
+      ],
+      [
+        "it-IT-ElsaNeural",
+        "Elsa"
+      ]
+    ]
   },
-  "idiomas": {"es": "Español", "en": "Inglés", "pt": "Portugués", "de": "Alemán", "fr": "Francés", "it": "Italiano"}
+  "idiomas": {
+    "es": "Español",
+    "en": "Inglés",
+    "pt": "Portugués",
+    "de": "Alemán",
+    "fr": "Francés",
+    "it": "Italiano"
+  }
 }

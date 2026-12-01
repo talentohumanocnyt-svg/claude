@@ -95,9 +95,62 @@ def estatica(d=0.22):
     return _norm(s * np.hanning(n) ** 0.3, 0.55)
 
 
+def golpe(d=1.1):
+    """Impacto para las palabras clave: subgrave + chasquido + cola con reverb."""
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-t * 18)) / SR) * np.exp(-t * 4.5)
+    chasq = _hp(rng.standard_normal(n), 2500) * np.exp(-t * 60) * 0.8
+    cuerpo = _bp(rng.standard_normal(n), 150, 1200) * np.exp(-t * 12) * 0.5
+    x = np.tanh((sub + chasq + cuerpo) * 1.6)
+    return _norm(_reverb(x, 1.2, 0.22), 0.95)
+
+
+def whoosh_doble(d=0.55):
+    a = whoosh(d)
+    b = whoosh(d * 0.8, True)
+    out = np.zeros(len(a))
+    out[: len(b)] += b * 0.6
+    return _norm(out + a, 0.8)
+
+
 def sfx(nombre):
-    return {"whoosh": lambda: whoosh(), "suave": lambda: whoosh(0.8, True), "boom": boom, "pop": pop,
-            "riser": riser, "ding": ding, "estatica": estatica}.get(nombre, lambda: None)()
+    return {"whoosh": lambda: whoosh_doble(), "suave": lambda: whoosh(0.8, True), "boom": boom, "pop": pop,
+            "riser": riser, "ding": ding, "estatica": estatica, "golpe": golpe}.get(nombre, lambda: None)()
+
+
+def musica_libre(estilo, dur, carpeta, semilla=1):
+    """Música real con licencia libre (Kevin MacLeod, CC BY 4.0). Devuelve (audio, crédito) o (None, None)."""
+    import json, random, urllib.parse, requests
+    from .util import RAIZ
+    lista = json.loads((RAIZ / "motor" / "musica.json").read_text(encoding="utf-8")).get(estilo) or []
+    rr = random.Random(semilla)
+    rr.shuffle(lista)
+    for titulo in lista[:3]:
+        try:
+            url = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/" + urllib.parse.quote(titulo) + ".mp3"
+            destino = Path(carpeta) / "musica.mp3"
+            r = requests.get(url, timeout=120)
+            r.raise_for_status()
+            destino.write_bytes(r.content)
+            from .voz import decodificar
+            a = decodificar(destino)
+            n = int(dur * SR)
+            ini = int(min(max(0, len(a) - n), rr.uniform(0, 0.25) * len(a))) if len(a) > n else 0
+            a = a[ini:]
+            if len(a) < n:
+                a = np.tile(a, n // max(1, len(a)) + 1)
+            a = a[:n]
+            fi = int(0.4 * SR)
+            a[:fi] *= np.linspace(0, 1, fi)
+            fo = int(1.5 * SR)
+            a[-fo:] *= np.linspace(1, 0, fo)
+            credito = f'Música: "{titulo}" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0'
+            log("Música:", titulo)
+            return _norm(a, 0.9), credito
+        except Exception as e:
+            log("No bajó la música", titulo, str(e)[:100])
+    return None, None
 
 
 # ---------------- música ----------------

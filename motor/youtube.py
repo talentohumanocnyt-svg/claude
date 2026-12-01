@@ -92,3 +92,19 @@ def subir(canal, video, registro, ocupadas=()):
             continue
         raise RuntimeError(f"Error subiendo a YouTube ({r.status_code}): {r.text[:300]}")
     raise RuntimeError("YouTube no respondió al subir el video")
+
+
+def estadisticas(canal, ids):
+    """Vistas, likes y comentarios de los videos (gratis, 1 unidad de cupo por cada 50 videos)."""
+    token = _token(canal)
+    out = {}
+    for i in range(0, len(ids), 50):
+        r = requests.get("https://www.googleapis.com/youtube/v3/videos", timeout=30,
+                         params={"part": "statistics", "id": ",".join(ids[i:i + 50])},
+                         headers={"Authorization": f"Bearer {token}"})
+        r.raise_for_status()
+        for it in r.json().get("items", []):
+            st = it.get("statistics", {})
+            out[it["id"]] = {"vistas": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
+                             "comentarios": int(st.get("commentCount", 0))}
+    return out

@@ -92,6 +92,33 @@ def _fin_grupo(grupos, gi):
     return fin
 
 
+def _trazo(x0, y0, largo, semilla):
+    """Subrayado dibujado a mano que se traza de izquierda a derecha."""
+    import random
+    r = random.Random(semilla)
+    largo = largo * 1.06
+    n = max(4, int(largo / 45))
+    arriba = [(x0 - largo * 0.03 + largo * k / n, y0 + r.uniform(-5, 5) + 6 * (k / n) ** 2) for k in range(n + 1)]
+    grosor = [3 + 6 * (1 - abs(2 * k / n - 1)) ** 0.5 for k in range(n + 1)]
+    abajo = [(px + r.uniform(-2, 2), py + g) for (px, py), g in zip(arriba, grosor)][::-1]
+    pts = arriba + abajo
+    camino = f"m {pts[0][0]:.0f} {pts[0][1]:.0f} " + " ".join(f"l {px:.0f} {py:.0f}" for px, py in pts[1:])
+    x1, x2 = int(x0 - largo * 0.05), int(x0 + largo * 1.02)
+    return (rf"{{\an7\pos(0,0)\clip({x1},{int(y0 - 40)},{x1},{int(y0 + 40)})\t(0,260,\clip({x1},{int(y0 - 40)},{x2},{int(y0 + 40)}))\p1}}"
+            + camino + r"{\p0}")
+
+
+def tiempos_golpe(palabras, minimo=2.8, separacion=3.2):
+    """Una palabra clave por escena (la primera con énfasis), separadas al menos 3 s."""
+    out, ult, vistas = [], -10.0, set()
+    for p in palabras:
+        if p.get("enfasis") and p.get("escena") not in vistas and p["s"] >= minimo and p["s"] - ult >= separacion:
+            out.append((p["s"], p["w"]))
+            vistas.add(p.get("escena"))
+            ult = p["s"]
+    return out
+
+
 def generar(palabras, estilo, gancho, dur_total, edicion, salida, idioma="es"):
     e = estilo
     may = e.get("mayus", True)
@@ -108,9 +135,10 @@ def generar(palabras, estilo, gancho, dur_total, edicion, salida, idioma="es"):
     sombra = float(e.get("sombra", 4))
     gancho_txt = _limpia(gancho or "").upper()
     tam_g = max(110, min(170, int(tam * 1.25)))
-    y = int(H * float(e.get("pos", 0.62)))
-    x = W // 2
+    y = int(H * min(0.72, float(e.get("pos", 0.62))))
+    x = 500  # zona segura: los botones de Shorts tapan el borde derecho
     marg = 70
+    MAXW = 820
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -120,7 +148,9 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{fuente},{fs_ass(fuente, tam)},{col},{res},{outcol},&H64000000,0,0,0,0,100,100,1,0,{estilo_borde},{outline},{sombra},5,{marg},{marg},0,1
+Style: Sub,{fuente},{fs_ass(fuente, tam)},{col},{res},{outcol},&H64000000,0,0,0,0,100,100,1,0,{estilo_borde},{outline},{sombra},5,{marg},150,0,1
+Style: Golpe,{fuente},{fs_ass(fuente, int(tam * 1.8))},{res},{col},{borde},&H50000000,0,0,0,0,100,100,1,0,1,{max(10, outline + 3 if not caja else 12)},{max(5, sombra)},5,60,60,0,1
+Style: Trazo,Arial,20,{res},{res},{borde},&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
 Style: Gancho,{fuente},{fs_ass(fuente, tam_g)},{res},{col},{borde},&H50000000,0,0,0,0,100,100,1,0,1,{max(8, outline if not caja else 10)},{max(4, sombra)},5,60,60,0,1
 Style: Rec,VT323,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,3,0,1,3,2,7,60,60,60,1
 
@@ -140,12 +170,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 fin = ini + 0.1
             c = res if (enf(p) or i % 5 == 3) else col
             rot = (r"\frz%d" % (4 if i % 2 else -4)) if e.get("rotar") else ""
-            t_css = ajustar(txt(p["w"]), fuente, tam * (1.18 if enf(p) else 1))
+            t_css = ajustar(txt(p["w"]), fuente, tam * (1.18 if enf(p) else 1), MAXW)
             fs = r"\fs%d" % fs_ass(fuente, t_css) if t_css != tam else ""
             ev.append((1, ini, fin, "Sub", rf"{{{_pos(e, x, y)}{rot}{fs}\c{c}}}{txt(p['w'])}"))
     elif modo == "bloque":
         grupos = _grupos(palabras, int(e.get("palabras", 7)), 38,
-                         lambda t: ancho(txt(t), fuente, tam) / 1800)
+                         lambda t: ancho(txt(t), fuente, tam) / 1640)
         for gi, g in enumerate(grupos):
             partes, n = [], 0
             total = sum(len(p["w"]) + 1 for p in g)
@@ -159,7 +189,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             ev.append((1, g[0]["s"] - 0.04, _fin_grupo(grupos, gi), "Sub", rf"{{{_pos(e, x, y)}}}{texto}"))
     else:  # karaoke y maquina
         grupos = _grupos(palabras, int(e.get("palabras", 3)), 20,
-                         lambda t: ancho(txt(t), fuente, tam) / (900 if tam >= 95 else 1700))
+                         lambda t: ancho(txt(t), fuente, tam) / (MAXW - 90 if tam >= 95 else 1560))
         for gi, g in enumerate(grupos):
             fin_g = _fin_grupo(grupos, gi)
             for a, pa in enumerate(g):
@@ -181,11 +211,29 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                         trozos.append(w)
                 cab_l = _pos(e, x, y, a == 0)
                 ev.append((1, ini, fin, "Sub", "{" + cab_l + "}" + " ".join(trozos)))
+            if e.get("subrayado"):
+                linea = " ".join(txt(p["w"]) for p in g)
+                ancho_l = ancho(linea, fuente, tam)
+                if ancho_l <= MAXW:
+                    for i, p in enumerate(g):
+                        if not enf(p):
+                            continue
+                        pre = ancho(" ".join(txt(q["w"]) for q in g[:i]) + (" " if i else ""), fuente, tam)
+                        wx = x - ancho_l / 2 + pre
+                        ev.append((0, p["s"], fin_g, "Trazo", _trazo(wx, y + tam * 0.5, ancho(txt(p["w"]), fuente, tam), int(p["s"] * 100))))
+
+    # Golpes: palabra clave gigante + destello (como en las ediciones a mano)
+    if e.get("golpes") and modo != "palabra":
+        for t0, w in tiempos_golpe(palabras):
+            pal = re.sub(r"[.,;:!?…¡¿\"]+", "", txt(w))
+            t_css = ajustar(pal, fuente, min(210, tam * 1.8), 900)
+            ev.append((4, t0, t0 + 0.8, "Golpe", rf"{{\pos({W // 2},{int(H * 0.36)})\fs{fs_ass(fuente, t_css)}\frz-3\fscx190\fscy190\t(0,110,\fscx92\fscy92)\t(110,190,\fscx100\fscy100)\fad(0,160)}}{pal}"))
+            ev.append((5, t0, t0 + 0.22, "Trazo", rf"{{\an7\pos(0,0)\bord0\1c&HFFFFFF&\alpha&H70&\t(0,200,\alpha&HFF&)\p1}}m 0 0 l {W} 0 l {W} {H} l 0 {H}{{\p0}}"))
 
     # Gancho (texto grande al inicio)
     if gancho:
         g = gancho_txt
-        if ancho(g, fuente, tam_g) > 930 and " " in g:
+        if ancho(g, fuente, tam_g) > 900 and " " in g:
             ws = g.split()
             mitad = max(1, len(ws) // 2)
             g = " ".join(ws[:mitad]) + r"\N" + " ".join(ws[mitad:])

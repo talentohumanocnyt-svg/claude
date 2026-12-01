@@ -64,13 +64,17 @@ def extraer_json(txt):
 _muertos = set()
 
 
+_ultima = [0.0]
+
+
 def generar(prompt, json_mode=True, buscar=False, temperatura=0.9, intentos=3):
+    """prompt puede ser texto o una lista de partes (texto + imágenes)."""
     if buscar:
         try:
             return _generar(prompt, json_mode, True, temperatura, 2)
         except RuntimeError as e:
             log("Sin cupo de búsqueda; uso el conocimiento de la IA:", str(e)[:200])
-            return _generar(prompt + "\n(Usa tu conocimiento más reciente.)", True, False, temperatura, intentos)
+            return _generar(prompt + "\n(Usa tu conocimiento más reciente.)" if isinstance(prompt, str) else prompt, True, False, temperatura, intentos)
     return _generar(prompt, json_mode, False, temperatura, intentos)
 
 
@@ -78,7 +82,7 @@ def _generar(prompt, json_mode, buscar, temperatura, intentos):
     if not clave():
         raise RuntimeError("Falta la clave de Gemini (GEMINI_API_KEY). Ponla en Ajustes del panel.")
     cuerpo = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": [{"text": prompt}] if isinstance(prompt, str) else prompt}],
         "generationConfig": {"temperature": temperatura},
     }
     if buscar:
@@ -91,6 +95,10 @@ def _generar(prompt, json_mode, buscar, temperatura, intentos):
             continue
         for k in range(intentos):
             try:
+                espera = 6.5 - (time.time() - _ultima[0])  # cupo gratis: ~10 peticiones por minuto
+                if espera > 0:
+                    time.sleep(espera)
+                _ultima[0] = time.time()
                 r = requests.post(f"{BASE}/models/{modelo}:generateContent", params={"key": clave()},
                                   json=cuerpo, timeout=180)
                 if r.status_code == 429 and ("limit: 0" in r.text or "free_tier" in r.text.lower()):

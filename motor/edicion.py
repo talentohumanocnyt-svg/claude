@@ -140,8 +140,31 @@ def montar(tomas, ed, carpeta, base):
     return base
 
 
-def final(base, audio, ass, ed, salida, dur, carpeta):
+def _zona_oscura(ruta, pos):
+    """Degradado suave detrás de los subtítulos para que siempre se lean."""
+    import numpy as np
+    yc = int(H * pos)
+    ys = np.arange(H)
+    a = np.clip(1 - np.abs(ys - yc) / 420, 0, 1) ** 1.6 * 0.42
+    alfa = (np.repeat(a[:, None], W, axis=1) * 255).astype("uint8")
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    im.putalpha(Image.fromarray(alfa))
+    im.save(ruta)
+    return ruta
+
+
+def _sacudidas(golpes):
+    if not golpes:
+        return "0", "0"
+    tx = "+".join(f"if(between(t,{a:.2f},{a + 0.3:.2f}),{{A}}*sin((t-{a:.2f})*{{F}})*(1-(t-{a:.2f})/0.3),0)" for a in golpes)
+    return tx.replace("{A}", "16").replace("{F}", "97"), tx.replace("{A}", "12").replace("{F}", "71")
+
+
+def final(base, audio, ass, ed, salida, dur, carpeta, golpes=(), zona=None):
     vf = []
+    if golpes:
+        sx, sy = _sacudidas(golpes)
+        vf.append(f"scale=1124:1998,crop={W}:{H}:x='22+{sx}':y='39+{sy}'")
     c, s, w = float(ed.get("contraste", 1)), float(ed.get("saturacion", 1)), float(ed.get("calidez", 0))
     vf.append(f"eq=contrast={c:.3f}:saturation={s:.3f}")
     if abs(w) > 0.005:
@@ -157,12 +180,17 @@ def final(base, audio, ass, ed, salida, dur, carpeta):
     cadena = ",".join(vf)
     fontsdir = str(FUENTES).replace(":", r"\:")
     assp = str(ass).replace(":", r"\:")
+    capas = []
     if ed.get("vhs"):
-        lineas = _lineas_vhs(Path(carpeta) / "lineas.png")
-        ent += ["-i", str(lineas)]
-        fc = f"[0:v]{cadena}[g];[g][2:v]overlay=0:0[o];[o]ass='{assp}':fontsdir='{fontsdir}'[v]"
-    else:
-        fc = f"[0:v]{cadena},ass='{assp}':fontsdir='{fontsdir}'[v]"
+        capas.append(_lineas_vhs(Path(carpeta) / "lineas.png"))
+    if zona:
+        capas.append(_zona_oscura(Path(carpeta) / "zona.png", zona))
+    fc, prev = f"[0:v]{cadena}[g0]", "g0"
+    for k, c in enumerate(capas):
+        ent += ["-i", str(c)]
+        fc += f";[{prev}][{k + 2}:v]overlay=0:0[g{k + 1}]"
+        prev = f"g{k + 1}"
+    fc += f";[{prev}]ass='{assp}':fontsdir='{fontsdir}'[v]"
     run(["ffmpeg", "-y", "-v", "error", *ent, "-filter_complex", fc, "-map", "[v]", "-map", "1:a",
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k",
          "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),

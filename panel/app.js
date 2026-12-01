@@ -277,6 +277,7 @@ function verProducir() {
   <div id="caja-idea" class="tarjeta oculto" style="margin-top:12px"><label style="margin-top:0">¿De qué quieres el video? (un tema o una idea, como se la dirías a un editor)</label>
     <textarea id="txt-idea" placeholder="Ej: la verdadera razón por la que los faraones tenían mascotas"></textarea>
     <div class="fila" style="margin-top:10px"><button class="btn pri" id="crear-idea">Crear este video</button></div></div>
+  ${resumenCanal(c)}
   <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>
   <h2>Otros canales</h2><div class="grid" id="otros"></div>`;
   $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
@@ -286,7 +287,24 @@ function verProducir() {
     <div class="fila"><button class="btn mini pri" data-crear="${x.id}">🎬 Crear video</button><button class="btn mini" data-activar="${x.id}">Abrir</button></div></div>`).join('') || '<div class="sub">Solo tienes este canal. Crea más en la pestaña Canales.</div>';
   $$('[data-crear]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: b.dataset.crear, idea: '', cantidad: '1' }); toast('🚀 En producción'); }));
   $$('[data-activar]').forEach(b => b.onclick = () => { activo = b.dataset.activar; LS.set('canal', activo); pintarSelector(); irA('producir'); });
+  if ($('#act-stats')) $('#act-stats').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'metricas', canal: '', idea: '', cantidad: '1' }); toast('📊 Actualizando vistas (1 min)…'); });
   pintarCola(); cargarRuns();
+}
+function statsDe(cid) { return VIDEOS.filter(v => v.canal === cid && v.youtube?.stats); }
+function resumenCanal(c) {
+  const vs = statsDe(c.id);
+  if (!c.youtube) return '';
+  if (!vs.length) return `<div class="tarjeta" style="margin-top:12px"><b>Resultados en YouTube</b><p class="sub" style="margin:4px 0 0">Cuando subas videos, aquí verás sus vistas. Se actualizan solas cada mañana y la IA aprende de ellas para las próximas ideas.</p></div>`;
+  const tot = vs.reduce((a, v) => a + v.youtube.stats.vistas, 0), mejor = [...vs].sort((a, b) => b.youtube.stats.vistas - a.youtube.stats.vistas)[0];
+  const porEstilo = {}; vs.forEach(v => { const e = v.estilo || '—'; (porEstilo[e] ||= []).push(v.youtube.stats.vistas); });
+  const est = Object.entries(porEstilo).map(([e, l]) => [e, l.reduce((a, b) => a + b, 0) / l.length]).sort((a, b) => b[1] - a[1])[0];
+  return `<div class="tarjeta" style="margin-top:12px"><div class="fila" style="justify-content:space-between"><b>Resultados en YouTube</b><button class="btn mini" id="act-stats">↻ Actualizar</button></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:10px">
+    <div><div class="nicho"><span class="rpm">${tot.toLocaleString('es-CO')}</span><small class="sub" style="margin:0">vistas en ${vs.length} videos</small></div></div>
+    <div><div class="nicho"><span class="rpm">${Math.round(tot / vs.length).toLocaleString('es-CO')}</span><small class="sub" style="margin:0">promedio por video</small></div></div>
+    <div><b style="font-size:13px">Mejor video</b><div class="ayuda">${esc(mejor.titulo)} · ${mejor.youtube.stats.vistas.toLocaleString('es-CO')} vistas</div></div>
+    <div><b style="font-size:13px">Estilo que más rinde</b><div class="ayuda">${esc(est[0])}</div></div></div>
+    <p class="ayuda">La IA usa estos resultados para elegir las próximas ideas y guiones.</p></div>`;
 }
 function avisoConexion() {
   if (cfg.token && cfg.gemini) return '';
@@ -301,7 +319,7 @@ function pintarCola() {
     const ini = new Date(r.run_started_at || r.created_at), min = Math.max(0, (Date.now() - ini) / 60000);
     const partes = (r.display_title || '').split(' ');
     const cn = CANALES.find(c => c.id === partes[1]);
-    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
+    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
     const estado = vivo ? (r.status === 'queued' ? 'En cola' : `Produciendo · ${min.toFixed(0)} min`) : ok ? 'Listo ✔' : r.conclusion === 'cancelled' ? 'Cancelado' : 'Falló';
     return `<div class="trabajo"><div class="info"><b>${esc(titulo)}</b><small>${ini.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })} · ${estado}</small>
       ${vivo ? `<div class="barrita"><i style="width:${Math.min(95, 8 + min * 14)}%"></i></div>` : ''}</div>
@@ -339,7 +357,9 @@ async function verIdeas() {
   $('#radar').onclick = e => conCarga(e.currentTarget, async () => {
     toast('🔎 Investigando tendencias… (20-60 s)', 60000);
     const hoy = new Date().toISOString().slice(0, 10);
-    const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","puntaje":0-100}]}`;
+    const vs = statsDe(c.id).sort((a, b) => b.youtube.stats.vistas - a.youtube.stats.vistas);
+    const res_ = vs.length >= 3 ? `\n\nRESULTADOS REALES DE ESTE CANAL (repite lo que funcionó, evita lo que no):\n${vs.slice(0, 5).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}\nPeores:\n${vs.slice(-3).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}` : '';
+    const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}${res_}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","puntaje":0-100}]}`;
     const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
     const nuevas = (res.ideas || res || []).map(i => ({ ...i, id: hoy.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8), estado: 'pendiente', creada: new Date().toISOString(), fuentes: fuentes.slice(0, 6) }));
     datos = await cambiar(`data/ideas/${c.id}.json`, { ideas: [] }, d => { d.ideas.push(...nuevas); return d; }, `💡 ${nuevas.length} ideas para ${c.nombre}`);
@@ -405,7 +425,7 @@ function editarCanal(c, nuevo = !c) {
     <div class="dos"><div><label>Duración: <b id="v-dur">${c.duracion}</b> s</label><input type="range" id="f-dur" min="20" max="90" step="5" value="${c.duracion}" style="width:100%"></div>
     <div><label>Velocidad de voz: <b id="v-vel">${c.velocidad}</b></label><input type="range" id="f-vel" min="-10" max="25" step="1" value="${parseInt(c.velocidad)}" style="width:100%"></div></div>
     <label>Imágenes del video</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Todo generado'], ['mixto', 'Mixto', 'Alterna']])}</div>
-    <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'De tu Drive o generada'], ['generada', 'Generada', 'Siempre la del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
+    <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'Tu Drive o música libre real'], ['libre', 'Música libre', 'Pistas reales CC BY'], ['generada', 'Generada', 'La del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
     <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.youtube ? `<div class="fila">${c.youtube.foto ? `<img src="${esc(c.youtube.foto)}" style="width:32px;height:32px;border-radius:50%">` : ''}<b>${esc(c.youtube.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}
       <button class="btn mini" id="f-yt">${c.youtube ? 'Reconectar' : '▶ Conectar YouTube'}</button></div>`}
@@ -520,7 +540,7 @@ async function verVideos() {
   const pintar = () => {
     const f = $('#fv').value, ls = VIDEOS.filter(v => !f || v.canal === f);
     $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}"></video><div class="cuerpo">
-      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span></div>
+      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>` : ''}</div>
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
         : CANALES.find(c => c.id === v.canal)?.youtube ? `<button class="btn mini" data-yt="${esc(v.tag)}">▶ Subir a YouTube</button>` : ''}
       <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')

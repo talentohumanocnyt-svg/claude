@@ -53,7 +53,9 @@ def validar_estilo(sub, ed, base_sub, base_ed):
     s["anim"] = s["anim"] if s.get("anim") in o["anims"] else "pop"
     s["tam"] = int(_num(s.get("tam"), 56, 170, base_sub["tam"]))
     s["palabras"] = int(_num(s.get("palabras"), 1, 8, base_sub["palabras"]))
-    s["pos"] = _num(s.get("pos"), 0.4, 0.84, base_sub["pos"])
+    s["pos"] = _num(s.get("pos"), 0.4, 0.72, base_sub["pos"])
+    for k in ("subrayado", "golpes", "mayus", "caja", "rotar"):
+        s[k] = bool(s.get(k, base_sub.get(k, False)))
     s["grosor"] = _num(s.get("grosor"), 0, 14, base_sub["grosor"])
     s["sombra"] = _num(s.get("sombra"), 0, 10, base_sub["sombra"])
     s["caja_opacidad"] = _num(s.get("caja_opacidad"), 0, 1, 0.55)
@@ -107,7 +109,8 @@ def producir(canal, idea, demo=False):
     log(f"▶ {canal['nombre']}: {idea.get('titulo')}")
 
     # 1. Guion
-    if demo:
+    from . import gemini as _gm
+    if demo and not _gm.clave():
         g = json.loads(json.dumps(G.GUION_DEMO))
     else:
         g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
@@ -145,9 +148,9 @@ def producir(canal, idea, demo=False):
         if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3:
             n = 2
         largo = d / n
-        for k in range(n):
-            v = visuales.conseguir(esc.get("visual", {}), carpeta, len(tomas), modo_visual, rep["visuales"],
-                                   min_dur=largo, alterna=k)
+        vs = visuales.escena(esc.get("visual", {}), esc["texto"], n, carpeta, len(tomas), modo_visual, rep["visuales"],
+                             largo=largo, gancho=(i == 0))
+        for k, v in enumerate(vs):
             tomas.append({**v, "largo": largo})
             tc = ini + k * largo
             if k > 0 and ed["sfx"] != "ninguno":
@@ -167,12 +170,20 @@ def producir(canal, idea, demo=False):
     log(f"Visuales listos: {len(tomas)} tomas ({len(tomas) - len(buenas)} de respaldo)")
 
     # 4. Sonido
-    musica = None
-    if rep["musica"] and canal.get("musica", "auto") != "generada":
-        import random
-        musica = sonido.cargar_audio(random.Random(cid).choice(rep["musica"]), total + 0.2)
-    elif ed.get("musica", "ninguna") != "ninguna" and canal.get("musica", "auto") != "ninguna":
-        musica = sonido.musica(ed["musica"], total + 0.2, semilla=len(idea.get("titulo", "")))
+    musica, credito_musica = None, None
+    modo_musica = canal.get("musica", "auto")
+    estilo_musica = g.get("musica") if g.get("musica") in plantillas()["opciones"]["musicas"] else ed.get("musica", "ninguna")
+    if modo_musica != "ninguna" and estilo_musica != "ninguna":
+        if rep["musica"] and modo_musica == "auto":
+            import random
+            musica = sonido.cargar_audio(random.Random(cid + str(time.time())).choice(rep["musica"]), total + 0.2)
+        if musica is None and modo_musica in ("auto", "libre"):
+            musica, credito_musica = sonido.musica_libre(estilo_musica, total + 0.2, carpeta, semilla=int(time.time()))
+        if musica is None:
+            musica = sonido.musica(estilo_musica, total + 0.2, semilla=len(idea.get("titulo", "")))
+    if sub.get("golpes") and sub.get("modo") != "palabra":
+        for t_g, _ in subtitulos.tiempos_golpe(palabras):
+            eventos.append((t_g, "golpe", 0.55))
     propios = {}
     for nombre in ("whoosh", "boom", "pop", "riser", "ding", "estatica"):
         r = repertorio.sonido_para(rep, nombre)
@@ -181,15 +192,17 @@ def producir(canal, idea, demo=False):
     audio_wav = sonido.mezclar(voz_total, eventos, musica, ed["musica_vol"], carpeta / "mezcla.wav", propios)
 
     # 5. Subtítulos + edición
+    golpes = [t for t, _ in subtitulos.tiempos_golpe(palabras)] if sub.get("golpes") and sub.get("modo") != "palabra" else []
     ass = subtitulos.generar(palabras, sub, g.get("texto_gancho", ""), total, ed, carpeta / "subs.ass", idioma)
     base = edicion.montar(tomas, ed, carpeta, carpeta / "base.mp4")
     nombre_archivo = slug(g.get("titulo", "video"))
     salida = carpeta / f"{nombre_archivo}.mp4"
-    edicion.final(base, audio_wav, ass, ed, salida, total, carpeta)
+    edicion.final(base, audio_wav, ass, ed, salida, total, carpeta, golpes=golpes,
+                  zona=None if sub.get("caja") else min(0.72, float(sub.get("pos", 0.62))))
     mini = edicion.miniatura(salida, carpeta / "miniatura.jpg", min(0.8, total / 2))
     log(f"✔ Video listo en {time.time()-t0:.0f} s: {salida.name}")
 
-    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", ""), "hashtags": g.get("hashtags", []),
+    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + (f"\n\n{credito_musica}" if credito_musica else ""), "hashtags": g.get("hashtags", []),
             "comentario_fijado": g.get("comentario_fijado", ""), "guion": " ".join(e["texto"] for e in g["escenas"]),
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
@@ -245,6 +258,47 @@ def a_youtube(canal, video, registro):
     except Exception as e:
         log("⚠ No se pudo subir a YouTube:", str(e)[:300])
         actualizar_video(registro["tag"], {"youtube": {"error": str(e)[:300]}})
+
+
+def actualizar_metricas():
+    """Trae de YouTube las vistas de cada video subido para que la fábrica aprenda qué funciona."""
+    vids = leer_json(DATA / "videos.json", {"videos": []})
+    hoy = datetime.datetime.utcnow().isoformat() + "Z"
+    n = 0
+    for c in canales():
+        if not youtube.conectado(c):
+            continue
+        ids = [v["youtube"]["id"] for v in vids["videos"] if v.get("canal") == c["id"] and (v.get("youtube") or {}).get("id")]
+        if not ids:
+            continue
+        try:
+            st = youtube.estadisticas(c, ids)
+        except Exception as e:
+            log("No pude leer estadísticas de", c["nombre"], str(e)[:200])
+            continue
+        for v in vids["videos"]:
+            y = v.get("youtube") or {}
+            if y.get("id") in st:
+                y["stats"] = {**st[y["id"]], "actualizado": hoy}
+                n += 1
+    guardar_json(DATA / "videos.json", vids)
+    log(f"Estadísticas actualizadas: {n} videos")
+    git_guardar("📊 estadísticas de YouTube")
+
+
+def rendimiento(canal_id):
+    """Resumen de lo que mejor y peor le ha ido al canal (para dárselo a la IA)."""
+    vids = [v for v in leer_json(DATA / "videos.json", {"videos": []})["videos"]
+            if v.get("canal") == canal_id and ((v.get("youtube") or {}).get("stats") or {}).get("vistas") is not None]
+    if len(vids) < 3:
+        return ""
+    vids.sort(key=lambda v: -v["youtube"]["stats"]["vistas"])
+    linea = lambda v: f'- "{v["titulo"]}" → {v["youtube"]["stats"]["vistas"]} vistas, {v["youtube"]["stats"]["likes"]} likes (estilo {v.get("estilo", "")})'
+    top, bajo = vids[:5], vids[-3:] if len(vids) > 5 else []
+    prom = sum(v["youtube"]["stats"]["vistas"] for v in vids) // len(vids)
+    return ("RESULTADOS REALES DE ESTE CANAL (aprende de ellos: repite lo que funcionó, evita lo que no):\n"
+            f"Promedio: {prom} vistas en {len(vids)} videos.\nLos mejores:\n" + "\n".join(map(linea, top)) +
+            ("\nLos peores:\n" + "\n".join(map(linea, bajo)) if bajo else ""))
 
 
 def subir_pendientes(tags):
@@ -327,7 +381,8 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
     for n in range(cantidad):
         try:
             if demo:
-                idea, d = {"id": "demo", "titulo": G.GUION_DEMO["titulo"]}, None
+                idea, d = {"id": "demo", "titulo": "Un misterio real de la historia que nadie ha podido explicar",
+                           "angulo": "Cuenta un misterio histórico real, poco conocido y sorprendente, con datos concretos"}, None
             else:
                 idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
                 idea["estado"] = "en_produccion"
@@ -364,10 +419,16 @@ def main():
     todos = canales()
     log(f"Acción={accion} canal={cid or '-'} cantidad={cantidad} canales={len(todos)}")
     if accion == "demo":
-        c = (todos[0] if todos else {"id": "demo", "nombre": "Demo", "idioma": "es", "plantilla": {}})
+        c = (todos[0] if todos else {"id": "demo", "nombre": "Demo", "idioma": "es", "tema": "misterios reales de la historia",
+                                     "plantilla": {"subtitulos": "pro", "edicion": "dinamica"}, "duracion": 35})
         c = {**c, "id": "demo", "nombre": "Demo"}
         ok = trabajo_canal(c, "", 1, demo=True)
         sys.exit(0 if ok else 1)
+    if accion == "metricas":
+        actualizar_metricas()
+        return
+    if accion == "diario":
+        actualizar_metricas()
     if accion == "subir":
         n = subir_pendientes(idea_arg)
         sys.exit(0 if n else 1)
