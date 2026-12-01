@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "producir | radar"
+        description: "producir | radar | subir | demo"
         default: "producir"
       canal:
         description: "id del canal (vacío = todos)"
@@ -49,6 +49,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          SECRETOS: ${{ toJSON(secrets) }}
           ACCION: ${{ inputs.accion }}
           CANAL: ${{ inputs.canal }}
           IDEA: ${{ inputs.idea }}

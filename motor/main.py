@@ -8,7 +8,7 @@ Uso (lo llama GitHub Actions):
 import datetime, json, os, re, shutil, subprocess, sys, time, traceback, uuid
 from pathlib import Path
 import numpy as np
-from . import guion as G, voz, visuales, subtitulos, edicion, sonido, repertorio
+from . import guion as G, voz, visuales, subtitulos, edicion, sonido, repertorio, youtube
 from .util import RAIZ, DATA, SR, log, leer_json, guardar_json, plantillas, slug, run
 
 TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica"
@@ -223,6 +223,54 @@ def publicar(canal, salida, mini, info_path, info):
     return registro
 
 
+def actualizar_video(tag, campos):
+    vids = leer_json(DATA / "videos.json", {"videos": []})
+    for v in vids["videos"]:
+        if v.get("tag") == tag:
+            v.update(campos)
+    guardar_json(DATA / "videos.json", vids)
+
+
+def ocupadas(canal_id):
+    vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+    return {v["youtube"]["publica"] for v in vids if v.get("canal") == canal_id and (v.get("youtube") or {}).get("publica")}
+
+
+def a_youtube(canal, video, registro):
+    """Sube y guarda el resultado; un fallo aquí no daña el video ya hecho."""
+    try:
+        yt = youtube.subir(canal, video, registro, ocupadas(canal["id"]))
+        actualizar_video(registro["tag"], {"youtube": yt})
+        return yt
+    except Exception as e:
+        log("⚠ No se pudo subir a YouTube:", str(e)[:300])
+        actualizar_video(registro["tag"], {"youtube": {"error": str(e)[:300]}})
+
+
+def subir_pendientes(tags):
+    vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+    todos = {c["id"]: c for c in canales()}
+    hechos = 0
+    for tag in [t.strip() for t in tags.split(",") if t.strip()]:
+        reg = next((v for v in vids if v.get("tag") == tag), None)
+        c = todos.get(reg.get("canal")) if reg else None
+        if not reg or not c:
+            log("No encontré el video o su canal:", tag)
+            continue
+        if not youtube.conectado(c):
+            actualizar_video(tag, {"youtube": {"error": "El canal no está conectado a YouTube"}})
+            continue
+        destino = TMP / f"{tag}.mp4"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        r = __import__("requests").get(reg["video"], timeout=600)
+        r.raise_for_status()
+        destino.write_bytes(r.content)
+        if a_youtube(c, destino, reg):
+            hechos += 1
+        git_guardar(f"▶ YouTube: {reg['titulo']}")
+    return hechos
+
+
 def git_guardar(msg):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
@@ -286,6 +334,8 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
                 guardar_ideas(canal["id"], d)
             salida, mini, info_p, info = producir(canal, idea, demo)
             reg = publicar(canal, salida, mini, info_p, info)
+            if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
+                a_youtube(canal, salida, reg)
             if d is not None:
                 idea["estado"] = "hecho"
                 idea["video"] = reg["tag"]
@@ -318,6 +368,9 @@ def main():
         c = {**c, "id": "demo", "nombre": "Demo"}
         ok = trabajo_canal(c, "", 1, demo=True)
         sys.exit(0 if ok else 1)
+    if accion == "subir":
+        n = subir_pendientes(idea_arg)
+        sys.exit(0 if n else 1)
     if accion == "radar":
         for c in todos:
             if c["id"] == cid or not cid:

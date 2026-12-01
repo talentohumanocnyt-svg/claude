@@ -1,0 +1,94 @@
+"""Publicación en YouTube (Data API v3, gratis: hasta 100 subidas al día).
+Cada canal de la app guarda su propio permiso (token) como secreto YT_<ID_DEL_CANAL>."""
+import datetime, json, os, re, time
+from pathlib import Path
+import requests
+from .util import log
+
+COLOMBIA = datetime.timezone(datetime.timedelta(hours=-5))
+
+
+def _secretos():
+    try:
+        return json.loads(os.environ.get("SECRETOS") or "{}")
+    except Exception:
+        return {}
+
+
+def nombre_secreto(canal_id):
+    return "YT_" + re.sub(r"[^A-Z0-9]", "_", canal_id.upper())
+
+
+def conectado(canal):
+    s = _secretos()
+    return bool(s.get("YT_CLIENT_ID") and s.get("YT_CLIENT_SECRET") and s.get(nombre_secreto(canal["id"])))
+
+
+def _token(canal):
+    s = _secretos()
+    r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
+        "client_id": s["YT_CLIENT_ID"], "client_secret": s["YT_CLIENT_SECRET"],
+        "refresh_token": s[nombre_secreto(canal["id"])], "grant_type": "refresh_token"})
+    if r.status_code != 200:
+        raise RuntimeError("YouTube rechazó el permiso del canal; reconéctalo en la app (" + r.text[:150] + ")")
+    return r.json()["access_token"]
+
+
+def _hora_programada(canal, ocupadas):
+    """Siguiente hora libre: la hora elegida del canal; si ya hay un video ahí, 3 h después o antes; si no, al otro día."""
+    hh, mm = (canal.get("yt_hora") or "18:00").split(":")
+    h, m = int(hh), int(mm)
+    ahora = datetime.datetime.now(COLOMBIA)
+    for dia in range(30):
+        base = (ahora + datetime.timedelta(days=dia)).replace(minute=m, second=0, microsecond=0)
+        for hora in [h, h + 3, h - 3, h + 2, h - 2]:
+            if not 7 <= hora <= 22:
+                continue
+            t = base.replace(hour=hora)
+            if t > ahora + datetime.timedelta(minutes=20) and t.isoformat() not in ocupadas:
+                return t
+    return ahora + datetime.timedelta(hours=1)
+
+
+def subir(canal, video, registro, ocupadas=()):
+    """Sube el video. Devuelve dict con id, url, estado y hora de publicación."""
+    token = _token(canal)
+    titulo = re.sub(r"[<>]", "", registro.get("titulo") or "Short")[:100]
+    tags = [h.lstrip("#") for h in registro.get("hashtags", []) if h.strip("#")][:15]
+    hashtags = " ".join(registro.get("hashtags", []))
+    if "#shorts" not in hashtags.lower():
+        hashtags += " #Shorts"
+    descripcion = f"{registro.get('descripcion', '')}\n\n{hashtags}".strip()[:4900]
+    vis = canal.get("yt_visibilidad", "public")
+    status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}
+    publica_en = None
+    if vis == "programado":
+        publica_en = _hora_programada(canal, set(ocupadas))
+        status.update(privacyStatus="private", publishAt=publica_en.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+    else:
+        status["privacyStatus"] = vis if vis in ("public", "private", "unlisted") else "public"
+    idioma = canal.get("idioma", "es")
+    cuerpo = {"snippet": {"title": titulo, "description": descripcion, "tags": tags,
+                          "categoryId": str(canal.get("yt_categoria", "24")),
+                          "defaultLanguage": idioma, "defaultAudioLanguage": idioma}, "status": status}
+    tam = Path(video).stat().st_size
+    ini = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",
+                                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(tam)},
+                        data=json.dumps(cuerpo), timeout=60)
+    if ini.status_code != 200:
+        raise RuntimeError(f"YouTube no aceptó la subida ({ini.status_code}): {ini.text[:300]}")
+    url = ini.headers["Location"]
+    for k in range(4):
+        with open(video, "rb") as f:
+            r = requests.put(url, data=f, headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"}, timeout=900)
+        if r.status_code in (200, 201):
+            vid = r.json()["id"]
+            log(f"▶ Subido a YouTube: https://youtube.com/shorts/{vid}")
+            return {"id": vid, "url": f"https://youtube.com/shorts/{vid}", "estado": "programado" if publica_en else status["privacyStatus"],
+                    "publica": publica_en.isoformat() if publica_en else None, "subido": datetime.datetime.utcnow().isoformat() + "Z"}
+        if r.status_code in (500, 502, 503, 504):
+            time.sleep(10 * (k + 1))
+            continue
+        raise RuntimeError(f"Error subiendo a YouTube ({r.status_code}): {r.text[:300]}")
+    raise RuntimeError("YouTube no respondió al subir el video")
