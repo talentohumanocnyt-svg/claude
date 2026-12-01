@@ -17,7 +17,7 @@ const LS = {
 };
 const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret') };
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
-const secretoYT = id => 'YT_' + id.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+
 let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
 
 function toast(msg, ms = 3200) {
@@ -99,10 +99,14 @@ async function terminarOAuth() {
     const ch = await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: 'Bearer ' + d.access_token } })).json();
     const info = ch.items?.[0];
     if (!info) throw new Error('Esa cuenta no tiene canal de YouTube');
-    await guardarSecreto(secretoYT(cid), d.refresh_token);
+    const actual = CANALES.find(c => c.id === cid);
+    const usados = CANALES.filter(c => c.id !== cid).map(c => c.yt_slot).filter(Boolean);
+    const slot = actual?.yt_slot || [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].find(n => !usados.includes(n));
+    if (!slot) throw new Error('Ya tienes 10 canales conectados a YouTube (es el máximo)');
+    await guardarSecreto('YT_' + slot, d.refresh_token);
     const dd = await cambiar('data/canales.json', { canales: [] }, x => {
       const c = x.canales.find(c => c.id === cid);
-      if (c) { c.youtube = { id: info.id, nombre: info.snippet.title, foto: info.snippet.thumbnails?.default?.url || '' }; c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public'; c.yt_hora ||= '18:00'; }
+      if (c) { c.yt_slot = slot; c.youtube = { id: info.id, nombre: info.snippet.title, foto: info.snippet.thumbnails?.default?.url || '' }; c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public'; c.yt_hora ||= '18:00'; }
       return x;
     }, 'YouTube conectado');
     CANALES = dd.canales;

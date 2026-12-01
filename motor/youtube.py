@@ -9,26 +9,23 @@ COLOMBIA = datetime.timezone(datetime.timedelta(hours=-5))
 
 
 def _secretos():
-    try:
-        return json.loads(os.environ.get("SECRETOS") or "{}")
-    except Exception:
-        return {}
+    return os.environ
 
 
-def nombre_secreto(canal_id):
-    return "YT_" + re.sub(r"[^A-Z0-9]", "_", canal_id.upper())
+def nombre_secreto(canal):
+    return f"YT_{canal.get('yt_slot', 0)}"
 
 
 def conectado(canal):
     s = _secretos()
-    return bool(s.get("YT_CLIENT_ID") and s.get("YT_CLIENT_SECRET") and s.get(nombre_secreto(canal["id"])))
+    return bool(canal.get("yt_slot") and s.get("YT_CLIENT_ID") and s.get("YT_CLIENT_SECRET") and s.get(nombre_secreto(canal)))
 
 
 def _token(canal):
     s = _secretos()
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
         "client_id": s["YT_CLIENT_ID"], "client_secret": s["YT_CLIENT_SECRET"],
-        "refresh_token": s[nombre_secreto(canal["id"])], "grant_type": "refresh_token"})
+        "refresh_token": s[nombre_secreto(canal)], "grant_type": "refresh_token"})
     if r.status_code != 200:
         raise RuntimeError("YouTube rechazó el permiso del canal; reconéctalo en la app (" + r.text[:150] + ")")
     return r.json()["access_token"]

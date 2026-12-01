@@ -49,7 +49,18 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-          SECRETOS: ${{ toJSON(secrets) }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_1: ${{ secrets.YT_1 }}
+          YT_2: ${{ secrets.YT_2 }}
+          YT_3: ${{ secrets.YT_3 }}
+          YT_4: ${{ secrets.YT_4 }}
+          YT_5: ${{ secrets.YT_5 }}
+          YT_6: ${{ secrets.YT_6 }}
+          YT_7: ${{ secrets.YT_7 }}
+          YT_8: ${{ secrets.YT_8 }}
+          YT_9: ${{ secrets.YT_9 }}
+          YT_10: ${{ secrets.YT_10 }}
           ACCION: ${{ inputs.accion }}
           CANAL: ${{ inputs.canal }}
           IDEA: ${{ inputs.idea }}
