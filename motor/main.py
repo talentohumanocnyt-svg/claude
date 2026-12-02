@@ -99,7 +99,7 @@ def _norm(w):
     return re.sub(r"[^\w]", "", w.lower())
 
 
-def producir(canal, idea, demo=False):
+def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     t0 = time.time()
     cid = canal["id"]
     carpeta = TMP / f"{cid}-{uuid.uuid4().hex[:6]}"
@@ -110,7 +110,9 @@ def producir(canal, idea, demo=False):
 
     # 1. Guion
     from . import gemini as _gm
-    if demo and not _gm.clave():
+    if g_base:
+        g = json.loads(json.dumps(g_base))
+    elif demo and not _gm.clave():
         g = json.loads(json.dumps(G.GUION_DEMO))
     else:
         g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
@@ -130,7 +132,7 @@ def producir(canal, idea, demo=False):
         enf = {_norm(w) for frase in esc.get("enfasis", []) for w in str(frase).split()}
         for p in pals:
             palabras.append({"w": p["w"], "s": t + p["s"], "e": t + p["e"], "escena": i, "enfasis": _norm(p["w"]) in enf})
-        extra = pausa if i < len(g["escenas"]) - 1 else 0.7
+        extra = pausa if i < len(g["escenas"]) - 1 else (0.3 if canal.get("bucle", True) else 0.7)
         d = len(audio) / SR + extra
         pistas.append(np.concatenate([audio, np.zeros(int(extra * SR), dtype=np.float32)]))
         escenas_t.append((t, d))
@@ -140,7 +142,7 @@ def producir(canal, idea, demo=False):
     log(f"Voz lista: {total:.1f} s, {len(palabras)} palabras")
 
     # 3. Visuales: candidatos de cada escena -> la IA elige en una sola consulta -> descarga
-    tomas, eventos = [], []
+    tomas, eventos, vis_escenas = [], [], []
     modo_visual = canal.get("visual", "auto")
     plan = []
     for i, esc in enumerate(g["escenas"]):
@@ -148,16 +150,21 @@ def producir(canal, idea, demo=False):
         n = max(1, int(round(d / ed["ritmo"])))
         if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3:
             n = 2
-        prep = visuales.preparar(esc.get("visual", {}), modo_visual, d / n)
+        prep = {"tipo": "base", "cands": []} if vis_base else visuales.preparar(esc.get("visual", {}), modo_visual, d / n)
         plan.append((ini, d, n, prep))
-    elecciones = visuales.elegir_lote([{"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0}
+    elecciones = [([], False)] * len(plan) if vis_base else visuales.elegir_lote([{"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0}
                                        for i, esc in enumerate(g["escenas"])])
     for i, esc in enumerate(g["escenas"]):
         ini, d, n, prep = plan[i]
         largo = d / n
         orden, ninguna = elecciones[i]
-        vs = visuales.materializar(esc.get("visual", {}), prep, orden, ninguna, n, carpeta, len(tomas), modo_visual,
-                                   rep["visuales"], largo)
+        if vis_base:  # versión en otro idioma: mismas tomas, nuevos tiempos
+            base_i = vis_base[i] if i < len(vis_base) and vis_base[i] else [x for v in vis_base for x in v]
+            vs = [base_i[k % len(base_i)] for k in range(n)]
+        else:
+            vs = visuales.materializar(esc.get("visual", {}), prep, orden, ninguna, n, carpeta, len(tomas), modo_visual,
+                                       rep["visuales"], largo)
+        vis_escenas.append([{k: v[k] for k in v if k != "largo"} for v in vs])
         for k, v in enumerate(vs):
             tomas.append({**v, "largo": largo})
             tc = ini + k * largo
@@ -216,6 +223,7 @@ def producir(canal, idea, demo=False):
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
             "canal": cid, "idea": idea.get("id"), "voz": voz_id}
     guardar_json(carpeta / "info.json", info)
+    info["_g"], info["_vis"] = g, vis_escenas
     return salida, mini, carpeta / "info.json", info
 
 
@@ -384,6 +392,28 @@ def elegir_idea(canal, idea_arg):
     return pend[0], d
 
 
+def versiones(canal, idea, info, reg):
+    """El mismo video en los canales de otros idiomas: traduce y adapta el guion, reusa las tomas."""
+    todos = {c["id"]: c for c in canales() + canal.get("_extra", [])}
+    for cid2 in canal.get("clones", []):
+        c2 = todos.get(cid2)
+        if not c2 or c2.get("idioma") == canal.get("idioma"):
+            continue
+        try:
+            log(f"🌎 Versión para {c2['nombre']} ({c2.get('idioma')})")
+            g2 = G.traducir(info["_g"], c2)
+            idea2 = {**idea, "titulo": g2.get("titulo", idea.get("titulo")), "id": f"{idea.get('id')}-{c2.get('idioma')}"}
+            salida, mini, info_p, info2 = producir(c2, idea2, g_base=g2, vis_base=info["_vis"])
+            reg2 = publicar(c2, salida, mini, info_p, info2)
+            actualizar_video(reg2["tag"], {"original": reg["tag"]})
+            if c2.get("yt_publicar") == "auto" and youtube.conectado(c2):
+                a_youtube(c2, salida, reg2)
+            git_guardar(f"🌎 {c2['nombre']}: {info2['titulo']}")
+        except Exception as e:
+            traceback.print_exc()
+            log(f"⚠ No salió la versión para {c2.get('nombre')}:", str(e)[:200])
+
+
 def trabajo_canal(canal, idea_arg, cantidad, demo=False):
     hechos = 0
     for n in range(cantidad):
@@ -405,6 +435,8 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
                 guardar_ideas(canal["id"], d)
             git_guardar(f"🎬 {canal['nombre']}: {info['titulo']}")
             hechos += 1
+            if not demo or canal.get("_extra"):
+                versiones(canal, idea, info, reg)
         except Exception as e:
             traceback.print_exc()
             if not demo and "idea" in locals() and d is not None:
@@ -430,6 +462,10 @@ def main():
         c = (todos[0] if todos else {"id": "demo", "nombre": "Demo", "idioma": "es", "tema": "misterios reales de la historia",
                                      "plantilla": {"subtitulos": "pro", "edicion": "dinamica"}, "duracion": 35})
         c = {**c, "id": "demo", "nombre": "Demo"}
+        if os.environ.get("EVENTO") == "push" and os.environ.get("GEMINI_API_KEY"):
+            c["clones"] = ["demo-en"]  # prueba también la versión en otro idioma
+            c["_extra"] = [{"id": "demo-en", "nombre": "Demo EN", "idioma": "en", "tema": c.get("tema", ""),
+                            "plantilla": {"subtitulos": "karaoke", "edicion": "dinamica"}}]
         ok = trabajo_canal(c, "", 1, demo=True)
         sys.exit(0 if ok else 1)
     if accion == "metricas":

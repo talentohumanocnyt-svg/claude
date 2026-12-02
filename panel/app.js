@@ -271,7 +271,9 @@ function verProducir() {
       <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip">${esc(c.tema)}</span>
       <span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}
       <span class="chip ${c.estrategia === 'creativa' ? 'a' : ''}">${c.estrategia === 'creativa' ? 'Ideas creativas' : 'Replica lo viral'}</span>
-      ${c.auto ? `<span class="chip a">Automático ${c.por_dia || 1}/día</span>` : ''}</div></div>
+      ${c.auto ? `<span class="chip a">Automático ${c.por_dia || 1}/día</span>` : ''}
+      ${(c.clones || []).map(id => CANALES.find(x => x.id === id)).filter(Boolean).map(x => `<span class="chip a">🌎 + ${esc(PL.idiomas[x.idioma] || x.idioma)}</span>`).join('')}
+      ${c.youtube ? `<span class="chip v">▶ ${esc(c.youtube.nombre)}</span>` : ''}</div></div>
     <div style="display:flex;flex-direction:column;gap:8px;min-width:240px">
       <button class="btn pri gde" id="crear">🎬 Crear video ahora</button>
       <div class="fila"><select id="cant" style="width:auto"><option value="1">1 video</option><option value="2">2 videos</option><option value="3">3 videos</option><option value="5">5 videos</option></select>
@@ -439,6 +441,12 @@ function editarCanal(c, nuevo = !c) {
     <label>Cierre / llamado a la acción (opcional)</label><input type="text" id="f-cta" value="${esc(c.cta || '')}" placeholder="Ej: Sígueme para la parte 2">
     <label>Carpeta de repertorio en Drive (opcional, si este canal usa una distinta)</label><input type="url" id="f-rep" value="${esc(c.repertorio || '')}" placeholder="https://drive.google.com/drive/folders/…">
     <label>Notas para la IA (tono, cosas a evitar, referencias)</label><textarea id="f-notas">${esc(c.notas || '')}</textarea>
+    <label class="interruptor"><input type="checkbox" id="f-bucle" ${c.bucle !== false ? 'checked' : ''}><span></span><div><b>Final en bucle</b><div class="ayuda" style="margin:0">La última frase empalma con la primera: la gente lo ve dos veces sin darse cuenta (YouTube premia eso).</div></div></label>
+    <label>Versiones en otros idiomas</label><div class="tarjeta" style="padding:12px">${(() => {
+      const otros = CANALES.filter(x => x.id !== c.id && x.idioma !== ($('#f-idioma', capa)?.value || c.idioma));
+      return otros.length ? `<div class="ayuda" style="margin:0 0 8px">Cada video de este canal sale también, adaptado y con las mismas tomas, en:</div>` + otros.map(x => `<label class="interruptor" style="margin-top:6px"><input type="checkbox" class="f-clon" value="${x.id}" ${(c.clones || []).includes(x.id) ? 'checked' : ''}><span></span><div><b>${esc(x.nombre)}</b> <span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span></div></label>`).join('')
+        : '<div class="ayuda" style="margin:0">Crea un canal en otro idioma (por ejemplo portugués o alemán, que pagan buen RPM) y aquí podrás hacer que cada video salga también en ese idioma, sin gastar ideas nuevas.</div>';
+    })()}</div>
     <label class="interruptor"><input type="checkbox" id="f-auto" ${c.auto ? 'checked' : ''}><span></span><div><b>Producción automática diaria</b><div class="ayuda" style="margin:0">Todos los días a las 7:37 a. m. hace los videos solo, con las mejores ideas.</div></div></label>
     <div id="caja-pordia" class="${c.auto ? '' : 'oculto'}"><label>Videos por día</label><select id="f-pordia" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${+c.por_dia === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
     <div class="fila" style="margin-top:22px;justify-content:space-between"><div>${existe ? `<button class="btn peligro" id="borrar">Borrar canal</button>` : ''}</div>
@@ -482,7 +490,8 @@ function editarCanal(c, nuevo = !c) {
     if (!c.nombre || !c.tema) throw new Error('Ponle nombre y tema al canal');
     Object.assign(c, { idioma: $('#f-idioma', capa).value, voz: $('#f-voz', capa).value, publico: $('#f-publico', capa).value.trim(), duracion: +$('#f-dur', capa).value,
       velocidad: $('#v-vel', capa).textContent, cta: $('#f-cta', capa).value.trim(), repertorio: $('#f-rep', capa).value.trim(), notas: $('#f-notas', capa).value.trim(),
-      auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, yt_hora: $('#f-hora', capa).value || '18:00' });
+      auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, bucle: $('#f-bucle', capa).checked,
+      clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00' });
     if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
     const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
     CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
@@ -544,12 +553,23 @@ async function verVideos() {
   const pintar = () => {
     const f = $('#fv').value, ls = VIDEOS.filter(v => !f || v.canal === f);
     $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}"></video><div class="cuerpo">
-      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>` : ''}</div>
+      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>` : ''}</div>
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
         : CANALES.find(c => c.id === v.canal)?.youtube ? `<button class="btn mini" data-yt="${esc(v.tag)}">▶ Subir a YouTube</button>` : ''}
-      <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')
+      <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini peligro" data-del="${esc(v.tag)}" title="Borrar video">🗑</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')
       : '<div class="vacio">Aún no hay videos. Ve a Producir y dale a «Crear video ahora».</div>';
     $$('[data-yt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'subir', canal: '', idea: b.dataset.yt, cantidad: '1' }); toast('▶ Subiendo a YouTube (1-2 min)…'); }));
+    $$('[data-del]').forEach(b => b.onclick = e => {
+      const btn = e.currentTarget;
+      if (!btn.dataset.seguro) { btn.dataset.seguro = 1; btn.textContent = '¿Borrar? toca otra vez'; return; }
+      conCarga(btn, async () => {
+        const tag = btn.dataset.del;
+        try { const r = await gh(`/repos/${REPO.o}/${REPO.r}/releases/tags/${encodeURIComponent(tag)}`); await gh(`/repos/${REPO.o}/${REPO.r}/releases/${r.id}`, { method: 'DELETE' }); } catch (er) { if (er.status !== 404) throw er; }
+        try { await gh(`/repos/${REPO.o}/${REPO.r}/git/refs/tags/${encodeURIComponent(tag)}`, { method: 'DELETE' }); } catch { }
+        const d = await cambiar('data/videos.json', { videos: [] }, d => { d.videos = d.videos.filter(v => v.tag !== tag); return d; }, 'Video borrado');
+        VIDEOS = d.videos; pintar(); toast('🗑 Video borrado');
+      });
+    });
     $$('[data-cp]').forEach(b => b.onclick = async () => {
       const [i, k] = b.dataset.cp.split(':'), v = ls[+i];
       const txt = k === 't' ? v.titulo : k === 'd' ? `${v.descripcion}\n\n${(v.hashtags || []).join(' ')}` : v.comentario_fijado;

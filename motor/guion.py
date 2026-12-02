@@ -81,7 +81,7 @@ Reglas de retención:
 - La primera frase es el gancho: se entiende en 1,5 segundos y abre una pregunta que solo se cierra al final.
 - Frases cortas, ritmo hablado, cero relleno, cero "hola amigos", cero "en este video".
 - Cada 2-3 frases un giro, dato sorprendente o micro-suspenso.
-- Final que cierra el bucle y empuja a comentar o a ver de nuevo (sin pedir 'suscríbete' de forma genérica).{(' Cierre: ' + canal['cta']) if canal.get('cta') else ''}
+{"- FINAL EN BUCLE: la última frase queda abierta y empalma de forma natural con la primera, para que al repetirse el video suene continuo (sin despedidas). Si hay cierre, va en la penúltima frase." if canal.get("bucle", True) else "- Final que cierra la historia y empuja a comentar o a ver de nuevo (sin pedir 'suscríbete' de forma genérica)."}{(' Cierre: ' + canal['cta']) if canal.get('cta') else ''}
 - Números escritos como se pronuncian si son ambiguos. Sin emojis ni hashtags en la narración.
 Divide el guion en escenas (una escena = 1 a 3 frases, un cambio visual). Para los visuales {reglas_visual}
 "busqueda" va en INGLÉS, 2-4 palabras concretas y filmables (ej. "ancient roman soldiers", "storm ocean night").
@@ -96,6 +96,29 @@ Responde SOLO JSON:
     if not g.get("escenas"):
         raise RuntimeError("El guion vino vacío")
     return g
+
+
+def traducir(g, canal):
+    """Adapta (no traduce literal) un guion a otro idioma manteniendo escenas, tomas y estilo."""
+    idioma = IDIOMAS.get(canal.get("idioma", "en"))
+    base = {"titulo": g.get("titulo"), "texto_gancho": g.get("texto_gancho"), "descripcion": g.get("descripcion"),
+            "hashtags": g.get("hashtags"), "comentario_fijado": g.get("comentario_fijado"),
+            "escenas": [{"texto": e["texto"], "enfasis": e.get("enfasis", [])} for e in g["escenas"]]}
+    prompt = f"""Adapta este guion de short viral al {idioma} para el canal «{canal.get('nombre')}» ({canal.get('tema')}).
+No traduzcas palabra por palabra: que suene nativo y con el mismo ritmo, gancho y giros. Mantén EXACTAMENTE {len(g['escenas'])} escenas en el mismo orden y con una duración hablada parecida.
+"enfasis" deben ser 1-2 palabras que aparezcan literalmente en el texto adaptado. Hashtags propios de ese idioma.{(' Cierre del canal: ' + canal['cta']) if canal.get('cta') else ''}
+Responde SOLO JSON con la misma forma:
+{json.dumps(base, ensure_ascii=False)}"""
+    t = gemini.generar(prompt, json_mode=True, temperatura=0.6)
+    if len(t.get("escenas", [])) != len(g["escenas"]):
+        raise RuntimeError("La adaptación cambió el número de escenas")
+    nuevo = json.loads(json.dumps(g))
+    for k in ("titulo", "texto_gancho", "descripcion", "hashtags", "comentario_fijado"):
+        if t.get(k):
+            nuevo[k] = t[k]
+    for e, te in zip(nuevo["escenas"], t["escenas"]):
+        e["texto"], e["enfasis"] = te.get("texto", e["texto"]), te.get("enfasis", [])
+    return nuevo
 
 
 def estilo_creativo(canal, idea=None):
