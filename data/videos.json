@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "demo-en-20261202-011753",
+      "canal": "demo-en",
+      "canal_nombre": "Demo EN",
+      "titulo": "The Bizarre 1518 Epidemic Science Still Can't Explain",
+      "fecha": "2026-12-02T01:17:53.196382Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-en-20261202-011753/the-bizarre-1518-epidemic-science-still.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-en-20261202-011753/miniatura.jpg",
+      "descripcion": "In 1518, hundreds of people danced themselves to death with zero medical explanation. What do you think really triggered this deadly outbreak? Share your thoughts below.\n\nMúsica: \"Ghost Story\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#HistoryMysteries",
+        "#UnexplainedMysteries",
+        "#RealHistory",
+        "#DarkHistory"
+      ],
+      "comentario_fijado": "Was it mass hysteria or accidental poisoning? Drop your best theory below.",
+      "estilo": "Karaoke Viral + Dinámica Viral",
+      "duracion": 34.4,
+      "idea": "demo-en",
+      "idioma": "en",
+      "original": "demo-20261202-011343"
+    },
+    {
       "tag": "demo-20261202-011343",
       "canal": "demo",
       "canal_nombre": "Demo",
