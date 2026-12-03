@@ -317,13 +317,13 @@ def rendimiento(canal_id):
             ("\nLos peores:\n" + "\n".join(map(linea, bajo)) if bajo else ""))
 
 
-def subir_pendientes(tags):
+def subir_pendientes(tags, canal_destino=""):
     vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
     todos = {c["id"]: c for c in canales()}
     hechos = 0
     for tag in [t.strip() for t in tags.split(",") if t.strip()]:
         reg = next((v for v in vids if v.get("tag") == tag), None)
-        c = todos.get(reg.get("canal")) if reg else None
+        c = todos.get(canal_destino or (reg or {}).get("canal")) if reg else None
         if not reg or not c:
             log("No encontré el video o su canal:", tag)
             continue
@@ -474,7 +474,7 @@ def main():
     if accion == "diario":
         actualizar_metricas()
     if accion == "subir":
-        n = subir_pendientes(idea_arg)
+        n = subir_pendientes(idea_arg, cid)
         sys.exit(0 if n else 1)
     if accion == "radar":
         for c in todos:

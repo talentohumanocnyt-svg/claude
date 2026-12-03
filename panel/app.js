@@ -216,6 +216,7 @@ async function cargarRuns() {
     const terminados = RUNS.filter(r => antes.includes(r.id) && r.status === 'completed');
     if (terminados.length) {
       VIDEOS = (await leer('data/videos.json', { videos: [] })).data.videos || [];
+      if (vistaActual === 'videos') verVideos();
       terminados.forEach(r => toast(r.conclusion === 'success' ? '🎬 ¡Video listo! Míralo en <b>Videos</b>' : '⚠ Una producción falló. Revisa el detalle.', 6000));
     }
     pintarPill();
@@ -555,10 +556,11 @@ async function verVideos() {
     $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}"></video><div class="cuerpo">
       <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>` : ''}</div>
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
-        : CANALES.find(c => c.id === v.canal)?.youtube ? `<button class="btn mini" data-yt="${esc(v.tag)}">▶ Subir a YouTube</button>` : ''}
+        : (CANALES.find(c => c.id === v.canal)?.youtube ? [CANALES.find(c => c.id === v.canal)] : CANALES.filter(c => c.youtube))
+            .map(c => `<button class="btn mini pri" data-yt="${esc(v.tag)}" data-c="${c.id}">▶ Subir a ${esc(c.youtube.nombre)}</button>`).join('')}
       <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini peligro" data-del="${esc(v.tag)}" title="Borrar video">🗑</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')
       : '<div class="vacio">Aún no hay videos. Ve a Producir y dale a «Crear video ahora».</div>';
-    $$('[data-yt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'subir', canal: '', idea: b.dataset.yt, cantidad: '1' }); toast('▶ Subiendo a YouTube (1-2 min)…'); }));
+    $$('[data-yt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'subir', canal: b.dataset.c || '', idea: b.dataset.yt, cantidad: '1' }); toast('▶ Subiendo a YouTube (1-2 min). El botón cambia a «En YouTube» cuando termine.', 7000); }));
     $$('[data-del]').forEach(b => b.onclick = e => {
       const btn = e.currentTarget;
       if (!btn.dataset.seguro) { btn.dataset.seguro = 1; btn.textContent = '¿Borrar? toca otra vez'; return; }
