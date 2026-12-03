@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261203-012754",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Las terroríficas últimas palabras del piloto Frederick Valentich",
+      "fecha": "2026-12-03T01:27:54.644459Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261203-012754/las-terrorificas-ultimas-palabras-del-pi.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261203-012754/miniatura.jpg",
+      "descripcion": "La escalofriante desaparición del piloto Frederick Valentich en 1978 tras reportar un OVNI sobre el mar de Australia. ¿Qué crees que ocurrió durante esos 17 segundos de silencio?",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#historiasdemiedo",
+        "#ovni",
+        "#casosresueltos"
+      ],
+      "comentario_fijado": "¿Crees que fue una abducción real o una falla del piloto? Deja tu teoría abajo.",
+      "estilo": "Karaoke Viral + Documental Cine",
+      "duracion": 35.4,
+      "idea": "20261203-x38e3b",
+      "idioma": "es"
+    },
+    {
       "tag": "demo-en-20261202-011753",
       "canal": "demo-en",
       "canal_nombre": "Demo EN",
