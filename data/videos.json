@@ -105,28 +105,6 @@
       "duracion": 33,
       "idea": "demo",
       "idioma": "es"
-    },
-    {
-      "tag": "demo-20261201-022324",
-      "canal": "demo",
-      "canal_nombre": "Demo",
-      "titulo": "El faro que nadie se atreve a apagar",
-      "fecha": "2026-12-01T02:23:24.141823Z",
-      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-022324/el-faro-que-nadie-se-atreve-a-apagar.mp4",
-      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261201-022324/miniatura.jpg",
-      "descripcion": "Un faro que se enciende solo desde 1904. ¿Te quedarías una noche dentro?",
-      "hashtags": [
-        "#misterio",
-        "#historias",
-        "#faro",
-        "#shorts",
-        "#leyendas"
-      ],
-      "comentario_fijado": "¿Cuánto pagarían para quedarse una noche ahí?",
-      "estilo": "Karaoke Viral + Dinámica Viral",
-      "duracion": 18.7,
-      "idea": "demo",
-      "idioma": "es"
     }
   ]
 }
