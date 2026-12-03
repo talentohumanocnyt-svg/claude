@@ -27,7 +27,13 @@
       "bucle": true,
       "clones": [],
       "yt_hora": "18:00",
-      "id": "el-archivo-de-gust-yl1"
+      "id": "el-archivo-de-gust-yl1",
+      "yt_slot": 1,
+      "youtube": {
+        "id": "UCSMZWXiR7V4aJXBzshXvf6w",
+        "nombre": "El archivo de Guss",
+        "foto": "https://yt3.ggpht.com/4HWyMBwVMWU7PVWDJeM0oPHS3ojZ0bk6jJL46lBl3RzRD9ByEDAxRNSYKtTtUiEEQzZVO4DukQ=s88-c-k-c0x00ffffff-no-rj"
+      }
     }
   ]
 }
