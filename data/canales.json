@@ -1,1 +1,33 @@
-{"canales": []}
+{
+  "canales": [
+    {
+      "idioma": "es",
+      "plantilla": {
+        "subtitulos": "karaoke",
+        "edicion": "documental",
+        "creativa": false,
+        "usar_guardado": false
+      },
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "duracion": 50,
+      "estrategia": "replicar",
+      "visual": "auto",
+      "por_dia": 1,
+      "velocidad": "+8%",
+      "musica": "ninguna",
+      "nombre": "El archivo de gust",
+      "tema": "MISTERIOS REALES BASADOS EN EVIDENCIAS Y CASOS REALES ESPELUNANTES E INTERESANTES",
+      "voz": "es-CO-GonzaloNeural",
+      "publico": "",
+      "cta": "",
+      "repertorio": "",
+      "notas": "",
+      "auto": false,
+      "bucle": true,
+      "clones": [],
+      "yt_hora": "18:00",
+      "id": "el-archivo-de-gust-yl1"
+    }
+  ]
+}
