@@ -1,0 +1,108 @@
+{
+  "ideas": [
+    {
+      "titulo": "Las notas del cadáver que el FBI no pudo descifrar",
+      "gancho": "En 1999 encontraron un cuerpo en un maizal con dos cartas que nadie ha podido leer.",
+      "angulo": "El caso real de Ricky McCormick, un hombre con poca alfabetización cuyo cadáver tenía notas con códigos criptográficos ultra complejos que ni la unidad de criptoanálisis del FBI logró romper. Se narra mostrando fotos de archivo del documento y recreaciones oscuras de IA.",
+      "referencia": "Tendencia en canales anglosajones de True Crime y Misterio (Nick Crowley y Lemmino en formato Short).",
+      "por_que": "El contraste entre una víctima común y un enigma que superó al FBI genera fascinación y debate inmediato en comentarios.",
+      "formato": "misterio",
+      "puntaje": 95,
+      "id": "20261203-bct694",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Las máscaras de plomo: El misterio sin resolver de Brasil",
+      "gancho": "Dos hombres subieron a una colina con trajes formales y máscaras de plomo para morir.",
+      "angulo": "El enigma del Morro do Vintém de 1966 en Río de Janeiro, donde hallaron dos técnicos electrónicos muertos, sin signos de violencia, con impermeables, máscaras de plomo y una libreta con instrucciones crípticas sobre cápsulas y radiación. Narrado con ritmo tenso y fotos policiales reales.",
+      "referencia": "Fenómeno en canales brasileños de misterio como 'Mundo Misterio' adaptado al formato rápido anglosajón tipo MrBallen.",
+      "por_que": "Las evidencias físicas extrañas documentadas por la policía provocan retención instantánea porque parecen de ciencia ficción pero son 100% reales.",
+      "formato": "historia",
+      "puntaje": 94,
+      "id": "20261203-pbo4v9",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El faro donde 3 hombres desaparecieron sin dejar rastro",
+      "gancho": "La mesa estaba servida, las camas hechas, pero los tres guardias nunca aparecieron.",
+      "angulo": "El caso del Faro de las Islas Flannan en 1900: una investigación oficial encontró el diario de guardia con entradas sobre tormentas que los registros meteorológicos juran que nunca existieron. Se cuenta con paneos lentos a ilustraciones marítimas lúgubres y textos del diario.",
+      "referencia": "Formato 'Unsolved Nautical Enigmas' viral en TikTok inglés y canales históricos de misterio de Reino Unido.",
+      "por_que": "El tropo del 'barco fantasma en tierra firme' despierta miedo primitivo a lo desconocido en el océano.",
+      "formato": "misterio",
+      "puntaje": 91,
+      "id": "20261203-t9kszq",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El escalofriante enigma de los Cinco de Yuba",
+      "gancho": "Cinco amigos desaparecieron en la nieve, pero uno murió de hambre rodeado de comida.",
+      "angulo": "El caso de los 5 de Yuba County (conocido como el Dyatlov estadounidense): tras un partido de básquetbol se extraviaron en la montaña, y meses después hallaron a uno dentro de un tráiler militar que tenía provisiones y calefacción para sobrevivir un año intactas. Se analizan las desconcertantes evidencias forenses.",
+      "referencia": "Videos virales de 'Bizarre True Crime' de canales como 'Explore With Us' y adaptaciones en Shorts de Reddit TrueCrime.",
+      "por_que": "El comportamiento ilógico documentado en la escena del crimen descoloca la mente del espectador y retiene hasta el segundo final.",
+      "formato": "explicación",
+      "puntaje": 97,
+      "id": "20261203-c71xev",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El último mensaje grabado de una cosmonauta fantasma",
+      "gancho": "En 1961, dos hermanos radioaficionados en Italia captaron una voz que la URSS negó.",
+      "angulo": "Las grabaciones de la Torre Bert de los hermanos Judica-Cordiglia, quienes registraron la supuesta reentrada fallida de una astronauta soviética no oficial diciendo que la nave se calentaba antes de perder señal. Se escucha el audio tétrico con subtítulos palabra por palabra y visuales espaciales oscuros.",
+      "referencia": "Tendencia viral de grabaciones perturbadoras ('Terrifying real audios') en canales de misterio en inglés y ruso.",
+      "por_que": "El uso de audio supuestamente real con subtítulos cinemáticos maximiza el tiempo de visualización por su atmósfera inquietante.",
+      "formato": "dato curioso",
+      "puntaje": 93,
+      "id": "20261203-9ozo2f",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El misterio de las huellas de pies cortados en el Pacífico",
+      "gancho": "Desde 2007, más de 20 zapatillas con pies humanos han llegado a las playas de Canadá.",
+      "angulo": "El enigma del Mar de Salish: la extraña aparición continua de calzado deportivo que contiene restos humanos aislados. Se desmitifica el caso explicando el macabro proceso natural de flotabilidad y descomposición marina verificado por la ciencia forense.",
+      "referencia": "Microdocumentales de canales como 'Wired' y 'Dark Docs' reutilizados en formato vertical educativo/misterio.",
+      "por_que": "Combina un gancho aparentemente sobrenatural o criminal con una resolución científica fascinante y comprobable.",
+      "formato": "explicación",
+      "puntaje": 89,
+      "id": "20261203-4hlw8u",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El pueblo esquimal que se desvaneció en una noche",
+      "gancho": "En 1930, un cazador llegó a una aldea de 30 personas: las ollas seguían calientes, pero nadie estaba.",
+      "angulo": "La leyenda documentada del Lago Anjikuni en Canadá, donde la Policía Montada investigó el abandono repentino de un asentamiento inuit donde los rifles quedaron en sus lugares y los perros murieron atados. Se relata con estilo narrativo de suspenso apoyado por imágenes de paisajes árticos desolados.",
+      "referencia": "Estructuras de historias de desapariciones masivas de canales coreanos de misterio y misterio anglosajón tipo 'Beyond Evil'.",
+      "por_que": "Las desapariciones masivas instantáneas son el formato definitivo de intriga colectiva con alta tasa de repetición.",
+      "formato": "historia",
+      "puntaje": 90,
+      "id": "20261203-nxufi0",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El hombre que corrió para no ser visto: Lars Mittank",
+      "gancho": "Esta es la última grabación de un hombre que cruzó un aeropuerto y desapareció en un bosque.",
+      "angulo": "El caso de Lars Mittank en Bulgaria, revisando los fotogramas del video de seguridad del aeropuerto de Varna donde huye aterrado sin equipaje hacia un campo de girasoles para no ser visto jamás. Se examina la hipótesis médica y las contradicciones de los testigos.",
+      "referencia": "Casos de cámaras de seguridad ('Last known footage') virales en TikTok global y YouTube Shorts de terror psicológico real.",
+      "por_que": "Tener la evidencia visual grabada en video genera una necesidad obsesiva en el espectador de buscar respuestas en los comentarios.",
+      "formato": "misterio",
+      "puntaje": 96,
+      "id": "20261203-m60afq",
+      "estado": "pendiente",
+      "creada": "2026-12-03T00:45:45.271Z",
+      "fuentes": []
+    }
+  ]
+}
