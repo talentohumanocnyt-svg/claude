@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261204-015223",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Murió de hambre rodeado de comida intacta",
+      "fecha": "2026-12-04T01:52:23.145138Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-015223/murio-de-hambre-rodeado-de-comida-intact.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-015223/miniatura.jpg",
+      "descripcion": "El aterrador misterio de los Cinco de Yuba sigue desconcertando a los investigadores. ¿Por qué uno de ellos se dejó morir teniendo comida para sobrevivir un año entero?",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#historiasreales",
+        "#yubacountyfive",
+        "#misteriosdesconocidos"
+      ],
+      "comentario_fijado": "¿Qué crees que les impidió usar la comida y la calefacción del tráiler?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 35.1,
+      "idea": "20261203-c71xev",
+      "idioma": "es"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261204-012136",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
