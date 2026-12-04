@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261204-012136",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El código en el cadáver que el FBI no pudo descifrar",
+      "fecha": "2026-12-04T01:21:36.811109Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-012136/el-codigo-en-el-cadaver-que-el-fbi-no-pu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-012136/miniatura.jpg",
+      "descripcion": "Ricky McCormick fue hallado sin vida en 1999 con dos notas en código que ni el FBI pudo resolver tras 12 años de estudio. ¿Qué ocultaban esas cartas? Déjanos tu opinión.",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#fbi",
+        "#truecrime",
+        "#misteriosdelmundo"
+      ],
+      "comentario_fijado": "¿Crees que el código lo escribió la víctima o su propio asesino?",
+      "estilo": "Karaoke Viral + Documental Cine",
+      "duracion": 39.3,
+      "idea": "20261203-bct694",
+      "idioma": "es"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261203-014657",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
