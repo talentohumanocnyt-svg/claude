@@ -475,8 +475,15 @@ def main():
     cantidad = max(1, min(10, int((os.environ.get("CANTIDAD") or "1").strip() or 1)))
     if os.environ.get("EVENTO") == "schedule":
         accion = "diario"
+    dias_cal = 1
     if os.environ.get("EVENTO") == "push":
-        accion = "demo" if not os.environ.get("GEMINI_API_KEY") else (os.environ.get("ACCION_PRUEBA") or "demo")
+        # .github/prueba.txt puede pedir una acción: "calendario <canal> [días]", "metricas", "radar <canal>"
+        orden = (RAIZ / ".github" / "prueba.txt").read_text(encoding="utf-8").split() if (RAIZ / ".github" / "prueba.txt").exists() else []
+        if orden and orden[0] in ("calendario", "metricas", "radar", "analizar") and os.environ.get("GEMINI_API_KEY"):
+            accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
+            dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
+        else:
+            accion = "demo"
     todos = canales()
     log(f"Acción={accion} canal={cid or '-'} cantidad={cantidad} canales={len(todos)}")
     if accion == "demo":
@@ -497,7 +504,7 @@ def main():
         calendario.analizar(cid, idea_arg)
         return
     if accion == "calendario":
-        n = calendario.ejecutar(todos, solo=cid)
+        n = calendario.ejecutar(todos, solo=cid, dias=dias_cal)
         log(f"Calendario: {n} video(s)")
         return
     if accion == "diario":

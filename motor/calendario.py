@@ -73,11 +73,11 @@ def marcar_subido(cid, tag, yt):
         guardar(d)
 
 
-def ejecutar(canales, solo=""):
+def ejecutar(canales, solo="", dias=1):
     """Produce los huecos de hoy y mañana; si el canal publica solo, los deja programados a su hora."""
     from . import main as M, youtube
     hechos = 0
-    limite = hoy() + datetime.timedelta(days=1)
+    limite = hoy() + datetime.timedelta(days=dias)
     for c in canales:
         if solo and c["id"] != solo:
             continue

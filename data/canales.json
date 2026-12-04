@@ -13,7 +13,7 @@
       "duracion": 50,
       "estrategia": "replicar",
       "visual": "auto",
-      "por_dia": 1,
+      "por_dia": 2,
       "velocidad": "+8%",
       "musica": "ninguna",
       "nombre": "El archivo de gust",
@@ -33,7 +33,8 @@
         "id": "UCSMZWXiR7V4aJXBzshXvf6w",
         "nombre": "El archivo de Guss",
         "foto": "https://yt3.ggpht.com/4HWyMBwVMWU7PVWDJeM0oPHS3ojZ0bk6jJL46lBl3RzRD9ByEDAxRNSYKtTtUiEEQzZVO4DukQ=s88-c-k-c0x00ffffff-no-rj"
-      }
+      },
+      "yt_horas": "11:00, 20:00"
     }
   ]
 }
