@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261204-160004",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La lluvia gelatinosa que enfermó a un pueblo entero",
+      "fecha": "2026-12-04T16:00:04.855554Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-160004/la-lluvia-gelatinosa-que-enfermo-a-un-pu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-160004/miniatura.jpg",
+      "descripcion": "En 1994, el pueblo de Oakville presenció una extraña lluvia biológica que desató el pánico y enfermaró a docenas de personas. ¿Qué crees que cayó realmente del cielo?",
+      "hashtags": [
+        "#misterios",
+        "#casosreales",
+        "#oakville",
+        "#paranormal",
+        "#historiaturbia"
+      ],
+      "comentario_fijado": "¿Crees que fue un experimento militar fallido o un fenómeno natural desconocido? Déjame tu teoría.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 42.5,
+      "idea": "20261203-m7xylm",
+      "idioma": "es"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261204-154549",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
