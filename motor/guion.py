@@ -10,7 +10,8 @@ PALABRAS_POR_SEG = {"es": 2.55, "en": 2.6, "pt": 2.5, "de": 2.2, "fr": 2.6, "it"
 
 def _canal_txt(c):
     from .main import rendimiento
-    extra = rendimiento(c.get("id", ""))
+    from .calendario import lecciones_txt
+    extra = "\n\n".join(x for x in (rendimiento(c.get("id", "")), lecciones_txt(c.get("id", ""))) if x)
     return (f"Canal: {c.get('nombre')}\nTema/nicho: {c.get('tema')}\n"
             f"Público: {c.get('publico') or 'general'}\nIdioma de publicación: {IDIOMAS.get(c.get('idioma','es'))}\n"
             f"Estrategia: {'replicar formatos que YA funcionan en otros idiomas/canales' if c.get('estrategia','replicar')=='replicar' else 'ideas novedosas y creativas, ángulos que nadie está haciendo'}\n"

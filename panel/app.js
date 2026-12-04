@@ -81,7 +81,7 @@ async function guardarSecreto(nombre, valor) {
 function conectarYouTube(cid) {
   if (!cfg.ytId || !cfg.ytSecret) { irA('ajustes'); throw new Error('Primero pon el ID y el secreto de Google en Ajustes → YouTube'); }
   const p = new URLSearchParams({ client_id: cfg.ytId, redirect_uri: REDIRECT, response_type: 'code', access_type: 'offline', prompt: 'consent select_account',
-    scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly', state: 'yt:' + cid });
+    scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly', state: 'yt:' + cid });
   location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + p;
 }
 async function terminarOAuth() {
@@ -233,7 +233,7 @@ setInterval(() => { if (RUNS.some(r => r.status !== 'completed') || vistaActual 
 
 // ---------- navegación ----------
 let vistaActual = 'producir', VISTAS_VIVAS = [];
-const VISTAS = { producir: verProducir, ideas: verIdeas, canales: verCanales, plantillas: verPlantillas, videos: verVideos, ajustes: verAjustes };
+const VISTAS = { producir: verProducir, calendario: () => verCalendario(), ideas: verIdeas, canales: verCanales, plantillas: verPlantillas, videos: verVideos, ajustes: verAjustes };
 function irA(v) {
   vistaActual = v;
   $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === v));
@@ -335,6 +335,16 @@ function pintarCola() {
 }
 
 // ================= IDEAS =================
+async function radarCanal(c, datos) {
+const hoy = new Date().toISOString().slice(0, 10);
+  const vs = statsDe(c.id).sort((a, b) => b.youtube.stats.vistas - a.youtube.stats.vistas);
+  const res_ = vs.length >= 3 ? `\n\nRESULTADOS REALES DE ESTE CANAL (repite lo que funcionó, evita lo que no):\n${vs.slice(0, 5).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}\nPeores:\n${vs.slice(-3).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}` : '';
+  const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}${res_}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","puntaje":0-100}]}`;
+  const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
+  const nuevas = (res.ideas || res || []).map(i => ({ ...i, id: hoy.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8), estado: 'pendiente', creada: new Date().toISOString(), fuentes: fuentes.slice(0, 6) }));
+  return await cambiar(`data/ideas/${c.id}.json`, { ideas: [] }, d => { d.ideas.push(...nuevas); return d; }, `💡 ${nuevas.length} ideas para ${c.nombre}`);
+}
+
 async function verIdeas() {
   const m = $('main');
   if (!CANALES.length) { m.innerHTML = '<div class="vacio"><h2>Primero crea un canal</h2></div>'; return; }
@@ -363,13 +373,9 @@ async function verIdeas() {
   $('#filtro').onchange = pintar; pintar();
   $('#radar').onclick = e => conCarga(e.currentTarget, async () => {
     toast('🔎 Investigando tendencias… (20-60 s)', 60000);
-    const hoy = new Date().toISOString().slice(0, 10);
-    const vs = statsDe(c.id).sort((a, b) => b.youtube.stats.vistas - a.youtube.stats.vistas);
-    const res_ = vs.length >= 3 ? `\n\nRESULTADOS REALES DE ESTE CANAL (repite lo que funcionó, evita lo que no):\n${vs.slice(0, 5).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}\nPeores:\n${vs.slice(-3).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}` : '';
-    const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}${res_}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","puntaje":0-100}]}`;
-    const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
-    const nuevas = (res.ideas || res || []).map(i => ({ ...i, id: hoy.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8), estado: 'pendiente', creada: new Date().toISOString(), fuentes: fuentes.slice(0, 6) }));
-    datos = await cambiar(`data/ideas/${c.id}.json`, { ideas: [] }, d => { d.ideas.push(...nuevas); return d; }, `💡 ${nuevas.length} ideas para ${c.nombre}`);
+    const antes = datos.ideas.length;
+    datos = await radarCanal(c, datos);
+    const nuevas = { length: datos.ideas.length - antes };
     $('#filtro').value = 'pendiente'; pintar(); toast(`💡 ${nuevas.length} ideas nuevas`);
   });
 }
@@ -438,7 +444,8 @@ function editarCanal(c, nuevo = !c) {
       <button class="btn mini" id="f-yt">${c.youtube ? 'Reconectar' : '▶ Conectar YouTube'}</button></div>`}
       <label style="margin-top:12px">Cuándo publicar</label><div class="opciones">${op('yt_publicar', 0, [['manual', 'Con mi visto bueno', 'Reviso y toco «Subir»'], ['auto', 'Automático', 'Sube apenas sale el video']])}</div>
       <label>Visibilidad</label><div class="opciones">${op('yt_visibilidad', 0, [['public', 'Público', 'Sale de una'], ['programado', 'Programado', 'A la hora que elijas'], ['unlisted', 'Oculto', 'Solo con enlace'], ['private', 'Privado', 'Solo tú']])}</div>
-      <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div></div>
+      <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div>
+      <label>Horas para el calendario (separadas por coma)</label><input type="text" id="f-horas" value="${esc(c.yt_horas || c.yt_hora || '18:00')}" placeholder="12:00, 18:00, 21:00"><div class="ayuda">Si publicas varios al día, el calendario usa estas horas en orden.</div></div>
     <label>Cierre / llamado a la acción (opcional)</label><input type="text" id="f-cta" value="${esc(c.cta || '')}" placeholder="Ej: Sígueme para la parte 2">
     <label>Carpeta de repertorio en Drive (opcional, si este canal usa una distinta)</label><input type="url" id="f-rep" value="${esc(c.repertorio || '')}" placeholder="https://drive.google.com/drive/folders/…">
     <label>Notas para la IA (tono, cosas a evitar, referencias)</label><textarea id="f-notas">${esc(c.notas || '')}</textarea>
@@ -492,7 +499,7 @@ function editarCanal(c, nuevo = !c) {
     Object.assign(c, { idioma: $('#f-idioma', capa).value, voz: $('#f-voz', capa).value, publico: $('#f-publico', capa).value.trim(), duracion: +$('#f-dur', capa).value,
       velocidad: $('#v-vel', capa).textContent, cta: $('#f-cta', capa).value.trim(), repertorio: $('#f-rep', capa).value.trim(), notas: $('#f-notas', capa).value.trim(),
       auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, bucle: $('#f-bucle', capa).checked,
-      clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00' });
+      clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00', yt_horas: $('#f-horas', capa).value.trim() });
     if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
     const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
     CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
@@ -554,7 +561,7 @@ async function verVideos() {
   const pintar = () => {
     const f = $('#fv').value, ls = VIDEOS.filter(v => !f || v.canal === f);
     $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}"></video><div class="cuerpo">
-      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>` : ''}</div>
+      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>${v.youtube.stats.retencion != null ? `<span class="chip a">⏱ ${v.youtube.stats.retencion}% retención</span>` : ''}` : ''}</div>
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
         : (CANALES.find(c => c.id === v.canal)?.youtube ? [CANALES.find(c => c.id === v.canal)] : CANALES.filter(c => c.youtube))
             .map(c => `<button class="btn mini pri" data-yt="${esc(v.tag)}" data-c="${c.id}">▶ Subir a ${esc(c.youtube.nombre)}</button>`).join('')}
@@ -597,7 +604,7 @@ function verAjustes() {
       <input type="url" id="a-rep" value="${esc(CONFIG.repertorio || '')}" style="margin-top:8px"></div></div>
     <div class="paso ${cfg.ytId ? 'listo' : ''}"><div class="n">5</div><div><b>YouTube (para publicar solo)</b><div class="ayuda">Una sola vez, en Google Cloud (gratis):<br>
       1. Abre <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">crear proyecto</a>, nómbralo «Fabrica» y créalo.<br>
-      2. Activa la <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> (botón Habilitar).<br>
+      2. Activa la <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> y la <a href="https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com" target="_blank" rel="noopener">YouTube Analytics API</a> (botón Habilitar en cada una; la segunda da la retención).<br>
       3. Ve a <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a> → Comenzar: nombre «Fábrica», tu correo, público <b>Externo</b>. Luego en <b>Público</b> toca <b>Publicar app</b> (si la dejas en «Prueba», el permiso caduca cada 7 días).<br>
       4. En <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clientes</a> → Crear cliente → <b>Aplicación web</b>. En «Orígenes de JavaScript» pega <code>${esc(location.origin)}</code> y en «URI de redireccionamiento» pega <code>${esc(REDIRECT)}</code>. Crear.<br>
       5. Copia el <b>ID de cliente</b> y el <b>Secreto</b> aquí abajo. Después conecta cada canal desde Canales → Editar → Conectar YouTube.</div>

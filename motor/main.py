@@ -265,10 +265,10 @@ def ocupadas(canal_id):
     return {v["youtube"]["publica"] for v in vids if v.get("canal") == canal_id and (v.get("youtube") or {}).get("publica")}
 
 
-def a_youtube(canal, video, registro):
+def a_youtube(canal, video, registro, cuando=None):
     """Sube y guarda el resultado; un fallo aquí no daña el video ya hecho."""
     try:
-        yt = youtube.subir(canal, video, registro, ocupadas(canal["id"]))
+        yt = youtube.subir(canal, video, registro, ocupadas(canal["id"]), cuando=cuando)
         actualizar_video(registro["tag"], {"youtube": yt})
         return yt
     except Exception as e:
@@ -292,10 +292,19 @@ def actualizar_metricas():
         except Exception as e:
             log("No pude leer estadísticas de", c["nombre"], str(e)[:200])
             continue
+        try:
+            ana = youtube.analitica(c, ids)
+        except Exception as e:
+            log("Retención no disponible (reconecta YouTube en la app y activa YouTube Analytics API):", str(e)[:160])
+            ana = {}
         for v in vids["videos"]:
             y = v.get("youtube") or {}
             if y.get("id") in st:
-                y["stats"] = {**st[y["id"]], "actualizado": hoy}
+                y["stats"] = {**(y.get("stats") or {}), **st[y["id"]], **ana.get(y["id"], {}), "actualizado": hoy}
+                hist = y.setdefault("historial", [])
+                if not hist or hist[-1].get("d") != hoy[:10]:
+                    hist.append({"d": hoy[:10], "v": st[y["id"]]["vistas"]})
+                y["historial"] = hist[-60:]
                 n += 1
     guardar_json(DATA / "videos.json", vids)
     log(f"Estadísticas actualizadas: {n} videos")
@@ -309,7 +318,9 @@ def rendimiento(canal_id):
     if len(vids) < 3:
         return ""
     vids.sort(key=lambda v: -v["youtube"]["stats"]["vistas"])
-    linea = lambda v: f'- "{v["titulo"]}" → {v["youtube"]["stats"]["vistas"]} vistas, {v["youtube"]["stats"]["likes"]} likes (estilo {v.get("estilo", "")})'
+    linea = lambda v: (f'- "{v["titulo"]}" → {v["youtube"]["stats"]["vistas"]} vistas, {v["youtube"]["stats"]["likes"]} likes'
+                       + (f', retención {v["youtube"]["stats"]["retencion"]}%' if v["youtube"]["stats"].get("retencion") is not None else "")
+                       + f' (estilo {v.get("estilo", "")})')
     top, bajo = vids[:5], vids[-3:] if len(vids) > 5 else []
     prom = sum(v["youtube"]["stats"]["vistas"] for v in vids) // len(vids)
     return ("RESULTADOS REALES DE ESTE CANAL (aprende de ellos: repite lo que funcionó, evita lo que no):\n"
@@ -321,7 +332,14 @@ def subir_pendientes(tags, canal_destino=""):
     vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
     todos = {c["id"]: c for c in canales()}
     hechos = 0
-    for tag in [t.strip() for t in tags.split(",") if t.strip()]:
+    for item in [t.strip() for t in tags.split(",") if t.strip()]:
+        tag, _, hora = item.partition("@")
+        cuando = None
+        if hora:
+            try:
+                cuando = datetime.datetime.fromisoformat(hora).replace(tzinfo=youtube.COLOMBIA)
+            except ValueError:
+                cuando = None
         reg = next((v for v in vids if v.get("tag") == tag), None)
         c = todos.get(canal_destino or (reg or {}).get("canal")) if reg else None
         if not reg or not c:
@@ -335,8 +353,11 @@ def subir_pendientes(tags, canal_destino=""):
         r = __import__("requests").get(reg["video"], timeout=600)
         r.raise_for_status()
         destino.write_bytes(r.content)
-        if a_youtube(c, destino, reg):
+        yt = a_youtube(c, destino, reg, cuando)
+        if yt:
             hechos += 1
+            from . import calendario
+            calendario.marcar_subido(c["id"], tag, yt)
         git_guardar(f"▶ YouTube: {reg['titulo']}")
     return hechos
 
@@ -471,8 +492,25 @@ def main():
     if accion == "metricas":
         actualizar_metricas()
         return
+    from . import calendario
+    if accion == "analizar":
+        calendario.analizar(cid, idea_arg)
+        return
+    if accion == "calendario":
+        n = calendario.ejecutar(todos, solo=cid)
+        log(f"Calendario: {n} video(s)")
+        return
     if accion == "diario":
         actualizar_metricas()
+        calendario.cerrar_vencidos(todos)
+        hechos_cal = calendario.ejecutar(todos)
+        con_plan = calendario.canales_con_plan_proximo(todos)
+        todos_auto = [c for c in todos if c.get("auto") and c["id"] not in con_plan]
+        total = hechos_cal
+        for c in todos_auto:
+            total += trabajo_canal(c, "", int(c.get("por_dia", 1)))
+        log(f"Día terminado: {total} video(s)")
+        return
     if accion == "subir":
         n = subir_pendientes(idea_arg, cid)
         sys.exit(0 if n else 1)

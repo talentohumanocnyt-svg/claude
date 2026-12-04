@@ -47,7 +47,7 @@ def _hora_programada(canal, ocupadas):
     return ahora + datetime.timedelta(hours=1)
 
 
-def subir(canal, video, registro, ocupadas=()):
+def subir(canal, video, registro, ocupadas=(), cuando=None):
     """Sube el video. Devuelve dict con id, url, estado y hora de publicación."""
     token = _token(canal)
     titulo = re.sub(r"[<>]", "", registro.get("titulo") or "Short")[:100]
@@ -59,7 +59,13 @@ def subir(canal, video, registro, ocupadas=()):
     vis = canal.get("yt_visibilidad", "public")
     status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}
     publica_en = None
-    if vis == "programado":
+    if cuando is not None:  # hora fijada por el calendario
+        if cuando > datetime.datetime.now(COLOMBIA) + datetime.timedelta(minutes=15):
+            publica_en = cuando
+            status.update(privacyStatus="private", publishAt=publica_en.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+        else:
+            status["privacyStatus"] = "public" if vis == "programado" else (vis if vis in ("public", "private", "unlisted") else "public")
+    elif vis == "programado":
         publica_en = _hora_programada(canal, set(ocupadas))
         status.update(privacyStatus="private", publishAt=publica_en.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     else:
@@ -104,4 +110,25 @@ def estadisticas(canal, ids):
             st = it.get("statistics", {})
             out[it["id"]] = {"vistas": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
                              "comentarios": int(st.get("commentCount", 0))}
+    return out
+
+
+def analitica(canal, ids, desde="2025-01-01"):
+    """Retención y suscriptores por video (YouTube Analytics). Si el permiso no está, devuelve {}."""
+    token = _token(canal)
+    hoy = datetime.date.today().isoformat()
+    out = {}
+    for i in range(0, len(ids), 100):
+        r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", timeout=40, headers={"Authorization": f"Bearer {token}"},
+                         params={"ids": "channel==MINE", "startDate": desde, "endDate": hoy, "dimensions": "video",
+                                 "metrics": "views,averageViewDuration,averageViewPercentage,subscribersGained,shares",
+                                 "filters": "video==" + ",".join(ids[i:i + 100]), "maxResults": 200})
+        if r.status_code != 200:
+            raise RuntimeError(f"Analytics {r.status_code}: {r.text[:160]}")
+        cols = [c["name"] for c in r.json().get("columnHeaders", [])]
+        for fila in r.json().get("rows", []) or []:
+            d = dict(zip(cols, fila))
+            out[d["video"]] = {"retencion": round(float(d.get("averageViewPercentage", 0)), 1),
+                               "seg_vistos": round(float(d.get("averageViewDuration", 0)), 1),
+                               "subs": int(d.get("subscribersGained", 0)), "compartidos": int(d.get("shares", 0))}
     return out
