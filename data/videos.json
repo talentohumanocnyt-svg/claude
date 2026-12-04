@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261204-212247",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El espeluznante misterio de las máscaras de plomo",
+      "fecha": "2026-12-04T21:22:47.466432Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-212247/el-espeluznante-misterio-de-las-mascaras.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261204-212247/miniatura.jpg",
+      "descripcion": "El misterio del Morro do Vintém sigue desconcertando a los investigadores casi 60 años después. ¿Crees que fue un experimento ufológico o algo peor? Comenta tu teoría.",
+      "hashtags": [
+        "#MisteriosReales",
+        "#HistoriasDeTerror",
+        "#CasosSinResolver",
+        "#ElArchivoDeGust",
+        "#Misterio"
+      ],
+      "comentario_fijado": "¿Qué crees que significaban las cápsulas y las máscaras de plomo? Los leo en comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 33.2,
+      "idea": "20261203-pbo4v9",
+      "idioma": "es"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261204-160004",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
