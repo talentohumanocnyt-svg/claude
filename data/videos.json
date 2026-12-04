@@ -115,7 +115,19 @@
         "url": "https://youtube.com/shorts/f6Fywjb8ngQ",
         "estado": "public",
         "publica": null,
-        "subido": "2026-12-04T01:27:27.764821Z"
+        "subido": "2026-12-04T01:27:27.764821Z",
+        "stats": {
+          "vistas": 1186,
+          "likes": 14,
+          "comentarios": 1,
+          "actualizado": "2026-12-04T21:08:49.550145Z"
+        },
+        "historial": [
+          {
+            "d": "2026-12-04",
+            "v": 1186
+          }
+        ]
       }
     },
     {
@@ -145,11 +157,17 @@
         "publica": null,
         "subido": "2026-12-03T01:47:47.720257Z",
         "stats": {
-          "vistas": 1263,
+          "vistas": 1275,
           "likes": 16,
           "comentarios": 1,
-          "actualizado": "2026-12-04T01:29:08.736873Z"
-        }
+          "actualizado": "2026-12-04T21:08:49.550145Z"
+        },
+        "historial": [
+          {
+            "d": "2026-12-04",
+            "v": 1275
+          }
+        ]
       }
     },
     {
