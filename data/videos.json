@@ -20,7 +20,14 @@
       "estilo": "Karaoke Viral + Documental Cine",
       "duracion": 39.3,
       "idea": "20261203-bct694",
-      "idioma": "es"
+      "idioma": "es",
+      "youtube": {
+        "id": "f6Fywjb8ngQ",
+        "url": "https://youtube.com/shorts/f6Fywjb8ngQ",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-04T01:27:27.764821Z"
+      }
     },
     {
       "tag": "el-archivo-de-gust-yl1-20261203-014657",
