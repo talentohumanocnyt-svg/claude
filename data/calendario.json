@@ -58,9 +58,10 @@
         "hora": "20:00",
         "idea": "20261203-t9kszq",
         "titulo": "El misterio del faro de Flannan: ¿qué vieron?",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261205-205911",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/Z57OAMoeMDg"
       },
       {
         "id": "94xgcu6",
