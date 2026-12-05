@@ -160,15 +160,19 @@
         "publica": null,
         "subido": "2026-12-04T01:27:27.764821Z",
         "stats": {
-          "vistas": 1186,
+          "vistas": 1195,
           "likes": 14,
           "comentarios": 1,
-          "actualizado": "2026-12-04T21:08:49.550145Z"
+          "actualizado": "2026-12-05T20:51:12.092583Z"
         },
         "historial": [
           {
             "d": "2026-12-04",
             "v": 1186
+          },
+          {
+            "d": "2026-12-05",
+            "v": 1195
           }
         ]
       }
@@ -200,15 +204,19 @@
         "publica": null,
         "subido": "2026-12-03T01:47:47.720257Z",
         "stats": {
-          "vistas": 1275,
+          "vistas": 1281,
           "likes": 16,
           "comentarios": 1,
-          "actualizado": "2026-12-04T21:08:49.550145Z"
+          "actualizado": "2026-12-05T20:51:12.092583Z"
         },
         "historial": [
           {
             "d": "2026-12-04",
             "v": 1275
+          },
+          {
+            "d": "2026-12-05",
+            "v": 1281
           }
         ]
       }
