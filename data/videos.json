@@ -1,6 +1,28 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261205-205911",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio del faro de Flannan: ¿qué vieron?",
+      "fecha": "2026-12-05T20:59:11.810569Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261205-205911/el-misterio-del-faro-de-flannan-que-vier.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261205-205911/miniatura.jpg",
+      "descripcion": "En 1900, tres hombres desaparecieron en una isla remota dejando un diario que desafía la realidad. ¿Qué crees que ocurrió realmente?",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#historiasdeterror",
+        "#paranormal",
+        "#enigmas"
+      ],
+      "comentario_fijado": "¿Crees que fue una histeria colectiva o una fuerza inexplicable del océano?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 39.8,
+      "idea": "20261203-t9kszq",
+      "idioma": "es"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261205-205437",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
