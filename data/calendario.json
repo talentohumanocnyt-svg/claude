@@ -49,9 +49,10 @@
         "hora": "11:00",
         "idea": "20261203-9ozo2f",
         "titulo": "El aterrador audio de la cosmonauta perdida en 1961",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261205-205437",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/cGMul_ggqyc"
       },
       {
         "id": "ru3eulh",
