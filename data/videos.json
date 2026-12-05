@@ -144,7 +144,14 @@
       "estilo": "Editor Pro + Documental Cine",
       "duracion": 35.0,
       "idea": "20261203-umx66p",
-      "idioma": "es"
+      "idioma": "es",
+      "youtube": {
+        "id": "m7nzgSuZmQ4",
+        "url": "https://youtube.com/shorts/m7nzgSuZmQ4",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-05T23:10:43.528872Z"
+      }
     },
     {
       "tag": "el-archivo-de-gust-yl1-20261204-031841",
