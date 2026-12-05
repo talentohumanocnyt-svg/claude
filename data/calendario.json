@@ -71,7 +71,8 @@
         "hora": "11:00",
         "idea": "20261203-nqewen",
         "titulo": "La anomalía acústica Julia captada en el fondo marino",
-        "estado": "planeado"
+        "estado": "planeado",
+        "error": null
       },
       {
         "id": "xabnm0v",
