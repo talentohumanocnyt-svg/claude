@@ -46,8 +46,10 @@
         "fecha": "2026-12-06",
         "hora": "11:00",
         "idea": "20261203-9ozo2f",
-        "titulo": "El último mensaje grabado de una cosmonauta fantasma",
-        "estado": "planeado"
+        "titulo": "El aterrador audio de la cosmonauta perdida en 1961",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261205-205437",
+        "error": null
       },
       {
         "id": "ru3eulh",
