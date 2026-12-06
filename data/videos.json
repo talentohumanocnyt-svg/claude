@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "demo-20261206-221957",
+      "canal": "demo",
+      "canal_nombre": "Demo maqueta3d",
+      "titulo": "Cómo es la gasolinera más grande del mundo por dentro",
+      "fecha": "2026-12-06T22:19:57.736189Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261206-221957/como-es-la-gasolinera-mas-grande-del-mun.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/demo-20261206-221957/miniatura.jpg",
+      "descripcion": "Así es la gasolinera más grande del mundo por dentro. Descubre cómo Buc-ee's revolucionó las carreteras con más de ciento veinte surtidores, un enorme centro comercial y comida fresca recién hecha. ¿Te detendrías a comprar en un lugar así?",
+      "hashtags": [
+        "#curiosidades",
+        "#gasolinera",
+        "#datoscuriosos",
+        "#viral"
+      ],
+      "etiquetas": [
+        "gasolinera mas grande del mundo",
+        "bucees por dentro",
+        "datos curiosos",
+        "como funciona",
+        "lugares increibles",
+        "curiosidades del mundo",
+        "viajes estados unidos",
+        "gasolinera gigante"
+      ],
+      "comentario_fijado": "¿Viajarías solo para conocer esta gasolinera?",
+      "estilo": "Karaoke Viral + Dinámica Viral",
+      "duracion": 35.9,
+      "idea": "demo-maqueta3d",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "demo-20261206-221000",
       "canal": "demo",
       "canal_nombre": "Demo animado2d",
