@@ -13,11 +13,11 @@ const path = require('path');
   const p = await b.newPage({ viewport: { width: Math.round(w / esc), height: Math.round(h / esc) }, deviceScaleFactor: esc });
   p.on('pageerror', e => console.error('ERROR página:', e.message));
   // servidor local (los módulos JS no cargan desde file://)
-  const http = require('http'), dir = path.dirname(path.resolve(pagina));
-  const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+  const http = require('http'), dir = path.resolve(path.dirname(path.resolve(pagina)), '..', '..');  // raíz del repo (fuentes en /assets)
+  const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ttf': 'font/ttf' };
   const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': tipos[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
-  await p.goto(`http://127.0.0.1:${srv.address().port}/${path.basename(pagina)}`);
+  await p.goto(`http://127.0.0.1:${srv.address().port}/${path.relative(dir, path.resolve(pagina)).split(path.sep).map(encodeURIComponent).join('/')}`);
   await p.waitForFunction(() => window.cargar, null, { timeout: 30000 });
   await p.evaluate(async s => { await window.cargar(s); }, spec);
   for (let i = 0; i < spec.escenas.length; i++) {

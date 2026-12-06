@@ -1,2 +1,1 @@
-demo animado2d,maqueta3d
-# 2026-12-06T21:52:42
+radar atajo-ia-es1

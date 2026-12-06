@@ -35,6 +35,71 @@
         "foto": "https://yt3.ggpht.com/4HWyMBwVMWU7PVWDJeM0oPHS3ojZ0bk6jJL46lBl3RzRD9ByEDAxRNSYKtTtUiEEQzZVO4DukQ=s88-c-k-c0x00ffffff-no-rj"
       },
       "yt_horas": "11:00, 20:00"
+    },
+    {
+      "id": "atajo-ia-es1",
+      "nombre": "Atajo IA",
+      "idioma": "es",
+      "voz": "es-MX-JorgeNeural",
+      "velocidad": "+10%",
+      "tema": "herramientas de inteligencia artificial gratis y útiles, trucos de ChatGPT, Gemini y otras IA, noticias de IA explicadas fácil y cómo ahorrar tiempo o ganar dinero con IA",
+      "publico": "personas de 18 a 40 años que quieren aprovechar la IA en su trabajo, estudios o negocio",
+      "estrategia": "replicar",
+      "estilo_visual": "animado3d",
+      "visual": "auto",
+      "plantilla": {
+        "subtitulos": "pro",
+        "edicion": "dinamica"
+      },
+      "duracion": 40,
+      "bucle": true,
+      "musica": "auto",
+      "cta": "",
+      "notas": "Nada de humo: herramientas reales, gratis o con plan gratis, con un ejemplo concreto de uso. Nombra la herramienta en los primeros 3 segundos.",
+      "auto": false,
+      "por_dia": 2,
+      "yt_horas": "12:00, 19:00",
+      "yt_hora": "12:00",
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "largos_semana": 1,
+      "largo_dias": [
+        "sab"
+      ],
+      "largo_hora": "17:00",
+      "largo_minutos": 8,
+      "shorts_por_largo": 4,
+      "clones": [
+        "ki-abkurzung-de1"
+      ]
+    },
+    {
+      "id": "ki-abkurzung-de1",
+      "nombre": "KI Abkürzung",
+      "idioma": "de",
+      "voz": "de-DE-FlorianMultilingualNeural",
+      "velocidad": "+6%",
+      "tema": "kostenlose und nützliche KI-Tools, Tricks für ChatGPT, Gemini und andere KIs, KI-News einfach erklärt, Zeit sparen und Geld verdienen mit KI",
+      "publico": "Menschen von 18 bis 40 in Deutschland, Österreich und der Schweiz, die KI im Job, Studium oder Business nutzen wollen",
+      "estrategia": "replicar",
+      "estilo_visual": "animado3d",
+      "visual": "auto",
+      "plantilla": {
+        "subtitulos": "pro",
+        "edicion": "dinamica"
+      },
+      "duracion": 40,
+      "bucle": true,
+      "musica": "auto",
+      "cta": "",
+      "notas": "Konkrete, echte Tools mit Beispiel. Toolname in den ersten 3 Sekunden.",
+      "auto": false,
+      "por_dia": 2,
+      "yt_horas": "12:30, 19:30",
+      "yt_hora": "12:30",
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "largos_semana": 0
     }
   ]
 }

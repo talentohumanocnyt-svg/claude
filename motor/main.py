@@ -149,7 +149,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     estilo = canal.get("estilo_visual", "real")
     modo_visual = "ia" if estilo == "ia" else canal.get("visual", "auto")
     anim = None
-    if estilo in ("animado2d", "maqueta3d") and not vis_base and not HORIZONTAL:
+    if estilo in ("animado2d", "animado3d", "maqueta3d") and not vis_base and not HORIZONTAL:
         try:
             from . import animacion
             anim = animacion.generar(g, escenas_t, carpeta, estilo, canal)

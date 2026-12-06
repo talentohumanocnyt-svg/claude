@@ -324,5 +324,262 @@
     ],
     "ciclos": [],
     "lecciones": []
+  },
+  "atajo-ia-es1": {
+    "plan": [
+      {
+        "id": "ekvhge3",
+        "fecha": "2026-12-07",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "r5mw19d",
+        "fecha": "2026-12-07",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "d0l6ysk",
+        "fecha": "2026-12-08",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "wzagibs",
+        "fecha": "2026-12-08",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "xkpgx2x",
+        "fecha": "2026-12-09",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "zrzd7j0",
+        "fecha": "2026-12-09",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ebkpv69",
+        "fecha": "2026-12-10",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "io29so3",
+        "fecha": "2026-12-10",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "uielpm9",
+        "fecha": "2026-12-11",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "g1y1xia",
+        "fecha": "2026-12-11",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "84k6jm8",
+        "fecha": "2026-12-12",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "3k7egnd",
+        "fecha": "2026-12-12",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "3qqs5hw",
+        "fecha": "2026-12-12",
+        "hora": "17:00",
+        "tipo": "largo",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "rdvljiq",
+        "fecha": "2026-12-13",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "3xbaay9",
+        "fecha": "2026-12-13",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "jej91uy",
+        "fecha": "2026-12-14",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "4ijk57b",
+        "fecha": "2026-12-14",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "emai85u",
+        "fecha": "2026-12-15",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "agqnjrv",
+        "fecha": "2026-12-15",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "k5qg88u",
+        "fecha": "2026-12-16",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "t9h84os",
+        "fecha": "2026-12-16",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "jrwxcdy",
+        "fecha": "2026-12-17",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "pbm8dri",
+        "fecha": "2026-12-17",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "lx9qwed",
+        "fecha": "2026-12-18",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "8q9gtvd",
+        "fecha": "2026-12-18",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ix8w5vc",
+        "fecha": "2026-12-19",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "kscqi7p",
+        "fecha": "2026-12-19",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ylezl04",
+        "fecha": "2026-12-19",
+        "hora": "17:00",
+        "tipo": "largo",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "agm3wu8",
+        "fecha": "2026-12-20",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "pwuuaoz",
+        "fecha": "2026-12-20",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      }
+    ],
+    "ciclos": [
+      {
+        "id": "tbupn81",
+        "nombre": "Arranque: qué tipo de video de IA pega",
+        "inicio": "2026-12-07",
+        "fin": "2026-12-20",
+        "estado": "activo",
+        "objetivo": "¿Rinden más los videos de una herramienta concreta o las noticias/trucos de IA?"
+      }
+    ],
+    "lecciones": []
   }
 }
