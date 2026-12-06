@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261206-214316",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El aterrador sonido Julia captado en el fondo marino",
+      "fecha": "2026-12-06T21:43:16.638391Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261206-214316/el-aterrador-sonido-julia-captado-en-el.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261206-214316/miniatura.jpg",
+      "descripcion": "El sonido Julia y la anomalía acústica que desconcertó a la NOAA en 1999. Un registro submarino colosal en el océano Pacífico que desafía las explicaciones oficiales sobre icebergs y actividad tectónica. ¿Crees que fue un fenómeno geológico o algo vivo en el fondo del mar?",
+      "hashtags": [
+        "#misterios",
+        "#talasofobia",
+        "#sonidosnoaa"
+      ],
+      "etiquetas": [
+        "sonido julia",
+        "misterios del oceano",
+        "talasofobia",
+        "noaa sonidos misteriosos",
+        "anomalia acustica",
+        "sonidos del fondo del mar",
+        "fosa abisal misterios",
+        "el archivo de gust",
+        "casos reales de misterio",
+        "oceanografia misterios"
+      ],
+      "comentario_fijado": "¿Crees que fue el desprendimiento de un iceberg o una criatura desconocida en el fondo del mar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 37.5,
+      "idea": "20261203-nqewen",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261206-213339",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
