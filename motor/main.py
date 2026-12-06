@@ -146,27 +146,47 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
 
     # 3. Visuales: candidatos de cada escena -> la IA elige en una sola consulta -> descarga
     tomas, eventos, vis_escenas = [], [], []
-    modo_visual = canal.get("visual", "auto")
+    estilo = canal.get("estilo_visual", "real")
+    modo_visual = "ia" if estilo == "ia" else canal.get("visual", "auto")
+    anim = None
+    if estilo in ("animado2d", "maqueta3d") and not vis_base and not HORIZONTAL:
+        try:
+            from . import animacion
+            anim = animacion.generar(g, escenas_t, carpeta, estilo, canal)
+            ed.update(movimiento="estatico", transicion="corte" if estilo == "maqueta3d" else "fade", trans_dur=0.25, grano=0, vhs=False, rec=False)
+            sub["pos"] = 0.72  # debajo de la ilustración
+        except Exception as e:
+            traceback.print_exc()
+            log("⚠ La animación falló; uso imágenes reales:", str(e)[:200])
+            anim = None
     plan = []
     for i, esc in enumerate(g["escenas"]):
         ini, d = escenas_t[i]
-        n = max(1, int(round(d / ed["ritmo"])))
-        if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3:
+        n = 1 if anim else max(1, int(round(d / ed["ritmo"])))
+        if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3 and not anim:
             n = 2
-        prep = {"tipo": "base", "cands": []} if vis_base else visuales.preparar(esc.get("visual", {}), modo_visual, d / n)
+        prep = {"tipo": "base", "cands": []} if (vis_base or anim) else visuales.preparar(esc.get("visual", {}), modo_visual, d / n, estilo)
         plan.append((ini, d, n, prep))
-    elecciones = [([], False)] * len(plan) if vis_base else visuales.elegir_lote([{"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0}
+    elecciones = [([], False)] * len(plan) if (vis_base or anim) else visuales.elegir_lote([{"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0}
                                        for i, esc in enumerate(g["escenas"])])
     for i, esc in enumerate(g["escenas"]):
         ini, d, n, prep = plan[i]
         largo = d / n
         orden, ninguna = elecciones[i]
-        if vis_base:  # versión en otro idioma: mismas tomas, nuevos tiempos
+        if anim:
+            vs = [anim[i]]
+        elif estilo == "ugc" and (esc.get("visual") or {}).get("tipo") == "producto" and canal.get("producto_imagenes") and not vis_base:
+            imgs = [u for u in canal["producto_imagenes"] if u]
+            vs = []
+            for k in range(n):
+                r = visuales.producto(imgs[(len(tomas) + k) % len(imgs)], carpeta / f"prod_{len(tomas) + k:03d}.jpg")
+                vs.append(r or visuales.conseguir(esc.get("visual", {}), carpeta, len(tomas) + k, "stock", rep["visuales"], largo))
+        elif vis_base:  # versión en otro idioma: mismas tomas, nuevos tiempos
             base_i = vis_base[i] if i < len(vis_base) and vis_base[i] else [x for v in vis_base for x in v]
             vs = [base_i[k % len(base_i)] for k in range(n)]
         else:
             vs = visuales.materializar(esc.get("visual", {}), prep, orden, ninguna, n, carpeta, len(tomas), modo_visual,
-                                       rep["visuales"], largo)
+                                       rep["visuales"], largo, estilo)
         vis_escenas.append([{k: v[k] for k in v if k != "largo"} for v in vs])
         for k, v in enumerate(vs):
             tomas.append({**v, "largo": largo})
@@ -220,7 +240,11 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     mini = edicion.miniatura(salida, carpeta / "miniatura.jpg", min(0.8, total / 2))
     log(f"✔ Video listo en {time.time()-t0:.0f} s: {salida.name}")
 
-    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + (f"\n\n{credito_musica}" if credito_musica else ""), "hashtags": g.get("hashtags", []), "etiquetas": g.get("etiquetas", []),
+    wiki = sorted({t["credito"].replace("Wikimedia Commons: ", "") for t in tomas if str(t.get("credito", "")).startswith("Wikimedia")})
+    credito_img = ("Imágenes: Wikimedia Commons — " + "; ".join(wiki))[:600] if wiki else ""
+    if estilo == "ugc" and canal.get("ugc_publicidad", True):
+        credito_img = (credito_img + "\n\n" if credito_img else "") + "#publicidad · Voz e imágenes creadas con IA."
+    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + "".join(f"\n\n{x}" for x in (credito_musica, credito_img) if x), "hashtags": g.get("hashtags", []), "etiquetas": g.get("etiquetas", []),
             "comentario_fijado": g.get("comentario_fijado", ""), "guion": " ".join(e["texto"] for e in g["escenas"]),
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
@@ -444,7 +468,7 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
     for n in range(cantidad):
         try:
             if demo:
-                idea, d = {"id": "demo", "titulo": "Un misterio real de la historia que nadie ha podido explicar",
+                idea, d = canal.get("_idea_demo") or {"id": "demo", "titulo": "Un misterio real de la historia que nadie ha podido explicar",
                            "angulo": "Cuenta un misterio histórico real, poco conocido y sorprendente, con datos concretos"}, None
             else:
                 idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
@@ -479,10 +503,11 @@ def main():
     cantidad = max(1, min(10, int((os.environ.get("CANTIDAD") or "1").strip() or 1)))
     if os.environ.get("EVENTO") == "schedule":
         accion = "diario"
-    dias_cal = 1
+    dias_cal, estilos_demo = 1, []
     if os.environ.get("EVENTO") == "push":
         # .github/prueba.txt puede pedir una acción: "calendario <canal> [días]", "metricas", "radar <canal>"
         orden = (RAIZ / ".github" / "prueba.txt").read_text(encoding="utf-8").split() if (RAIZ / ".github" / "prueba.txt").exists() else []
+        estilos_demo = orden[1].split(",") if orden and orden[0] == "demo" and len(orden) > 1 else []
         if orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo") and os.environ.get("GEMINI_API_KEY"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
@@ -494,6 +519,16 @@ def main():
         c = (todos[0] if todos else {"id": "demo", "nombre": "Demo", "idioma": "es", "tema": "misterios reales de la historia",
                                      "plantilla": {"subtitulos": "pro", "edicion": "dinamica"}, "duracion": 35})
         c = {**c, "id": "demo", "nombre": "Demo"}
+        if os.environ.get("EVENTO") == "push" and estilos_demo:
+            ok = 0
+            for est in estilos_demo:
+                ideas_demo = {"animado2d": "Por qué los aviones no vuelan en línea recta en el mapa (explicado fácil)",
+                              "maqueta3d": "Cómo es por dentro la gasolinera más grande del mundo",
+                              "ugc": "Lámpara de luna 3D para el cuarto"}
+                idea_demo = {"id": "demo-" + est, "titulo": ideas_demo.get(est, "Datos curiosos del mundo"), "angulo": ideas_demo.get(est, "")}
+                ok += trabajo_canal({**c, "estilo_visual": est, "nombre": f"Demo {est}", "tema": "datos curiosos y cómo funcionan las cosas",
+                                     "_idea_demo": idea_demo, "plantilla": {"subtitulos": "karaoke", "edicion": "dinamica"}}, "", 1, demo=True)
+            sys.exit(0 if ok else 1)
         if os.environ.get("EVENTO") == "push" and os.environ.get("GEMINI_API_KEY"):
             c["clones"] = ["demo-en"]  # prueba también la versión en otro idioma
             c["_extra"] = [{"id": "demo-en", "nombre": "Demo EN", "idioma": "en", "tema": c.get("tema", ""),

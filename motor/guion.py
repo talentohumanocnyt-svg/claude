@@ -58,6 +58,14 @@ def guion(canal, idea, estilo_creativo=False, repertorio=None):
     if repertorio:
         rep = ("\nRepertorio propio disponible (puedes usar tipo 'repertorio' con el nombre exacto del archivo cuando encaje MUY bien):\n"
                + "\n".join(f"- {r}" for r in repertorio[:80]))
+    ugc = ""
+    if canal.get("estilo_visual") == "ugc":
+        ugc = f"""
+FORMATO UGC (video de creador que recomienda un producto o servicio, apto para TikTok/Reels):
+Producto: {canal.get('producto_nombre') or idea.get('titulo')}. Información real del producto: {canal.get('producto_desc') or '-'}. Enlace: {canal.get('producto_url') or '-'}.
+Estructura: gancho con un problema o deseo (0-3 s) → presento el producto → 2-3 beneficios concretos → demostración/uso → llamado a la acción ("link en mi perfil" o cómo encontrarlo).
+Tono cercano en primera persona, frases cortas, energía. PROHIBIDO inventar testimonios, reseñas, cifras, premios o experiencias que no estén en la información del producto.
+Las escenas que muestran el producto llevan visual.tipo = "producto"; las demás, video de stock de personas usando algo parecido o del contexto."""
     estilo = ""
     if estilo_creativo:
         o = pl["opciones"]
@@ -86,7 +94,7 @@ Reglas de retención:
 - Números escritos como se pronuncian si son ambiguos. Sin emojis ni hashtags en la narración.
 Divide el guion en escenas (una escena = 1 a 3 frases, un cambio visual). Para los visuales {reglas_visual}
 "busqueda" va en INGLÉS, 2-4 palabras concretas y filmables (ej. "ancient roman soldiers", "storm ocean night").
-"prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}
+"prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}{ugc}
 {estilo}
 Responde SOLO JSON:
 {{"titulo":"título para publicar: 40-70 caracteres, la palabra clave que la gente buscaría al inicio, genera curiosidad sin mentir, sin hashtags ni emojis","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",

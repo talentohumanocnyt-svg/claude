@@ -1,0 +1,38 @@
+// Renderiza una animación HTML cuadro por cuadro a un mp4 por escena.
+// uso: node render.js <pagina.html> <spec.json> <carpeta_salida> <ancho> <alto> <fps> [escala]
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+(async () => {
+  const [pagina, specPath, salida, W, H, FPS, ESC] = process.argv.slice(2);
+  const w = +W, h = +H, fps = +FPS, esc = +(ESC || 1);
+  const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
+  const p = await b.newPage({ viewport: { width: Math.round(w / esc), height: Math.round(h / esc) }, deviceScaleFactor: esc });
+  p.on('pageerror', e => console.error('ERROR página:', e.message));
+  // servidor local (los módulos JS no cargan desde file://)
+  const http = require('http'), dir = path.dirname(path.resolve(pagina));
+  const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+  const srv = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': tipos[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  await p.goto(`http://127.0.0.1:${srv.address().port}/${path.basename(pagina)}`);
+  await p.waitForFunction(() => window.cargar, null, { timeout: 30000 });
+  await p.evaluate(async s => { await window.cargar(s); }, spec);
+  for (let i = 0; i < spec.escenas.length; i++) {
+    const dur = spec.escenas[i].dur, n = Math.max(1, Math.round(dur * fps));
+    const out = path.join(salida, `anim_${String(i).padStart(3, '0')}.mp4`);
+    const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-vf', `scale=${w}:${h},format=yuv420p`,
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let f = 0; f < n; f++) {
+      await p.evaluate(([i, t]) => window.frame(i, t), [i, f / fps]);
+      const img = await p.screenshot({ type: 'jpeg', quality: 90 });
+      if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
+    }
+    ff.stdin.end();
+    await new Promise(r => ff.on('close', r));
+    console.log(`escena ${i + 1}/${spec.escenas.length} (${n} cuadros)`);
+  }
+  await b.close(); srv.close();
+})().catch(e => { console.error(e); process.exit(1); });

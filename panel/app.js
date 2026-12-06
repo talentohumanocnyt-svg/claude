@@ -15,7 +15,7 @@ const LS = {
   get: k => { try { return localStorage.getItem('fabrica.' + k) || ''; } catch { return ''; } },
   set: (k, v) => { try { localStorage.setItem('fabrica.' + k, v); } catch { } },
 };
-const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret') };
+const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok') };
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
 
 let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
@@ -421,6 +421,7 @@ function editarCanal(c, nuevo = !c) {
   c = structuredClone(c || {});
   c.idioma ||= 'es'; c.plantilla ||= {}; c.plantilla.subtitulos ||= 'karaoke'; c.plantilla.edicion ||= 'dinamica';
   c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public';
+  c.estilo_visual ||= 'real';
   c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto';
   const existe = !!(c.id && CANALES.find(x => x.id === c.id));
   const capa = document.createElement('div'); capa.className = 'capa-modal';
@@ -439,7 +440,14 @@ function editarCanal(c, nuevo = !c) {
     ${c.plantilla.estilo_ia ? `<label class="interruptor"><input type="checkbox" id="f-fijo" ${c.plantilla.usar_guardado ? 'checked' : ''}><span></span><div><b>Usar mi estilo fijo «${esc(c.plantilla.estilo_ia.nombre || '')}»</b><div class="ayuda" style="margin:0">El que guardaste desde Plantillas.</div></div></label>` : ''}
     <div class="dos"><div><label>Duración: <b id="v-dur">${c.duracion}</b> s</label><input type="range" id="f-dur" min="20" max="90" step="5" value="${c.duracion}" style="width:100%"></div>
     <div><label>Velocidad de voz: <b id="v-vel">${c.velocidad}</b></label><input type="range" id="f-vel" min="-10" max="25" step="1" value="${parseInt(c.velocidad)}" style="width:100%"></div></div>
-    <label>Imágenes del video</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Necesita cupo de imágenes en Gemini'], ['mixto', 'Mixto', 'Alterna']])}</div>
+    <label>Estilo visual del video</label><div class="opciones">${op('estilo_visual', 0, [['real', '📷 Real', 'Fotos y videos reales (Pexels + Wikimedia)'], ['ia', '🤖 IA + internet', 'Imágenes generadas (necesita Cloudflare)'], ['animado2d', '✏️ Animado 2D', 'Ilustraciones que se mueven, estilo explicador'], ['maqueta3d', '🧱 Maqueta 3D', 'Mundo 3D que se va construyendo'], ['ugc', '🛍 UGC producto', 'Creador recomendando un producto']])}</div>
+    <div id="caja-ugc" class="tarjeta ${c.estilo_visual === 'ugc' ? '' : 'oculto'}" style="padding:12px;margin-top:8px">
+      <label style="margin-top:0">Producto o servicio</label><input type="text" id="f-pnom" value="${esc(c.producto_nombre || '')}" placeholder="Ej: Lámpara de luna 3D">
+      <label>Información real (beneficios, precio, datos). La IA no inventa nada fuera de esto.</label><textarea id="f-pdesc">${esc(c.producto_desc || '')}</textarea>
+      <div class="dos"><div><label>Enlace (tienda, TikTok Shop…)</label><input type="url" id="f-purl" value="${esc(c.producto_url || '')}"></div>
+      <div><label>Fotos del producto (enlaces directos, separados por coma)</label><input type="text" id="f-pimg" value="${esc((c.producto_imagenes || []).join(', '))}"></div></div>
+      <div class="ayuda">Se agrega «#publicidad» y el aviso de IA a la descripción, como piden TikTok y YouTube para contenido pagado.</div></div>
+    <label>Fuente de imágenes (estilos Real e IA)</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Necesita cupo de imágenes en Gemini'], ['mixto', 'Mixto', 'Alterna']])}</div>
     <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'Tu Drive o música libre real'], ['libre', 'Música libre', 'Pistas reales CC BY'], ['generada', 'Generada', 'La del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
     <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.youtube ? `<div class="fila">${c.youtube.foto ? `<img src="${esc(c.youtube.foto)}" style="width:32px;height:32px;border-radius:50%">` : ''}<b>${esc(c.youtube.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}
@@ -482,7 +490,7 @@ function editarCanal(c, nuevo = !c) {
     pv.actualizar({ sub: s, ed: e, imagenes: await imagenes($('#f-tema', capa).value || 'cinematic') });
   };
   refrescar();
-  $$('.opcion[data-campo]', capa).forEach(o => o.onclick = () => { c[o.dataset.campo] = o.dataset.val; $$(`.opcion[data-campo="${o.dataset.campo}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); $('#caja-hora', capa).classList.toggle('oculto', c.yt_visibilidad !== 'programado'); });
+  $$('.opcion[data-campo]', capa).forEach(o => o.onclick = () => { c[o.dataset.campo] = o.dataset.val; $$(`.opcion[data-campo="${o.dataset.campo}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); $('#caja-hora', capa).classList.toggle('oculto', c.yt_visibilidad !== 'programado'); $('#caja-ugc', capa).classList.toggle('oculto', c.estilo_visual !== 'ugc'); });
   if ($('#f-yt', capa)) $('#f-yt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarYouTube(c.id));
   $$('.opcion[data-pl]', capa).forEach(o => o.onclick = () => {
     c.plantilla[o.dataset.pl] = o.dataset.val; c.plantilla.creativa = false; c.plantilla.usar_guardado = false; $('#f-creativa', capa).checked = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false;
@@ -512,7 +520,9 @@ function editarCanal(c, nuevo = !c) {
       auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, bucle: $('#f-bucle', capa).checked,
       clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00', yt_horas: $('#f-horas', capa).value.trim(),
       largos_semana: +$('#f-lsem', capa).value, largo_minutos: +$('#f-lmin', capa).value, largo_hora: $('#f-lhora', capa).value.trim() || '17:00',
-      largo_dias: $$('.f-ldia', capa).filter(x => x.checked).map(x => x.value), shorts_por_largo: +$('#f-lsh', capa).value });
+      largo_dias: $$('.f-ldia', capa).filter(x => x.checked).map(x => x.value), shorts_por_largo: +$('#f-lsh', capa).value,
+      producto_nombre: $('#f-pnom', capa).value.trim(), producto_desc: $('#f-pdesc', capa).value.trim(), producto_url: $('#f-purl', capa).value.trim(),
+      producto_imagenes: $('#f-pimg', capa).value.split(',').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)) });
     if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
     const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
     CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
@@ -623,6 +633,8 @@ function verAjustes() {
       5. Copia el <b>ID de cliente</b> y el <b>Secreto</b> aquí abajo. Después conecta cada canal desde Canales → Editar → Conectar YouTube.</div>
       <input type="text" id="a-ytid" placeholder="ID de cliente (…apps.googleusercontent.com)" value="${esc(cfg.ytId)}" style="margin-top:8px">
       <input type="password" id="a-ytsec" placeholder="Secreto del cliente (GOCSPX-…)" value="${esc(cfg.ytSecret)}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.cfId ? 'listo' : ''}"><div class="n">6</div><div><b>Imágenes con IA (gratis, opcional)</b><div class="ayuda">Para los estilos «IA + internet»: crea una cuenta gratis en <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a>, entra a <b>AI → Workers AI → Use REST API</b>, toca <b>Create a Workers AI API Token</b> y copia el token y tu <b>Account ID</b>. Da unas 100+ imágenes gratis al día.</div>
+      <input type="text" id="a-cfid" placeholder="Account ID" value="${esc(cfg.cfId)}" style="margin-top:8px"><input type="password" id="a-cftok" placeholder="API Token" value="${esc(cfg.cfTok)}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
     <div id="a-res" style="margin-top:14px"></div>
   </div>
@@ -631,15 +643,15 @@ function verAjustes() {
   $('#a-demo').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'demo', canal: '', idea: '', cantidad: '1' }); toast('🧪 Prueba en marcha. Mírala en Producir.'); });
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
-    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim();
-    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
+    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim();
+    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
     let repoOk = false;
     try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
     if (cfg.gemini) { try { const ms = await modelos(); ok(true, `Gemini funciona (${ms[0]})`); } catch (er) { ok(false, 'Gemini: ' + er.message); } }
     if (cfg.pexels) { try { const r = await fetch('https://api.pexels.com/v1/search?query=ocean&per_page=1', { headers: { Authorization: cfg.pexels } }); ok(r.ok, r.ok ? 'Pexels funciona' : 'Pexels: clave inválida'); } catch { ok(true, 'Pexels guardada (se usa en el motor)'); } }
     if (repoOk) {
       try {
-        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret]]) if (v) await guardarSecreto(n, v);
+        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok]]) if (v) await guardarSecreto(n, v);
         ok(true, 'Claves guardadas cifradas para el motor');
       } catch (er) { ok(false, 'No pude guardar las claves en GitHub: ' + er.message); }
       const rep = $('#a-rep').value.trim();

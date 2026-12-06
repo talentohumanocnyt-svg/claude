@@ -1,6 +1,6 @@
 """Consigue el material visual de cada toma: Pexels (video/foto), IA (Pollinations) o repertorio propio.
 Si algo falla, cae al siguiente proveedor; nunca deja una toma vacía."""
-import os, random, time, urllib.parse
+import os, random, re, time, urllib.parse
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter
@@ -150,8 +150,63 @@ def _pollinations(prompt, destino, semilla):
     return None
 
 
-def ia(prompt, destino, semilla):
-    return _gemini_imagen(prompt, destino) or _pollinations(prompt, destino, semilla)
+def _cloudflare(prompt, destino, semilla, estilo=""):
+    """Cloudflare Workers AI (FLUX schnell): gratis ~100+ imágenes al día con cuenta gratuita."""
+    cuenta, token = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
+    if not cuenta or not token or "cloudflare" in _apagado:
+        return None
+    import base64
+    texto = (estilo + prompt).strip()[:1800] + (", horizontal 16:9" if HORIZONTAL else ", vertical 9:16 portrait composition") + ", no text, no watermark"
+    try:
+        r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/run/@cf/black-forest-labs/flux-1-schnell",
+                          headers={"Authorization": f"Bearer {token}"}, json={"prompt": texto, "steps": 6, "seed": semilla % 100000}, timeout=120)
+        if r.status_code in (401, 403, 429):
+            log("Cloudflare IA:", r.status_code, r.text[:150])
+            if r.status_code != 429:
+                _apagado.add("cloudflare")
+            return None
+        r.raise_for_status()
+        img = r.json().get("result", {}).get("image")
+        if not img:
+            return None
+        Path(destino).write_bytes(base64.b64decode(img))
+        Image.open(destino).verify()
+        return {"tipo": "foto", "ruta": str(destino), "credito": "IA (FLUX)"}
+    except Exception as e:
+        log("Cloudflare IA falló:", str(e)[:120])
+        return None
+
+
+ESTILO_IA = {"ia": "", "animado3d": "3D animated render, Pixar style, soft global illumination, cute stylized, vibrant colors, clean background, "}
+
+
+def ia(prompt, destino, semilla, estilo=""):
+    return _cloudflare(prompt, destino, semilla, estilo) or _gemini_imagen(estilo + prompt, destino) or _pollinations(estilo + prompt, destino, semilla)
+
+
+def _cands_wiki(busq, n=5):
+    """Fotos reales de Wikimedia Commons (eventos, lugares, personajes históricos), con licencia libre."""
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", timeout=30, headers={"User-Agent": "FabricaDeShorts/1.0 (github.com)"},
+                         params={"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{busq} filetype:bitmap",
+                                 "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600})
+        paginas = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    except Exception as e:
+        log("Wikimedia falló:", str(e)[:100])
+        return []
+    out = []
+    for p in paginas:
+        ii = (p.get("imageinfo") or [{}])[0]
+        if not ii.get("thumburl") or min(ii.get("width", 0), ii.get("height", 0)) < 500 or ("w", p.get("pageid")) in _usados:
+            continue
+        meta = ii.get("extmetadata", {})
+        autor = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()[:60]
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        out.append({"tipo": "foto", "clave": ("w", p.get("pageid")), "thumb": ii["thumburl"].replace("1600px-", "320px-"), "url": ii["thumburl"],
+                    "credito": f"Wikimedia Commons: {autor or 'autor desconocido'} ({lic})"})
+        if len(out) >= n:
+            break
+    return out
 
 
 def tarjeta(texto, destino, semilla):
@@ -349,7 +404,7 @@ def escena(visual, texto, n, carpeta, idx0, modo_canal, repertorio=None, largo=2
 
 
 # ---------------- selección por lote: UNA sola consulta a la IA por video ----------------
-def preparar(visual, modo_canal, largo):
+def preparar(visual, modo_canal, largo, estilo="real"):
     tipo = (visual.get("tipo") or "video").lower()
     if modo_canal == "stock" and tipo == "ia":
         tipo = "video"
@@ -367,7 +422,10 @@ def preparar(visual, modo_canal, largo):
                 cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo in ("foto", "ia") else (_cands_video(busq, largo) + _cands_foto(busq))
         except Exception as e:
             log("Pexels falló:", str(e)[:120])
-    return {"tipo": tipo, "cands": cands[:7]}
+    if estilo == "real" and tipo in ("foto", "ia", "video"):
+        wiki = _cands_wiki(busq, 3)
+        cands = (wiki + cands) if tipo != "video" else (cands[:4] + wiki)
+    return {"tipo": tipo, "cands": cands[:8]}
 
 
 def elegir_lote(escenas, bloque=12):
@@ -417,7 +475,7 @@ def elegir_lote(escenas, bloque=12):
         return sin
 
 
-def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, repertorio=None, largo=2.0):
+def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, repertorio=None, largo=2.0, estilo="real"):
     carpeta = Path(carpeta)
     busq = visual.get("busqueda") or "cinematic landscape"
     prompt = visual.get("prompt_ia") or busq
@@ -427,9 +485,9 @@ def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, rep
         r = conseguir(visual, carpeta, idx0, modo_canal, repertorio, largo)
         if r.get("credito") == "repertorio":
             tomas.append(r)
-    if prep["tipo"] == "ia" or ninguna:
+    if prep["tipo"] == "ia" or ninguna or estilo in ESTILO_IA:
         for k in range(n - len(tomas)):
-            r = ia(prompt + variantes[k % 5], carpeta / f"toma_{idx0 + len(tomas):03d}.jpg", 1000 + (idx0 + k) * 7)
+            r = ia(prompt + variantes[k % 5], carpeta / f"toma_{idx0 + len(tomas):03d}.jpg", 1000 + (idx0 + k) * 7, ESTILO_IA.get(estilo, ""))
             if not r:
                 break
             _exitos.append(r)
@@ -450,3 +508,18 @@ def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, rep
     while len(tomas) < n:
         tomas.append(conseguir(visual, carpeta, idx0 + len(tomas), modo_canal, repertorio, largo, alterna=len(tomas)))
     return tomas
+
+
+def producto(url, destino):
+    """Imagen del producto (enlace directo a la foto) puesta sobre un fondo desenfocado del mismo color."""
+    try:
+        _bajar(url, destino, timeout=60)
+        im = Image.open(destino).convert("RGB")
+        fondo = im.resize((W, H)).filter(ImageFilter.GaussianBlur(40))
+        im.thumbnail((int(W * 0.86), int(H * 0.7)))
+        fondo.paste(im, ((W - im.width) // 2, int(H * 0.42 - im.height / 2)))
+        fondo.save(destino, quality=92)
+        return {"tipo": "foto", "ruta": str(destino), "credito": "producto"}
+    except Exception as e:
+        log("No pude usar la imagen del producto:", str(e)[:100])
+        return None

@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden;background:#9fd3ff}canvas{display:block}</style></head>
+<body>
+<script type="module">
+// Maqueta 3D low-poly que se va construyendo (estilo "drone sobre una ciudad de juguete").
+import * as THREE from './three.module.min.js';
+let S, R, ESC, CAM, CUR = -1, OBJ = [], POLVO = [], camA, camB, mirA, mirB;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eOut = x => 1 - Math.pow(1 - cl(x), 3);
+const eBack = x => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const mat = (c, extra = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0.05, flatShading: true, ...extra });
+const caja = (w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.y = h / 2; m.castShadow = m.receiveShadow = true; return m; };
+function letrero(txt, w, h, fondo = '#1565c0', color = '#fff') {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round(512 * h / w); const g = cv.getContext('2d');
+  g.fillStyle = fondo; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let f = cv.height * 0.6; g.font = `900 ${f}px Arial`; while (g.measureText(txt).width > cv.width * 0.9 && f > 10) { f -= 4; g.font = `900 ${f}px Arial`; }
+  g.fillText(txt, cv.width / 2, cv.height / 2);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
+}
+function construir(o) {
+  const g = new THREE.Group(), [w = 10, h = 6, d = 10] = o.tam || [], c = o.color || '#e0e0e0';
+  switch (o.tipo) {
+    case 'edificio': case 'casa': case 'tienda': {
+      const b = caja(w, h, d, c); g.add(b);
+      const techo = o.tipo === 'casa' ? new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.75, h * 0.55, 4), mat(o.techo || '#b23a3a'))
+        : caja(w * 1.02, h * 0.08, d * 1.02, o.techo || '#1565c0');
+      if (o.tipo === 'casa') { techo.rotation.y = Math.PI / 4; techo.position.y = h + h * 0.27; } else techo.position.y = h;
+      techo.castShadow = true; g.add(techo);
+      if (o.tipo !== 'casa') for (let k = 0; k < Math.floor(h / 4); k++) { const v = caja(w * 1.01, 0.6, d * 1.01, '#7fb3d5'); v.position.y = 2 + k * 4; g.add(v); }
+      const p = caja(Math.min(4, w * 0.3), Math.min(3.5, h * 0.5), 0.3, '#455a64'); p.position.z = d / 2; g.add(p);
+      if (o.texto) { const l = letrero(o.texto, w * 0.8, Math.max(1.6, h * 0.18)); l.position.set(0, h * 0.78, d / 2 + 0.06); g.add(l); }
+      break; }
+    case 'arbol': {
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 2.4, 6), mat('#6d4c41')); t.position.y = 1.2; t.castShadow = true; g.add(t);
+      const copa = new THREE.Mesh(new THREE.IcosahedronGeometry(2 * (o.escala || 1), 0), mat(c === '#e0e0e0' ? '#43a047' : c)); copa.position.y = 3.6 * (o.escala || 1); copa.castShadow = true; g.add(copa); break; }
+    case 'carro': case 'camion': {
+      const L = o.tipo === 'camion' ? 9 : 4.4, b = caja(L, 1.3, 2, c); b.position.y = 1.05; g.add(b);
+      const cab = caja(o.tipo === 'camion' ? 2.4 : 2.3, 1, 1.8, o.tipo === 'camion' ? '#eceff1' : '#cfd8dc'); cab.position.set(o.tipo === 'camion' ? L / 2 - 1.2 : -0.2, 2.1, 0); g.add(cab);
+      for (const [x, z] of [[L / 2 - 0.9, 1], [L / 2 - 0.9, -1], [-L / 2 + 0.9, 1], [-L / 2 + 0.9, -1]]) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.4, 10), mat('#212121')); r.rotation.x = Math.PI / 2; r.position.set(x, 0.45, z); g.add(r); }
+      break; }
+    case 'carretera': case 'estacionamiento': case 'plano': case 'agua': case 'cancha': {
+      const col = o.tipo === 'carretera' || o.tipo === 'estacionamiento' ? '#3a3d42' : o.tipo === 'agua' ? '#2196f3' : o.tipo === 'cancha' ? '#2e7d32' : c;
+      const p = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), mat(col, o.tipo === 'agua' ? { roughness: 0.2, metalness: 0.2 } : {})); p.position.y = 0.06; p.receiveShadow = true; g.add(p);
+      if (o.tipo === 'carretera') { const largo = Math.max(w, d), n = Math.floor(largo / 6); for (let k = 0; k < n; k++) { const s = caja(w > d ? 2.5 : 0.3, 0.02, w > d ? 0.3 : 2.5, '#fdd835'); s.position[w > d ? 'x' : 'z'] = -largo / 2 + 3 + k * 6; s.position.y = 0.13; g.add(s); } }
+      if (o.tipo === 'estacionamiento') for (let k = 0; k < Math.floor(w / 3.2); k++) { const s = caja(0.25, 0.02, d * 0.35, '#ffffff'); s.position.set(-w / 2 + 1.6 + k * 3.2, 0.13, -d * 0.25); g.add(s); }
+      if (o.tipo === 'cancha') { const s = caja(0.3, 0.02, d, '#ffffff'); s.position.y = 0.13; g.add(s); }
+      break; }
+    case 'persona': {
+      const cu = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1, 3, 6), mat(c)); cu.position.y = 1.1; cu.castShadow = true; g.add(cu);
+      const ca = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6), mat('#ffcc80')); ca.position.y = 2.15; g.add(ca); break; }
+    case 'cilindro': case 'torre': { const m = new THREE.Mesh(new THREE.CylinderGeometry(w / 2, w / 2, h, 14), mat(c)); m.position.y = h / 2; m.castShadow = true; g.add(m); break; }
+    case 'esfera': { const m = new THREE.Mesh(new THREE.SphereGeometry(w / 2, 16, 12), mat(c)); m.position.y = w / 2; m.castShadow = true; g.add(m); break; }
+    case 'cono': case 'montana': { const m = new THREE.Mesh(new THREE.ConeGeometry(w / 2, h, o.tipo === 'montana' ? 6 : 12), mat(o.tipo === 'montana' && c === '#e0e0e0' ? '#78909c' : c)); m.position.y = h / 2; m.castShadow = true; g.add(m); break; }
+    case 'letrero': { const poste = caja(0.4, h, 0.4, '#607d8b'); g.add(poste); const l = letrero(o.texto || '', w, Math.max(1.5, w * 0.3), o.fondo || '#d32f2f'); l.position.y = h + 1; g.add(l); break; }
+    case 'bandera': { const p = caja(0.3, h || 12, 0.3, '#b0bec5'); g.add(p); const f = letrero('', 5, 3, c); f.position.set(2.6, (h || 12) - 1.5, 0); g.add(f); break; }
+    default: g.add(caja(w, h, d, c));
+  }
+  const [x = 0, z = 0] = o.pos || [];
+  g.position.set(x, 0, z); g.rotation.y = (o.rot || 0) * Math.PI / 180;
+  g.userData = { t: o.t ?? 0, base: 1, mov: o.mov || null };
+  g.scale.set(0.001, 0.001, 0.001);
+  return g;
+}
+function polvo(pos, r) {
+  for (let k = 0; k < 10; k++) {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8 + Math.random() * 1.2, 0), new THREE.MeshStandardMaterial({ color: '#d7ccc8', transparent: true, opacity: 0.9, flatShading: true }));
+    const a = Math.random() * Math.PI * 2; m.position.set(pos.x + Math.cos(a) * r * 0.5, 0.6, pos.z + Math.sin(a) * r * 0.5);
+    m.userData = { vx: Math.cos(a) * 6, vz: Math.sin(a) * 6, vida: 0 }; ESC.add(m); POLVO.push(m);
+  }
+}
+window.cargar = async s => {
+  S = s; const w = innerWidth, h = innerHeight;
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(w, h); R.setPixelRatio(1);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(R.domElement);
+  ESC = new THREE.Scene(); const m = s.mundo || {};
+  ESC.background = new THREE.Color(m.cielo || '#9fd3ff'); ESC.fog = new THREE.Fog(m.cielo || '#9fd3ff', 140, 420);
+  CAM = new THREE.PerspectiveCamera(48, w / h, 0.5, 1200);
+  ESC.add(new THREE.HemisphereLight('#ffffff', '#7a8f5a', 0.9));
+  const sol = new THREE.DirectionalLight('#fff4e0', 1.6); sol.position.set(80, 140, 60); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
+  Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, far: 500 }); ESC.add(sol);
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), mat(m.suelo || '#8bc34a')); suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; ESC.add(suelo);
+  const rr = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(11);
+  for (let k = 0; k < (m.decoracion === false ? 0 : 90); k++) { const t = construir({ tipo: 'arbol', pos: [(rr() - 0.5) * 700, (rr() - 0.5) * 700], escala: 0.7 + rr() * 0.6 }); if (Math.hypot(t.position.x, t.position.z) < 90) continue; t.scale.set(1, 1, 1); ESC.add(t); }
+};
+function montar(i) {
+  for (let k = CUR + 1; k <= i; k++) for (const o of (S.escenas[k].objetos || [])) { const g = construir(o); g.userData.escena = k; ESC.add(g); OBJ.push(g); }
+  const prev = S.escenas[Math.max(0, i - 1)].camara || {}, c = S.escenas[i].camara || {};
+  camA = new THREE.Vector3(...(i ? (prev.desde || [60, 50, 60]) : (c.desde || [60, 50, 60]).map(v => v * 1.25)));
+  camB = new THREE.Vector3(...(c.desde || [60, 50, 60])); mirA = new THREE.Vector3(...(prev.hacia || [0, 0, 0])); mirB = new THREE.Vector3(...(c.hacia || [0, 0, 0]));
+  CUR = i;
+}
+window.frame = (i, t) => {
+  if (i !== CUR) montar(i);
+  const e = S.escenas[i], dur = e.dur || 4, c = e.camara || {}, u = eOut(t / Math.min(1.4, dur * 0.4));
+  const pos = camA.clone().lerp(camB, u), mir = mirA.clone().lerp(mirB, u);
+  const ang = (c.orbita || 12) * Math.PI / 180 * (t / dur), dx = pos.x - mir.x, dz = pos.z - mir.z;
+  CAM.position.set(mir.x + dx * Math.cos(ang) - dz * Math.sin(ang), pos.y, mir.z + dx * Math.sin(ang) + dz * Math.cos(ang)); CAM.lookAt(mir);
+  for (const g of OBJ) {
+    const ud = g.userData;
+    if (ud.escena < i) { g.scale.set(1, 1, 1); }
+    else { const p = (t - ud.t) / 0.5; const s = p <= 0 ? 0.001 : eBack(p); g.scale.set(Math.max(0.001, Math.min(1, s * 1.0 + (p > 0 ? 0 : 0))), Math.max(0.001, s), Math.max(0.001, Math.min(1, s)));
+      if (p > 0 && !ud.polvo) { ud.polvo = 1; const b = new THREE.Box3().setFromObject(g); polvo(g.position, Math.max(4, (b.max.x - b.min.x) || 4)); } }
+    if (ud.mov && t > ud.t) { const v = ud.mov; g.position.x += (v[0] || 0) / 30; g.position.z += (v[1] || 0) / 30; }
+  }
+  POLVO = POLVO.filter(m => { m.userData.vida += 1 / 30; m.position.x += m.userData.vx / 30; m.position.z += m.userData.vz / 30; m.position.y += 0.08; m.scale.multiplyScalar(1.02);
+    m.material.opacity = 0.9 * (1 - m.userData.vida / 0.9); if (m.userData.vida > 0.9) { ESC.remove(m); return false; } return true; });
+  R.render(ESC, CAM);
+};
+</script></body></html>
