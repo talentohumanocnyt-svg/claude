@@ -241,6 +241,17 @@
         "idea": null,
         "titulo": "",
         "estado": "planeado"
+      },
+      {
+        "id": "d320ed7",
+        "fecha": "2026-12-07",
+        "hora": "15:00",
+        "idea": "20261203-szqt5o-s1",
+        "titulo": "El misterio de las máscaras de plomo en Brasil",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261206-212645",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261206-211348"
       }
     ],
     "ciclos": [],

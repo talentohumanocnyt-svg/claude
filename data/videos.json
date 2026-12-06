@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261206-212645",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de las máscaras de plomo en Brasil",
+      "fecha": "2026-12-06T21:26:45.608815Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261206-212645/el-misterio-de-las-mascaras-de-plomo-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261206-212645/miniatura.jpg",
+      "descripcion": "El misterio de las máscaras de plomo sigue desconcertando a la ciencia forense. Dos hombres hallados en la montaña sin signos visibles de violencia. Conoce la historia completa en el video largo del canal.",
+      "hashtags": [
+        "#MisteriosReales",
+        "#CasosSinResolver",
+        "#CrimenReal",
+        "#HistoriaOculta"
+      ],
+      "etiquetas": [
+        "mascaras de plomo",
+        "morro do vintem",
+        "misterio brasil",
+        "casos forenses",
+        "crimen sin resolver",
+        "enigmas historicos",
+        "sucesos paranormales",
+        "misterios sin resolver",
+        "historia real"
+      ],
+      "comentario_fijado": "¿Por qué crees que llevaban trajes elegantes y máscaras metálicas a una montaña desierta?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 25.7,
+      "idea": "20261203-szqt5o-s1",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261206-211348"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261206-211348",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
