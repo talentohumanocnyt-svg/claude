@@ -87,6 +87,7 @@ def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
     for c in canales:
         if solo and c["id"] != solo:
             continue
+        c_orig = c
         plan = sorted(de_canal(cargar(), c["id"])["plan"], key=lambda h: (h["fecha"], h.get("hora", "")))
         for h in plan:
             if hueco and h.get("id") != hueco:
@@ -106,6 +107,10 @@ def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
                     idea, datos = M.elegir_idea(c, "")
                 idea["estado"] = "en_produccion"
                 M.guardar_ideas(c["id"], datos)
+                if h.get("variante"):  # experimento A/B del ciclo
+                    c = aplicar_cambio(json.loads(json.dumps(c_orig)), h["variante"]["campo"], h["variante"]["valor"])
+                else:
+                    c = c_orig
                 if h.get("tipo") == "largo":
                     from . import largo as L
                     reg, _ = L.hacer_largo(c, idea, hueco=h)
@@ -118,10 +123,13 @@ def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
                     hechos += 1
                     continue
                 salida, mini, info_p, info = M.producir(c, idea)
+                if h.get("variante"):
+                    info["variante"] = f"{h['variante']['campo']}={h['variante']['valor']}"
                 reg = M.publicar(c, salida, mini, info_p, info)
                 idea["estado"], idea["video"] = "hecho", reg["tag"]
                 M.guardar_ideas(c["id"], datos)
                 cambios = {"estado": "listo", "tag": reg["tag"], "titulo": info["titulo"], "idea": idea.get("id"), "error": None}
+                M.a_tiktok(c, salida, reg)
                 if c.get("yt_publicar") == "auto" and youtube.conectado(c):
                     yt = M.a_youtube(c, salida, reg, cuando=momento(h))
                     if yt:
@@ -197,7 +205,7 @@ def analizar(cid, ciclo_id=""):
         filas.append({"titulo": v["titulo"], "vistas": s.get("vistas", 0), "likes": s.get("likes", 0), "comentarios": s.get("comentarios", 0),
                       "retencion_pct": s.get("retencion"), "seg_vistos": s.get("seg_vistos"), "subs": s.get("subs"),
                       "duracion": v.get("duracion"), "estilo": v.get("estilo"), "publicado": str(_fecha_pub(v)),
-                      "hora": (v["youtube"].get("publica") or v["youtube"].get("subido") or "")[11:16]})
+                      "hora": (v["youtube"].get("publica") or v["youtube"].get("subido") or "")[11:16], "variante": v.get("variante")})
     ciclo["metricas"] = met
     if not vids:
         ciclo["analisis"] = {"resumen": "En este ciclo no hubo videos publicados en YouTube, así que no hay nada que medir todavía."}
@@ -209,6 +217,7 @@ def analizar(cid, ciclo_id=""):
 Canal: {canal.get('nombre')} · Tema: {canal.get('tema')} · Idioma: {canal.get('idioma')}
 Ajustes actuales: duración {canal.get('duracion', 45)} s, plantilla {json.dumps(canal.get('plantilla', {}), ensure_ascii=False)}, estrategia {canal.get('estrategia')}, hora {canal.get('yt_hora')}, {canal.get('por_dia', 1)} por día.
 Ciclo «{ciclo['nombre']}» del {ciclo['inicio']} al {ciclo['fin']}. Objetivo / hipótesis del dueño: {ciclo.get('objetivo') or '—'}
+{('EXPERIMENTO A/B: se alternó ' + ciclo['experimento']['campo'] + ' entre ' + ' y '.join(map(str, ciclo['experimento']['valores'])) + '. Compara los grupos (campo "variante" de cada video) y declara un ganador solo si la diferencia es clara.') if ciclo.get('experimento') else ''}
 Métricas del ciclo: {json.dumps(met, ensure_ascii=False)}
 Ciclo anterior: {json.dumps(previo, ensure_ascii=False) if previo else 'no hay'}
 Videos (cada uno con sus números): {json.dumps(filas, ensure_ascii=False)}
@@ -249,3 +258,63 @@ def cerrar_vencidos(canales):
         for x in de_canal(d, c["id"])["ciclos"]:
             if x.get("estado") != "cerrado" and datetime.date.fromisoformat(x["fin"]) < hoy():
                 analizar(c["id"], x["id"])
+                x2 = next((y for y in de_canal(cargar(), c["id"])["ciclos"] if y["id"] == x["id"]), x)
+                mejora_automatica(c["id"], x2)
+
+
+def aplicar_cambio(canal, campo, valor):
+    """Cambia un ajuste del canal (también 'plantilla.subtitulos' etc.)."""
+    if campo in ("duracion", "por_dia", "largos_semana"):
+        try:
+            valor = int(valor)
+        except (TypeError, ValueError):
+            return canal
+    if campo.startswith("plantilla."):
+        p = canal.setdefault("plantilla", {})
+        p[campo.split(".", 1)[1]] = valor
+        p["creativa"] = False
+        p["usar_guardado"] = False
+    else:
+        canal[campo] = valor
+        if campo == "yt_hora":
+            canal["yt_horas"] = valor
+    return canal
+
+
+def mejora_automatica(cid, ciclo):
+    """Si el canal tiene 'mejora automática': aplica las recomendaciones y arranca el siguiente ciclo solo."""
+    from . import main as M
+    a = ciclo.get("analisis") or {}
+    recs = [r for r in a.get("recs", []) if r.get("aplicable")]
+    if not recs and not a.get("siguiente_ciclo"):
+        return
+    canales = leer_json(DATA / "canales.json", {"canales": []})
+    c = next((x for x in canales["canales"] if x["id"] == cid), None)
+    if not c or not c.get("auto_mejora"):
+        return
+    hechos = []
+    for r in recs[:3]:
+        aplicar_cambio(c, r["campo"], r["valor"])
+        r["aplicada"] = True
+        hechos.append(r["texto"])
+    guardar_json(DATA / "canales.json", canales)
+    d = cargar()
+    dc = de_canal(d, cid)
+    for x in dc["ciclos"]:
+        if x["id"] == ciclo["id"]:
+            x["analisis"] = a
+    sig = a.get("siguiente_ciclo") or {}
+    ini = hoy()
+    if not any(x.get("estado") != "cerrado" and x["fin"] >= ini.isoformat() for x in dc["ciclos"]):
+        dc["ciclos"].append({"id": uuid_corto(), "nombre": sig.get("nombre") or f"Ciclo {ini.isoformat()}", "inicio": ini.isoformat(),
+                             "fin": (ini + datetime.timedelta(days=13)).isoformat(), "objetivo": sig.get("objetivo", ""), "estado": "activo", "auto": True})
+    if hechos:
+        dc["lecciones"] = (dc.get("lecciones", []) + [f"Aplicado automáticamente: {h}" for h in hechos])[-12:]
+    guardar(d)
+    log(f"🤖 Mejora automática en {c['nombre']}: {len(hechos)} cambios aplicados")
+    M.git_guardar(f"🤖 mejora automática {c['nombre']}")
+
+
+def uuid_corto():
+    import uuid
+    return uuid.uuid4().hex[:7]

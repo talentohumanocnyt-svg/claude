@@ -15,7 +15,7 @@ const LS = {
   get: k => { try { return localStorage.getItem('fabrica.' + k) || ''; } catch { return ''; } },
   set: (k, v) => { try { localStorage.setItem('fabrica.' + k, v); } catch { } },
 };
-const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok') };
+const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec') };
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
 
 let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
@@ -84,8 +84,20 @@ function conectarYouTube(cid) {
     scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly', state: 'yt:' + cid });
   location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + p;
 }
+function conectarTikTok(cid) {
+  if (!cfg.ttKey) { irA('ajustes'); throw new Error('Primero pon el Client Key de TikTok en Ajustes'); }
+  const p = new URLSearchParams({ client_key: cfg.ttKey, scope: 'user.info.basic,video.upload', response_type: 'code', redirect_uri: REDIRECT, state: 'tt:' + cid });
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p;
+}
 async function terminarOAuth() {
   const q = new URLSearchParams(location.search), code = q.get('code'), st = q.get('state') || '', err = q.get('error');
+  if (st.startsWith('tt:')) {
+    history.replaceState(null, '', REDIRECT);
+    if (err || !code) { toast('⚠ No se conectó TikTok (' + esc(err || 'cancelado') + ')', 6000); return; }
+    try { await lanzar({ accion: 'tiktok_conectar', canal: st.slice(3), idea: JSON.stringify({ code, redirect: REDIRECT }), cantidad: '1' }); toast('📲 Conectando TikTok… en 1 minuto aparece conectado en el canal.', 8000); }
+    catch (e) { toast('⚠ ' + esc(e.message), 8000); }
+    return;
+  }
   if (!st.startsWith('yt:')) return;
   history.replaceState(null, '', REDIRECT);
   if (err || !code) { toast('⚠ No se conectó YouTube (' + esc(err || 'cancelado') + ')', 6000); return; }
@@ -286,10 +298,18 @@ function verProducir() {
     <textarea id="txt-idea" placeholder="Ej: la verdadera razón por la que los faraones tenían mascotas"></textarea>
     <div class="fila" style="margin-top:10px"><button class="btn pri" id="crear-idea">Crear este video</button></div></div>
   ${resumenCanal(c)}
+  <div class="tarjeta" style="margin-top:12px"><b>🎮 Editar un gameplay</b><p class="sub" style="margin:4px 0 10px">Sube tu grabación cruda a Drive (Compartir → «Cualquier persona con el enlace»), pega el enlace y di en qué enfocarse. La IA ve todo el video, saca los mejores momentos y los edita como shorts.</p>
+    <div class="dos"><div><input type="url" id="gp-url" placeholder="https://drive.google.com/file/d/…"></div><div><input type="text" id="gp-tema" placeholder="Ej: las muertes más chistosas, el bug del pico, reacciones"></div></div>
+    <div class="fila" style="margin-top:10px"><select id="gp-n" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="ayuda" style="margin:0">shorts</span><button class="btn pri" id="gp-ir">🎮 Editar gameplay</button></div></div>
   <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>
   <h2>Otros canales</h2><div class="grid" id="otros"></div>`;
   $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
   $('#mi-idea').onclick = () => $('#caja-idea').classList.toggle('oculto');
+  $('#gp-ir').onclick = e => conCarga(e.currentTarget, async () => {
+    const url = $('#gp-url').value.trim(); if (!/^https?:\/\//.test(url)) throw new Error('Pega el enlace del video');
+    await lanzar({ accion: 'gameplay', canal: c.id, idea: JSON.stringify({ url, tema: $('#gp-tema').value.trim(), n: +$('#gp-n').value }), cantidad: '1' });
+    toast('🎮 Editando tu gameplay (10-30 min según lo largo). Los clips aparecen en Videos.', 8000);
+  });
   $('#crear-largo').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea')?.value.trim() || ''; await lanzar({ accion: 'largo', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); toast(`🎞 Haciendo un video largo de ${c.largo_minutos || 10} min y ${c.shorts_por_largo || 4} shorts que llevan a él (tarda 40-90 min).`, 9000); });
   $('#crear-idea').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea').value.trim(); if (!t) throw new Error('Escribe la idea'); await lanzar({ accion: 'producir', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); $('#txt-idea').value = ''; toast('🚀 Produciendo tu idea'); });
   $('#otros').innerHTML = CANALES.filter(x => x.id !== c.id).map(x => `<div class="tarjeta"><h3>${esc(x.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span><span class="chip v">${esc(nombreSub(x))}</span></div>
@@ -328,7 +348,7 @@ function pintarCola() {
     const ini = new Date(r.run_started_at || r.created_at), min = Math.max(0, (Date.now() - ini) / 60000);
     const partes = (r.display_title || '').split(' ');
     const cn = CANALES.find(c => c.id === partes[1]);
-    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
+    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'gameplay' ? 'Gameplay' + (cn ? ' · ' + cn.nombre : '') : partes[0].startsWith('tiktok') ? 'TikTok' : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
     const estado = vivo ? (r.status === 'queued' ? 'En cola' : `Produciendo · ${min.toFixed(0)} min`) : ok ? 'Listo ✔' : r.conclusion === 'cancelled' ? 'Cancelado' : 'Falló';
     return `<div class="trabajo"><div class="info"><b>${esc(titulo)}</b><small>${ini.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })} · ${estado}</small>
       ${vivo ? `<div class="barrita"><i style="width:${Math.min(95, 8 + min * 14)}%"></i></div>` : ''}</div>
@@ -456,6 +476,9 @@ function editarCanal(c, nuevo = !c) {
       <label>Visibilidad</label><div class="opciones">${op('yt_visibilidad', 0, [['public', 'Público', 'Sale de una'], ['programado', 'Programado', 'A la hora que elijas'], ['unlisted', 'Oculto', 'Solo con enlace'], ['private', 'Privado', 'Solo tú']])}</div>
       <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div>
       <label>Horas para el calendario (separadas por coma)</label><input type="text" id="f-horas" value="${esc(c.yt_horas || c.yt_hora || '18:00')}" placeholder="12:00, 18:00, 21:00"><div class="ayuda">Si publicas varios al día, el calendario usa estas horas en orden.</div></div>
+    <label>TikTok</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
+      `<div class="fila" style="justify-content:space-between">${c.tiktok ? `<div class="fila"><b>${esc(c.tiktok.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-tt">${c.tiktok ? 'Reconectar' : '📲 Conectar TikTok'}</button></div>`}
+      <label class="interruptor"><input type="checkbox" id="f-ttauto" ${c.tt_auto ? 'checked' : ''}><span></span><div><b>Enviar cada video a TikTok</b><div class="ayuda" style="margin:0">Llega a tu bandeja de TikTok como borrador: tocas la notificación, revisas y publicas.</div></div></label></div>
     <label>🎞 Videos largos (~10 min) + shorts que llevan a ellos</label><div class="tarjeta" style="padding:12px">
       <div class="dos"><div><label style="margin-top:0">Largos por semana</label><select id="f-lsem">${[0, 1, 2, 3].map(n => `<option value="${n}" ${(+c.largos_semana || 0) === n ? 'selected' : ''}>${n === 0 ? 'Ninguno' : n}</option>`).join('')}</select></div>
       <div><label style="margin-top:0">Duración: <b id="v-lmin">${c.largo_minutos || 10}</b> min</label><input type="range" id="f-lmin" min="5" max="15" value="${c.largo_minutos || 10}" style="width:100%"></div></div>
@@ -491,6 +514,7 @@ function editarCanal(c, nuevo = !c) {
   };
   refrescar();
   $$('.opcion[data-campo]', capa).forEach(o => o.onclick = () => { c[o.dataset.campo] = o.dataset.val; $$(`.opcion[data-campo="${o.dataset.campo}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); $('#caja-hora', capa).classList.toggle('oculto', c.yt_visibilidad !== 'programado'); $('#caja-ugc', capa).classList.toggle('oculto', c.estilo_visual !== 'ugc'); });
+  if ($('#f-tt', capa)) $('#f-tt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarTikTok(c.id));
   if ($('#f-yt', capa)) $('#f-yt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarYouTube(c.id));
   $$('.opcion[data-pl]', capa).forEach(o => o.onclick = () => {
     c.plantilla[o.dataset.pl] = o.dataset.val; c.plantilla.creativa = false; c.plantilla.usar_guardado = false; $('#f-creativa', capa).checked = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false;
@@ -519,7 +543,7 @@ function editarCanal(c, nuevo = !c) {
       velocidad: $('#v-vel', capa).textContent, cta: $('#f-cta', capa).value.trim(), repertorio: $('#f-rep', capa).value.trim(), notas: $('#f-notas', capa).value.trim(),
       auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, bucle: $('#f-bucle', capa).checked,
       clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00', yt_horas: $('#f-horas', capa).value.trim(),
-      largos_semana: +$('#f-lsem', capa).value, largo_minutos: +$('#f-lmin', capa).value, largo_hora: $('#f-lhora', capa).value.trim() || '17:00',
+      largos_semana: +$('#f-lsem', capa).value, tt_auto: $('#f-ttauto', capa).checked, largo_minutos: +$('#f-lmin', capa).value, largo_hora: $('#f-lhora', capa).value.trim() || '17:00',
       largo_dias: $$('.f-ldia', capa).filter(x => x.checked).map(x => x.value), shorts_por_largo: +$('#f-lsh', capa).value,
       producto_nombre: $('#f-pnom', capa).value.trim(), producto_desc: $('#f-pdesc', capa).value.trim(), producto_url: $('#f-purl', capa).value.trim(),
       producto_imagenes: $('#f-pimg', capa).value.split(',').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)) });
@@ -588,9 +612,11 @@ async function verVideos() {
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
         : (CANALES.find(c => c.id === v.canal)?.youtube ? [CANALES.find(c => c.id === v.canal)] : CANALES.filter(c => c.youtube))
             .map(c => `<button class="btn mini pri" data-yt="${esc(v.tag)}" data-c="${c.id}">▶ Subir a ${esc(c.youtube.nombre)}</button>`).join('')}
+      ${v.tiktok?.publish_id ? '<span class="chip v">📲 En TikTok</span>' : CANALES.find(c => c.id === v.canal)?.tiktok && v.formato !== 'largo' ? `<button class="btn mini" data-tt="${esc(v.tag)}">📲 TikTok</button>` : ''}
       <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini peligro" data-del="${esc(v.tag)}" title="Borrar video">🗑</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')
       : '<div class="vacio">Aún no hay videos. Ve a Producir y dale a «Crear video ahora».</div>';
     $$('[data-yt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'subir', canal: b.dataset.c || '', idea: b.dataset.yt, cantidad: '1' }); toast('▶ Subiendo a YouTube (1-2 min). El botón cambia a «En YouTube» cuando termine.', 7000); }));
+    $$('[data-tt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'tiktok', canal: '', idea: b.dataset.tt, cantidad: '1' }); toast('📲 Enviando a tu bandeja de TikTok (1 min). Abre la notificación en TikTok para publicarlo.', 8000); }));
     $$('[data-del]').forEach(b => b.onclick = e => {
       const btn = e.currentTarget;
       if (!btn.dataset.seguro) { btn.dataset.seguro = 1; btn.textContent = '¿Borrar? toca otra vez'; return; }
@@ -635,6 +661,8 @@ function verAjustes() {
       <input type="password" id="a-ytsec" placeholder="Secreto del cliente (GOCSPX-…)" value="${esc(cfg.ytSecret)}" style="margin-top:8px"></div></div>
     <div class="paso ${cfg.cfId ? 'listo' : ''}"><div class="n">6</div><div><b>Imágenes con IA (gratis, opcional)</b><div class="ayuda">Para los estilos «IA + internet»: crea una cuenta gratis en <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a>, entra a <b>AI → Workers AI → Use REST API</b>, toca <b>Create a Workers AI API Token</b> y copia el token y tu <b>Account ID</b>. Da unas 100+ imágenes gratis al día.</div>
       <input type="text" id="a-cfid" placeholder="Account ID" value="${esc(cfg.cfId)}" style="margin-top:8px"><input type="password" id="a-cftok" placeholder="API Token" value="${esc(cfg.cfTok)}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.ttKey ? 'listo' : ''}"><div class="n">7</div><div><b>TikTok (opcional)</b><div class="ayuda">En <a href="https://developers.tiktok.com/apps" target="_blank" rel="noopener">developers.tiktok.com</a> → Connect an app → agrega <b>Login Kit</b> y <b>Content Posting API</b> (con «Upload»), permisos <code>user.info.basic</code> y <code>video.upload</code>, y en Login Kit → Web → Redirect URI pega <code>${esc(REDIRECT)}</code>. Envía la app a revisión (TikTok la aprueba en unos días). Luego copia el Client Key y el Client Secret aquí.</div>
+      <input type="text" id="a-ttkey" placeholder="Client Key" value="${esc(cfg.ttKey)}" style="margin-top:8px"><input type="password" id="a-ttsec" placeholder="Client Secret" value="${esc(cfg.ttSec)}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
     <div id="a-res" style="margin-top:14px"></div>
   </div>
@@ -643,15 +671,15 @@ function verAjustes() {
   $('#a-demo').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'demo', canal: '', idea: '', cantidad: '1' }); toast('🧪 Prueba en marcha. Mírala en Producir.'); });
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
-    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim();
-    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
+    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim();
+    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
     let repoOk = false;
     try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
     if (cfg.gemini) { try { const ms = await modelos(); ok(true, `Gemini funciona (${ms[0]})`); } catch (er) { ok(false, 'Gemini: ' + er.message); } }
     if (cfg.pexels) { try { const r = await fetch('https://api.pexels.com/v1/search?query=ocean&per_page=1', { headers: { Authorization: cfg.pexels } }); ok(r.ok, r.ok ? 'Pexels funciona' : 'Pexels: clave inválida'); } catch { ok(true, 'Pexels guardada (se usa en el motor)'); } }
     if (repoOk) {
       try {
-        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok]]) if (v) await guardarSecreto(n, v);
+        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec]]) if (v) await guardarSecreto(n, v);
         ok(true, 'Claves guardadas cifradas para el motor');
       } catch (er) { ok(false, 'No pude guardar las claves en GitHub: ' + er.message); }
       const rep = $('#a-rep').value.trim();

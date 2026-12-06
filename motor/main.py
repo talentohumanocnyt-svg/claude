@@ -262,7 +262,8 @@ def publicar(canal, salida, mini, info_path, info):
                 "fecha": ahora.isoformat() + "Z", "video": f"{url}/{salida.name}", "miniatura": f"{url}/miniatura.jpg",
                 "descripcion": info["descripcion"], "hashtags": info["hashtags"], "etiquetas": info.get("etiquetas", []), "comentario_fijado": info["comentario_fijado"],
                 "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma"),
-                "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {})}
+                "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {}),
+                **({"variante": info["variante"]} if info.get("variante") else {})}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
                   f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
@@ -354,6 +355,19 @@ def rendimiento(canal_id):
     return ("RESULTADOS REALES DE ESTE CANAL (aprende de ellos: repite lo que funcionó, evita lo que no):\n"
             f"Promedio: {prom} vistas en {len(vids)} videos.\nLos mejores:\n" + "\n".join(map(linea, top)) +
             ("\nLos peores:\n" + "\n".join(map(linea, bajo)) if bajo else ""))
+
+
+def a_tiktok(canal, video, registro):
+    """Si el canal tiene «enviar a TikTok automáticamente», manda el video a la bandeja de borradores."""
+    if not canal.get("tt_auto") or registro.get("formato") == "largo":
+        return
+    try:
+        from . import tiktok
+        if tiktok.conectado(canal):
+            actualizar_video(registro["tag"], {"tiktok": tiktok.subir(canal, video)})
+    except Exception as e:
+        log("⚠ TikTok:", str(e)[:200])
+        actualizar_video(registro["tag"], {"tiktok": {"error": str(e)[:300]}})
 
 
 def subir_pendientes(tags, canal_destino=""):
@@ -478,6 +492,7 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
             reg = publicar(canal, salida, mini, info_p, info)
             if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
                 a_youtube(canal, salida, reg)
+            a_tiktok(canal, salida, reg)
             if d is not None:
                 idea["estado"] = "hecho"
                 idea["video"] = reg["tag"]
@@ -539,6 +554,47 @@ def main():
         actualizar_metricas()
         return
     from . import calendario
+    if accion in ("tiktok_conectar", "tiktok"):
+        from . import tiktok
+        if accion == "tiktok_conectar":
+            p = json.loads(idea_arg)
+            info = tiktok.conectar({"id": cid}, p["code"], p["redirect"])
+            d = leer_json(DATA / "canales.json", {"canales": []})
+            for x in d["canales"]:
+                if x["id"] == cid:
+                    x["tiktok"] = info
+            guardar_json(DATA / "canales.json", d)
+            git_guardar("📲 TikTok conectado")
+            log("📲 TikTok conectado:", info.get("nombre"))
+            return
+        vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+        todos_c = {x["id"]: x for x in todos}
+        for tag in [t for t in idea_arg.split(",") if t]:
+            reg = next((v for v in vids if v.get("tag") == tag), None)
+            c = todos_c.get(cid or (reg or {}).get("canal"))
+            if not reg or not c:
+                continue
+            destino = TMP / f"{tag}.mp4"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(__import__("requests").get(reg["video"], timeout=600).content)
+            try:
+                actualizar_video(tag, {"tiktok": tiktok.subir(c, destino)})
+            except Exception as e:
+                actualizar_video(tag, {"tiktok": {"error": str(e)[:300]}})
+            git_guardar(f"📲 TikTok: {reg['titulo']}")
+        return
+    if accion == "gameplay":
+        from . import gameplay
+        c = next((x for x in todos if x["id"] == cid), None)
+        try:
+            pedido = json.loads(idea_arg)
+        except ValueError:
+            pedido = {"url": idea_arg.split("|")[0].strip(), "tema": idea_arg.split("|")[1].strip() if "|" in idea_arg else ""}
+        if not c or not pedido.get("url"):
+            log("Falta el canal o el enlace del gameplay"); sys.exit(1)
+        hechos = gameplay.hacer(c, pedido["url"], pedido.get("tema", ""), int(pedido.get("n", 3)))
+        log(f"🎮 {len(hechos)} clips de gameplay listos")
+        sys.exit(0 if hechos else 1)
     if accion == "largo":
         from . import largo
         c = next((x for x in todos if x["id"] == cid), None)

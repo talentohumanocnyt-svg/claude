@@ -82,7 +82,8 @@ function pintarCalendario(c) {
     <div class="cal-grid">${DIAS.map(x => `<div class="cal-cab">${x}</div>`).join('')}${celdas}</div>
     <h2>📋 Ideas de los próximos días</h2><div id="cal-lista" class="cola"></div>
     <div class="fila" style="justify-content:space-between;margin-top:26px"><div><h2 style="margin:0">🔬 Ciclos de aprendizaje</h2><p class="sub" style="margin:4px 0 0">Marca un lapso (por ejemplo 2 semanas), di qué quieres probar y al terminar la IA analiza esos videos, te dice qué funcionó y qué cambiar.</p></div>
-    <button class="btn pri" id="ciclo-nuevo">＋ Nuevo ciclo</button></div>
+    <div class="fila"><label class="interruptor" style="margin:0"><input type="checkbox" id="auto-mejora" ${c.auto_mejora ? 'checked' : ''}><span></span><div><b>Mejora automática</b><div class="ayuda" style="margin:0">Al cerrar cada ciclo aplica lo que la IA recomienda y arranca el siguiente solo</div></div></label>
+    <button class="btn pri" id="ciclo-nuevo">＋ Nuevo ciclo</button></div></div>
     <div id="ciclo-form" class="tarjeta oculto" style="margin-top:12px"></div>
     <div id="ciclos" class="cola" style="margin-top:12px"></div>
     ${d.lecciones?.length ? `<h2>📚 Lo que la fábrica ya aprendió</h2><div class="tarjeta"><ul class="lista">${d.lecciones.slice(-8).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ayuda">Estas lecciones se usan automáticamente en cada idea y guion nuevo.</p></div>` : ''}`;
@@ -110,6 +111,11 @@ function pintarCalendario(c) {
   $$('[data-h]').forEach(x => x.onclick = () => editarHueco(c, d.plan.find(h => h.id === x.dataset.h)));
   $$('[data-nuevo]').forEach(x => x.onclick = ev => { ev.stopPropagation(); editarHueco(c, { id: uid(), fecha: x.dataset.nuevo, hora: horasDe(c)[0], idea: null, titulo: '', estado: 'planeado', nuevo: true }); });
   $('#ciclo-nuevo').onclick = () => formCiclo(c);
+  $('#auto-mejora').onchange = ev => conCarga(ev.target.parentElement, async () => {
+    const val = ev.target.checked;
+    const nuevo = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) cc.auto_mejora = val; return x; }, 'Mejora automática');
+    CANALES = nuevo.canales; c.auto_mejora = val; toast(val ? '🤖 La fábrica aplicará sola las mejoras al cerrar cada ciclo' : 'Mejora automática apagada');
+  });
   pintarCiclos(c);
   pintarLista(c);
 }
@@ -123,7 +129,7 @@ async function pintarLista(c) {
   const dia = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
   el.innerHTML = futuros.map(h => {
     const e = ESTADOS[h.estado] || ESTADOS.planeado, idea = ideas.find(i => i.id === h.idea), v = VIDEOS.find(x => x.tag === h.tag);
-    return `<div class="trabajo" style="align-items:flex-start;border-left:3px solid ${e[1]}"><div style="min-width:92px"><b>${h.tipo === 'largo' ? '🎞 ' : h.tipo === 'derivado' ? '✂ ' : ''}${dia(h.fecha)}</b><div class="ayuda" style="margin:0">${h.hora} · <span style="color:${e[1]}">${e[0].split(' ·')[0]}</span></div></div>
+    return `<div class="trabajo" style="align-items:flex-start;border-left:3px solid ${e[1]}"><div style="min-width:92px"><b>${h.tipo === 'largo' ? '🎞 ' : h.tipo === 'derivado' ? '✂ ' : ''}${dia(h.fecha)}</b>${h.variante ? `<div class="chip" style="margin-top:4px;font-size:11px">🧪 ${esc(String(h.variante.valor))}</div>` : ''}<div class="ayuda" style="margin:0">${h.hora} · <span style="color:${e[1]}">${e[0].split(' ·')[0]}</span></div></div>
       <div class="info" style="white-space:normal">${h.estado === 'planeado'
         ? `<select data-li="${h.id}" style="padding:6px 8px"><option value="">✨ Idea automática (la mejor del momento)</option>${[...(idea && !pend.includes(idea) ? [idea] : []), ...pend].map(i => `<option value="${i.id}" ${i.id === h.idea ? 'selected' : ''}>${i.puntaje ?? '–'} · ${esc(i.titulo)}</option>`).join('')}</select>`
         : `<b>${esc(h.titulo || '')}</b>`}
@@ -174,7 +180,9 @@ async function planear(c, dias) {
     if (k < 0) k = 0;
     const idea = pend.splice(k, 1)[0];
     prev = idea?.formato || '';
-    return { id: uid(), ...h, idea: idea?.id || null, titulo: idea?.titulo || '', estado: 'planeado' };
+    const exp = d.ciclos.find(x => x.experimento && x.estado !== 'cerrado' && h.fecha >= x.inicio && h.fecha <= x.fin);
+    const variante = exp ? { campo: exp.experimento.campo, valor: exp.experimento.valores[(exp._k = (exp._k || 0) + 1) % exp.experimento.valores.length] } : undefined;
+    return { id: uid(), ...h, idea: idea?.id || null, titulo: idea?.titulo || '', estado: 'planeado', ...(variante ? { variante } : {}) };
   });
   // videos largos en los días elegidos
   const DS = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'], lsem = +c.largos_semana || 0;
@@ -255,14 +263,24 @@ function formCiclo(c, sug) {
   box.innerHTML = `<div class="dos"><div><label style="margin-top:0">Nombre del ciclo</label><input type="text" id="cn" value="${esc(sug?.nombre || '')}" placeholder="Ej: Semana de ganchos con números"></div>
     <div><label style="margin-top:0">Duración</label><div class="opciones">${[7, 14, 30].map(n => `<div class="opcion ${n === 14 ? 'sel' : ''}" data-dur="${n}"><b>${n} días</b></div>`).join('')}</div></div></div>
     <div class="dos"><div><label>Desde</label><input type="text" id="ci" value="${hoy}"></div><div><label>Hasta</label><input type="text" id="cf" value="${sumarDias(hoy, 13)}"></div></div>
+    <label>Experimento A/B (opcional): alterna una cosa entre los videos del ciclo y mide cuál gana</label>
+    <div class="dos"><div><select id="ce"><option value="">Sin experimento</option><option value="plantilla.subtitulos">Subtítulos</option><option value="plantilla.edicion">Edición</option><option value="estilo_visual">Estilo visual</option><option value="duracion">Duración (s)</option><option value="yt_hora">Hora de publicación</option><option value="estrategia">Estrategia de ideas</option></select></div>
+    <div><input type="text" id="cev" placeholder="Valores A, B (ej: pro, karaoke)"></div></div>
+    <div class="ayuda" id="cev-ayuda">Subtítulos: pro, karaoke, palabra, documental · Edición: dinamica, documental, cinta · Estilo: real, ia, animado2d, maqueta3d · Duración: 30, 45 · Hora: 12:00, 18:00 · Estrategia: replicar, creativa</div>
     <label>¿Qué quieres probar o lograr? (la IA lo evalúa al final)</label><textarea id="co" placeholder="Ej: ¿Rinden más los casos del FBI que los de desaparecidos? ¿Publicar a las 12:00 en vez de 18:00?">${esc(sug?.objetivo || '')}</textarea>
     <div class="fila" style="margin-top:12px"><button class="btn pri" id="cg">Crear ciclo</button><button class="btn" id="cx">Cancelar</button></div>`;
   $$('[data-dur]', box).forEach(o => o.onclick = () => { $$('[data-dur]', box).forEach(x => x.classList.toggle('sel', x === o)); $('#cf', box).value = sumarDias($('#ci', box).value, +o.dataset.dur - 1); });
   $('#cx', box).onclick = () => box.classList.add('oculto');
   $('#cg', box).onclick = ev => conCarga(ev.currentTarget, async () => {
     const x = { id: uid(), nombre: $('#cn', box).value.trim() || 'Ciclo ' + hoy, inicio: $('#ci', box).value.trim(), fin: $('#cf', box).value.trim(), objetivo: $('#co', box).value.trim(), estado: 'activo' };
+    const campo = $('#ce', box).value, vals = $('#cev', box).value.split(',').map(v => v.trim()).filter(Boolean);
+    if (campo) { if (vals.length < 2) throw new Error('Pon al menos 2 valores separados por coma para el experimento'); x.experimento = { campo, valores: vals.slice(0, 3) }; }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(x.inicio) || !/^\d{4}-\d{2}-\d{2}$/.test(x.fin) || x.fin < x.inicio) throw new Error('Revisa las fechas (AAAA-MM-DD)');
-    await guardarCal(c, d => { d.ciclos.push(x); }, `🔬 Ciclo nuevo: ${x.nombre}`);
+    await guardarCal(c, d => {
+      d.ciclos.push(x);
+      if (x.experimento) { let k = 0; d.plan.filter(h => h.estado === 'planeado' && h.fecha >= x.inicio && h.fecha <= x.fin && h.tipo !== 'largo').sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora))
+        .forEach(h => { h.variante = { campo: x.experimento.campo, valor: x.experimento.valores[k++ % x.experimento.valores.length] }; }); }
+    }, `🔬 Ciclo nuevo: ${x.nombre}`);
     box.classList.add('oculto'); pintarCalendario(c); toast('🔬 Ciclo creado. Al terminar se analiza solo.');
   });
 }
@@ -281,6 +299,7 @@ function pintarCiclos(c) {
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:12px">
         ${[['Videos', met.videos], ['Vistas', met.vistas?.toLocaleString('es-CO') ?? '0'], ['Promedio', met.promedio?.toLocaleString('es-CO') ?? '–'], ['Retención', met.retencion != null ? met.retencion + '%' : '–'], ['Likes / 1000', met.likes_por_mil ?? '–']]
           .map(([t, n]) => `<div><div class="rpm" style="font:20px var(--display);color:var(--acento)">${n}</div><small class="ayuda">${t}</small></div>`).join('')}</div>
+      ${x.experimento ? `<div class="tarjeta" style="padding:10px;margin-top:10px"><b>🧪 ${esc(x.experimento.campo)}</b><div class="grid" style="grid-template-columns:repeat(${x.experimento.valores.length},1fr);margin-top:6px">${x.experimento.valores.map(val => { const g = vids.filter(v => v.variante === `${x.experimento.campo}=${val}`), mm = metricasDe(g); return `<div><b>${esc(val)}</b><div class="ayuda" style="margin:0">${mm.videos} videos · ${mm.promedio?.toLocaleString('es-CO') ?? '–'} vistas prom.${mm.retencion != null ? ' · ' + mm.retencion + '% ret.' : ''}</div></div>`; }).join('')}</div></div>` : ''}
       ${vids.length ? `<div class="barras">${vids.sort((p, q) => (q.youtube.stats?.vistas || 0) - (p.youtube.stats?.vistas || 0)).slice(0, 10).map(v => `<div class="barra-f"><span title="${esc(v.titulo)}">${esc(v.titulo.slice(0, 38))}</span><i style="width:${Math.max(2, 100 * (v.youtube.stats?.vistas || 0) / maxV)}%"></i><b>${(v.youtube.stats?.vistas || 0).toLocaleString('es-CO')}</b></div>`).join('')}</div>` : '<p class="ayuda">Todavía no hay videos publicados dentro de estas fechas.</p>'}
       ${a ? `<div class="analisis"><h3>Análisis de la IA</h3><p>${esc(a.resumen || '')}</p>${a.veredicto_hipotesis ? `<p>🎯 <b>Tu objetivo:</b> ${esc(a.veredicto_hipotesis)}</p>` : ''}
         <div class="dos">${a.funciono?.length ? `<div><b style="color:var(--acento)">✔ Funcionó</b><ul class="lista">${a.funciono.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}${a.no_funciono?.length ? `<div><b style="color:var(--rojo)">✖ No funcionó</b><ul class="lista">${a.no_funciono.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div>

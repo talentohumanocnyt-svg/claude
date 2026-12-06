@@ -166,6 +166,7 @@ def hacer_largo(canal, idea, hueco=None):
             salida, mini, info_p, info = M.producir(canal, idea_s, g_base=s, vis_base=vis)
             info["formato"], info["largo"] = "derivado", reg["tag"]
             r2 = M.publicar(canal, salida, mini, info_p, info)
+            M.a_tiktok(canal, salida, r2)
             fecha = (base + datetime.timedelta(days=n + 1)).isoformat()
             h = {"id": uuid.uuid4().hex[:7], "fecha": fecha, "hora": hora, "idea": idea_s["id"], "titulo": info["titulo"],
                  "estado": "listo", "tag": r2["tag"], "tipo": "derivado", "largo": reg["tag"]}
