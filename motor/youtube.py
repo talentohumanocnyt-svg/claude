@@ -51,7 +51,7 @@ def subir(canal, video, registro, ocupadas=(), cuando=None):
     """Sube el video. Devuelve dict con id, url, estado y hora de publicación."""
     token = _token(canal)
     titulo = re.sub(r"[<>]", "", registro.get("titulo") or "Short")[:100]
-    tags = [h.lstrip("#") for h in registro.get("hashtags", []) if h.strip("#")][:15]
+    tags = registro.get("etiquetas") or [h.lstrip("#") for h in registro.get("hashtags", []) if h.strip("#")][:15]
     hashtags = " ".join(registro.get("hashtags", []))
     if "#shorts" not in hashtags.lower():
         hashtags += " #Shorts"

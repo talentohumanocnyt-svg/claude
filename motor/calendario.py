@@ -73,17 +73,28 @@ def marcar_subido(cid, tag, yt):
         guardar(d)
 
 
-def ejecutar(canales, solo="", dias=1):
-    """Produce los huecos de hoy y mañana; si el canal publica solo, los deja programados a su hora."""
+QUEDAN = [0]
+
+
+def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
+    """Produce los huecos planeados hasta `dias` días adelante (o uno solo); si el canal publica solo, los deja programados.
+    Para no pasar el límite de tiempo de GitHub, deja de empezar videos nuevos tras `tope_min` minutos (QUEDAN dice cuántos faltan)."""
+    import time as _t
     from . import main as M, youtube
-    hechos = 0
+    hechos, t0 = 0, _t.time()
+    QUEDAN[0] = 0
     limite = hoy() + datetime.timedelta(days=dias)
     for c in canales:
         if solo and c["id"] != solo:
             continue
         plan = sorted(de_canal(cargar(), c["id"])["plan"], key=lambda h: (h["fecha"], h.get("hora", "")))
         for h in plan:
-            if h.get("estado") != "planeado" or datetime.date.fromisoformat(h["fecha"]) > limite:
+            if hueco and h.get("id") != hueco:
+                continue
+            if h.get("estado") != "planeado" or (not hueco and datetime.date.fromisoformat(h["fecha"]) > limite):
+                continue
+            if _t.time() - t0 > tope_min * 60:
+                QUEDAN[0] += 1
                 continue
             idea, datos = None, None
             try:

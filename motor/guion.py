@@ -89,13 +89,35 @@ Divide el guion en escenas (una escena = 1 a 3 frases, un cambio visual). Para l
 "prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}
 {estilo}
 Responde SOLO JSON:
-{{"titulo":"título para publicar (máx 70 caracteres, curiosidad)","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",
+{{"titulo":"título para publicar: 40-70 caracteres, la palabra clave que la gente buscaría al inicio, genera curiosidad sin mentir, sin hashtags ni emojis","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",
 "escenas":[{{"texto":"narración de la escena","visual":{{"tipo":"video|foto|ia|repertorio","busqueda":"...","prompt_ia":"...","archivo":""}},
 "enfasis":["1-2 palabras clave exactas del texto"],"sfx":"ninguno|whoosh|boom|pop|riser|ding"}}],
-"musica":"energia|epica|misterio|tension|lofi|divertida (la emoción de la música de fondo)","descripcion":"descripción para publicar con 1-2 frases + llamada a comentar","hashtags":["#..."],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
+"musica":"energia|epica|misterio|tension|lofi|divertida (la emoción de la música de fondo)","descripcion":"línea 1: la palabra clave principal + el gancho (es lo que se ve en la vista previa). Luego 1-2 frases de contexto con 2-3 palabras clave naturales. Cierra con una pregunta concreta para comentar. Sin hashtags dentro.","hashtags":["3 a 5 hashtags en el idioma del canal, sin espacios: 1 amplio del nicho, 2 específicos del tema, 1 de formato"],"etiquetas":["8 a 15 palabras o frases de búsqueda, sin #"],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
     g = gemini.generar(prompt, json_mode=True, temperatura=0.95)
     if not g.get("escenas"):
         raise RuntimeError("El guion vino vacío")
+    return g
+
+
+def pulir_metadatos(g, idioma="es"):
+    """Deja título, descripción y hashtags dentro de las reglas de YouTube/TikTok."""
+    import re, unicodedata
+    t = re.sub(r"#\w+", "", g.get("titulo") or "").strip()
+    g["titulo"] = (t[:97] + "…") if len(t) > 100 else t
+    hs, vistos = [], set()
+    for h in g.get("hashtags") or []:
+        h = re.sub(r"[^\w]", "", unicodedata.normalize("NFC", str(h)).replace(" ", ""), flags=re.UNICODE)
+        if h and h.lower() not in vistos and h.lower() != "shorts":
+            vistos.add(h.lower())
+            hs.append("#" + h)
+    g["hashtags"] = hs[:5]
+    d = re.sub(r"(\s#\w+)+\s*$", "", (g.get("descripcion") or "").strip())
+    g["descripcion"] = d[:4000]
+    et = [re.sub(r"[#<>,]", "", str(x)).strip() for x in (g.get("etiquetas") or [])]
+    et = [x for x in dict.fromkeys(et) if x][:15]
+    while et and sum(len(x) + 1 for x in et) > 450:
+        et.pop()
+    g["etiquetas"] = et or [h[1:] for h in g["hashtags"]]
     return g
 
 
@@ -103,7 +125,7 @@ def traducir(g, canal):
     """Adapta (no traduce literal) un guion a otro idioma manteniendo escenas, tomas y estilo."""
     idioma = IDIOMAS.get(canal.get("idioma", "en"))
     base = {"titulo": g.get("titulo"), "texto_gancho": g.get("texto_gancho"), "descripcion": g.get("descripcion"),
-            "hashtags": g.get("hashtags"), "comentario_fijado": g.get("comentario_fijado"),
+            "hashtags": g.get("hashtags"), "etiquetas": g.get("etiquetas"), "comentario_fijado": g.get("comentario_fijado"),
             "escenas": [{"texto": e["texto"], "enfasis": e.get("enfasis", [])} for e in g["escenas"]]}
     prompt = f"""Adapta este guion de short viral al {idioma} para el canal «{canal.get('nombre')}» ({canal.get('tema')}).
 No traduzcas palabra por palabra: que suene nativo y con el mismo ritmo, gancho y giros. Mantén EXACTAMENTE {len(g['escenas'])} escenas en el mismo orden y con una duración hablada parecida.
@@ -114,7 +136,7 @@ Responde SOLO JSON con la misma forma:
     if len(t.get("escenas", [])) != len(g["escenas"]):
         raise RuntimeError("La adaptación cambió el número de escenas")
     nuevo = json.loads(json.dumps(g))
-    for k in ("titulo", "texto_gancho", "descripcion", "hashtags", "comentario_fijado"):
+    for k in ("titulo", "texto_gancho", "descripcion", "hashtags", "etiquetas", "comentario_fijado"):
         if t.get(k):
             nuevo[k] = t[k]
     for e, te in zip(nuevo["escenas"], t["escenas"]):

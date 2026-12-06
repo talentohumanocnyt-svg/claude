@@ -72,11 +72,15 @@ function pintarCalendario(c) {
   m.innerHTML = `<div class="fila" style="justify-content:space-between;align-items:flex-end"><div><h1>Calendario</h1>
     <p class="sub">Planea qué sale cada día en <b>${esc(c.nombre)}</b>. Cada mañana la fábrica hace los videos de hoy y mañana${c.yt_publicar === 'auto' && c.youtube ? ' y los deja programados en YouTube a su hora' : '; tú les das el visto bueno y quedan programados'}.</p></div>
     <div class="fila"><select id="cal-dias" style="width:auto"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select>
-    <button class="btn pri" id="cal-planear">🗓 Planear</button><button class="btn" id="cal-ya" title="No esperar a mañana">⚡ Producir hoy y mañana</button></div></div>
+    <button class="btn" id="cal-planear">🗓 Planear</button><button class="btn pri" id="cal-ya" title="Hace ya todos los videos planeados de esos días">🎬 Producir todo ese lapso</button></div></div>
+    <div class="tarjeta fila" style="justify-content:space-between;margin-bottom:12px;padding:12px 14px">
+      <label class="interruptor" style="margin:0"><input type="checkbox" id="cal-auto" ${c.yt_publicar === 'auto' ? 'checked' : ''}><span></span><div><b>Publicar sin mi aprobación</b><div class="ayuda" style="margin:0">${c.youtube ? 'Cada video sube solo a YouTube y queda programado a su hora.' : 'Conecta YouTube en el canal para que esto funcione.'}</div></div></label>
+      ${porAprobar ? `<button class="btn pri" id="cal-aprobar">✅ Aprobar y programar los ${porAprobar} listos</button>` : ''}</div>
     <div class="chips" style="margin:0 0 12px">${Object.values(ESTADOS).map(([t, col]) => `<span class="chip" style="border-color:${col}55"><span style="color:${col}">●</span> ${t}</span>`).join('')}<span class="chip">Horas: ${horasDe(c).join(', ')} · ${c.por_dia || 1}/día</span></div>
     ${porAprobar ? `<div class="aviso">Tienes ${porAprobar} video(s) listo(s) esperando tu visto bueno. Tócalos en el calendario para programarlos.</div>` : ''}
     <div class="cal-nav"><button class="btn mini" id="cal-ant">◀</button><b>${MESES[mes - 1]} ${a}</b><button class="btn mini" id="cal-sig">▶</button><span class="ayuda" style="margin:0 0 0 auto">${pendientes} por salir${activo_ ? ` · ciclo activo: «${esc(activo_.nombre)}»` : ''}</span></div>
     <div class="cal-grid">${DIAS.map(x => `<div class="cal-cab">${x}</div>`).join('')}${celdas}</div>
+    <h2>📋 Ideas de los próximos días</h2><div id="cal-lista" class="cola"></div>
     <div class="fila" style="justify-content:space-between;margin-top:26px"><div><h2 style="margin:0">🔬 Ciclos de aprendizaje</h2><p class="sub" style="margin:4px 0 0">Marca un lapso (por ejemplo 2 semanas), di qué quieres probar y al terminar la IA analiza esos videos, te dice qué funcionó y qué cambiar.</p></div>
     <button class="btn pri" id="ciclo-nuevo">＋ Nuevo ciclo</button></div>
     <div id="ciclo-form" class="tarjeta oculto" style="margin-top:12px"></div>
@@ -85,11 +89,58 @@ function pintarCalendario(c) {
   $('#cal-ant').onclick = () => { CAL_MES = sumarDias(CAL_MES + '-01', -1).slice(0, 7); pintarCalendario(c); };
   $('#cal-sig').onclick = () => { CAL_MES = sumarDias(CAL_MES + '-28', 7).slice(0, 7); pintarCalendario(c); };
   $('#cal-planear').onclick = e => conCarga(e.currentTarget, () => planear(c, +$('#cal-dias').value));
-  $('#cal-ya').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'calendario', canal: c.id, idea: '', cantidad: '1' }); toast('⚡ Produciendo lo de hoy y mañana. Míralo en Producir.', 6000); });
+  $('#cal-ya').onclick = e => conCarga(e.currentTarget, async () => {
+    const n = +$('#cal-dias').value, cuantos = d.plan.filter(h => h.estado === 'planeado' && h.fecha <= sumarDias(hoy, n)).length;
+    if (!cuantos) throw new Error('No hay videos planeados en ese lapso. Toca «Planear» primero.');
+    await lanzar({ accion: 'calendario', canal: c.id, idea: 'dias:' + n, cantidad: '1' });
+    toast(`🎬 Produciendo ${cuantos} videos (unos 8-12 min cada uno). Van apareciendo en naranja para tu visto bueno.`, 8000);
+  });
+  $('#cal-auto').onchange = ev => conCarga(ev.target.parentElement, async () => {
+    const val = ev.target.checked ? 'auto' : 'manual';
+    const nuevo = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) cc.yt_publicar = val; return x; }, `Publicación ${val}`);
+    CANALES = nuevo.canales; c.yt_publicar = val;
+    toast(val === 'auto' ? '🤖 Listo: desde ahora cada video se programa solo en YouTube.' : '✋ Listo: cada video espera tu visto bueno.', 6000);
+  });
+  if ($('#cal-aprobar')) $('#cal-aprobar').onclick = e => conCarga(e.currentTarget, async () => {
+    if (!c.youtube) throw new Error('Conecta YouTube en el canal primero');
+    const ls = d.plan.filter(h => h.estado === 'listo' && h.tag);
+    await lanzar({ accion: 'subir', canal: c.id, idea: ls.map(h => `${h.tag}@${h.fecha}T${h.hora}`).join(','), cantidad: '1' });
+    toast(`✅ Subiendo y programando ${ls.length} videos, cada uno a su hora (1-2 min por video).`, 8000);
+  });
   $$('[data-h]').forEach(x => x.onclick = () => editarHueco(c, d.plan.find(h => h.id === x.dataset.h)));
   $$('[data-nuevo]').forEach(x => x.onclick = ev => { ev.stopPropagation(); editarHueco(c, { id: uid(), fecha: x.dataset.nuevo, hora: horasDe(c)[0], idea: null, titulo: '', estado: 'planeado', nuevo: true }); });
   $('#ciclo-nuevo').onclick = () => formCiclo(c);
   pintarCiclos(c);
+  pintarLista(c);
+}
+
+async function pintarLista(c) {
+  const d = dc(c.id), hoy = hoyCO(), el = $('#cal-lista');
+  const futuros = d.plan.filter(h => h.fecha >= hoy && h.estado !== 'publicado').sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  if (!futuros.length) { el.innerHTML = '<div class="sub">No hay nada planeado. Toca «Planear».</div>'; return; }
+  const ideas = (await leer(`data/ideas/${c.id}.json`, { ideas: [] })).data.ideas;
+  const pend = ideas.filter(i => (i.estado || 'pendiente') === 'pendiente');
+  const dia = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
+  el.innerHTML = futuros.map(h => {
+    const e = ESTADOS[h.estado] || ESTADOS.planeado, idea = ideas.find(i => i.id === h.idea), v = VIDEOS.find(x => x.tag === h.tag);
+    return `<div class="trabajo" style="align-items:flex-start;border-left:3px solid ${e[1]}"><div style="min-width:92px"><b>${dia(h.fecha)}</b><div class="ayuda" style="margin:0">${h.hora} · <span style="color:${e[1]}">${e[0].split(' ·')[0]}</span></div></div>
+      <div class="info" style="white-space:normal">${h.estado === 'planeado'
+        ? `<select data-li="${h.id}" style="padding:6px 8px"><option value="">✨ Idea automática (la mejor del momento)</option>${[...(idea && !pend.includes(idea) ? [idea] : []), ...pend].map(i => `<option value="${i.id}" ${i.id === h.idea ? 'selected' : ''}>${i.puntaje ?? '–'} · ${esc(i.titulo)}</option>`).join('')}</select>`
+        : `<b>${esc(h.titulo || '')}</b>`}
+        ${idea?.gancho ? `<div class="ayuda" style="margin:4px 0 0">🎣 “${esc(idea.gancho)}”</div>` : ''}${idea?.angulo && h.estado === 'planeado' ? `<div class="ayuda" style="margin:2px 0 0">${esc(idea.angulo)}</div>` : ''}
+        ${h.error ? `<div class="ayuda" style="color:var(--rojo);margin:2px 0 0">⚠ ${esc(h.error)}</div>` : ''}</div>
+      <div class="fila">${['planeado', 'error'].includes(h.estado) ? `<button class="btn mini" data-lp="${h.id}">🎬 Producir</button>` : ''}
+        ${h.estado === 'listo' && h.tag && c.youtube ? `<button class="btn mini pri" data-la="${h.id}">✅ Aprobar</button>` : ''}
+        ${v ? `<button class="btn mini" data-h="${h.id}">▶ Ver</button>` : ''}</div></div>`;
+  }).join('');
+  $$('[data-li]', el).forEach(s => s.onchange = () => conCarga(s, async () => {
+    const i = ideas.find(x => x.id === s.value);
+    await guardarCal(c, x => { const y = x.plan.find(y => y.id === s.dataset.li); if (y) { y.idea = s.value || null; y.titulo = i?.titulo || ''; } }, 'Calendario');
+    toast('✔ Idea cambiada'); pintarCalendario(c);
+  }));
+  $$('[data-lp]', el).forEach(b => b.onclick = ev => conCarga(ev.currentTarget, async () => { await lanzar({ accion: 'calendario', canal: c.id, idea: 'hueco:' + b.dataset.lp, cantidad: '1' }); toast('🎬 Produciendo ese video (8-12 min)'); }));
+  $$('[data-la]', el).forEach(b => b.onclick = ev => conCarga(ev.currentTarget, async () => { const h = d.plan.find(y => y.id === b.dataset.la); await lanzar({ accion: 'subir', canal: c.id, idea: `${h.tag}@${h.fecha}T${h.hora}`, cantidad: '1' }); toast(`✅ Programando para el ${h.fecha} a las ${h.hora}`); }));
+  $$('[data-h]', el).forEach(x => x.onclick = () => editarHueco(c, d.plan.find(h => h.id === x.dataset.h)));
 }
 
 async function guardarCal(c, fn, msg) {
@@ -145,10 +196,11 @@ async function editarHueco(c, h) {
     <div><label>Hora (Colombia)</label><input type="text" id="hh" value="${h.hora}" ${['planeado', 'error', 'listo'].includes(h.estado) ? '' : 'disabled'} placeholder="18:00"></div></div>
     <label>Idea</label>${editable ? `<select id="hi"><option value="">✨ Idea automática (la mejor del momento)</option>${pend.map(i => `<option value="${i.id}" ${i.id === h.idea ? 'selected' : ''}>${i.puntaje ?? '–'} · ${esc(i.titulo)}</option>`).join('')}</select>`
       : `<div class="tarjeta" style="padding:10px">${esc(h.titulo || '')}</div>`}
+    ${editable ? (() => { const i = pend.find(x => x.id === h.idea); return i ? `<div class="tarjeta" style="padding:10px;margin-top:10px">${i.gancho ? `<div class="gancho" style="color:var(--acento2)">🎣 “${esc(i.gancho)}”</div>` : ''}<div class="ayuda" style="margin:4px 0 0">${esc(i.angulo || '')}</div>${i.referencia ? `<div class="ayuda" style="margin:4px 0 0">📈 ${esc(i.referencia)}</div>` : ''}</div>` : ''; })() : ''}
     ${v ? `<video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}" style="width:100%;max-height:420px;margin-top:12px;border-radius:12px;background:#000"></video>` : ''}
     <div class="fila" style="margin-top:16px;justify-content:space-between"><div>${!['produciendo', 'publicado', 'programado'].includes(h.estado) && !h.nuevo ? '<button class="btn peligro" id="hb">Quitar del calendario</button>' : ''}</div>
     <div class="fila">${h.estado === 'listo' && h.tag && c.youtube ? `<button class="btn pri" id="hok">✅ Visto bueno: programar</button>` : ''}
-    ${editable || h.estado === 'listo' ? '<button class="btn pri" id="hg">Guardar</button>' : ''}${h.yt_url ? `<a class="btn" href="${esc(h.yt_url)}" target="_blank" rel="noopener">▶ Ver en YouTube</a>` : ''}</div></div>
+    ${editable || h.estado === 'listo' ? '<button class="btn" id="hg">Guardar</button>' : ''}${editable && !h.nuevo ? '<button class="btn pri" id="hp">🎬 Producir ahora</button>' : ''}${h.yt_url ? `<a class="btn" href="${esc(h.yt_url)}" target="_blank" rel="noopener">▶ Ver en YouTube</a>` : ''}</div></div>
     ${h.estado === 'listo' && !c.youtube ? '<p class="ayuda">Conecta YouTube en el canal para programarlo desde aquí.</p>' : ''}</div>`;
   document.body.appendChild(capa);
   const cerrar = () => capa.remove();
@@ -170,6 +222,12 @@ async function editarHueco(c, h) {
       if (i >= 0) x.plan[i] = nuevo; else x.plan.push(nuevo);
     }, 'Calendario');
     cerrar(); pintarCalendario(c); toast('✔ Guardado');
+  });
+  if ($('#hp', capa)) $('#hp', capa).onclick = ev => conCarga(ev.currentTarget, async () => {
+    const ideaId = $('#hi', capa)?.value || null;
+    if (ideaId !== (h.idea || null)) await guardarCal(c, x => { const y = x.plan.find(y => y.id === h.id); if (y) { y.idea = ideaId; y.titulo = pend.find(i => i.id === ideaId)?.titulo || ''; } }, 'Calendario');
+    await lanzar({ accion: 'calendario', canal: c.id, idea: 'hueco:' + h.id, cantidad: '1' });
+    cerrar(); toast('🎬 Produciendo ese video (8-12 min). Aparecerá en naranja para tu visto bueno.', 7000);
   });
   if ($('#hb', capa)) $('#hb', capa).onclick = ev => conCarga(ev.currentTarget, async () => { await guardarCal(c, x => { x.plan = x.plan.filter(y => y.id !== h.id); }, 'Calendario'); cerrar(); pintarCalendario(c); });
   if ($('#hok', capa)) $('#hok', capa).onclick = ev => conCarga(ev.currentTarget, async () => {

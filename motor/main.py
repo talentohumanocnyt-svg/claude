@@ -116,6 +116,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
         g = json.loads(json.dumps(G.GUION_DEMO))
     else:
         g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
+    G.pulir_metadatos(g, canal.get("idioma", "es"))
     guardar_json(carpeta / "guion.json", g)
     sub, ed, nombre_estilo = estilos_canal(canal, g)
     log(f"Guion listo: {len(g['escenas'])} escenas · estilo {nombre_estilo}")
@@ -217,7 +218,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     mini = edicion.miniatura(salida, carpeta / "miniatura.jpg", min(0.8, total / 2))
     log(f"✔ Video listo en {time.time()-t0:.0f} s: {salida.name}")
 
-    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + (f"\n\n{credito_musica}" if credito_musica else ""), "hashtags": g.get("hashtags", []),
+    info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + (f"\n\n{credito_musica}" if credito_musica else ""), "hashtags": g.get("hashtags", []), "etiquetas": g.get("etiquetas", []),
             "comentario_fijado": g.get("comentario_fijado", ""), "guion": " ".join(e["texto"] for e in g["escenas"]),
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
@@ -233,7 +234,7 @@ def publicar(canal, salida, mini, info_path, info):
     url = f"https://github.com/{REPO}/releases/download/{tag}"
     registro = {"tag": tag, "canal": canal["id"], "canal_nombre": canal["nombre"], "titulo": info["titulo"],
                 "fecha": ahora.isoformat() + "Z", "video": f"{url}/{salida.name}", "miniatura": f"{url}/miniatura.jpg",
-                "descripcion": info["descripcion"], "hashtags": info["hashtags"], "comentario_fijado": info["comentario_fijado"],
+                "descripcion": info["descripcion"], "hashtags": info["hashtags"], "etiquetas": info.get("etiquetas", []), "comentario_fijado": info["comentario_fijado"],
                 "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma")}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
@@ -504,8 +505,18 @@ def main():
         calendario.analizar(cid, idea_arg)
         return
     if accion == "calendario":
-        n = calendario.ejecutar(todos, solo=cid, dias=dias_cal)
-        log(f"Calendario: {n} video(s)")
+        hueco = ""
+        if idea_arg.startswith("hueco:"):
+            hueco = idea_arg[6:]
+        elif idea_arg.startswith("dias:") and idea_arg[5:].isdigit():
+            dias_cal = int(idea_arg[5:])
+        n = calendario.ejecutar(todos, solo=cid, dias=dias_cal, hueco=hueco)
+        log(f"Calendario: {n} video(s); quedan {calendario.QUEDAN[0]}")
+        if calendario.QUEDAN[0] and os.environ.get("GITHUB_ACTIONS"):
+            # sigue en otra corrida (GitHub limita cada corrida a 6 horas)
+            subprocess.run(["gh", "workflow", "run", "fabrica.yml", "--repo", REPO, "-f", "accion=calendario",
+                            "-f", f"canal={cid}", "-f", f"idea=dias:{dias_cal}", "-f", "cantidad=1"])
+            log("Continúo con los que faltan en una nueva corrida")
         return
     if accion == "diario":
         actualizar_metricas()
