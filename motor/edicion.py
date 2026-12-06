@@ -2,7 +2,7 @@
 import random
 from pathlib import Path
 from PIL import Image, ImageDraw
-from .util import run, log, duracion, W, H, FPS, FUENTES
+from .util import run, log, duracion, W, H, FPS, FUENTES, HORIZONTAL
 
 CW, CH = int(W * 1.1) // 2 * 2, int(H * 1.1) // 2 * 2
 XFADE = {"fade", "slideleft", "slideup", "zoomin", "circleopen", "smoothleft", "radial", "hblur", "pixelize", "distance",
@@ -38,7 +38,8 @@ def _filtro_toma(toma, ed, L, idx, rr, primera):
             f.append(f"crop={W}:{H}:x='(iw-{W})/2+{sx}':y='(ih-{H})/2+{sy}'")
     else:
         n = max(1, int(round(L * FPS)))
-        f.append(f"scale={CW*2}:{CH*2}:force_original_aspect_ratio=increase,crop={CW*2}:{CH*2},setsar=1")
+        k2 = 1.5 if HORIZONTAL else 2  # lienzo grande = zoom suave (en horizontal algo menor para que no tarde tanto)
+        f.append(f"scale={int(CW*k2)//2*2}:{int(CH*k2)//2*2}:force_original_aspect_ratio=increase,crop={int(CW*k2)//2*2}:{int(CH*k2)//2*2},setsar=1")
         if mov == "punch":
             z = f"if(lt(on,7),1.2-0.2*on/7,1+0.07*(on-7)/{n})"
         elif mov == "kenburns":
@@ -164,7 +165,8 @@ def final(base, audio, ass, ed, salida, dur, carpeta, golpes=(), zona=None):
     vf = []
     if golpes:
         sx, sy = _sacudidas(golpes)
-        vf.append(f"scale=1124:1998,crop={W}:{H}:x='22+{sx}':y='39+{sy}'")
+        sw, sh = int(W * 1.04) // 2 * 2, int(H * 1.04) // 2 * 2
+        vf.append(f"scale={sw}:{sh},crop={W}:{H}:x='{(sw - W) // 2}+{sx}':y='{(sh - H) // 2}+{sy}'")
     c, s, w = float(ed.get("contraste", 1)), float(ed.get("saturacion", 1)), float(ed.get("calidez", 0))
     vf.append(f"eq=contrast={c:.3f}:saturation={s:.3f}")
     if abs(w) > 0.005:

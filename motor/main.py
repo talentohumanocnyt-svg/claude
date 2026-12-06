@@ -9,7 +9,7 @@ import datetime, json, os, re, shutil, subprocess, sys, time, traceback, uuid
 from pathlib import Path
 import numpy as np
 from . import guion as G, voz, visuales, subtitulos, edicion, sonido, repertorio, youtube
-from .util import RAIZ, DATA, SR, log, leer_json, guardar_json, plantillas, slug, run
+from .util import RAIZ, DATA, SR, HORIZONTAL, log, leer_json, guardar_json, plantillas, slug, run
 
 TMP = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica"
 REPO = os.environ.get("GITHUB_REPOSITORY", "local/fabrica")
@@ -119,6 +119,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     G.pulir_metadatos(g, canal.get("idioma", "es"))
     guardar_json(carpeta / "guion.json", g)
     sub, ed, nombre_estilo = estilos_canal(canal, g)
+    if canal.get("_ritmo_min"):
+        ed["ritmo"] = max(ed["ritmo"], float(canal["_ritmo_min"]))
     log(f"Guion listo: {len(g['escenas'])} escenas · estilo {nombre_estilo}")
 
     # 2. Voz
@@ -214,7 +216,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     nombre_archivo = slug(g.get("titulo", "video"))
     salida = carpeta / f"{nombre_archivo}.mp4"
     edicion.final(base, audio_wav, ass, ed, salida, total, carpeta, golpes=golpes,
-                  zona=None if sub.get("caja") else min(0.72, float(sub.get("pos", 0.62))))
+                  zona=None if sub.get("caja") else (0.84 if HORIZONTAL else min(0.72, float(sub.get("pos", 0.62)))))
     mini = edicion.miniatura(salida, carpeta / "miniatura.jpg", min(0.8, total / 2))
     log(f"✔ Video listo en {time.time()-t0:.0f} s: {salida.name}")
 
@@ -224,7 +226,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
             "canal": cid, "idea": idea.get("id"), "voz": voz_id}
     guardar_json(carpeta / "info.json", info)
-    info["_g"], info["_vis"] = g, vis_escenas
+    info["_g"], info["_vis"], info["_tiempos"] = g, vis_escenas, [round(t, 2) for t, _ in escenas_t]
     return salida, mini, carpeta / "info.json", info
 
 
@@ -235,7 +237,8 @@ def publicar(canal, salida, mini, info_path, info):
     registro = {"tag": tag, "canal": canal["id"], "canal_nombre": canal["nombre"], "titulo": info["titulo"],
                 "fecha": ahora.isoformat() + "Z", "video": f"{url}/{salida.name}", "miniatura": f"{url}/miniatura.jpg",
                 "descripcion": info["descripcion"], "hashtags": info["hashtags"], "etiquetas": info.get("etiquetas", []), "comentario_fijado": info["comentario_fijado"],
-                "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma")}
+                "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma"),
+                "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {})}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
                   f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
@@ -480,7 +483,7 @@ def main():
     if os.environ.get("EVENTO") == "push":
         # .github/prueba.txt puede pedir una acción: "calendario <canal> [días]", "metricas", "radar <canal>"
         orden = (RAIZ / ".github" / "prueba.txt").read_text(encoding="utf-8").split() if (RAIZ / ".github" / "prueba.txt").exists() else []
-        if orden and orden[0] in ("calendario", "metricas", "radar", "analizar") and os.environ.get("GEMINI_API_KEY"):
+        if orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo") and os.environ.get("GEMINI_API_KEY"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
         else:
@@ -501,6 +504,20 @@ def main():
         actualizar_metricas()
         return
     from . import calendario
+    if accion == "largo":
+        from . import largo
+        c = next((x for x in todos if x["id"] == cid), None)
+        if not c:
+            log("Canal no encontrado"); sys.exit(1)
+        idea, d = elegir_idea(c, idea_arg)
+        idea["estado"] = "en_produccion"; guardar_ideas(c["id"], d)
+        try:
+            largo.hacer_largo(c, idea)
+            idea["estado"] = "hecho"
+        except Exception as e:
+            traceback.print_exc(); idea["estado"], idea["error"] = "error", str(e)[:300]
+        guardar_ideas(c["id"], d); git_guardar("🎞 video largo")
+        return
     if accion == "analizar":
         calendario.analizar(cid, idea_arg)
         return

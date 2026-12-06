@@ -279,6 +279,7 @@ function verProducir() {
       <button class="btn pri gde" id="crear">🎬 Crear video ahora</button>
       <div class="fila"><select id="cant" style="width:auto"><option value="1">1 video</option><option value="2">2 videos</option><option value="3">3 videos</option><option value="5">5 videos</option></select>
       <button class="btn" id="mi-idea" style="flex:1">✍ Con mi idea</button></div>
+      <button class="btn" id="crear-largo">🎞 Video largo + sus shorts</button>
     </div>
   </div>
   <div id="caja-idea" class="tarjeta oculto" style="margin-top:12px"><label style="margin-top:0">¿De qué quieres el video? (un tema o una idea, como se la dirías a un editor)</label>
@@ -289,6 +290,7 @@ function verProducir() {
   <h2>Otros canales</h2><div class="grid" id="otros"></div>`;
   $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
   $('#mi-idea').onclick = () => $('#caja-idea').classList.toggle('oculto');
+  $('#crear-largo').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea')?.value.trim() || ''; await lanzar({ accion: 'largo', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); toast(`🎞 Haciendo un video largo de ${c.largo_minutos || 10} min y ${c.shorts_por_largo || 4} shorts que llevan a él (tarda 40-90 min).`, 9000); });
   $('#crear-idea').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea').value.trim(); if (!t) throw new Error('Escribe la idea'); await lanzar({ accion: 'producir', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); $('#txt-idea').value = ''; toast('🚀 Produciendo tu idea'); });
   $('#otros').innerHTML = CANALES.filter(x => x.id !== c.id).map(x => `<div class="tarjeta"><h3>${esc(x.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span><span class="chip v">${esc(nombreSub(x))}</span></div>
     <div class="fila"><button class="btn mini pri" data-crear="${x.id}">🎬 Crear video</button><button class="btn mini" data-activar="${x.id}">Abrir</button></div></div>`).join('') || '<div class="sub">Solo tienes este canal. Crea más en la pestaña Canales.</div>';
@@ -326,7 +328,7 @@ function pintarCola() {
     const ini = new Date(r.run_started_at || r.created_at), min = Math.max(0, (Date.now() - ini) / 60000);
     const partes = (r.display_title || '').split(' ');
     const cn = CANALES.find(c => c.id === partes[1]);
-    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
+    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
     const estado = vivo ? (r.status === 'queued' ? 'En cola' : `Produciendo · ${min.toFixed(0)} min`) : ok ? 'Listo ✔' : r.conclusion === 'cancelled' ? 'Cancelado' : 'Falló';
     return `<div class="trabajo"><div class="info"><b>${esc(titulo)}</b><small>${ini.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })} · ${estado}</small>
       ${vivo ? `<div class="barrita"><i style="width:${Math.min(95, 8 + min * 14)}%"></i></div>` : ''}</div>
@@ -446,6 +448,13 @@ function editarCanal(c, nuevo = !c) {
       <label>Visibilidad</label><div class="opciones">${op('yt_visibilidad', 0, [['public', 'Público', 'Sale de una'], ['programado', 'Programado', 'A la hora que elijas'], ['unlisted', 'Oculto', 'Solo con enlace'], ['private', 'Privado', 'Solo tú']])}</div>
       <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div>
       <label>Horas para el calendario (separadas por coma)</label><input type="text" id="f-horas" value="${esc(c.yt_horas || c.yt_hora || '18:00')}" placeholder="12:00, 18:00, 21:00"><div class="ayuda">Si publicas varios al día, el calendario usa estas horas en orden.</div></div>
+    <label>🎞 Videos largos (~10 min) + shorts que llevan a ellos</label><div class="tarjeta" style="padding:12px">
+      <div class="dos"><div><label style="margin-top:0">Largos por semana</label><select id="f-lsem">${[0, 1, 2, 3].map(n => `<option value="${n}" ${(+c.largos_semana || 0) === n ? 'selected' : ''}>${n === 0 ? 'Ninguno' : n}</option>`).join('')}</select></div>
+      <div><label style="margin-top:0">Duración: <b id="v-lmin">${c.largo_minutos || 10}</b> min</label><input type="range" id="f-lmin" min="5" max="15" value="${c.largo_minutos || 10}" style="width:100%"></div></div>
+      <label>Días de los largos</label><div class="opciones">${['lun', 'mar', 'mie', 'jue', 'vie', 'sab', 'dom'].map(dd => `<label class="opcion ${(c.largo_dias || ['sab']).includes(dd) ? 'sel' : ''}" style="flex:0 0 auto;min-width:0;padding:8px 10px"><input type="checkbox" class="f-ldia" value="${dd}" ${(c.largo_dias || ['sab']).includes(dd) ? 'checked' : ''} style="display:none">${dd}</label>`).join('')}</div>
+      <div class="dos"><div><label>Hora del largo</label><input type="text" id="f-lhora" value="${esc(c.largo_hora || '17:00')}"></div>
+      <div><label>Shorts que salen de cada largo</label><select id="f-lsh">${[3, 4, 5].map(n => `<option ${(+c.shorts_por_largo || 4) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
+      <div class="ayuda">Los shorts sacados del largo salen uno por día después del largo, a las ${esc(c.hora_derivados || '15:00')}, con el enlace al video completo en la descripción.</div></div>
     <label>Cierre / llamado a la acción (opcional)</label><input type="text" id="f-cta" value="${esc(c.cta || '')}" placeholder="Ej: Sígueme para la parte 2">
     <label>Carpeta de repertorio en Drive (opcional, si este canal usa una distinta)</label><input type="url" id="f-rep" value="${esc(c.repertorio || '')}" placeholder="https://drive.google.com/drive/folders/…">
     <label>Notas para la IA (tono, cosas a evitar, referencias)</label><textarea id="f-notas">${esc(c.notas || '')}</textarea>
@@ -483,6 +492,8 @@ function editarCanal(c, nuevo = !c) {
   if ($('#f-fijo', capa)) $('#f-fijo', capa).onchange = e => { c.plantilla.usar_guardado = e.target.checked; if (e.target.checked) { c.plantilla.creativa = false; $('#f-creativa', capa).checked = false; } refrescar(); };
   $('#f-tema', capa).onchange = refrescar;
   $('#f-dur', capa).oninput = e => $('#v-dur', capa).textContent = e.target.value;
+  $('#f-lmin', capa).oninput = e => $('#v-lmin', capa).textContent = e.target.value;
+  $$('.f-ldia', capa).forEach(x => x.onchange = () => x.parentElement.classList.toggle('sel', x.checked));
   $('#f-vel', capa).oninput = e => $('#v-vel', capa).textContent = (e.target.value >= 0 ? '+' : '') + e.target.value + '%';
   $('#f-auto', capa).onchange = e => $('#caja-pordia', capa).classList.toggle('oculto', !e.target.checked);
   if ($('#borrar', capa)) $('#borrar', capa).onclick = e => {
@@ -499,7 +510,9 @@ function editarCanal(c, nuevo = !c) {
     Object.assign(c, { idioma: $('#f-idioma', capa).value, voz: $('#f-voz', capa).value, publico: $('#f-publico', capa).value.trim(), duracion: +$('#f-dur', capa).value,
       velocidad: $('#v-vel', capa).textContent, cta: $('#f-cta', capa).value.trim(), repertorio: $('#f-rep', capa).value.trim(), notas: $('#f-notas', capa).value.trim(),
       auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, bucle: $('#f-bucle', capa).checked,
-      clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00', yt_horas: $('#f-horas', capa).value.trim() });
+      clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00', yt_horas: $('#f-horas', capa).value.trim(),
+      largos_semana: +$('#f-lsem', capa).value, largo_minutos: +$('#f-lmin', capa).value, largo_hora: $('#f-lhora', capa).value.trim() || '17:00',
+      largo_dias: $$('.f-ldia', capa).filter(x => x.checked).map(x => x.value), shorts_por_largo: +$('#f-lsh', capa).value });
     if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
     const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
     CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
@@ -560,8 +573,8 @@ async function verVideos() {
   <select id="fv" style="width:auto"><option value="">Todos los canales</option>${CANALES.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</select></div><div class="videos" id="lv"></div>`;
   const pintar = () => {
     const f = $('#fv').value, ls = VIDEOS.filter(v => !f || v.canal === f);
-    $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}"></video><div class="cuerpo">
-      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>${v.youtube.stats.retencion != null ? `<span class="chip a">⏱ ${v.youtube.stats.retencion}% retención</span>` : ''}` : ''}</div>
+    $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}" ${v.formato === 'largo' ? 'style="aspect-ratio:16/9"' : ''}></video><div class="cuerpo">
+      <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.formato === 'largo' ? '<span class="chip a">🎞 Largo</span>' : v.formato === 'derivado' ? '<span class="chip">✂ del largo</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>${v.youtube.stats.retencion != null ? `<span class="chip a">⏱ ${v.youtube.stats.retencion}% retención</span>` : ''}` : ''}</div>
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
         : (CANALES.find(c => c.id === v.canal)?.youtube ? [CANALES.find(c => c.id === v.canal)] : CANALES.filter(c => c.youtube))
             .map(c => `<button class="btn mini pri" data-yt="${esc(v.tag)}" data-c="${c.id}">▶ Subir a ${esc(c.youtube.nombre)}</button>`).join('')}

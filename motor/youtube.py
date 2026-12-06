@@ -52,10 +52,18 @@ def subir(canal, video, registro, ocupadas=(), cuando=None):
     token = _token(canal)
     titulo = re.sub(r"[<>]", "", registro.get("titulo") or "Short")[:100]
     tags = registro.get("etiquetas") or [h.lstrip("#") for h in registro.get("hashtags", []) if h.strip("#")][:15]
+    largo = registro.get("formato") == "largo"
     hashtags = " ".join(registro.get("hashtags", []))
-    if "#shorts" not in hashtags.lower():
+    if not largo and "#shorts" not in hashtags.lower():
         hashtags += " #Shorts"
-    descripcion = f"{registro.get('descripcion', '')}\n\n{hashtags}".strip()[:4900]
+    enlace = ""
+    if registro.get("largo"):  # short derivado: lleva al video completo
+        from .util import DATA, leer_json
+        v = next((x for x in leer_json(DATA / "videos.json", {"videos": []})["videos"] if x.get("tag") == registro["largo"]), {})
+        url = (v.get("youtube") or {}).get("id")
+        if url:
+            enlace = f"▶ Historia completa: https://youtu.be/{url}\n\n"
+    descripcion = f"{enlace}{registro.get('descripcion', '')}\n\n{hashtags}".strip()[:4900]
     vis = canal.get("yt_visibilidad", "public")
     status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}
     publica_en = None
@@ -87,8 +95,16 @@ def subir(canal, video, registro, ocupadas=(), cuando=None):
             r = requests.put(url, data=f, headers={"Authorization": f"Bearer {token}", "Content-Type": "video/mp4"}, timeout=900)
         if r.status_code in (200, 201):
             vid = r.json()["id"]
-            log(f"▶ Subido a YouTube: https://youtube.com/shorts/{vid}")
-            return {"id": vid, "url": f"https://youtube.com/shorts/{vid}", "estado": "programado" if publica_en else status["privacyStatus"],
+            log(f"▶ Subido a YouTube: https://youtu.be/{vid}")
+            if largo and registro.get("miniatura"):
+                try:
+                    img = requests.get(registro["miniatura"], timeout=60).content
+                    t = requests.post(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", data=img, timeout=60,
+                                      headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"})
+                    log("Miniatura:", "lista" if t.status_code == 200 else f"no se pudo ({t.status_code}: verifica tu canal con teléfono en YouTube)")
+                except Exception as e:
+                    log("Miniatura no subida:", str(e)[:120])
+            return {"id": vid, "url": f"https://youtu.be/{vid}" if largo else f"https://youtube.com/shorts/{vid}", "estado": "programado" if publica_en else status["privacyStatus"],
                     "publica": publica_en.isoformat() if publica_en else None, "subido": datetime.datetime.utcnow().isoformat() + "Z"}
         if r.status_code in (500, 502, 503, 504):
             time.sleep(10 * (k + 1))

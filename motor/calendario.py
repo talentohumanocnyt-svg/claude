@@ -106,6 +106,17 @@ def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
                     idea, datos = M.elegir_idea(c, "")
                 idea["estado"] = "en_produccion"
                 M.guardar_ideas(c["id"], datos)
+                if h.get("tipo") == "largo":
+                    from . import largo as L
+                    reg, _ = L.hacer_largo(c, idea, hueco=h)
+                    idea["estado"], idea["video"] = "hecho", reg["tag"]
+                    M.guardar_ideas(c["id"], datos)
+                    v = next((x for x in M.leer_json(M.DATA / "videos.json", {"videos": []})["videos"] if x.get("tag") == reg["tag"]), {})
+                    yt = v.get("youtube") or {}
+                    _guardar_hueco(c["id"], h["id"], {"estado": "programado" if yt.get("estado") == "programado" else ("publicado" if yt.get("url") else "listo"),
+                                                      "tag": reg["tag"], "titulo": reg["titulo"], "yt_url": yt.get("url"), "error": None})
+                    hechos += 1
+                    continue
                 salida, mini, info_p, info = M.producir(c, idea)
                 reg = M.publicar(c, salida, mini, info_p, info)
                 idea["estado"], idea["video"] = "hecho", reg["tag"]

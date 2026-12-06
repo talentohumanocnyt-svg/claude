@@ -3,7 +3,7 @@ Un mismo diccionario de estilo sirve para las 3 plantillas y para la creativa de
 import datetime, re
 from functools import lru_cache
 from PIL import ImageFont
-from .util import hex_ass, W, H, FUENTES
+from .util import hex_ass, W, H, FUENTES, HORIZONTAL
 
 # libass mide la fuente por (ascenso+descenso); esto la iguala a "px" de CSS (lo mismo que ve el panel)
 FUENTE = {"Anton": ("Anton-Regular.ttf", 1.733), "Archivo Black": ("ArchivoBlack-Regular.ttf", 1.347),
@@ -108,7 +108,8 @@ def _trazo(x0, y0, largo, semilla):
             + camino + r"{\p0}")
 
 
-def tiempos_golpe(palabras, minimo=2.8, separacion=3.2):
+def tiempos_golpe(palabras, minimo=2.8, separacion=None):
+    separacion = separacion or (22.0 if HORIZONTAL else 3.2)
     """Una palabra clave por escena (la primera con énfasis), separadas al menos 3 s."""
     out, ult, vistas = [], -10.0, set()
     for p in palabras:
@@ -124,6 +125,8 @@ def generar(palabras, estilo, gancho, dur_total, edicion, salida, idioma="es"):
     may = e.get("mayus", True)
     txt = (lambda w: _limpia(w).upper()) if may else _limpia
     tam = int(e.get("tam", 110))
+    if HORIZONTAL:
+        tam = int(tam * 0.8)
     col, res = hex_ass(e.get("color")), hex_ass(e.get("resalte", "#FFE14D"))
     borde = hex_ass(e.get("borde", "#000000"))
     fuente = e.get("fuente", "Anton")
@@ -135,10 +138,10 @@ def generar(palabras, estilo, gancho, dur_total, edicion, salida, idioma="es"):
     sombra = float(e.get("sombra", 4))
     gancho_txt = _limpia(gancho or "").upper()
     tam_g = max(110, min(170, int(tam * 1.25)))
-    y = int(H * min(0.72, float(e.get("pos", 0.62))))
-    x = 500  # zona segura: los botones de Shorts tapan el borde derecho
+    y = int(H * (0.84 if HORIZONTAL else min(0.72, float(e.get("pos", 0.62)))))
+    x = W // 2 if HORIZONTAL else 500  # zona segura: en Shorts los botones tapan el borde derecho
     marg = 70
-    MAXW = 820
+    MAXW = 1500 if HORIZONTAL else 820
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -148,7 +151,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{fuente},{fs_ass(fuente, tam)},{col},{res},{outcol},&H64000000,0,0,0,0,100,100,1,0,{estilo_borde},{outline},{sombra},5,{marg},150,0,1
+Style: Sub,{fuente},{fs_ass(fuente, tam)},{col},{res},{outcol},&H64000000,0,0,0,0,100,100,1,0,{estilo_borde},{outline},{sombra},5,{marg},{70 if HORIZONTAL else 150},0,1
 Style: Golpe,{fuente},{fs_ass(fuente, int(tam * 1.8))},{res},{col},{borde},&H50000000,0,0,0,0,100,100,1,0,1,{max(10, outline + 3 if not caja else 12)},{max(5, sombra)},5,60,60,0,1
 Style: Trazo,Arial,20,{res},{res},{borde},&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
 Style: Gancho,{fuente},{fs_ass(fuente, tam_g)},{res},{col},{borde},&H50000000,0,0,0,0,100,100,1,0,1,{max(8, outline if not caja else 10)},{max(4, sombra)},5,60,60,0,1

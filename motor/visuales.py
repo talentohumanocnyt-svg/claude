@@ -4,7 +4,7 @@ import os, random, time, urllib.parse
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter
-from .util import log, W, H
+from .util import log, W, H, HORIZONTAL, ORIENTACION
 
 PEXELS = os.environ.get("PEXELS_API_KEY", "").strip()
 _usados = set()
@@ -38,17 +38,17 @@ def _pexels(ruta, params):
 
 def pexels_video(busqueda, destino, min_dur=2.0):
     for q in [busqueda, " ".join(busqueda.split()[:2])]:
-        d = _pexels("videos/search", {"query": q, "orientation": "portrait", "per_page": 30, "size": "medium"})
+        d = _pexels("videos/search", {"query": q, "orientation": ORIENTACION, "per_page": 30, "size": "medium"})
         if not d:
             continue
         for v in d.get("videos", []):
             if ("v", v["id"]) in _usados or v.get("duration", 0) < min_dur:
                 continue
             archivos = [f for f in v.get("video_files", []) if f.get("height") and f.get("width")
-                        and f["height"] >= f["width"] and f["height"] >= 1280 and f.get("file_type") == "video/mp4"]
+                        and (f["width"] >= f["height"] if HORIZONTAL else f["height"] >= f["width"]) and max(f["height"], f["width"]) >= 1280 and f.get("file_type") == "video/mp4"]
             if not archivos:
                 continue
-            archivos.sort(key=lambda f: abs(f["height"] - 1920))
+            archivos.sort(key=lambda f: abs(max(f["height"], f["width"]) - max(W, H)))
             try:
                 _bajar(archivos[0]["link"], destino)
                 _usados.add(("v", v["id"]))
@@ -61,7 +61,7 @@ def pexels_video(busqueda, destino, min_dur=2.0):
 
 def pexels_foto(busqueda, destino):
     for q in [busqueda, " ".join(busqueda.split()[:2])]:
-        d = _pexels("v1/search", {"query": q, "orientation": "portrait", "per_page": 30})
+        d = _pexels("v1/search", {"query": q, "orientation": ORIENTACION, "per_page": 30})
         if not d:
             continue
         for p in d.get("photos", []):
@@ -99,9 +99,9 @@ def _gemini_imagen(prompt, destino):
             log("Modelos de imagen Gemini:", _gem_modelos[:3])
         except Exception:
             _gem_modelos = []
-    texto = prompt + ". Vertical 9:16 composition, cinematic, photorealistic or painterly, no text, no letters, no watermark."
+    texto = prompt + (". Horizontal 16:9 composition," if HORIZONTAL else ". Vertical 9:16 composition,") + " cinematic, photorealistic or painterly, no text, no letters, no watermark."
     for m in _gem_modelos:
-        for cfg in ({"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "9:16"}},
+        for cfg in ({"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9" if HORIZONTAL else "9:16"}},
                     {"responseModalities": ["TEXT", "IMAGE"]}):
             try:
                 r = requests.post(f"{base}/models/{m}:generateContent", params={"key": clave}, timeout=120,
@@ -129,7 +129,7 @@ def _gemini_imagen(prompt, destino):
 def _pollinations(prompt, destino, semilla):
     if "pollinations" in _apagado:
         return None
-    p = prompt.strip()[:900] + ", vertical composition, highly detailed, no text, no watermark"
+    p = prompt.strip()[:900] + (", horizontal composition" if HORIZONTAL else ", vertical composition") + ", highly detailed, no text, no watermark"
     url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(p) +
            f"?width={W}&height={H}&nologo=true&seed={semilla}&model=flux")
     for k in range(2):
@@ -218,15 +218,15 @@ def conseguir(visual, carpeta, idx, modo_canal, repertorio=None, min_dur=2.0, al
 def _cands_video(busq, min_dur):
     out = []
     for q in dict.fromkeys([busq, " ".join(busq.split()[:2])]):
-        d = _pexels("videos/search", {"query": q, "orientation": "portrait", "per_page": 30, "size": "medium"}) or {}
+        d = _pexels("videos/search", {"query": q, "orientation": ORIENTACION, "per_page": 30, "size": "medium"}) or {}
         for v in d.get("videos", []):
             if ("v", v["id"]) in _usados or v.get("duration", 0) < min(min_dur, 4):
                 continue
-            arch = [f for f in v.get("video_files", []) if f.get("height") and f.get("width") and f["height"] >= f["width"]
-                    and f["height"] >= 1280 and f.get("file_type") == "video/mp4"]
+            arch = [f for f in v.get("video_files", []) if f.get("height") and f.get("width") and (f["width"] >= f["height"] if HORIZONTAL else f["height"] >= f["width"])
+                    and max(f["height"], f["width"]) >= 1280 and f.get("file_type") == "video/mp4"]
             if not arch or not v.get("image"):
                 continue
-            arch.sort(key=lambda f: abs(f["height"] - 1920))
+            arch.sort(key=lambda f: abs(max(f["height"], f["width"]) - max(W, H)))
             out.append({"tipo": "video", "clave": ("v", v["id"]), "thumb": v["image"], "url": arch[0]["link"],
                         "dur": v.get("duration", 0), "credito": f"Pexels: {v.get('user', {}).get('name', '')}"})
         if len(out) >= 8:
@@ -237,7 +237,7 @@ def _cands_video(busq, min_dur):
 def _cands_foto(busq):
     out = []
     for q in dict.fromkeys([busq, " ".join(busq.split()[:2])]):
-        d = _pexels("v1/search", {"query": q, "orientation": "portrait", "per_page": 30}) or {}
+        d = _pexels("v1/search", {"query": q, "orientation": ORIENTACION, "per_page": 30}) or {}
         for p in d.get("photos", []):
             if ("f", p["id"]) in _usados:
                 continue
@@ -359,14 +359,24 @@ def preparar(visual, modo_canal, largo):
     cands = []
     if PEXELS:  # también para escenas de IA: si la imagen IA no sale, ya hay tomas de stock elegidas
         try:
-            cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo in ("foto", "ia") else (_cands_video(busq, largo) + _cands_foto(busq))
+            if HORIZONTAL:  # videos largos: cuidar el límite de Pexels (200 búsquedas/hora)
+                cands = _cands_video(busq, largo)
+                if len(cands) < 3:
+                    cands += _cands_foto(busq)
+            else:
+                cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo in ("foto", "ia") else (_cands_video(busq, largo) + _cands_foto(busq))
         except Exception as e:
             log("Pexels falló:", str(e)[:120])
     return {"tipo": tipo, "cands": cands[:7]}
 
 
-def elegir_lote(escenas):
-    """escenas: [{"texto", "n", "cands", "gancho"}] -> por escena: (orden, ninguna_sirve)."""
+def elegir_lote(escenas, bloque=12):
+    """escenas: [{"texto", "n", "cands", "gancho"}] -> por escena: (orden, ninguna_sirve). En bloques para videos largos."""
+    if len(escenas) > bloque:
+        out = []
+        for i in range(0, len(escenas), bloque):
+            out += elegir_lote(escenas[i:i + bloque], bloque)
+        return out
     from . import gemini
     sin = [(list(range(len(e["cands"]))), False) for e in escenas]
     if not gemini.clave() or "vision" in _apagado or not any(len(e["cands"]) > 1 for e in escenas):

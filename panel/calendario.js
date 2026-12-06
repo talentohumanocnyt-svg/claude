@@ -65,7 +65,7 @@ function pintarCalendario(c) {
     celdas += `<div class="cal-dia ${fuera ? 'fuera' : ''} ${f === hoy ? 'hoy' : ''} ${enCiclo ? 'ciclo' : ''}" data-f="${f}">
       <div class="cal-num">${dia.getDate()}${f >= hoy ? `<button class="cal-mas" data-nuevo="${f}" title="Agregar video">＋</button>` : ''}</div>
       ${huecos.map(h => { const v = VIDEOS.find(x => x.tag === h.tag); const e = ESTADOS[h.estado] || ESTADOS.planeado;
-        return `<div class="cal-h" data-h="${h.id}" style="--c:${e[1]}"><b>${esc(h.hora)}</b> ${esc((h.titulo || 'Idea automática').slice(0, 42))}${v?.youtube?.stats ? `<i>👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</i>` : ''}</div>`; }).join('')}
+        return `<div class="cal-h" data-h="${h.id}" style="--c:${e[1]}"><b>${h.tipo === 'largo' ? '🎞 ' : h.tipo === 'derivado' ? '✂ ' : ''}${esc(h.hora)}</b> ${esc((h.titulo || (h.tipo === 'largo' ? 'Video largo' : 'Idea automática')).slice(0, 42))}${v?.youtube?.stats ? `<i>👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</i>` : ''}</div>`; }).join('')}
       ${sueltos.map(v => `<a class="cal-h" style="--c:${ESTADOS.publicado[1]}" href="${esc(v.youtube.url)}" target="_blank" rel="noopener"><b>✔</b> ${esc(v.titulo.slice(0, 42))}${v.youtube.stats ? `<i>👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</i>` : ''}</a>`).join('')}
     </div>`;
   }
@@ -123,7 +123,7 @@ async function pintarLista(c) {
   const dia = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
   el.innerHTML = futuros.map(h => {
     const e = ESTADOS[h.estado] || ESTADOS.planeado, idea = ideas.find(i => i.id === h.idea), v = VIDEOS.find(x => x.tag === h.tag);
-    return `<div class="trabajo" style="align-items:flex-start;border-left:3px solid ${e[1]}"><div style="min-width:92px"><b>${dia(h.fecha)}</b><div class="ayuda" style="margin:0">${h.hora} · <span style="color:${e[1]}">${e[0].split(' ·')[0]}</span></div></div>
+    return `<div class="trabajo" style="align-items:flex-start;border-left:3px solid ${e[1]}"><div style="min-width:92px"><b>${h.tipo === 'largo' ? '🎞 ' : h.tipo === 'derivado' ? '✂ ' : ''}${dia(h.fecha)}</b><div class="ayuda" style="margin:0">${h.hora} · <span style="color:${e[1]}">${e[0].split(' ·')[0]}</span></div></div>
       <div class="info" style="white-space:normal">${h.estado === 'planeado'
         ? `<select data-li="${h.id}" style="padding:6px 8px"><option value="">✨ Idea automática (la mejor del momento)</option>${[...(idea && !pend.includes(idea) ? [idea] : []), ...pend].map(i => `<option value="${i.id}" ${i.id === h.idea ? 'selected' : ''}>${i.puntaje ?? '–'} · ${esc(i.titulo)}</option>`).join('')}</select>`
         : `<b>${esc(h.titulo || '')}</b>`}
@@ -176,6 +176,17 @@ async function planear(c, dias) {
     prev = idea?.formato || '';
     return { id: uid(), ...h, idea: idea?.id || null, titulo: idea?.titulo || '', estado: 'planeado' };
   });
+  // videos largos en los días elegidos
+  const DS = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'], lsem = +c.largos_semana || 0;
+  if (lsem > 0) {
+    const dias_l = (c.largo_dias?.length ? c.largo_dias : ['sab']).slice(0, lsem), hl = (c.largo_hora || '17:00').padStart(5, '0');
+    for (let k = 0; k < dias; k++) {
+      const f = sumarDias(hoy, k);
+      if (!dias_l.includes(DS[new Date(f + 'T12:00:00').getDay()]) || d.plan.some(x => x.fecha === f && x.tipo === 'largo') || (k === 0 && hl <= ahora)) continue;
+      const idea = pend.shift();
+      nuevos.push({ id: uid(), fecha: f, hora: hl, tipo: 'largo', idea: idea?.id || null, titulo: idea?.titulo || '', estado: 'planeado' });
+    }
+  }
   await guardarCal(c, x => { x.plan.push(...nuevos); }, `📅 ${nuevos.length} videos planeados para ${c.nombre}`);
   toast(`🗓 ${nuevos.length} videos planeados. ${nuevos.some(n => !n.idea) ? 'Los que dicen «Idea automática» tomarán la mejor idea del momento.' : ''}`, 6000);
   pintarCalendario(c);

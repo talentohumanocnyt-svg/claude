@@ -4,7 +4,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DATA = RAIZ / "data"
 FUENTES = RAIZ / "assets" / "fonts"
-W, H, FPS = 1080, 1920, 30
+HORIZONTAL = os.environ.get("FORMATO") == "16x9"  # videos largos
+W, H, FPS = (1920, 1080, 30) if HORIZONTAL else (1080, 1920, 30)
+ORIENTACION = "landscape" if HORIZONTAL else "portrait"
 SR = 48000
 
 
