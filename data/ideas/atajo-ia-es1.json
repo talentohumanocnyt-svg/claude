@@ -1,0 +1,108 @@
+{
+  "ideas": [
+    {
+      "titulo": "Haz infografías automáticas con Napkin AI",
+      "gancho": "Esta herramienta se llama Napkin AI y convierte cualquier texto aburrido en diagramas profesionales al instante.",
+      "angulo": "Se muestra cómo pegar un resumen de texto o apuntes y Napkin genera gráficos, diagramas de flujo e ilustraciones vectoriales con un solo clic. La pantalla demuestra la transformación de texto plano a diseño listo para exportar.",
+      "referencia": "Tendencia viral en cuentas de productividad en inglés (estilo 'The AI Advantage' y Reels de Instagram de diseño tech).",
+      "por_que": "Resuelve el dolor universal de tener que diseñar diapositivas o infografías sin saber de diseño gráfico.",
+      "formato": "antes y después",
+      "puntaje": 95,
+      "id": "20261206-ba9d55",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120354Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Convierte tus PDFs en podcast con NotebookLM",
+      "gancho": "NotebookLM de Google convierte cualquier documento aburrido en un podcast de dos personas debatiendo tu tema.",
+      "angulo": "Se sube un PDF denso de estudio o contrato legal a NotebookLM y se reproduce el audio generado con voces ultra realistas resumiendo los puntos clave. Muestra el paso a paso exacto en menos de 40 segundos.",
+      "referencia": "Videos masivos de creadores de habla inglesa (como Matt Wolfe) y cuentas brasileñas de trucos de estudio.",
+      "por_que": "El factor asombro del audio generado hiperrealista retiene la atención inmediatamente y sirve directamente a estudiantes y oficinistas.",
+      "formato": "explicación",
+      "puntaje": 98,
+      "id": "20261206-90a44f",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120390Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Crea presentaciones completas con Gamma",
+      "gancho": "Gamma es la IA gratuita que reemplazó a PowerPoint para siempre.",
+      "angulo": "Se escribe un solo prompt pidiendo una presentación de ventas o clase universitaria, y la pantalla graba en tiempo real cómo Gamma estructura el temario, redacta el contenido y diseña cada lámina automáticamente.",
+      "referencia": "Formato de 'Canva killer' popularizado en TikTok Brasil y canales de habla inglesa de negocios.",
+      "por_que": "Ahorra horas de trabajo repetitivo a profesionales y universitarios con un resultado visual inmediato.",
+      "formato": "antes y después",
+      "puntaje": 92,
+      "id": "20261206-ce4d78",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120401Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Crea aplicaciones sin programar con Bolt.new",
+      "gancho": "Bolt.new te permite programar una aplicación web completa con solo pedirlo en español.",
+      "angulo": "El narrador reta a la herramienta a crear un rastreador de gastos o una calculadora interactiva en 30 segundos usando únicamente texto, mostrando el código generándose y la app funcionando en vivo en el navegador.",
+      "referencia": "Tendencia global del 'vibe coding' en X y TikTok en canales de desarrolladores indie de Estados Unidos.",
+      "por_que": "Democratiza la creación de software para no programadores y produce un impacto visual instantáneo al ver la web funcional.",
+      "formato": "reto",
+      "puntaje": 90,
+      "id": "20261206-7c96e2",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120410Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Deja de googlear: usa Perplexity AI",
+      "gancho": "Perplexity AI busca en todo internet y te da la respuesta exacta con fuentes reales en vez de enlaces de anuncios.",
+      "angulo": "Se compara una búsqueda frustrante en Google llena de publicidad con una consulta en Perplexity que sintetiza la información, cita fuentes académicas y crea una tabla comparativa automática.",
+      "referencia": "Comparativas directas 'Google vs Perplexity' con millones de vistas en YouTube Shorts en inglés y alemán.",
+      "por_que": "La frustración con los resultados patrocinados de los buscadores tradicionales hace que la alternativa sea altamente compartible.",
+      "formato": "antes y después",
+      "puntaje": 94,
+      "id": "20261206-3a7186",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120418Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Saca 10 shorts de un video largo con Opus Clip",
+      "gancho": "Opus Clip convierte cualquier video largo de YouTube en 10 shorts virales con subtítulos automáticos.",
+      "angulo": "Se pega el enlace de una entrevista pública de YouTube en Opus Clip; la IA detecta los momentos con mayor gancho, recorta a vertical, centra al orador y agrega subtítulos dinámicos estilo Hormozi.",
+      "referencia": "Canales de marketing y automatización en inglés e hindi orientados a creadores de contenido.",
+      "por_que": "Ofrece una forma directa de ahorrar horas de edición de video para creadores, freelancers y marcas personales.",
+      "formato": "explicación",
+      "puntaje": 89,
+      "id": "20261206-7bd021",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120427Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "Crea minijuegos y calculadoras con Claude",
+      "gancho": "Claude de Anthropic tiene una función gratuita llamada Artifacts que crea herramientas interactivas al momento.",
+      "angulo": "Se escribe una instrucción simple pidiendo un simulador de presupuesto mensual; Claude despliega la ventana lateral interactiva con botones funcionales y gráficos manipulables en vivo.",
+      "referencia": "Demostraciones técnicas simplificadas en canales de IA de Silicon Valley y TikTok Tech de Corea del Sur.",
+      "por_que": "Muestra una capacidad de la IA conversacional que la mayoría desconoce más allá de ChatGPT.",
+      "formato": "dato curioso",
+      "puntaje": 87,
+      "id": "20261206-ae16ab",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120435Z",
+      "fuentes": []
+    },
+    {
+      "titulo": "El modo Canvas de ChatGPT que debes activar",
+      "gancho": "El modo Canvas de ChatGPT cambia por completo la forma en que redactas documentos y corriges textos.",
+      "angulo": "Se abre Canvas en ChatGPT para editar un informe largo; se muestra cómo seleccionar párrafos específicos para pedirle a la IA que recorte, ajuste el tono o agregue ejemplos sin tener que regenerar todo el mensaje.",
+      "referencia": "Tutoriales rápidos de productividad en TikTok inglés centrados en trucos ocultos de OpenAI.",
+      "por_que": "Ataca el problema más común de los usuarios de ChatGPT (que reescriba todo innecesariamente) con una solución nativa y práctica.",
+      "formato": "explicación",
+      "puntaje": 91,
+      "id": "20261206-6fd0b0",
+      "estado": "pendiente",
+      "creada": "2026-12-06T23:59:48.120443Z",
+      "fuentes": []
+    }
+  ]
+}
