@@ -20,7 +20,9 @@ function letrero(txt, w, h, fondo = '#1565c0', color = '#fff') {
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
 }
 function construir(o) {
-  const g = new THREE.Group(), [w = 10, h = 6, d = 10] = o.tam || [], c = o.color || '#e0e0e0';
+  const g = new THREE.Group(), lim = (v, m) => Math.max(0.5, Math.min(m, +v || 0)), t0 = o.tam || [];
+  const largos = ['carretera', 'plano', 'agua', 'estacionamiento', 'cancha'].includes(o.tipo);
+  const w = lim(t0[0] ?? 10, largos ? 400 : 60), h = lim(t0[1] ?? 6, 45), d = lim(t0[2] ?? 10, largos ? 400 : 60), c = o.color || '#e0e0e0';
   switch (o.tipo) {
     case 'edificio': case 'casa': case 'tienda': {
       const b = caja(w, h, d, c); g.add(b);
@@ -87,8 +89,24 @@ window.cargar = async s => {
 function montar(i) {
   for (let k = CUR + 1; k <= i; k++) for (const o of (S.escenas[k].objetos || [])) { const g = construir(o); g.userData.escena = k; ESC.add(g); OBJ.push(g); }
   const prev = S.escenas[Math.max(0, i - 1)].camara || {}, c = S.escenas[i].camara || {};
-  camA = new THREE.Vector3(...(i ? (prev.desde || [60, 50, 60]) : (c.desde || [60, 50, 60]).map(v => v * 1.25)));
-  camB = new THREE.Vector3(...(c.desde || [60, 50, 60])); mirA = new THREE.Vector3(...(prev.hacia || [0, 0, 0])); mirB = new THREE.Vector3(...(c.hacia || [0, 0, 0]));
+  // encuadre automático: la cámara se aleja lo necesario para que quepa lo de la escena (y nunca queda pegada a un techo)
+  const encuadre = (k, cam) => {
+    const caja = new THREE.Box3(); let hay = false;
+    for (const g of OBJ) if (g.userData.escena === k) { g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g);
+      if (b.max.x - b.min.x < 300 && b.max.z - b.min.z < 300) { caja.union(b); hay = true; } }
+    const mir = new THREE.Vector3(...(cam.hacia || (hay ? caja.getCenter(new THREE.Vector3()).toArray() : [0, 0, 0]))); mir.y = Math.max(0, Math.min(mir.y, 8));
+    let des = new THREE.Vector3(...(cam.desde || [mir.x + 60, 50, mir.z + 60]));
+    const tam = hay ? Math.max(caja.max.x - caja.min.x, caja.max.z - caja.min.z, (caja.max.y - caja.min.y) * 2) : 40;
+    const dir = des.clone().sub(mir); if (dir.length() < 1) dir.set(1, 1, 1);
+    const dist = Math.max(dir.length(), tam * (innerHeight > innerWidth ? 2.3 : 1.5) + 30); dir.normalize();
+    if (dir.y < 0.35) { dir.y = 0.35; dir.normalize(); }
+    if (dir.y > 0.62) { const hz = Math.hypot(dir.x, dir.z) || 1; dir.x = dir.x / hz * 0.78 || 0.55; dir.z = dir.z / hz * 0.78 || 0.55; dir.y = 0.62; dir.normalize(); }
+    des = mir.clone().add(dir.multiplyScalar(dist));
+    return [des, mir];
+  };
+  const [dB, mB] = encuadre(i, c), [dA, mA] = i ? encuadre(i - 1, prev) : [dB.clone().multiplyScalar(1.25), mB.clone()];
+  for (const g of OBJ) if (g.userData.escena === i) g.scale.set(0.001, 0.001, 0.001);
+  camA = dA; camB = dB; mirA = mA; mirB = mB;
   CUR = i;
 }
 window.frame = (i, t) => {
