@@ -627,11 +627,17 @@ def main():
             log("Continúo con los que faltan en una nueva corrida")
         return
     if accion == "diario":
-        actualizar_metricas()
-        calendario.cerrar_vencidos(todos)
-        hechos_cal = calendario.ejecutar(todos)
+        estado = leer_json(DATA / "estado.json", {}) or {}
+        hoy_txt = datetime.date.today().isoformat()
+        if estado.get("metricas") != hoy_txt:  # vistas y análisis: una vez al día
+            actualizar_metricas()
+            calendario.cerrar_vencidos(todos)
+            estado["metricas"] = hoy_txt
+            guardar_json(DATA / "estado.json", estado)
+        hechos_cal = calendario.ejecutar(todos, dias=2)
         con_plan = calendario.canales_con_plan_proximo(todos)
-        todos_auto = [c for c in todos if c.get("auto") and c["id"] not in con_plan]
+        hechos_hoy = {v.get("canal") for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if str(v.get("fecha", "")).startswith(hoy_txt)}
+        todos_auto = [c for c in todos if c.get("auto") and c["id"] not in con_plan and c["id"] not in hechos_hoy]
         total = hechos_cal
         for c in todos_auto:
             total += trabajo_canal(c, "", int(c.get("por_dia", 1)))

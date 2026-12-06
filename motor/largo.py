@@ -28,7 +28,7 @@ def guion_largo(canal, idea, minutos=10):
 
 TEMA DEL VIDEO: {json.dumps(idea, ensure_ascii=False)}
 
-Escribe un video LARGO narrado en {IDIOMAS.get(idioma)} de unas {palabras} palabras (~{minutos} minutos).
+Escribe un video LARGO narrado en {IDIOMAS.get(idioma)} de MÍNIMO {palabras} palabras en total (~{minutos} minutos). Es largo: no resumas.
 Estructura:
 - 0:00-0:30 GANCHO: abre con lo más impactante, plantea la gran pregunta y promete la respuesta (sin "hola", sin "en este video").
 - 4 a 6 CAPÍTULOS con título corto. Cada capítulo cierra con un mini suspenso que obliga a seguir viendo.
@@ -43,6 +43,22 @@ Responde SOLO JSON:
 "hashtags":["3 a 5"],"etiquetas":["10 a 15 búsquedas"],"comentario_fijado":"pregunta",
 "capitulos":[{{"titulo":"...","escenas":[{{"texto":"...","visual":{{"tipo":"video","busqueda":"...","prompt_ia":"..."}},"enfasis":["..."],"sfx":"ninguno"}}]}}]}}"""
     g = gemini.generar(prompt, json_mode=True, temperatura=0.9)
+    contar = lambda x: sum(len(e.get("texto", "").split()) for c in x.get("capitulos", []) for e in c.get("escenas", []))
+    for _ in range(2):  # la IA suele quedarse corta: le pido que amplíe hasta llegar a la duración
+        n = contar(g)
+        if n >= palabras * 0.85:
+            break
+        log(f"🎞 Guion de {n} palabras; pido ampliarlo a ~{palabras}")
+        try:
+            g2 = gemini.generar(f"""Este guion de video largo tiene {n} palabras y necesita unas {palabras} (~{minutos} minutos).
+AMPLÍALO sin relleno: agrega escenas nuevas dentro de cada capítulo con más contexto, datos reales, testimonios documentados, giros y re-enganches.
+Mantén las escenas existentes, el mismo estilo y la misma forma JSON (mismos campos). Devuelve el JSON COMPLETO.
+{json.dumps(g, ensure_ascii=False)}""", json_mode=True, temperatura=0.8)
+            if contar(g2) > n:
+                g = {**g, **g2}
+        except Exception as e:
+            log("No pude ampliar el guion:", str(e)[:150])
+            break
     escenas, caps = [], []
     for c in g.get("capitulos", []):
         if c.get("escenas"):

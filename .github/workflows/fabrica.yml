@@ -17,7 +17,7 @@ on:
         description: "cuántos videos"
         default: "1"
   schedule:
-    - cron: "37 12 * * *"   # todos los días 7:37 a. m. hora Colombia
+    - cron: "37 */3 * * *"   # cada 3 horas: si GitHub retrasa una corrida, la siguiente se pone al día (solo hace lo pendiente)
   push:
     branches: [main]
     paths: [".github/prueba.txt"]
