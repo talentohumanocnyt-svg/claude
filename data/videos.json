@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261206-213114",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La autopsia imposible de las máscaras de plomo",
+      "fecha": "2026-12-06T21:31:14.728014Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261206-213114/la-autopsia-imposible-de-las-mascaras-de.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261206-213114/miniatura.jpg",
+      "descripcion": "El caso forense de las máscaras de plomo desconcertó a médicos y científicos por igual. La vegetación bajo ellos quedó totalmente estéril. Mira el video largo del canal para conocer todo el caso.",
+      "hashtags": [
+        "#CienciaForense",
+        "#MisterioReal",
+        "#Autopsia",
+        "#Paranormal"
+      ],
+      "etiquetas": [
+        "autopsia inexplicable",
+        "mascaras de plomo",
+        "morro do vintem",
+        "misterios de la ciencia",
+        "contador geiger",
+        "veneno desconocido",
+        "investigacion criminal",
+        "fenomenos extraños",
+        "archivo policial"
+      ],
+      "comentario_fijado": "¿Qué causó que la hierba debajo de los cuerpos pareciera quemada sin rastro de fuego?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 29.2,
+      "idea": "20261203-szqt5o-s3",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261206-211348"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261206-212856",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
