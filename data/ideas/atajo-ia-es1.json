@@ -9,10 +9,9 @@
       "formato": "antes y después",
       "puntaje": 95,
       "id": "20261206-ba9d55",
-      "estado": "hecho",
+      "estado": "pendiente",
       "creada": "2026-12-06T23:59:48.120354Z",
-      "fuentes": [],
-      "video": "atajo-ia-es1-20261207-001332"
+      "fuentes": []
     },
     {
       "titulo": "Convierte tus PDFs en podcast con NotebookLM",
@@ -23,10 +22,9 @@
       "formato": "explicación",
       "puntaje": 98,
       "id": "20261206-90a44f",
-      "estado": "hecho",
+      "estado": "pendiente",
       "creada": "2026-12-06T23:59:48.120390Z",
-      "fuentes": [],
-      "video": "atajo-ia-es1-20261207-000650"
+      "fuentes": []
     },
     {
       "titulo": "Crea presentaciones completas con Gamma",
@@ -64,10 +62,9 @@
       "formato": "antes y después",
       "puntaje": 94,
       "id": "20261206-3a7186",
-      "estado": "hecho",
+      "estado": "pendiente",
       "creada": "2026-12-06T23:59:48.120418Z",
-      "fuentes": [],
-      "video": "atajo-ia-es1-20261207-003504"
+      "fuentes": []
     },
     {
       "titulo": "Saca 10 shorts de un video largo con Opus Clip",
