@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261207-100748",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "App ohne Programmieren mit Bolt new in Sekunden erstellen",
+      "fecha": "2026-12-07T10:07:48.428201Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-100748/app-ohne-programmieren-mit-bolt-new-in-s.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-100748/miniatura.jpg",
+      "descripcion": "Erstelle Apps ohne Programmieren mit Bolt new und diesem genialen KI-Trick. Ich zeige dir, wie du im Handumdrehen eine komplette Web-App nur durch Texteingabe generierst und massig Zeit sparst. Welche App würdest du als Erstes bauen?\n\nMusik: \"Run Amok\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#KünstlicheIntelligenz",
+        "#BoltNew",
+        "#Webentwicklung",
+        "#K上有Tricks",
+        "#KIAbkürzung"
+      ],
+      "etiquetas": [
+        "Apps ohne Programmieren erstellen",
+        "Bolt new Tutorial",
+        "Programmieren mit KI",
+        "Vibe Coding Deutsch",
+        "kostenlose KI Tools",
+        "No Code Webentwicklung",
+        "App mit KI erstellen",
+        "KI Abkürzung"
+      ],
+      "comentario_fijado": "Welche App würdest du erstellen, wenn du sie einfach nur herbeibefehlen könntest?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 27.6,
+      "idea": "20261206-7c96e2-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261207-100653"
+    },
+    {
       "tag": "atajo-ia-es1-20261207-100653",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
