@@ -90,8 +90,10 @@
         "fecha": "2026-12-08",
         "hora": "11:00",
         "idea": "20261203-1wawuh",
-        "titulo": "UVB-76: La señal de radio que transmite nombres rusos",
-        "estado": "planeado"
+        "titulo": "UVB-76: La misteriosa radio rusa que transmite nombres en código",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261207-091554",
+        "error": null
       },
       {
         "id": "udj6jrf",
