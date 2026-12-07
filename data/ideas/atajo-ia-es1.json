@@ -51,9 +51,10 @@
       "formato": "reto",
       "puntaje": 90,
       "id": "20261206-7c96e2",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120410Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261207-100653"
     },
     {
       "titulo": "Deja de googlear: usa Perplexity AI",

@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-100653",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Crea una app sin programar con Bolt new en segundos",
+      "fecha": "2026-12-07T10:06:53.643588Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-100653/crea-una-app-sin-programar-con-bolt-new.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-100653/miniatura.jpg",
+      "descripcion": "Crea apps sin programar usando Bolt new con este truco de inteligencia artificial. Te muestro cómo generar una aplicación web completa y funcional solo usando texto en español para ahorrar tiempo en tus proyectos. ¿Qué aplicación te gustaría crear primero?\n\nMúsica: \"Raving Energy\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#InteligenciaArtificial",
+        "#BoltNew",
+        "#DesarrolloWeb",
+        "#TrucosIA",
+        "#AprendeEnTikTok"
+      ],
+      "etiquetas": [
+        "crear aplicaciones sin programar",
+        "Bolt new tutorial",
+        "programar con IA",
+        "vibe coding español",
+        "herramientas IA gratis",
+        "desarrollo web sin codigo",
+        "crear app con inteligencia artificial",
+        "Atajo IA"
+      ],
+      "comentario_fijado": "¿Qué aplicación crearías si pudieras programarla solo pidiéndola?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 25.3,
+      "idea": "20261206-7c96e2",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-100321",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",

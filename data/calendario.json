@@ -389,9 +389,11 @@
         "id": "zrzd7j0",
         "fecha": "2026-12-09",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-7c96e2",
+        "titulo": "Crea una app sin programar con Bolt new en segundos",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261207-100653",
+        "error": null
       },
       {
         "id": "ebkpv69",
