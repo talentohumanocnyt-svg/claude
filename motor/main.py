@@ -232,6 +232,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
 
     # 5. Subtítulos + edición
     golpes = [t for t, _ in subtitulos.tiempos_golpe(palabras)] if sub.get("golpes") and sub.get("modo") != "palabra" else []
+    if canal.get("estilo_visual") in ("animado3d", "animado2d", "animado_svg", "maqueta3d"):
+        ed = {**ed, "gancho_caja": True}  # sobre animación el gancho va en caja oscura arriba, para no tapar los íconos
     ass = subtitulos.generar(palabras, sub, g.get("texto_gancho", ""), total, ed, carpeta / "subs.ass", idioma)
     base = edicion.montar(tomas, ed, carpeta, carpeta / "base.mp4")
     nombre_archivo = slug(g.get("titulo", "video"))
