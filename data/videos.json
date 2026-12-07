@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261207-010436",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Gamma KI erstellt komplette Präsentationen in Sekunden",
+      "fecha": "2026-12-07T01:04:36.824183Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-010436/gamma-ki-erstellt-komplette-prasentation.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-010436/miniatura.jpg",
+      "descripcion": "Kostenlose KI-Präsentationen, die sofort erstellt werden. Vergiss stundenlanges Designen in PowerPoint oder Canva; Gamma generiert Inhalte, visuelle Struktur und professionelles Design mit nur einem Prompt. Würdest du es für dein Studium oder deine Arbeit nutzen?\n\nMusik: \"Funkorama\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#künstlicheintellige",
+        "#gammaapp",
+        "#produktivität"
+      ],
+      "etiquetas": [
+        "gamma app",
+        "gamma ki",
+        "ki präsentationen",
+        "präsentationen mit ki erstellen",
+        "powerpoint alternative",
+        "ki für studenten",
+        "kostenlose ki tools",
+        "ki abkürzung",
+        "produktivität mit ki"
+      ],
+      "comentario_fijado": "Zu welchem Thema möchtest du in 30 Sekunden eine automatische Präsentation erstellen?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 32.1,
+      "idea": "20261206-ce4d78-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261207-010258"
+    },
+    {
       "tag": "atajo-ia-es1-20261207-010258",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
