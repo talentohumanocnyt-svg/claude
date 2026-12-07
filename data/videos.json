@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-010903",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "ChatGPT Canvas: El truco secreto para editar textos",
+      "fecha": "2026-12-07T01:09:03.160243Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-010903/chatgpt-canvas-el-truco-secreto-para-edi.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-010903/miniatura.jpg",
+      "descripcion": "ChatGPT Canvas: aprende a usar esta función oculta para editar textos sin perder el formato. Una herramienta de inteligencia artificial gratis que optimiza tu redacción en segundos. ¿Ya probaste esta nueva interfaz en tu cuenta?\n\nMúsica: \"Ouroboros\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#InteligenciaArtificial",
+        "#ChatGPT",
+        "#TrucosIA",
+        "#Productividad"
+      ],
+      "etiquetas": [
+        "ChatGPT Canvas",
+        "trucos de ChatGPT",
+        "inteligencia artificial gratis",
+        "herramientas de IA",
+        "como usar ChatGPT",
+        "editar textos con IA",
+        "productividad con IA",
+        "OpenAI novedades",
+        "Atajo IA",
+        "redactar con inteligencia artificial"
+      ],
+      "comentario_fijado": "¿Ya tienes disponible el modo Canvas en tu cuenta de ChatGPT o sigues esperando?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 23.0,
+      "idea": "20261206-6fd0b0",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-010436",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
