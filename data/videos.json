@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261207-000815",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "NotebookLM: Wie du jedes PDF kostenlos in einen Podcast verwandelst",
+      "fecha": "2026-12-07T00:08:15.923182Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-000815/notebooklm-wie-du-jedes-pdf-kostenlos-in.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-000815/miniatura.jpg",
+      "descripcion": "NotebookLM von Google verwandelt jedes PDF in Sekunden in einen ultra-realistischen Podcast. Erfahre, wie du das kostenlose Google-Tool nutzt, um lange Dokumente zusammenzufassen und unterwegs beim Hören zu lernen. Welches lange Dokument würdest du lieber als Podcast hören?\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#ki",
+        "#notebooklm",
+        "#kitricks",
+        "#produktivität"
+      ],
+      "etiquetas": [
+        "notebooklm",
+        "pdf zu audio",
+        "google ki",
+        "pdf zusammenfassen kostenlos",
+        "ki zum lernen",
+        "kostenlose ki tools",
+        "pdf als podcast ki",
+        "notebooklm anleitung",
+        "künstliche intelligenz tricks",
+        "ki abkürzung"
+      ],
+      "comentario_fijado": "Welches lange Dokument oder Buch möchtest du heute noch in einen Podcast verwandeln?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 36.0,
+      "idea": "20261206-90a44f-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261207-000650"
+    },
+    {
       "tag": "atajo-ia-es1-20261207-000650",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
