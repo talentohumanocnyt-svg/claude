@@ -18,7 +18,7 @@ svg.capa{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 <body><div id="fondo"></div><canvas id="deco"></canvas><div id="escena"></div>
 <script>
 /* Motor de motion graphics: escenas descritas en JSON (íconos 3D/planos, textos, contadores, flechas, barras, progreso, check/cruz, burbujas). */
-let S, CUR = -1, ELS = [], U = 1, Wd = 1080, Hd = 1920;
+let S, CUR = -1, ELS = [], PUESTOS = [], U = 1, Wd = 1080, Hd = 1920;
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const eOut = x => 1 - Math.pow(1 - cl(x), 3);
 const eBack = x => { x = cl(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
@@ -30,11 +30,11 @@ window.cargar = async s => {
   // precarga de imágenes
   const srcs = new Set(); s.escenas.forEach(e => (e.elementos || []).forEach(x => x.src && srcs.add(x.src)));
   await Promise.all([...srcs].map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
-  await document.fonts.ready;
+  await Promise.all(['100px AB', '100px AN'].map(f => document.fonts.load(f).catch(() => 0))); await document.fonts.ready;
 };
 function px(v, eje) { return (v <= 1.5 ? v * (eje === 'x' ? Wd : Hd) : v * U); }
 function montar(i) {
-  CUR = i; const e = S.escenas[i], box = document.getElementById('escena'); box.innerHTML = ''; ELS = [];
+  CUR = i; const e = S.escenas[i], box = document.getElementById('escena'); box.innerHTML = ''; ELS = []; PUESTOS = [];
   const f = e.fondo || S.fondo || {}, cols = f.colores || ['#24345e', '#0d1222'];
   const fondo = document.getElementById('fondo');
   fondo.style.background = f.tipo === 'rayos'
@@ -49,7 +49,7 @@ function montar(i) {
     if (o.tipo === 'icono' && o.src) { el = document.createElement('div'); el.className = 'el ico'; el.innerHTML = `<img src="${o.src}">`; el.style.width = tam + 'px'; }
     else if (o.tipo === 'texto') { el = document.createElement('div'); el.className = 'el txt' + (o.fondo ? ' chip' : ''); el.textContent = o.texto || '';
       el.style.fontSize = (o.tam || 90) * U + 'px'; el.style.color = o.color || '#fff'; if (o.fondo) el.style.background = o.fondo; }
-    else if (o.tipo === 'contador') { el = document.createElement('div'); el.className = 'el num'; el.style.fontSize = (o.tam || 180) * U + 'px'; el.style.color = o.color || '#FFE14D'; }
+    else if (o.tipo === 'contador') { el = document.createElement('div'); el.className = 'el num'; el.style.fontSize = (o.tam || 180) * U + 'px'; el.style.color = o.color || '#FFE14D'; el.textContent = (o.prefijo || '') + (Math.abs(o.a ?? 100) >= 100 ? Math.round(o.a ?? 100).toLocaleString('es-CO') : (o.a ?? 100)) + (o.sufijo || ''); }
     else if (o.tipo === 'burbuja') { el = document.createElement('div'); el.className = 'el burbuja'; el.textContent = o.texto || ''; el.style.fontSize = (o.tam || 54) * U + 'px'; }
     else if (o.tipo === 'check' || o.tipo === 'cruz') { el = document.createElement('div'); el.className = 'el';
       const c = o.tipo === 'check' ? '#2ecc71' : '#ff4d5e', p = o.tipo === 'check' ? 'M28 52 L45 68 L74 34' : 'M32 32 L68 68 M68 32 L32 68';
@@ -69,7 +69,22 @@ function montar(i) {
       svg.appendChild(g); const paths = g.querySelectorAll('path'); o.L = paths[1].getTotalLength(); paths.forEach(p => { p.style.strokeDasharray = o.L; p.style.strokeDashoffset = o.L; });
       ELS.push({ o, el: g, flecha: true }); return; }
     if (!el) return;
-    el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = 0; box.appendChild(el);
+    el.style.left = '0px'; el.style.top = '0px'; el.style.opacity = 0; box.appendChild(el);  // se mide pegado a la izquierda (sin recorte)
+    // que nada se salga de la pantalla: achica textos largos y corre hacia adentro
+    const m = 0.05 * Wd;
+    if (['texto', 'contador', 'burbuja'].includes(o.tipo)) { let fs = parseFloat(el.style.fontSize) || 90; while (el.offsetWidth > Wd - 2 * m && fs > 30) { fs *= 0.92; el.style.fontSize = fs + 'px'; } }
+    const w = el.offsetWidth, h = el.offsetHeight;
+    el.style.left = Math.max(m + w / 2, Math.min(Wd - m - w / 2, x)) + 'px';
+    let cy = Math.max(m + h / 2, Math.min(Hd * 0.68 - h / 2, y)), cx = parseFloat(el.style.left);
+    // evita que textos y números se monten unos sobre otros
+    if (['texto', 'contador', 'burbuja'].includes(o.tipo)) for (let k = 0; k < 6; k++) {
+      const choca = PUESTOS.find(r => Math.abs(r.x - cx) < (r.w + w) / 2 + 10 * U && Math.abs(r.y - cy) < (r.h + h) / 2 + 10 * U);
+      if (!choca) break;
+      cy = choca.y + Math.sign(cy - choca.y || 1) * ((choca.h + h) / 2 + 14 * U);
+      cy = Math.max(m + h / 2, Math.min(Hd * 0.68 - h / 2, cy));
+    }
+    if (['texto', 'contador', 'burbuja'].includes(o.tipo)) PUESTOS.push({ x: cx, y: cy, w, h });
+    el.style.top = cy + 'px';
     ELS.push({ o, el, base: o.rot || 0 });
   });
 }

@@ -162,8 +162,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     plan = []
     for i, esc in enumerate(g["escenas"]):
         ini, d = escenas_t[i]
-        n = 1 if anim else max(1, int(round(d / ed["ritmo"])))
-        if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3 and not anim:
+        es_anim = vis_base and i < len(vis_base) and len(vis_base[i]) == 1 and vis_base[i][0].get("credito") == "animación propia"
+        n = 1 if (anim or es_anim) else max(1, int(round(d / ed["ritmo"])))
+        if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3 and not anim and not es_anim:
             n = 2
         prep = {"tipo": "base", "cands": []} if (vis_base or anim) else visuales.preparar(esc.get("visual", {}), modo_visual, d / n, estilo)
         plan.append((ini, d, n, prep))
