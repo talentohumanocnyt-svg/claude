@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261207-095616",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Napkin AI: Kostenlos Infografiken mit KI erstellen",
+      "fecha": "2026-12-07T09:56:16.750935Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-095616/napkin-ai-kostenlos-infografiken-mit-ki.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-095616/miniatura.jpg",
+      "descripcion": "Napkin AI verwandelt jeden Text in Sekundenschnelle in professionelle Infografiken und Diagramme. Vergiss stundenlanges Designen von Präsentationen mit diesem kostenlosen KI-Tool. Für welches Projekt könntest du automatische Diagramme gebrauchen?\n\nMusik: \"Itty Bitty 8 Bit\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#KIAbkürzung",
+        "#NapkinAI",
+        "#KITools",
+        "#Produktivität"
+      ],
+      "etiquetas": [
+        "napkin ai",
+        "infografiken mit ki",
+        "diagramme mit künstlicher intelligenz",
+        "kostenlose ki tools",
+        "ki tricks",
+        "ki für studenten",
+        "ki für präsentationen",
+        "flussdiagramme ki"
+      ],
+      "comentario_fijado": "Wofür würdest du dieses Tool nutzen: Uni-Aufgaben, Präsentationen auf der Arbeit oder persönliche Projekte?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.0,
+      "idea": "20261206-ba9d55-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261207-095331"
+    },
+    {
       "tag": "atajo-ia-es1-20261207-095331",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
