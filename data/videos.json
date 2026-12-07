@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261207-094126",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El caso Brian Shaffer: Entró a un bar con cámaras y jamás salió",
+      "fecha": "2026-12-07T09:41:26.163434Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261207-094126/el-caso-brian-shaffer-entro-a-un-bar-con.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261207-094126/miniatura.jpg",
+      "descripcion": "El misterio de Brian Shaffer: entró a un bar vigilado por cámaras y se esfumó. En 2006, las cámaras de seguridad registraron su entrada al local pero nunca su salida. ¿Qué crees que le sucedió realmente esa noche?",
+      "hashtags": [
+        "#misteriosreales",
+        "#brianshaffer",
+        "#casossinresolver",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "brian shaffer",
+        "desaparicion brian shaffer",
+        "misterios reales",
+        "casos sin resolver",
+        "desapariciones misteriosas",
+        "ugly tuna saloona",
+        "camaras de seguridad",
+        "historias reales de misterio"
+      ],
+      "comentario_fijado": "¿Cuál es tu teoría sobre cómo logró salir del bar sin ser detectado por ninguna cámara?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 44.7,
+      "idea": "20261206-ohwo51",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261207-093751",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
