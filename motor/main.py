@@ -245,6 +245,10 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     credito_img = ("Imágenes: Wikimedia Commons — " + "; ".join(wiki))[:600] if wiki else ""
     if estilo == "ugc" and canal.get("ugc_publicidad", True):
         credito_img = (credito_img + "\n\n" if credito_img else "") + "#publicidad · Voz e imágenes creadas con IA."
+    if credito_musica and idioma != "es":  # el crédito CC BY en el idioma del canal (inglés como neutro)
+        credito_musica = credito_musica.replace("Música:", "Musik:" if idioma == "de" else "Music:").replace(" de Kevin", " von Kevin" if idioma == "de" else " by Kevin").replace("Licencia", "Lizenz" if idioma == "de" else "License")
+    if credito_img and idioma != "es":
+        credito_img = credito_img.replace("Imágenes:", "Bilder:" if idioma == "de" else "Images:").replace("#publicidad · Voz e imágenes creadas con IA.", "#werbung · Stimme und Bilder mit KI erstellt." if idioma == "de" else "#ad · Voice and images made with AI.")
     info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + "".join(f"\n\n{x}" for x in (credito_musica, credito_img) if x), "hashtags": g.get("hashtags", []), "etiquetas": g.get("etiquetas", []),
             "comentario_fijado": g.get("comentario_fijado", ""), "guion": " ".join(e["texto"] for e in g["escenas"]),
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
