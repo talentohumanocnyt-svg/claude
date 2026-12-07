@@ -331,9 +331,11 @@
         "id": "ekvhge3",
         "fecha": "2026-12-07",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-90a44f",
+        "titulo": "NotebookLM: Cómo convertir cualquier PDF en podcast gratis",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261207-000650",
+        "error": null
       },
       {
         "id": "r5mw19d",

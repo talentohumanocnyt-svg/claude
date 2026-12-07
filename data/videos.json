@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-000650",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "NotebookLM: Cómo convertir cualquier PDF en podcast gratis",
+      "fecha": "2026-12-07T00:06:50.084629Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-000650/notebooklm-como-convertir-cualquier-pdf.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-000650/miniatura.jpg",
+      "descripcion": "NotebookLM convierte cualquier PDF en podcast hiperrealista en segundos. Descubre cómo usar la herramienta gratuita de Google para resumir documentos largos y estudiar escuchando audios. ¿Qué documento te daría pereza leer y preferirías escuchar en podcast?\n\nMúsica: \"Funkorama\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#ia",
+        "#notebooklm",
+        "#trucosdeia",
+        "#productividad"
+      ],
+      "etiquetas": [
+        "notebooklm",
+        "convertir pdf a audio",
+        "ia de google",
+        "resumir pdf gratis",
+        "ia para estudiar",
+        "herramientas de ia gratis",
+        "pdf a podcast ia",
+        "como usar notebooklm",
+        "trucos de inteligencia artificial",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿Qué documento o libro largo te gustaría convertir en podcast hoy mismo?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.1,
+      "idea": "20261206-90a44f",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "demo-20261206-221957",
       "canal": "demo",
       "canal_nombre": "Demo maqueta3d",

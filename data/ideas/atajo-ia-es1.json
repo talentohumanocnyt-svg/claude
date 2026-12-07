@@ -22,9 +22,10 @@
       "formato": "explicación",
       "puntaje": 98,
       "id": "20261206-90a44f",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120390Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261207-000650"
     },
     {
       "titulo": "Crea presentaciones completas con Gamma",
