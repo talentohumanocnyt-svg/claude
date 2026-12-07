@@ -9,9 +9,10 @@
       "formato": "antes y después",
       "puntaje": 95,
       "id": "20261206-ba9d55",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120354Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261207-001332"
     },
     {
       "titulo": "Convierte tus PDFs en podcast con NotebookLM",

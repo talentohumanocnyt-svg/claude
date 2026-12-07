@@ -341,9 +341,11 @@
         "id": "r5mw19d",
         "fecha": "2026-12-07",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-ba9d55",
+        "titulo": "Napkin AI: Cómo hacer infografías y diagramas con IA gratis",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261207-001332",
+        "error": null
       },
       {
         "id": "d0l6ysk",
