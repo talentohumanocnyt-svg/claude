@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-095331",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Napkin AI: Cómo hacer infografías con IA gratis",
+      "fecha": "2026-12-07T09:53:31.953402Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-095331/napkin-ai-como-hacer-infografias-con-ia.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-095331/miniatura.jpg",
+      "descripcion": "Napkin AI convierte cualquier texto en infografías y diagramas profesionales en segundos. Olvídate de diseñar presentaciones desde cero con esta herramienta de inteligencia artificial gratis. ¿Para qué proyecto te serviría hacer esquemas gráficos automáticos?\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#AtajoIA",
+        "#NapkinAI",
+        "#HerramientasIA",
+        "#Productividad"
+      ],
+      "etiquetas": [
+        "napkin ai",
+        "hacer infografias con ia",
+        "diagramas con inteligencia artificial",
+        "herramientas de ia gratis",
+        "trucos de ia",
+        "ia para estudiantes",
+        "ia para presentaciones",
+        "diagramas de flujo ia"
+      ],
+      "comentario_fijado": "¿Para qué usarías esta herramienta: tareas de la universidad, presentaciones del trabajo o proyectos personales?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 32.1,
+      "idea": "20261206-ba9d55",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-094835",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
