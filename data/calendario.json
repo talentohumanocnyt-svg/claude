@@ -1,589 +1,589 @@
 {
- "el-archivo-de-gust-yl1": {
-  "plan": [
-   {
-    "id": "fpbk5xx",
-    "fecha": "2026-12-04",
-    "hora": "11:00",
-    "idea": "20261203-umx66p",
-    "titulo": "El hombre que grabó su propio final",
-    "estado": "publicado",
-    "tag": "el-archivo-de-gust-yl1-20261204-154549",
-    "error": null,
-    "yt_url": "https://youtube.com/shorts/m7nzgSuZmQ4"
-   },
-   {
-    "id": "wo9kttg",
-    "fecha": "2026-12-04",
-    "hora": "20:00",
-    "idea": "20261203-m7xylm",
-    "titulo": "La lluvia gelatinosa que enfermó a un pueblo entero",
-    "estado": "publicado",
-    "tag": "el-archivo-de-gust-yl1-20261204-160004",
-    "error": null,
-    "yt_url": "https://youtube.com/shorts/AymbPB69jd0"
-   },
-   {
-    "id": "o7n6b9r",
-    "fecha": "2026-12-05",
-    "hora": "11:00",
-    "idea": "20261203-pbo4v9",
-    "titulo": "El espeluznante misterio de las máscaras de plomo",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261204-212247",
-    "error": null
-   },
-   {
-    "id": "wl2kqpc",
-    "fecha": "2026-12-05",
-    "hora": "20:00",
-    "idea": "20261203-srdqbn",
-    "titulo": "El inexplicable final de los 5 de Yuba County",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261204-212533",
-    "error": null
-   },
-   {
-    "id": "ll2whrv",
-    "fecha": "2026-12-06",
-    "hora": "11:00",
-    "idea": "20261203-9ozo2f",
-    "titulo": "El aterrador audio de la cosmonauta perdida en 1961",
-    "estado": "programado",
-    "tag": "el-archivo-de-gust-yl1-20261205-205437",
-    "error": null,
-    "yt_url": "https://youtube.com/shorts/cGMul_ggqyc"
-   },
-   {
-    "id": "ru3eulh",
-    "fecha": "2026-12-06",
-    "hora": "20:00",
-    "idea": "20261203-t9kszq",
-    "titulo": "El misterio del faro de Flannan: ¿qué vieron?",
-    "estado": "programado",
-    "tag": "el-archivo-de-gust-yl1-20261205-205911",
-    "error": null,
-    "yt_url": "https://youtube.com/shorts/Z57OAMoeMDg"
-   },
-   {
-    "id": "94xgcu6",
-    "fecha": "2026-12-07",
-    "hora": "11:00",
-    "idea": "20261203-nqewen",
-    "titulo": "El aterrador sonido Julia captado en el fondo marino",
-    "estado": "listo",
-    "error": null,
-    "tag": "el-archivo-de-gust-yl1-20261206-214316"
-   },
-   {
-    "id": "xabnm0v",
-    "fecha": "2026-12-07",
-    "hora": "20:00",
-    "idea": "20261203-nxufi0",
-    "titulo": "El misterio del lago Anjikuni: un pueblo entero desapareció",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261206-215452",
-    "error": null
-   },
-   {
-    "id": "07nyfwr",
-    "fecha": "2026-12-08",
-    "hora": "11:00",
-    "idea": "20261203-1wawuh",
-    "titulo": "UVB-76: La señal de radio que transmite nombres rusos",
-    "estado": "planeado"
-   },
-   {
-    "id": "udj6jrf",
-    "fecha": "2026-12-08",
-    "hora": "20:00",
-    "idea": "20261203-4hlw8u",
-    "titulo": "El misterio de las huellas de pies cortados en el Pacífico",
-    "estado": "planeado"
-   },
-   {
-    "id": "uywm0o8",
-    "fecha": "2026-12-09",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "0fyk0jr",
-    "fecha": "2026-12-09",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "mt7d2o7",
-    "fecha": "2026-12-10",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "7ir5pqx",
-    "fecha": "2026-12-10",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "8nyu0bj",
-    "fecha": "2026-12-11",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "kqn3ttw",
-    "fecha": "2026-12-11",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "5cl8xui",
-    "fecha": "2026-12-12",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "9o24d1d",
-    "fecha": "2026-12-12",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "jmxe70b",
-    "fecha": "2026-12-13",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "yz1piw0",
-    "fecha": "2026-12-13",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "iak9q4l",
-    "fecha": "2026-12-14",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "fzvdn2b",
-    "fecha": "2026-12-14",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "sx53z5z",
-    "fecha": "2026-12-15",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "h64brio",
-    "fecha": "2026-12-15",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "ywumi7k",
-    "fecha": "2026-12-16",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "uaek27v",
-    "fecha": "2026-12-16",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "9dn8uu4",
-    "fecha": "2026-12-17",
-    "hora": "11:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "nsawesj",
-    "fecha": "2026-12-17",
-    "hora": "20:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "d320ed7",
-    "fecha": "2026-12-07",
-    "hora": "15:00",
-    "idea": "20261203-szqt5o-s1",
-    "titulo": "El misterio de las máscaras de plomo en Brasil",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261206-212645",
-    "tipo": "derivado",
-    "largo": "el-archivo-de-gust-yl1-20261206-211348"
-   },
-   {
-    "id": "7253bbd",
-    "fecha": "2026-12-08",
-    "hora": "15:00",
-    "idea": "20261203-szqt5o-s2",
-    "titulo": "La extraña nota del caso de las máscaras de plomo",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261206-212856",
-    "tipo": "derivado",
-    "largo": "el-archivo-de-gust-yl1-20261206-211348"
-   },
-   {
-    "id": "ba961ad",
-    "fecha": "2026-12-09",
-    "hora": "15:00",
-    "idea": "20261203-szqt5o-s3",
-    "titulo": "La autopsia imposible de las máscaras de plomo",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261206-213114",
-    "tipo": "derivado",
-    "largo": "el-archivo-de-gust-yl1-20261206-211348"
-   },
-   {
-    "id": "7f5c258",
-    "fecha": "2026-12-10",
-    "hora": "15:00",
-    "idea": "20261203-szqt5o-s4",
-    "titulo": "El ritual esotérico de las máscaras de plomo",
-    "estado": "listo",
-    "tag": "el-archivo-de-gust-yl1-20261206-213339",
-    "tipo": "derivado",
-    "largo": "el-archivo-de-gust-yl1-20261206-211348"
-   },
-   {
-    "id": "tpnwzuk",
-    "fecha": "2026-12-18",
-    "hora": "11:00",
-    "idea": "20261206-xoer5a",
-    "titulo": "Estuvo 19 horas quieto en su auto antes de desaparecer",
-    "estado": "planeado"
-   },
-   {
-    "id": "etvejzt",
-    "fecha": "2026-12-18",
-    "hora": "20:00",
-    "idea": "20261206-faxq0m",
-    "titulo": "La llamada de auxilio que terminó con dos palabras",
-    "estado": "planeado"
-   },
-   {
-    "id": "naen7lo",
-    "fecha": "2026-12-19",
-    "hora": "11:00",
-    "idea": "20261206-ohwo51",
-    "titulo": "Entró al bar frente a las cámaras y jamás salió",
-    "estado": "planeado"
-   },
-   {
-    "id": "kg6lpyw",
-    "fecha": "2026-12-19",
-    "hora": "20:00",
-    "idea": "20261206-9ngzq7",
-    "titulo": "Las huellas en la nieve que nunca salieron de la casa",
-    "estado": "planeado"
-   }
-  ],
-  "ciclos": [],
-  "lecciones": []
- },
- "atajo-ia-es1": {
-  "plan": [
-   {
-    "id": "ekvhge3",
-    "fecha": "2026-12-07",
-    "hora": "12:00",
-    "idea": "20261206-90a44f",
-    "titulo": "NotebookLM: Cómo convertir cualquier PDF en podcast gratis",
-    "estado": "planeado",
-    "tag": null,
-    "error": null
-   },
-   {
-    "id": "r5mw19d",
-    "fecha": "2026-12-07",
-    "hora": "19:00",
-    "idea": "20261206-ba9d55",
-    "titulo": "Napkin AI: Cómo hacer infografías y diagramas con IA gratis",
-    "estado": "planeado",
-    "tag": null,
-    "error": null
-   },
-   {
-    "id": "d0l6ysk",
-    "fecha": "2026-12-08",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "wzagibs",
-    "fecha": "2026-12-08",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "xkpgx2x",
-    "fecha": "2026-12-09",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "zrzd7j0",
-    "fecha": "2026-12-09",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "ebkpv69",
-    "fecha": "2026-12-10",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "io29so3",
-    "fecha": "2026-12-10",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "uielpm9",
-    "fecha": "2026-12-11",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "g1y1xia",
-    "fecha": "2026-12-11",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "84k6jm8",
-    "fecha": "2026-12-12",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "3k7egnd",
-    "fecha": "2026-12-12",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "3qqs5hw",
-    "fecha": "2026-12-12",
-    "hora": "17:00",
-    "tipo": "largo",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "rdvljiq",
-    "fecha": "2026-12-13",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "3xbaay9",
-    "fecha": "2026-12-13",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "jej91uy",
-    "fecha": "2026-12-14",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "4ijk57b",
-    "fecha": "2026-12-14",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "emai85u",
-    "fecha": "2026-12-15",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "agqnjrv",
-    "fecha": "2026-12-15",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "k5qg88u",
-    "fecha": "2026-12-16",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "t9h84os",
-    "fecha": "2026-12-16",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "jrwxcdy",
-    "fecha": "2026-12-17",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "pbm8dri",
-    "fecha": "2026-12-17",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "lx9qwed",
-    "fecha": "2026-12-18",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "8q9gtvd",
-    "fecha": "2026-12-18",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "ix8w5vc",
-    "fecha": "2026-12-19",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "kscqi7p",
-    "fecha": "2026-12-19",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "ylezl04",
-    "fecha": "2026-12-19",
-    "hora": "17:00",
-    "tipo": "largo",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "agm3wu8",
-    "fecha": "2026-12-20",
-    "hora": "12:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   },
-   {
-    "id": "pwuuaoz",
-    "fecha": "2026-12-20",
-    "hora": "19:00",
-    "idea": null,
-    "titulo": "",
-    "estado": "planeado"
-   }
-  ],
-  "ciclos": [
-   {
-    "id": "tbupn81",
-    "nombre": "Arranque: qué tipo de video de IA pega",
-    "inicio": "2026-12-07",
-    "fin": "2026-12-20",
-    "estado": "activo",
-    "objetivo": "¿Rinden más los videos de una herramienta concreta o las noticias/trucos de IA?"
-   }
-  ],
-  "lecciones": []
- }
+  "el-archivo-de-gust-yl1": {
+    "plan": [
+      {
+        "id": "fpbk5xx",
+        "fecha": "2026-12-04",
+        "hora": "11:00",
+        "idea": "20261203-umx66p",
+        "titulo": "El hombre que grabó su propio final",
+        "estado": "publicado",
+        "tag": "el-archivo-de-gust-yl1-20261204-154549",
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/m7nzgSuZmQ4"
+      },
+      {
+        "id": "wo9kttg",
+        "fecha": "2026-12-04",
+        "hora": "20:00",
+        "idea": "20261203-m7xylm",
+        "titulo": "La lluvia gelatinosa que enfermó a un pueblo entero",
+        "estado": "publicado",
+        "tag": "el-archivo-de-gust-yl1-20261204-160004",
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/AymbPB69jd0"
+      },
+      {
+        "id": "o7n6b9r",
+        "fecha": "2026-12-05",
+        "hora": "11:00",
+        "idea": "20261203-pbo4v9",
+        "titulo": "El espeluznante misterio de las máscaras de plomo",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261204-212247",
+        "error": null
+      },
+      {
+        "id": "wl2kqpc",
+        "fecha": "2026-12-05",
+        "hora": "20:00",
+        "idea": "20261203-srdqbn",
+        "titulo": "El inexplicable final de los 5 de Yuba County",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261204-212533",
+        "error": null
+      },
+      {
+        "id": "ll2whrv",
+        "fecha": "2026-12-06",
+        "hora": "11:00",
+        "idea": "20261203-9ozo2f",
+        "titulo": "El aterrador audio de la cosmonauta perdida en 1961",
+        "estado": "programado",
+        "tag": "el-archivo-de-gust-yl1-20261205-205437",
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/cGMul_ggqyc"
+      },
+      {
+        "id": "ru3eulh",
+        "fecha": "2026-12-06",
+        "hora": "20:00",
+        "idea": "20261203-t9kszq",
+        "titulo": "El misterio del faro de Flannan: ¿qué vieron?",
+        "estado": "programado",
+        "tag": "el-archivo-de-gust-yl1-20261205-205911",
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/Z57OAMoeMDg"
+      },
+      {
+        "id": "94xgcu6",
+        "fecha": "2026-12-07",
+        "hora": "11:00",
+        "idea": "20261203-nqewen",
+        "titulo": "El aterrador sonido Julia captado en el fondo marino",
+        "estado": "listo",
+        "error": null,
+        "tag": "el-archivo-de-gust-yl1-20261206-214316"
+      },
+      {
+        "id": "xabnm0v",
+        "fecha": "2026-12-07",
+        "hora": "20:00",
+        "idea": "20261203-nxufi0",
+        "titulo": "El misterio del lago Anjikuni: un pueblo entero desapareció",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261206-215452",
+        "error": null
+      },
+      {
+        "id": "07nyfwr",
+        "fecha": "2026-12-08",
+        "hora": "11:00",
+        "idea": "20261203-1wawuh",
+        "titulo": "UVB-76: La señal de radio que transmite nombres rusos",
+        "estado": "planeado"
+      },
+      {
+        "id": "udj6jrf",
+        "fecha": "2026-12-08",
+        "hora": "20:00",
+        "idea": "20261203-4hlw8u",
+        "titulo": "El misterio de las huellas de pies cortados en el Pacífico",
+        "estado": "planeado"
+      },
+      {
+        "id": "uywm0o8",
+        "fecha": "2026-12-09",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "0fyk0jr",
+        "fecha": "2026-12-09",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "mt7d2o7",
+        "fecha": "2026-12-10",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "7ir5pqx",
+        "fecha": "2026-12-10",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "8nyu0bj",
+        "fecha": "2026-12-11",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "kqn3ttw",
+        "fecha": "2026-12-11",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "5cl8xui",
+        "fecha": "2026-12-12",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "9o24d1d",
+        "fecha": "2026-12-12",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "jmxe70b",
+        "fecha": "2026-12-13",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "yz1piw0",
+        "fecha": "2026-12-13",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "iak9q4l",
+        "fecha": "2026-12-14",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "fzvdn2b",
+        "fecha": "2026-12-14",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "sx53z5z",
+        "fecha": "2026-12-15",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "h64brio",
+        "fecha": "2026-12-15",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ywumi7k",
+        "fecha": "2026-12-16",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "uaek27v",
+        "fecha": "2026-12-16",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "9dn8uu4",
+        "fecha": "2026-12-17",
+        "hora": "11:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "nsawesj",
+        "fecha": "2026-12-17",
+        "hora": "20:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "d320ed7",
+        "fecha": "2026-12-07",
+        "hora": "15:00",
+        "idea": "20261203-szqt5o-s1",
+        "titulo": "El misterio de las máscaras de plomo en Brasil",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261206-212645",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261206-211348"
+      },
+      {
+        "id": "7253bbd",
+        "fecha": "2026-12-08",
+        "hora": "15:00",
+        "idea": "20261203-szqt5o-s2",
+        "titulo": "La extraña nota del caso de las máscaras de plomo",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261206-212856",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261206-211348"
+      },
+      {
+        "id": "ba961ad",
+        "fecha": "2026-12-09",
+        "hora": "15:00",
+        "idea": "20261203-szqt5o-s3",
+        "titulo": "La autopsia imposible de las máscaras de plomo",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261206-213114",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261206-211348"
+      },
+      {
+        "id": "7f5c258",
+        "fecha": "2026-12-10",
+        "hora": "15:00",
+        "idea": "20261203-szqt5o-s4",
+        "titulo": "El ritual esotérico de las máscaras de plomo",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261206-213339",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261206-211348"
+      },
+      {
+        "id": "tpnwzuk",
+        "fecha": "2026-12-18",
+        "hora": "11:00",
+        "idea": "20261206-xoer5a",
+        "titulo": "Estuvo 19 horas quieto en su auto antes de desaparecer",
+        "estado": "planeado"
+      },
+      {
+        "id": "etvejzt",
+        "fecha": "2026-12-18",
+        "hora": "20:00",
+        "idea": "20261206-faxq0m",
+        "titulo": "La llamada de auxilio que terminó con dos palabras",
+        "estado": "planeado"
+      },
+      {
+        "id": "naen7lo",
+        "fecha": "2026-12-19",
+        "hora": "11:00",
+        "idea": "20261206-ohwo51",
+        "titulo": "Entró al bar frente a las cámaras y jamás salió",
+        "estado": "planeado"
+      },
+      {
+        "id": "kg6lpyw",
+        "fecha": "2026-12-19",
+        "hora": "20:00",
+        "idea": "20261206-9ngzq7",
+        "titulo": "Las huellas en la nieve que nunca salieron de la casa",
+        "estado": "planeado"
+      }
+    ],
+    "ciclos": [],
+    "lecciones": []
+  },
+  "atajo-ia-es1": {
+    "plan": [
+      {
+        "id": "ekvhge3",
+        "fecha": "2026-12-07",
+        "hora": "12:00",
+        "idea": "20261206-3a7186",
+        "titulo": "Perplexity AI: la alternativa gratis a Google que te ahorra horas",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261207-003504",
+        "error": null
+      },
+      {
+        "id": "r5mw19d",
+        "fecha": "2026-12-07",
+        "hora": "19:00",
+        "idea": "20261206-ba9d55",
+        "titulo": "Napkin AI: Cómo hacer infografías y diagramas con IA gratis",
+        "estado": "planeado",
+        "tag": null,
+        "error": null
+      },
+      {
+        "id": "d0l6ysk",
+        "fecha": "2026-12-08",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "wzagibs",
+        "fecha": "2026-12-08",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "xkpgx2x",
+        "fecha": "2026-12-09",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "zrzd7j0",
+        "fecha": "2026-12-09",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ebkpv69",
+        "fecha": "2026-12-10",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "io29so3",
+        "fecha": "2026-12-10",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "uielpm9",
+        "fecha": "2026-12-11",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "g1y1xia",
+        "fecha": "2026-12-11",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "84k6jm8",
+        "fecha": "2026-12-12",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "3k7egnd",
+        "fecha": "2026-12-12",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "3qqs5hw",
+        "fecha": "2026-12-12",
+        "hora": "17:00",
+        "tipo": "largo",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "rdvljiq",
+        "fecha": "2026-12-13",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "3xbaay9",
+        "fecha": "2026-12-13",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "jej91uy",
+        "fecha": "2026-12-14",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "4ijk57b",
+        "fecha": "2026-12-14",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "emai85u",
+        "fecha": "2026-12-15",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "agqnjrv",
+        "fecha": "2026-12-15",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "k5qg88u",
+        "fecha": "2026-12-16",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "t9h84os",
+        "fecha": "2026-12-16",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "jrwxcdy",
+        "fecha": "2026-12-17",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "pbm8dri",
+        "fecha": "2026-12-17",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "lx9qwed",
+        "fecha": "2026-12-18",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "8q9gtvd",
+        "fecha": "2026-12-18",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ix8w5vc",
+        "fecha": "2026-12-19",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "kscqi7p",
+        "fecha": "2026-12-19",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "ylezl04",
+        "fecha": "2026-12-19",
+        "hora": "17:00",
+        "tipo": "largo",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "agm3wu8",
+        "fecha": "2026-12-20",
+        "hora": "12:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      },
+      {
+        "id": "pwuuaoz",
+        "fecha": "2026-12-20",
+        "hora": "19:00",
+        "idea": null,
+        "titulo": "",
+        "estado": "planeado"
+      }
+    ],
+    "ciclos": [
+      {
+        "id": "tbupn81",
+        "nombre": "Arranque: qué tipo de video de IA pega",
+        "inicio": "2026-12-07",
+        "fin": "2026-12-20",
+        "estado": "activo",
+        "objetivo": "¿Rinden más los videos de una herramienta concreta o las noticias/trucos de IA?"
+      }
+    ],
+    "lecciones": []
+  }
 }

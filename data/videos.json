@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-003504",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Perplexity AI: la alternativa gratis a Google que te ahorra horas",
+      "fecha": "2026-12-07T00:35:04.279277Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-003504/perplexity-ai-la-alternativa-gratis-a-go.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-003504/miniatura.jpg",
+      "descripcion": "Perplexity AI es la alternativa gratis a Google que te da respuestas directas sin anuncios. Olvídate de abrir diez pestañas para investigar un tema en internet. ¿Ya probaste Perplexity o sigues usando el buscador tradicional?\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#perplexityai",
+        "#herramientasdeia",
+        "#atajoia"
+      ],
+      "etiquetas": [
+        "perplexity ai",
+        "perplexity ai espanol",
+        "como usar perplexity",
+        "google vs perplexity",
+        "herramientas ia gratis",
+        "ia para estudiar",
+        "inteligencia artificial",
+        "trucos de google",
+        "alternativas a google",
+        "productividad con ia"
+      ],
+      "comentario_fijado": "¿Qué es lo primero que le vas a pedir a Perplexity AI?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 28.1,
+      "idea": "20261206-3a7186",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-001457",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
