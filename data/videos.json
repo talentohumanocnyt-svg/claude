@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261207-001457",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Napkin AI: Erstelle gratis Infografiken & Diagramme mit KI",
+      "fecha": "2026-12-07T00:14:57.379756Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-001457/napkin-ai-erstelle-gratis-infografiken-d.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-001457/miniatura.jpg",
+      "descripcion": "Napkin AI verwandelt jeden langweiligen Text sofort in professionelle Diagramme. Entdecke dieses kostenlose KI-Tool, um ohne Designkenntnisse Grafiken und Ablaufpläne zu erstellen. Welchen Text verwandelst du als Erstes in ein Diagramm?\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#künstlicheintelligenz",
+        "#napkinai",
+        "#kitools",
+        "#produktivität"
+      ],
+      "etiquetas": [
+        "napkin ai",
+        "infografiken mit ki",
+        "diagramme automatisch erstellen",
+        "kostenlose ki tools",
+        "zeit sparen mit ki",
+        "ki tricks",
+        "flussdiagramme ki",
+        "design ki"
+      ],
+      "comentario_fijado": "Welchen Text oder Notiz wirst du als Erstes in ein Diagramm verwandeln?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 34.7,
+      "idea": "20261206-ba9d55-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261207-001332"
+    },
+    {
       "tag": "atajo-ia-es1-20261207-001332",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
