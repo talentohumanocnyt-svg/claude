@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261207-011008",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "ChatGPT Canvas: Der geheime Trick zum Texten",
+      "fecha": "2026-12-07T01:10:08.608826Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-011008/chatgpt-canvas-der-geheime-trick-zum-tex.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-011008/miniatura.jpg",
+      "descripcion": "ChatGPT Canvas: Lerne dieses versteckte Feature kennen, um Texte ohne Formatierungsverlust zu bearbeiten. Ein kostenloses KI-Tool, das deine Schreibarbeit in Sekundenschnelle optimiert. Hast du diese neue Benutzeroberfläche schon ausprobiert?\n\nMusik: \"Run Amok\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#KünstlicheIntelligenz",
+        "#ChatGPT",
+        "#KI",
+        "#Produktivität"
+      ],
+      "etiquetas": [
+        "ChatGPT Canvas",
+        "ChatGPT Tricks",
+        "kostenlose KI Tools",
+        "KI Funktionen",
+        "ChatGPT Anleitung",
+        "Texte bearbeiten mit KI",
+        "KI Produktivität",
+        "OpenAI News",
+        "KI Abkürzung",
+        "mit KI Geld verdienen"
+      ],
+      "comentario_fijado": "Hast du den Canvas-Modus in deinem ChatGPT-Konto schon freigeschaltet oder wartest du noch?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 24.6,
+      "idea": "20261206-6fd0b0-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261207-010903"
+    },
+    {
       "tag": "atajo-ia-es1-20261207-010903",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
