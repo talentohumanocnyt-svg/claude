@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261207-093751",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Bryce Laspisa: 19 horas inmóvil antes de desaparecer",
+      "fecha": "2026-12-07T09:37:51.304504Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261207-093751/el-misterio-de-bryce-laspisa-19-horas-in.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261207-093751/miniatura.jpg",
+      "descripcion": "El misterio de Bryce Laspisa y su extraña desaparición en 2013. Su vehículo estuvo detenido durante horas antes de ser hallado al fondo de un barranco sin rastro de él. ¿Qué crees que provocó su extraño comportamiento esa noche?",
+      "hashtags": [
+        "#misterio",
+        "#brycelaspisa",
+        "#casosreales",
+        "#desaparicion"
+      ],
+      "etiquetas": [
+        "bryce laspisa",
+        "desapariciones misteriosas",
+        "casos reales",
+        "misterios sin resolver",
+        "el archivo de gust",
+        "historias de terror real",
+        "casos perturbadores",
+        "misterio real"
+      ],
+      "comentario_fijado": "¿Qué crees que motivó la extraña conducta de Bryce antes de desvanecerse?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.5,
+      "idea": "20261206-xoer5a",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261207-092758",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
