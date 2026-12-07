@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261207-092758",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El macabro misterio de los pies flotantes del Pacífico",
+      "fecha": "2026-12-07T09:27:58.078247Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261207-092758/el-macabro-misterio-de-los-pies-flotante.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261207-092758/miniatura.jpg",
+      "descripcion": "Pies flotantes en el Mar de Salish explicados por la ciencia forense. Descubre la escalofriante razón por la que decenas de zapatillas con restos humanos han llegado a las playas desde el año dos mil siete. ¿Conocías este enigma marino?",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#historiasreales",
+        "#explicacion"
+      ],
+      "etiquetas": [
+        "pies flotantes canada",
+        "mar de salish misterio",
+        "casos reales inexplicables",
+        "misterios del oceano",
+        "ciencia forense",
+        "historias reales de terror",
+        "misterios resueltos",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Qué habrías pensado tú si te encontrabas una zapatilla así en la playa?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 32.8,
+      "idea": "20261203-4hlw8u",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261207-091554",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
