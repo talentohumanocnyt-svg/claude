@@ -64,9 +64,10 @@
       "formato": "antes y después",
       "puntaje": 94,
       "id": "20261206-3a7186",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120418Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261207-100228"
     },
     {
       "titulo": "Saca 10 shorts de un video largo con Opus Clip",

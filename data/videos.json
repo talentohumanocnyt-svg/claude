@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-100228",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Perplexity AI: El fin de Google y la publicidad",
+      "fecha": "2026-12-07T10:02:28.993413Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-100228/perplexity-ai-el-fin-de-google-y-la-publ.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-100228/miniatura.jpg",
+      "descripcion": "Perplexity AI te da la respuesta exacta de internet con fuentes reales y sin anuncios. Descubre cómo esta herramienta gratuita supera al buscador tradicional en segundos. ¿La usarías para estudiar o trabajar?\n\nMúsica: \"Itty Bitty 8 Bit\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#perplexityai",
+        "#trucosdeia",
+        "#productividad"
+      ],
+      "etiquetas": [
+        "perplexity ai",
+        "alternativa a google",
+        "inteligencia artificial gratis",
+        "como usar perplexity",
+        "buscardor con ia",
+        "ahorrar tiempo con ia",
+        "herramientas de ia utiles",
+        "atajo ia",
+        "trucos de ia"
+      ],
+      "comentario_fijado": "¿Ya probaste Perplexity o sigues usando Google para todo?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 19.0,
+      "idea": "20261206-3a7186",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-095616",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",

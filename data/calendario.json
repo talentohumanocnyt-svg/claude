@@ -379,9 +379,11 @@
         "id": "xkpgx2x",
         "fecha": "2026-12-09",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-3a7186",
+        "titulo": "Perplexity AI: El fin de Google y la publicidad",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261207-100228",
+        "error": null
       },
       {
         "id": "zrzd7j0",
