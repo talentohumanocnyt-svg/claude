@@ -42,8 +42,10 @@ function montar(i) {
     : `radial-gradient(ellipse 85% 60% at 50% 40%, ${cols[0]} 0%, ${cols[1]} 78%)`;
   fondo.dataset.tipo = f.tipo || '';
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'capa'); svg.setAttribute('viewBox', `0 0 ${Wd} ${Hd}`); box.appendChild(svg);
-  (e.elementos || []).forEach((o, k) => {
-    o.t = o.t ?? 0.15 + k * 0.35; o.d = o.d ?? 0.5;
+  const ES_TXT = o => ['texto', 'contador', 'burbuja'].includes(o.tipo);
+  const cam = e.camara || {}, ZM = Math.max(1, cam.z0 ?? 1, cam.z1 ?? 1.06);  // el zoom de cámara agranda: hay que dejar holgura
+  (e.elementos || []).forEach((o, k) => { o.t = o.t ?? 0.15 + k * 0.35; o.d = o.d ?? 0.5; });
+  [...(e.elementos || []).filter(o => !ES_TXT(o)), ...(e.elementos || []).filter(ES_TXT)].forEach((o, k) => {
     let el = null;
     const x = px(o.x ?? 0.5, 'x'), y = px(o.y ?? 0.4, 'y'), tam = (o.tam || 300) * U;
     if (o.tipo === 'icono' && o.src) { el = document.createElement('div'); el.className = 'el ico'; el.innerHTML = `<img src="${o.src}">`; el.style.width = tam + 'px'; }
@@ -71,19 +73,23 @@ function montar(i) {
     if (!el) return;
     el.style.left = '0px'; el.style.top = '0px'; el.style.opacity = 0; box.appendChild(el);  // se mide pegado a la izquierda (sin recorte)
     // que nada se salga de la pantalla: achica textos largos y corre hacia adentro
-    const m = 0.05 * Wd;
-    if (['texto', 'contador', 'burbuja'].includes(o.tipo)) { let fs = parseFloat(el.style.fontSize) || 90; while (el.offsetWidth > Wd - 2 * m && fs > 30) { fs *= 0.92; el.style.fontSize = fs + 'px'; } }
+    const m = 0.06 * Wd, mx = Wd / 2 - (Wd / 2 - m) / ZM, my = Hd * 0.45 - (Hd * 0.45 - m) / ZM, bajo = Hd * 0.45 + (Hd * 0.68 - Hd * 0.45) / ZM;
+    if (ES_TXT(o)) { let fs = parseFloat(el.style.fontSize) || 90; while (el.offsetWidth > Wd - 2 * mx && fs > 30) { fs *= 0.92; el.style.fontSize = fs + 'px'; } }
     const w = el.offsetWidth, h = el.offsetHeight;
-    el.style.left = Math.max(m + w / 2, Math.min(Wd - m - w / 2, x)) + 'px';
-    let cy = Math.max(m + h / 2, Math.min(Hd * 0.68 - h / 2, y)), cx = parseFloat(el.style.left);
-    // evita que textos y números se monten unos sobre otros
-    if (['texto', 'contador', 'burbuja'].includes(o.tipo)) for (let k = 0; k < 6; k++) {
-      const choca = PUESTOS.find(r => Math.abs(r.x - cx) < (r.w + w) / 2 + 10 * U && Math.abs(r.y - cy) < (r.h + h) / 2 + 10 * U);
-      if (!choca) break;
-      cy = choca.y + Math.sign(cy - choca.y || 1) * ((choca.h + h) / 2 + 14 * U);
-      cy = Math.max(m + h / 2, Math.min(Hd * 0.68 - h / 2, cy));
-    }
-    if (['texto', 'contador', 'burbuja'].includes(o.tipo)) PUESTOS.push({ x: cx, y: cy, w, h });
+    const cx = Math.max(mx + w / 2, Math.min(Wd - mx - w / 2, x)); el.style.left = cx + 'px';
+    const lim = v => Math.max(my + h / 2, Math.min(bajo - h / 2, v));
+    let cy = lim(y);
+    // textos y números no se montan entre sí ni encima de los íconos: se corren al hueco libre más cercano
+    if (ES_TXT(o)) {
+      const choque = v => PUESTOS.find(r => Math.abs(r.x - cx) < (r.w + w) / 2 + 12 * U && Math.abs(r.y - v) < (r.h + h) / 2 + 12 * U);
+      for (let k = 0; k < 8; k++) {
+        const c = choque(cy); if (!c) break;
+        const ops = [c.y - (c.h + h) / 2 - 16 * U, c.y + (c.h + h) / 2 + 16 * U].map(lim).filter(v => !choque(v) || Math.abs(v - cy) > 1);
+        const libres = ops.filter(v => !choque(v));
+        cy = (libres.length ? libres : ops).sort((a, b) => Math.abs(a - y) - Math.abs(b - y))[0] ?? cy;
+      }
+      PUESTOS.push({ x: cx, y: cy, w, h });
+    } else if (o.tipo === 'icono') PUESTOS.push({ x: cx, y: cy, w: w * 0.72, h: (el.offsetHeight || w) * 0.72 });
     el.style.top = cy + 'px';
     ELS.push({ o, el, base: o.rot || 0 });
   });

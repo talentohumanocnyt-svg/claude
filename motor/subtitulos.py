@@ -229,7 +229,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if e.get("golpes") and modo != "palabra":
         for t0, w in tiempos_golpe(palabras):
             pal = re.sub(r"[.,;:!?…¡¿\"]+", "", txt(w))
-            t_css = ajustar(pal, fuente, min(210, tam * 1.8), 900)
+            t_css = ajustar(pal, fuente, min(210, tam * 1.8), int(W * 0.68))  # margen para la sacudida y el giro
             ev.append((4, t0, t0 + 0.8, "Golpe", rf"{{\pos({W // 2},{int(H * 0.36)})\fs{fs_ass(fuente, t_css)}\frz-3\fscx190\fscy190\t(0,110,\fscx92\fscy92)\t(110,190,\fscx100\fscy100)\fad(0,160)}}{pal}"))
             ev.append((5, t0, t0 + 0.22, "Trazo", rf"{{\an7\pos(0,0)\bord0\1c&HFFFFFF&\alpha&H70&\t(0,200,\alpha&HFF&)\p1}}m 0 0 l {W} 0 l {W} {H} l 0 {H}{{\p0}}"))
 
