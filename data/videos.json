@@ -1,66 +1,33 @@
 {
   "videos": [
     {
-      "tag": "ki-abkurzung-de1-20261207-005037",
-      "canal": "ki-abkurzung-de1",
-      "canal_nombre": "KI Abkürzung",
-      "titulo": "Gamma KI: Komplett-Präsentationen in Sekunden erstellen",
-      "fecha": "2026-12-07T00:50:37.349284Z",
-      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-005037/gamma-ki-komplett-prasentationen-in-seku.mp4",
-      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261207-005037/miniatura.jpg",
-      "descripcion": "Gamma KI ist das ultimative Tool, um automatische Präsentationen zu erstellen. Lerne, wie du in Sekundenschnelle professionelle Folien mit künstlicher Intelligenz kostenlos gestaltest. Nutzt du immer noch PowerPoint für deine Projekte?\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
-      "hashtags": [
-        "#kuenstlicheintelligenz",
-        "#gammaki",
-        "#kitools",
-        "#produktivitaet"
-      ],
-      "etiquetas": [
-        "gamma ki",
-        "praesentationen mit ki erstellen",
-        "powerpoint alternative",
-        "ki praesentationen kostenlos",
-        "gamma app nutzen",
-        "schnell folien erstellen",
-        "kostenlose ki tools",
-        "ki abkürzung"
-      ],
-      "comentario_fijado": "Welches Thema würdest du gerne in 10 Sekunden in eine Präsentation verwandeln?",
-      "estilo": "Editor Pro + Dinámica Viral",
-      "duracion": 37.8,
-      "idea": "20261206-ce4d78-de",
-      "idioma": "de",
-      "formato": "short",
-      "original": "atajo-ia-es1-20261207-004913"
-    },
-    {
-      "tag": "atajo-ia-es1-20261207-004913",
+      "tag": "atajo-ia-es1-20261207-010258",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
-      "titulo": "Gamma IA: Cómo hacer presentaciones completas en segundos",
-      "fecha": "2026-12-07T00:49:13.696325Z",
-      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-004913/gamma-ia-como-hacer-presentaciones-compl.mp4",
-      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-004913/miniatura.jpg",
-      "descripcion": "Gamma IA es la herramienta definitiva para crear presentaciones automáticas. Aprende a diseñar diapositivas profesionales en segundos con inteligencia artificial gratis. ¿Todavía usas PowerPoint para tus trabajos?\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "titulo": "Gamma IA crea presentaciones completas en segundos",
+      "fecha": "2026-12-07T01:02:58.554742Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-010258/gamma-ia-crea-presentaciones-completas-e.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-010258/miniatura.jpg",
+      "descripcion": "Presentaciones con IA gratis creadas al instante. Olvídate de pasar horas diseñando diapositivas en PowerPoint o Canva; Gamma genera contenido, estructura visual y diseño profesional con un solo prompt. ¿La usarías para tus estudios o para tu trabajo?\n\nMúsica: \"Itty Bitty 8 Bit\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
       "hashtags": [
         "#inteligenciaartificial",
         "#gammaia",
-        "#herramientasia",
         "#productividad"
       ],
       "etiquetas": [
+        "gamma app",
         "gamma ia",
-        "crear presentaciones con ia",
+        "presentaciones con ia",
+        "hacer diapositivas con ia",
         "alternativa a powerpoint",
-        "ia gratis presentaciones",
-        "como usar gamma app",
-        "hacer diapositivas rapido",
+        "ia para estudiantes",
         "herramientas ia gratis",
-        "atajo ia"
+        "atajo ia",
+        "productividad con ia"
       ],
-      "comentario_fijado": "¿Qué tema quisieras convertir en presentación en 10 segundos?",
+      "comentario_fijado": "¿Para qué tema te gustaría crear una presentación automática en 30 segundos?",
       "estilo": "Editor Pro + Dinámica Viral",
-      "duracion": 32.6,
+      "duracion": 30.8,
       "idea": "20261206-ce4d78",
       "idioma": "es",
       "formato": "short"

@@ -331,20 +331,20 @@
         "id": "ekvhge3",
         "fecha": "2026-12-07",
         "hora": "12:00",
-        "idea": "20261206-3a7186",
-        "titulo": "Perplexity AI: la alternativa gratis a Google que te ahorra horas",
+        "idea": "20261206-ce4d78",
+        "titulo": "Gamma IA crea presentaciones completas en segundos",
         "estado": "listo",
-        "tag": "atajo-ia-es1-20261207-003504",
+        "tag": "atajo-ia-es1-20261207-010258",
         "error": null
       },
       {
         "id": "r5mw19d",
         "fecha": "2026-12-07",
         "hora": "19:00",
-        "idea": "20261206-ce4d78",
-        "titulo": "Gamma IA: Cómo hacer presentaciones completas en segundos",
-        "estado": "listo",
-        "tag": "atajo-ia-es1-20261207-004913",
+        "idea": "20261206-ba9d55",
+        "titulo": "Napkin AI: Cómo hacer infografías y diagramas con IA gratis",
+        "estado": "planeado",
+        "tag": null,
         "error": null
       },
       {
