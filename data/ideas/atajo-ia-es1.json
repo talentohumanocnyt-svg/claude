@@ -37,9 +37,10 @@
       "formato": "antes y después",
       "puntaje": 92,
       "id": "20261206-ce4d78",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120401Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261207-004913"
     },
     {
       "titulo": "Crea aplicaciones sin programar con Bolt.new",

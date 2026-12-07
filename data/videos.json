@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261207-004913",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Gamma IA: Cómo hacer presentaciones completas en segundos",
+      "fecha": "2026-12-07T00:49:13.696325Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-004913/gamma-ia-como-hacer-presentaciones-compl.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261207-004913/miniatura.jpg",
+      "descripcion": "Gamma IA es la herramienta definitiva para crear presentaciones automáticas. Aprende a diseñar diapositivas profesionales en segundos con inteligencia artificial gratis. ¿Todavía usas PowerPoint para tus trabajos?\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#gammaia",
+        "#herramientasia",
+        "#productividad"
+      ],
+      "etiquetas": [
+        "gamma ia",
+        "crear presentaciones con ia",
+        "alternativa a powerpoint",
+        "ia gratis presentaciones",
+        "como usar gamma app",
+        "hacer diapositivas rapido",
+        "herramientas ia gratis",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿Qué tema quisieras convertir en presentación en 10 segundos?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 32.6,
+      "idea": "20261206-ce4d78",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-003931",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
