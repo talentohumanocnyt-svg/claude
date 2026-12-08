@@ -824,7 +824,14 @@
       "duracion": 37.5,
       "idea": "20261203-nqewen",
       "idioma": "es",
-      "formato": "short"
+      "formato": "short",
+      "youtube": {
+        "id": "eOoOTBNwFAI",
+        "url": "https://youtube.com/shorts/eOoOTBNwFAI",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-08T16:11:43.423007Z"
+      }
     },
     {
       "tag": "el-archivo-de-gust-yl1-20261206-213339",
