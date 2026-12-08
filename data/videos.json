@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261208-113027",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Brandon Swanson y su última llamada",
+      "fecha": "2026-12-08T11:30:27.919987Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261208-113027/el-misterio-de-brandon-swanson-y-su-ulti.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261208-113027/miniatura.jpg",
+      "descripcion": "Brandon Swanson llamaba a su padre cuando gritó dos palabras y desapareció. Conoce la escalofriante historia real de esta misteriosa llamada en 2008. ¿Qué crees que le ocurrió esa noche?",
+      "hashtags": [
+        "#misteriosreales",
+        "#brandonswanson",
+        "#casossinresolver",
+        "#historiasdeterror"
+      ],
+      "etiquetas": [
+        "brandon swanson",
+        "llamada misteriosa",
+        "desapariciones misteriosas",
+        "casos reales",
+        "misterios sin resolver",
+        "historias reales de terror",
+        "el archivo de gust",
+        "desaparicion en minnesota"
+      ],
+      "comentario_fijado": "¿Crees que cayó accidentalmente al río o algo lo acechaba en la oscuridad?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 40.3,
+      "idea": "20261206-faxq0m",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261207-100748",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",

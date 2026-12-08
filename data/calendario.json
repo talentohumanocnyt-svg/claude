@@ -129,9 +129,11 @@
         "id": "mt7d2o7",
         "fecha": "2026-12-10",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-faxq0m",
+        "titulo": "El misterio de Brandon Swanson y su última llamada",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261208-113027",
+        "error": null
       },
       {
         "id": "7ir5pqx",
