@@ -139,9 +139,11 @@
         "id": "7ir5pqx",
         "fecha": "2026-12-10",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-9ngzq7",
+        "titulo": "El misterio de Hinterkaifeck: las huellas en la nieve",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261208-114538",
+        "error": null
       },
       {
         "id": "8nyu0bj",

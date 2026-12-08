@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261208-114538",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Hinterkaifeck: las huellas en la nieve",
+      "fecha": "2026-12-08T11:45:38.235659Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261208-114538/el-misterio-de-hinterkaifeck-las-huellas.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261208-114538/miniatura.jpg",
+      "descripcion": "El misterio de Hinterkaifeck y las aterradoras huellas en la nieve que entraban a la casa pero nunca salían. En 1922, una familia entera fue emboscada en su propia granja tras días de advertencias inexplicables. ¿Crees que el culpable conocía a la familia o era un completo desconocido?",
+      "hashtags": [
+        "#misteriosreales",
+        "#hinterkaifeck",
+        "#casossinresolver"
+      ],
+      "etiquetas": [
+        "misterio de hinterkaifeck",
+        "hinterkaifeck historia real",
+        "casos reales sin resolver",
+        "huellas en la nieve misterio",
+        "crimen sin resolver 1922",
+        "misterios de terror reales",
+        "historias de suspenso reales",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Por qué crees que el intruso se quedó viviendo días en la granja después del crimen?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.1,
+      "idea": "20261206-9ngzq7",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261208-113027",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
