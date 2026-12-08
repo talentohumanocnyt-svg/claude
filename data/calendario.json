@@ -149,9 +149,10 @@
         "hora": "20:00",
         "idea": "20261206-9ngzq7",
         "titulo": "El misterio de Hinterkaifeck: las huellas en la nieve",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261208-114538",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/gnSfVuLn0M4"
       },
       {
         "id": "8nyu0bj",
