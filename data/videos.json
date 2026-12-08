@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261208-115727",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Opus Clip: Aus 1 langen Video 10 virale Shorts machen",
+      "fecha": "2026-12-08T11:57:27.244144Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261208-115727/opus-clip-aus-1-langen-video-10-virale-s.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261208-115727/miniatura.jpg",
+      "descripcion": "Opus Clip ist das KI-Tool, das lange YouTube-Videos automatisch in virale Shorts verwandelt. Spare stundenlange Videobearbeitung, schneide Podcasts und füge mühelos animierte Untertitel hinzu. Wie viele Stunden pro Woche verbringst du mit Videoschnitt?\n\nMusik: \"Raving Energy\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#künstlicheintelligenz",
+        "#opusclip",
+        "#videobearbeitung",
+        "#contentcreator"
+      ],
+      "etiquetas": [
+        "opus clip",
+        "opusclip kostenlos",
+        "shorts mit ki erstellen",
+        "podcast schneiden ki",
+        "automatische untertitel ki",
+        "ki für videobearbeitung",
+        "virale shorts machen",
+        "gratis ki tools",
+        "ki abkürzung"
+      ],
+      "comentario_fijado": "Kanntest du Opus Clip schon oder schneidest du deine Shorts noch manuell?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 27.7,
+      "idea": "20261206-7bd021-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261208-115528"
+    },
+    {
       "tag": "atajo-ia-es1-20261208-115528",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
