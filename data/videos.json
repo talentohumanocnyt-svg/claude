@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261208-121321",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Claude Artifacts: Crea apps y calculadoras gratis con IA",
+      "fecha": "2026-12-08T12:13:21.367540Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261208-121321/claude-artifacts-crea-apps-y-calculadora.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261208-121321/miniatura.jpg",
+      "descripcion": "Claude Artifacts te permite crear calculadoras, simuladores y juegos sin saber programar. Descubre cómo usar esta función gratuita de inteligencia artificial para automatizar tareas y diseñar herramientas en segundos. ¿Qué miniapp te gustaría que la inteligencia artificial cree por ti?\n\nMúsica: \"Funkorama\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#claude",
+        "#claudeartifacts",
+        "#datocurioso"
+      ],
+      "etiquetas": [
+        "claude ai",
+        "claude artifacts",
+        "crear apps gratis",
+        "herramientas ia gratis",
+        "anthropic claude",
+        "trucos de claude",
+        "como usar claude ai",
+        "ia gratis",
+        "crear calculadora ia"
+      ],
+      "comentario_fijado": "¿Qué miniapp o calculadora interactiva te gustaría crear con Claude?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 35.5,
+      "idea": "20261206-ae16ab",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261208-115727",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",

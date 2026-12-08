@@ -93,9 +93,10 @@
       "formato": "dato curioso",
       "puntaje": 87,
       "id": "20261206-ae16ab",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120435Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261208-121321"
     },
     {
       "titulo": "El modo Canvas de ChatGPT que debes activar",

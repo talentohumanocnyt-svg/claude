@@ -413,9 +413,11 @@
         "id": "io29so3",
         "fecha": "2026-12-10",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-ae16ab",
+        "titulo": "Claude Artifacts: Crea apps y calculadoras gratis con IA",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261208-121321",
+        "error": null
       },
       {
         "id": "uielpm9",
