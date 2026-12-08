@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261208-115528",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Opus Clip: Convierte 1 video largo en 10 shorts virales",
+      "fecha": "2026-12-08T11:55:28.020592Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261208-115528/opus-clip-convierte-1-video-largo-en-10.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261208-115528/miniatura.jpg",
+      "descripcion": "Opus Clip es la herramienta de inteligencia artificial que convierte videos largos de YouTube en shorts virales automáticamente. Aprende a ahorrar horas de edición recortando podcasts y agregando subtítulos animados sin esfuerzo. ¿Cuántas horas a la semana dedicas a editar tus videos?\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#opusclip",
+        "#ediciondevideo",
+        "#creadoresdecontenido"
+      ],
+      "etiquetas": [
+        "opus clip",
+        "opusclip gratis",
+        "crear shorts con ia",
+        "recortar podcast ia",
+        "subtitulos automaticos ia",
+        "inteligencia artificial para editar videos",
+        "como hacer shorts virales",
+        "herramientas ia gratis",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿Ya conocías Opus Clip o prefieres editar tus shorts manualmente?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 30.1,
+      "idea": "20261206-7bd021",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261208-114538",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

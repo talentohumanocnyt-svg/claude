@@ -79,9 +79,10 @@
       "formato": "explicación",
       "puntaje": 89,
       "id": "20261206-7bd021",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-06T23:59:48.120427Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261208-115528"
     },
     {
       "titulo": "Crea minijuegos y calculadoras con Claude",
