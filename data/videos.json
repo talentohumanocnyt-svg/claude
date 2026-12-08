@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261208-122221",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Claude Artifacts: Apps und Rechner in Sekunden erstellen",
+      "fecha": "2026-12-08T12:22:21.224532Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261208-122221/claude-artifacts-apps-und-rechner-in-sek.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261208-122221/miniatura.jpg",
+      "descripcion": "Mit Claude Artifacts erstellst du kostenlos interaktive Rechner, Simulationen und Minispiele – ganz ohne Programmierkenntnisse. Erfahre, wie du diese KI-Funktion nutzt, um deinen Workflow zu automatisieren. Welche App soll die KI für dich bauen?\n\nMusik: \"Itty Bitty 8 Bit\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#ki",
+        "#künstlicheintelligenz",
+        "#claudeai",
+        "#produktivität",
+        "#techtipps"
+      ],
+      "etiquetas": [
+        "ki tools",
+        "claude artifacts",
+        "apps ohne programmieren",
+        "kostenlose ki",
+        "anthropic claude",
+        "ki tricks",
+        "produktivität steigern",
+        "ki deutsch"
+      ],
+      "comentario_fijado": "Welches Tool oder welchen Rechner würdest du dir von Claude erstellen lassen? Schreib es in die Kommentare!",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 35.7,
+      "idea": "20261206-ae16ab-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261208-121321"
+    },
+    {
       "tag": "atajo-ia-es1-20261208-121321",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
