@@ -127,9 +127,10 @@
         "hora": "20:00",
         "idea": "20261206-ohwo51",
         "titulo": "El caso Brian Shaffer: Entró a un bar con cámaras y jamás salió",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261207-094126",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/ndfsqE5mWps"
       },
       {
         "id": "mt7d2o7",
