@@ -587,7 +587,14 @@
       "duracion": 34.3,
       "idea": "20261203-1wawuh",
       "idioma": "es",
-      "formato": "short"
+      "formato": "short",
+      "youtube": {
+        "id": "ya-ytUPaXCc",
+        "url": "https://youtube.com/shorts/ya-ytUPaXCc",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-08T16:07:09.768163Z"
+      }
     },
     {
       "tag": "ki-abkurzung-de1-20261207-011008",
