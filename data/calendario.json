@@ -450,9 +450,11 @@
         "id": "g1y1xia",
         "fecha": "2026-12-11",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-c9e9b2",
+        "titulo": "Kling AI: Cómo animar fotos gratis con esta inteligencia artificial",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261209-123030",
+        "error": null
       },
       {
         "id": "84k6jm8",
