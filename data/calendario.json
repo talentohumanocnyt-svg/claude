@@ -158,9 +158,11 @@
         "id": "8nyu0bj",
         "fecha": "2026-12-11",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-o90elu",
+        "titulo": "La mujer de las 8 identidades y el diario en código",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261209-120401",
+        "error": null
       },
       {
         "id": "kqn3ttw",

@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261209-120401",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La mujer de las 8 identidades y el diario en código",
+      "fecha": "2026-12-09T12:04:01.204931Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261209-120401/la-mujer-de-las-8-identidades-y-el-diari.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261209-120401/miniatura.jpg",
+      "descripcion": "La mujer de las 8 identidades y el diario en código que nadie pudo descifrar. En 1970, un cadáver sin pistas ni nombres desató uno de los enigmas forenses más oscuros de la Guerra Fría. ¿Crees que fue eliminada por una agencia de inteligencia o por una red criminal?",
+      "hashtags": [
+        "#misterios",
+        "#casosreales",
+        "#espionaje",
+        "#casossinresolver"
+      ],
+      "etiquetas": [
+        "mujer de isdal",
+        "casos reales de misterio",
+        "historias de espionaje",
+        "codigos indescifrables",
+        "enigmas forenses",
+        "casos sin resolver",
+        "misterios de la guerra fria",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Qué crees que significaba el código secreto de su diario? Te leo en los comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.5,
+      "idea": "20261206-o90elu",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261208-122221",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
