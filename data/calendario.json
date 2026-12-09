@@ -440,9 +440,11 @@
         "id": "uielpm9",
         "fecha": "2026-12-11",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-4466d9",
+        "titulo": "DeepSeek R1: La IA gratis que destruye a ChatGPT Plus",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261209-122218",
+        "error": null
       },
       {
         "id": "g1y1xia",

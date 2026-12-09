@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261209-122218",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "DeepSeek R1: La IA gratis que destruye a ChatGPT Plus",
+      "fecha": "2026-12-09T12:22:18.677894Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261209-122218/deepseek-r1-la-ia-gratis-que-destruye-a.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261209-122218/miniatura.jpg",
+      "descripcion": "DeepSeek R1 es la nueva inteligencia artificial gratuita que supera a ChatGPT Plus en razonamiento. Descubre cómo esta herramienta de código abierto resuelve problemas complejos y programa gratis. ¿Ya la probaste en tu trabajo o estudios?\n\nMúsica: \"The Descent\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#deepseekr1",
+        "#chatgptgratis",
+        "#herramientasdigitales"
+      ],
+      "etiquetas": [
+        "deepseek r1",
+        "deepseek vs chatgpt",
+        "ia gratis",
+        "chatgpt gratis",
+        "mejores ia",
+        "herramientas de ia gratis",
+        "alternativa chatgpt",
+        "deepseek r1 espanol"
+      ],
+      "comentario_fijado": "¿Qué problema complejo le pedirías resolver a DeepSeek R1 primero?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 35.8,
+      "idea": "20261209-4466d9",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261209-121015",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
