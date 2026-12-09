@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261209-121015",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Circleville: las cartas que aterrorizaron a un pueblo",
+      "fecha": "2026-12-09T12:10:15.005713Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261209-121015/el-misterio-de-circleville-las-cartas-qu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261209-121015/miniatura.jpg",
+      "descripcion": "El misterio de Circleville: cartas anónimas aterrorizaron a todo un pueblo revelando sus secretos oscuros. Conoce el caso real de paranoia colectiva y trampas mortales que la policía jamás pudo resolver. ¿Qué harías si recibes una carta así en tu buzón?",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#circleville",
+        "#historiasdemisterio"
+      ],
+      "etiquetas": [
+        "cartas de circleville",
+        "misterios reales",
+        "casos sin resolver",
+        "true crime español",
+        "historias de terror reales",
+        "cartas anonimas misterio",
+        "paranoia colectiva",
+        "misterios de la historia"
+      ],
+      "comentario_fijado": "¿Crees que el autor de las cartas era un habitante del mismo pueblo o un extraño?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.6,
+      "idea": "20261206-r9abh5",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261209-120401",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

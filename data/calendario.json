@@ -168,9 +168,11 @@
         "id": "kqn3ttw",
         "fecha": "2026-12-11",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-r9abh5",
+        "titulo": "El misterio de Circleville: las cartas que aterrorizaron a un pueblo",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261209-121015",
+        "error": null
       },
       {
         "id": "5cl8xui",
