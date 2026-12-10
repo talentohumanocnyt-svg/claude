@@ -99,6 +99,24 @@ def _norm(w):
     return re.sub(r"[^\w]", "", w.lower())
 
 
+def _toma_producto(m, base, largo):
+    """Foto o video real del proveedor convertido en toma."""
+    try:
+        if m.get("tipo") == "video":
+            destino = base.with_suffix(".mp4")
+            r = __import__("requests").get(m["url"], timeout=300) if str(m.get("url", "")).startswith("http") else None
+            if r is not None:
+                r.raise_for_status()
+                destino.write_bytes(r.content)
+            else:
+                shutil.copy(m["url"], destino)
+            return {"tipo": "video", "ruta": str(destino), "dur": m.get("dur", largo), "credito": "producto"}
+        return visuales.producto(m["url"], base.with_suffix(".jpg"))
+    except Exception as e:
+        log("No pude usar un archivo del producto:", str(e)[:120])
+        return None
+
+
 def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     t0 = time.time()
     cid = canal["id"]
@@ -107,6 +125,29 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     rep = repertorio.cargar(canal.get("repertorio") or config().get("repertorio"), carpeta)
     nombres_rep = [Path(r).name for r in rep["visuales"]]
     log(f"▶ {canal['nombre']}: {idea.get('titulo')}")
+
+    # producto real para UGC (carpeta de Drive del proveedor)
+    prod = None
+    if canal.get("estilo_visual") == "ugc" and not g_base:
+        from . import productos
+        prod = productos.elegir(canal, idea.get("producto"))
+        if prod:
+            canal = {**canal, "_producto": prod}
+            log(f"🛍 Producto: {prod.get('nombre')} ({len(prod.get('medios', []))} archivos reales)")
+
+    # fórmula viral a copiar (aprendida de videos que ya explotaron)
+    if not g_base and canal.get("usar_formulas", True):
+        from . import referentes
+        try:
+            f = referentes.elegir(canal, idea.get("formula"))
+        except Exception as e:
+            f = None
+            log("Sin fórmula:", str(e)[:100])
+        if f:
+            canal = {**canal, "_formula": f}
+            idea = {**idea, "formula": f["id"]}
+            referentes.contar_uso(cid, f["id"])
+            log(f"🧬 Fórmula: {f.get('nombre')}")
 
     # 1. Guion
     from . import gemini as _gm
@@ -176,6 +217,13 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
         orden, ninguna = elecciones[i]
         if anim:
             vs = [anim[i]]
+        elif estilo == "ugc" and (esc.get("visual") or {}).get("tipo") == "producto" and prod and prod.get("medios") and not vis_base:
+            vs = []
+            for k in range(n):
+                ms = prod["medios"]
+                m = (productos.medio(prod, (esc.get("visual") or {}).get("archivo")) if k == 0 else None) or ms[(len(tomas) + k) % len(ms)]
+                vs.append(_toma_producto(m, carpeta / f"prod_{len(tomas) + k:03d}", largo)
+                          or visuales.conseguir(esc.get("visual", {}), carpeta, len(tomas) + k, "stock", rep["visuales"], largo))
         elif estilo == "ugc" and (esc.get("visual") or {}).get("tipo") == "producto" and canal.get("producto_imagenes") and not vis_base:
             imgs = [u for u in canal["producto_imagenes"] if u]
             vs = []
@@ -246,16 +294,22 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     wiki = sorted({t["credito"].replace("Wikimedia Commons: ", "") for t in tomas if str(t.get("credito", "")).startswith("Wikimedia")})
     credito_img = ("Imágenes: Wikimedia Commons — " + "; ".join(wiki))[:600] if wiki else ""
     if estilo == "ugc" and canal.get("ugc_publicidad", True):
-        credito_img = (credito_img + "\n\n" if credito_img else "") + "#publicidad · Voz e imágenes creadas con IA."
+        aviso = "#publicidad · Voz creada con IA." if prod else "#publicidad · Voz e imágenes creadas con IA."
+        extra = "\n".join(x for x in ((f"🔗 {prod['enlace']}" if prod and prod.get("enlace") else ""), (f"🎟 Código: {prod['codigo']}" if prod and prod.get("codigo") else "")) if x)
+        credito_img = (extra + "\n\n" if extra else "") + (credito_img + "\n\n" if credito_img else "") + aviso
     if credito_musica and idioma != "es":  # el crédito CC BY en el idioma del canal (inglés como neutro)
         credito_musica = credito_musica.replace("Música:", "Musik:" if idioma == "de" else "Music:").replace(" de Kevin", " von Kevin" if idioma == "de" else " by Kevin").replace("Licencia", "Lizenz" if idioma == "de" else "License")
     if credito_img and idioma != "es":
-        credito_img = credito_img.replace("Imágenes:", "Bilder:" if idioma == "de" else "Images:").replace("#publicidad · Voz e imágenes creadas con IA.", "#werbung · Stimme und Bilder mit KI erstellt." if idioma == "de" else "#ad · Voice and images made with AI.")
+        credito_img = credito_img.replace("Imágenes:", "Bilder:" if idioma == "de" else "Images:").replace("#publicidad · Voz e imágenes creadas con IA.", "#werbung · Stimme und Bilder mit KI erstellt." if idioma == "de" else "#ad · Voice and images made with AI.").replace("#publicidad · Voz creada con IA.", "#werbung · Stimme mit KI erstellt." if idioma == "de" else "#ad · AI voice.").replace("Código:", "Code:")
     info = {"titulo": g.get("titulo"), "descripcion": g.get("descripcion", "") + "".join(f"\n\n{x}" for x in (credito_musica, credito_img) if x), "hashtags": g.get("hashtags", []), "etiquetas": g.get("etiquetas", []),
             "comentario_fijado": g.get("comentario_fijado", ""), "guion": " ".join(e["texto"] for e in g["escenas"]),
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
-            "canal": cid, "idea": idea.get("id"), "voz": voz_id}
+            "canal": cid, "idea": idea.get("id"), "voz": voz_id, **({"producto": prod["id"]} if prod else {}),
+            **({"formula": idea["formula"]} if idea.get("formula") else {})}
+    if prod:
+        productos.contar_uso(cid, prod["id"])
+        info["hashtags"] = list(dict.fromkeys(info["hashtags"] + (prod.get("hashtags_marca") or [])[:2]))
     guardar_json(carpeta / "info.json", info)
     info["_g"], info["_vis"], info["_tiempos"] = g, vis_escenas, [round(t, 2) for t, _ in escenas_t]
     return salida, mini, carpeta / "info.json", info
@@ -270,7 +324,8 @@ def publicar(canal, salida, mini, info_path, info):
                 "descripcion": info["descripcion"], "hashtags": info["hashtags"], "etiquetas": info.get("etiquetas", []), "comentario_fijado": info["comentario_fijado"],
                 "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma"),
                 "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {}),
-                **({"variante": info["variante"]} if info.get("variante") else {})}
+                **({"variante": info["variante"]} if info.get("variante") else {}),
+                **{k: info[k] for k in ("producto", "formula") if info.get(k)}}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
                   f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
@@ -453,6 +508,14 @@ def git_guardar(msg):
             time.sleep(3 + k * 3)
 
 
+def _anotar_error_formula(cid, url, err):
+    from . import referentes
+    d = referentes.cargar(cid)
+    d.setdefault("errores", []).append({"url": url, "error": err[:200], "fecha": datetime.date.today().isoformat()})
+    d["errores"] = d["errores"][-10:]
+    guardar_json(referentes.ruta(cid), d)
+
+
 def hacer_radar(canal):
     d = ideas_de(canal["id"])
     ideas, fuentes = G.radar(canal, [i["titulo"] for i in d["ideas"]])
@@ -554,9 +617,11 @@ def main():
         # .github/prueba.txt puede pedir una acción: "calendario <canal> [días]", "metricas", "radar <canal>"
         orden = (RAIZ / ".github" / "prueba.txt").read_text(encoding="utf-8").split() if (RAIZ / ".github" / "prueba.txt").exists() else []
         estilos_demo = orden[1].split(",") if orden and orden[0] == "demo" and len(orden) > 1 else []
-        if orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo") and os.environ.get("GEMINI_API_KEY"):
+        if orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo", "productos", "referentes", "formula", "producir") and os.environ.get("GEMINI_API_KEY"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
+            if accion in ("formula", "producir") and len(orden) > 2 and not orden[2].isdigit():
+                idea_arg = " ".join(x for x in orden[2:] if not x.startswith("#"))
         else:
             accion = "demo"
     todos = canales()
@@ -583,6 +648,30 @@ def main():
         sys.exit(0 if ok else 1)
     if accion == "metricas":
         actualizar_metricas()
+        return
+    if accion in ("productos", "referentes", "formula"):
+        from . import productos, referentes
+        c = next((x for x in todos if x["id"] == cid), None)
+        if not c:
+            log("Canal no encontrado"); sys.exit(1)
+        try:
+            if accion == "productos":
+                productos.sincronizar(c)
+                git_guardar(f"🛍 productos de {c['nombre']}")
+            elif accion == "formula":
+                for url in [u for u in re.split(r"[\s,]+", idea_arg) if u.startswith("http")][:5]:
+                    try:
+                        referentes.aprender(c, url)
+                    except Exception as e:
+                        log("⚠", url, str(e)[:200])
+                        _anotar_error_formula(c["id"], url, str(e))
+                git_guardar(f"🧬 fórmula para {c['nombre']}")
+            else:
+                n = referentes.buscar_y_aprender(c, n=cantidad if cantidad > 1 else 3)
+                git_guardar(f"🧬 {n} fórmulas virales para {c['nombre']}")
+        except Exception as e:
+            traceback.print_exc()
+            log("⚠", str(e)[:300]); sys.exit(1)
         return
     from . import calendario
     if accion in ("tiktok_conectar", "tiktok"):
@@ -665,6 +754,21 @@ def main():
             calendario.cerrar_vencidos(todos)
             estado["metricas"] = hoy_txt
             guardar_json(DATA / "estado.json", estado)
+            # aprendizaje: productos nuevos del proveedor (cada día) y fórmulas virales frescas (cada semana)
+            from . import productos, referentes
+            copias = {x for c in todos for x in (c.get("clones") or [])}  # los canales-traducción no necesitan aprender aparte
+            for c in [c for c in todos if c["id"] not in copias]:
+                try:
+                    if c.get("productos_drive"):
+                        productos.sincronizar(c)
+                    ult = (estado.get("referentes") or {}).get(c["id"], "2000-01-01")
+                    if c.get("buscar_formulas", True) and (datetime.date.today() - datetime.date.fromisoformat(ult)).days >= 7:
+                        referentes.buscar_y_aprender(c, n=2)
+                        estado.setdefault("referentes", {})[c["id"]] = hoy_txt
+                        guardar_json(DATA / "estado.json", estado)
+                except Exception as e:
+                    log("Aprendizaje de", c["nombre"], "falló:", str(e)[:200])
+            git_guardar("🧬 aprendizaje del día")
         hechos_cal = calendario.ejecutar(todos, dias=2)
         con_plan = calendario.canales_con_plan_proximo(todos)
         hechos_hoy = {v.get("canal") for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if str(v.get("fecha", "")).startswith(hoy_txt)}

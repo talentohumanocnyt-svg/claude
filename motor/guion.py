@@ -18,6 +18,22 @@ def _canal_txt(c):
             f"Notas del dueño: {c.get('notas') or '-'}" + (f"\n\n{extra}" if extra else ""))
 
 
+def _extra_radar(canal):
+    from . import productos, referentes
+    txt = ""
+    if canal.get("estilo_visual") == "ugc":
+        ps = [{"id": p["id"], "nombre": p.get("nombre"), "que_es": p.get("que_es"), "angulos": p.get("angulos", [])[:6]}
+              for p in productos.cargar(canal["id"])["productos"] if p.get("activo", True)]
+        txt += ("\n\nEs un canal UGC (reseñas/recomendaciones de productos). Investiga también qué formatos UGC están pegando AHORA en inglés "
+                "(TikTok Made Me Buy It, POV, 'apps que no sabías que existían', antes/después, review honesta, unboxing, 'stop doing X, use Y') "
+                "y en especial en el nicho de herramientas y productos de IA. Cada idea es para UNO de estos productos (pon su id en \"producto\"), "
+                "y reparte las ideas entre todos:\n" + json.dumps(ps, ensure_ascii=False)) if ps else ""
+    fs = [{"id": f["id"], "nombre": f.get("nombre"), "gancho": (f.get("gancho") or {}).get("tipo")} for f in referentes.cargar(canal["id"])["formulas"] if f.get("activo", True)]
+    if fs:
+        txt += "\n\nFórmulas virales ya aprendidas de videos en inglés (asigna a cada idea la que mejor encaje en \"formula\"):\n" + json.dumps(fs, ensure_ascii=False)
+    return txt
+
+
 def radar(canal, existentes, n=8):
     """Busca en internet lo que se está haciendo viral y lo adapta al canal."""
     hoy = datetime.date.today().isoformat()
@@ -26,7 +42,7 @@ def radar(canal, existentes, n=8):
 
 Investiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.
 Luego propone {n} ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).
-No repitas estas ideas ya existentes: {json.dumps(existentes[:60], ensure_ascii=False)}
+No repitas estas ideas ya existentes: {json.dumps(existentes[:60], ensure_ascii=False)}{_extra_radar(canal)}
 
 Responde SOLO con JSON válido, sin texto extra, con esta forma:
 {{"ideas":[{{"titulo":"título del short en el idioma del canal (máx 70 caracteres)",
@@ -35,6 +51,7 @@ Responde SOLO con JSON válido, sin texto extra, con esta forma:
 "referencia":"qué canal/video/tendencia lo inspira y en qué idioma",
 "por_que":"por qué va a funcionar, en español, 1 frase",
 "formato":"lista|historia|dato curioso|antes y después|misterio|ranking|explicación|reto",
+"producto":"id del producto (solo canales UGC)","formula":"id de la fórmula que mejor encaja (si hay)",
 "puntaje":0-100}}]}}"""
     res = gemini.generar(prompt, buscar=True, temperatura=1.0)
     ideas = res.get("ideas", res if isinstance(res, list) else [])
@@ -60,12 +77,21 @@ def guion(canal, idea, estilo_creativo=False, repertorio=None):
                + "\n".join(f"- {r}" for r in repertorio[:80]))
     ugc = ""
     if canal.get("estilo_visual") == "ugc":
+        if canal.get("_producto"):
+            from . import productos
+            info_p = productos.bloque_guion(canal["_producto"])
+        else:
+            info_p = f"Producto: {canal.get('producto_nombre') or idea.get('titulo')}. Información real del producto: {canal.get('producto_desc') or '-'}. Enlace: {canal.get('producto_url') or '-'}."
         ugc = f"""
 FORMATO UGC (video de creador que recomienda un producto o servicio, apto para TikTok/Reels):
-Producto: {canal.get('producto_nombre') or idea.get('titulo')}. Información real del producto: {canal.get('producto_desc') or '-'}. Enlace: {canal.get('producto_url') or '-'}.
+{info_p}
 Estructura: gancho con un problema o deseo (0-3 s) → presento el producto → 2-3 beneficios concretos → demostración/uso → llamado a la acción ("link en mi perfil" o cómo encontrarlo).
 Tono cercano en primera persona, frases cortas, energía. PROHIBIDO inventar testimonios, reseñas, cifras, premios o experiencias que no estén en la información del producto.
-Las escenas que muestran el producto llevan visual.tipo = "producto"; las demás, video de stock de personas usando algo parecido o del contexto."""
+Las escenas que muestran el producto llevan visual.tipo = "producto"; las demás, video de stock REAL (personas reales, manos, celular, escritorio, reacción) — nada generado."""
+    formula = ""
+    if canal.get("_formula"):
+        from . import referentes
+        formula = referentes.bloque_guion(canal["_formula"])
     estilo = ""
     if estilo_creativo:
         o = pl["opciones"]
@@ -94,7 +120,7 @@ Reglas de retención:
 - Números escritos como se pronuncian si son ambiguos. Sin emojis ni hashtags en la narración.
 Divide el guion en escenas (una escena = 1 a 3 frases, un cambio visual). Para los visuales {reglas_visual}
 "busqueda" va en INGLÉS, 2-4 palabras concretas y filmables (ej. "ancient roman soldiers", "storm ocean night").
-"prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}{ugc}
+"prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}{ugc}{formula}
 {estilo}
 Responde SOLO JSON:
 {{"titulo":"título para publicar: 40-70 caracteres, la palabra clave que la gente buscaría al inicio, genera curiosidad sin mentir, sin hashtags ni emojis","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",

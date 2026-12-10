@@ -101,6 +101,37 @@
       "yt_publicar": "manual",
       "yt_visibilidad": "public",
       "largos_semana": 0
+    },
+    {
+      "id": "atajo-ia-reviews-es1",
+      "nombre": "Atajo IA Reviews",
+      "idioma": "es",
+      "voz": "es-MX-JorgeNeural",
+      "velocidad": "+10%",
+      "tema": "reseñas UGC honestas de herramientas, apps y productos de inteligencia artificial: qué hacen, cómo se usan en 30 segundos y para quién sirven",
+      "publico": "personas de 18 a 40 años en Latinoamérica que quieren usar IA para trabajar, estudiar o emprender",
+      "estrategia": "replicar",
+      "estilo_visual": "ugc",
+      "visual": "stock",
+      "plantilla": {
+        "subtitulos": "pro",
+        "edicion": "dinamica"
+      },
+      "duracion": 35,
+      "bucle": false,
+      "musica": "auto",
+      "cta": "Link en mi perfil",
+      "notas": "Formato TikTok: gancho en 1 segundo, se ve la herramienta o el producto real desde el inicio, demo concreta, nada de exagerar. Siempre #publicidad cuando es pagado.",
+      "auto": false,
+      "por_dia": 1,
+      "yt_horas": "18:00",
+      "yt_hora": "18:00",
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "ugc_publicidad": true,
+      "productos_drive": "",
+      "tt_auto": true,
+      "largos_semana": 0
     }
   ]
 }

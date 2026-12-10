@@ -1,6 +1,6 @@
 """Consigue el material visual de cada toma: Pexels (video/foto), IA (Pollinations) o repertorio propio.
 Si algo falla, cae al siguiente proveedor; nunca deja una toma vacía."""
-import os, random, re, time, urllib.parse
+import shutil, os, random, re, time, urllib.parse
 from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter
@@ -513,7 +513,10 @@ def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, rep
 def producto(url, destino):
     """Imagen del producto (enlace directo a la foto) puesta sobre un fondo desenfocado del mismo color."""
     try:
-        _bajar(url, destino, timeout=60)
+        if str(url).startswith("http"):
+            _bajar(url, destino, timeout=60)
+        else:
+            shutil.copy(url, destino)
         im = Image.open(destino).convert("RGB")
         fondo = im.resize((W, H)).filter(ImageFilter.GaussianBlur(40))
         im.thumbnail((int(W * 0.86), int(H * 0.7)))

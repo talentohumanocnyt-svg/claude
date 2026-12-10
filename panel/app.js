@@ -354,7 +354,7 @@ function pintarCola() {
     const ini = new Date(r.run_started_at || r.created_at), min = Math.max(0, (Date.now() - ini) / 60000);
     const partes = (r.display_title || '').split(' ');
     const cn = CANALES.find(c => c.id === partes[1]);
-    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'gameplay' ? 'Gameplay' + (cn ? ' · ' + cn.nombre : '') : partes[0].startsWith('tiktok') ? 'TikTok' : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
+    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'productos' ? 'Leyendo productos' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'formula' || partes[0] === 'referentes' ? 'Aprendiendo fórmulas' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'gameplay' ? 'Gameplay' + (cn ? ' · ' + cn.nombre : '') : partes[0].startsWith('tiktok') ? 'TikTok' : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
     const estado = vivo ? (r.status === 'queued' ? 'En cola' : `Produciendo · ${min.toFixed(0)} min`) : ok ? 'Listo ✔' : r.conclusion === 'cancelled' ? 'Cancelado' : 'Falló';
     return `<div class="trabajo"><div class="info"><b>${esc(titulo)}</b><small>${ini.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })} · ${estado}</small>
       ${vivo ? `<div class="barrita"><i style="width:${Math.min(95, 8 + min * 14)}%"></i></div>` : ''}</div>
@@ -367,7 +367,12 @@ async function radarCanal(c, datos) {
 const hoy = new Date().toISOString().slice(0, 10);
   const vs = statsDe(c.id).sort((a, b) => b.youtube.stats.vistas - a.youtube.stats.vistas);
   const res_ = vs.length >= 3 ? `\n\nRESULTADOS REALES DE ESTE CANAL (repite lo que funcionó, evita lo que no):\n${vs.slice(0, 5).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}\nPeores:\n${vs.slice(-3).map(v => `- "${v.titulo}" → ${v.youtube.stats.vistas} vistas`).join('\n')}` : '';
-  const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}${res_}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","puntaje":0-100}]}`;
+  const prods = c.estilo_visual === 'ugc' ? ((await leer(`data/productos/${c.id}.json`, { productos: [] })).data.productos || []).filter(p => p.activo !== false) : [];
+  const forms = ((await leer(`data/formulas/${c.id}.json`, { formulas: [] })).data.formulas || []).filter(f => f.activo !== false);
+  let extra = '';
+  if (prods.length) extra += `\n\nEs un canal UGC (reseñas/recomendaciones de productos). Investiga también qué formatos UGC están pegando AHORA en inglés (TikTok Made Me Buy It, POV, "apps que no sabías que existían", antes/después, review honesta, "stop doing X, use Y"), en especial con herramientas y productos de IA. Cada idea es para UNO de estos productos (su id en "producto"); reparte entre todos:\n${JSON.stringify(prods.map(p => ({ id: p.id, nombre: p.nombre, que_es: p.que_es, angulos: (p.angulos || []).slice(0, 6) })))}`;
+  if (forms.length) extra += `\n\nFórmulas virales ya aprendidas de videos en inglés (asigna a cada idea la que mejor encaje en "formula"):\n${JSON.stringify(forms.map(f => ({ id: f.id, nombre: f.nombre, gancho: f.gancho?.tipo })))}`;
+  const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}${res_}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}${extra}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","producto":"id del producto (solo UGC)","formula":"id de fórmula (si hay)","puntaje":0-100}]}`;
   const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
   const nuevas = (res.ideas || res || []).map(i => ({ ...i, id: hoy.replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8), estado: 'pendiente', creada: new Date().toISOString(), fuentes: fuentes.slice(0, 6) }));
   return await cambiar(`data/ideas/${c.id}.json`, { ideas: [] }, d => { d.ideas.push(...nuevas); return d; }, `💡 ${nuevas.length} ideas para ${c.nombre}`);
@@ -379,7 +384,9 @@ async function verIdeas() {
   const c = canal();
   m.innerHTML = `<h1>Radar viral</h1><p class="sub">La IA busca en internet qué está explotando ahora en canales de inglés y otros idiomas sobre <b>${esc(c.tema)}</b> y lo adapta a <b>${esc(c.nombre)}</b>.</p>
   <div class="fila"><button class="btn pri gde" id="radar">🔎 Buscar ideas virales ahora</button><select id="filtro" style="width:auto"><option value="pendiente">Pendientes</option><option value="todas">Todas</option><option value="hecho">Hechas</option><option value="error">Con error</option></select></div>
+  <div id="formulas" style="margin-top:18px"></div>
   <div id="lista" class="grid" style="margin-top:18px;grid-template-columns:1fr"></div>`;
+  pintarFormulas(c);
   let datos = (await leer(`data/ideas/${c.id}.json`, { ideas: [] })).data;
   const pintar = () => {
     const f = $('#filtro').value;
@@ -387,7 +394,7 @@ async function verIdeas() {
     $('#lista').innerHTML = ls.length ? ls.map(i => `<div class="tarjeta idea"><div class="puntaje ${i.puntaje >= 80 ? 'alto' : ''}">${i.puntaje ?? '–'}</div><div>
       <div class="fila" style="justify-content:space-between"><h3 style="margin:0">${esc(i.titulo)}</h3><span class="estado ${i.estado || ''}">${esc((i.estado || 'pendiente').replace('_', ' '))}</span></div>
       ${i.gancho ? `<div class="gancho">“${esc(i.gancho)}”</div>` : ''}<p>${esc(i.angulo || '')}</p>
-      ${i.referencia ? `<p>📈 <b>Inspiración:</b> ${esc(i.referencia)}</p>` : ''}${i.por_que ? `<p>💡 ${esc(i.por_que)}</p>` : ''}
+      ${i.referencia ? `<p>📈 <b>Inspiración:</b> ${esc(i.referencia)}</p>` : ''}${i.producto || i.formula ? `<div class="chips" style="margin:4px 0">${i.producto ? `<span class="chip">🛍 ${esc(i.producto)}</span>` : ''}${i.formula ? '<span class="chip a">🧬 con fórmula viral</span>' : ''}</div>` : ''}${i.por_que ? `<p>💡 ${esc(i.por_que)}</p>` : ''}
       ${i.error ? `<p style="color:var(--rojo)">⚠ ${esc(i.error)}</p>` : ''}
       <div class="fuentes">${(i.fuentes || []).slice(0, 4).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">↗ ${esc((f.titulo || 'fuente').slice(0, 40))}</a>`).join('')}</div>
       <div class="fila" style="margin-top:8px">${i.estado === 'hecho' ? `<button class="btn mini" onclick="irA('videos')">Ver video</button>` : `<button class="btn mini pri" data-prod="${i.id}">🎬 Producir esta</button>`}
@@ -406,6 +413,55 @@ async function verIdeas() {
     const nuevas = { length: datos.ideas.length - antes };
     $('#filtro').value = 'pendiente'; pintar(); toast(`💡 ${nuevas.length} ideas nuevas`);
   });
+}
+
+async function pintarProductos(c, capa) {
+  const el = $('#f-plista', capa); if (!el) return;
+  let d = (await leer(`data/productos/${c.id}.json`, { productos: [] })).data;
+  const pintar = () => {
+    el.innerHTML = d.productos.length ? d.productos.map(p => `<div class="trabajo" style="align-items:flex-start"><div class="info"><b>${esc(p.nombre || p.carpeta)}</b>
+      <small>${esc(p.que_es || '')}</small><div class="chips" style="margin:4px 0 0"><span class="chip">📷 ${(p.medios || []).filter(m => m.tipo === 'foto').length} fotos</span><span class="chip">🎬 ${(p.medios || []).filter(m => m.tipo === 'video').length} videos</span><span class="chip">${p.usos || 0} videos hechos</span>${(p.obligatorio_mostrar || []).length ? `<span class="chip a" title="${esc((p.obligatorio_mostrar || []).join(' · '))}">✔ ${(p.obligatorio_mostrar || []).length} cosas que mostrar</span>` : ''}${(p.prohibido || []).length ? `<span class="chip" title="${esc((p.prohibido || []).join(' · '))}">⛔ ${(p.prohibido || []).length} prohibidos</span>` : ''}</div></div>
+      <label class="interruptor" style="margin:0"><input type="checkbox" data-pact="${esc(p.id)}" ${p.activo !== false ? 'checked' : ''}><span></span></label></div>`).join('')
+      : '<div class="ayuda" style="margin:0">Aún no hay productos leídos.</div>';
+    $$('[data-pact]', el).forEach(x => x.onchange = () => conCarga(x.parentElement, async () => {
+      d = await cambiar(`data/productos/${c.id}.json`, { productos: [] }, dd => { dd.productos.forEach(p => { if (p.id === x.dataset.pact) p.activo = x.checked; }); return dd; }, 'Producto activo'); pintar();
+    }));
+  };
+  pintar();
+}
+
+async function pintarFormulas(c) {
+  const el = $('#formulas'); if (!el) return;
+  let d = (await leer(`data/formulas/${c.id}.json`, { formulas: [] })).data;
+  const vids = (await leer('data/videos.json', { videos: [] })).data.videos || [];
+  const pintar = () => {
+    el.innerHTML = `<div class="tarjeta" style="padding:14px"><h2 style="margin:0 0 4px">🧬 Fórmulas virales</h2>
+      <p class="ayuda" style="margin:0 0 10px">La IA mira videos que ya explotaron (sobre todo en inglés), saca su receta —gancho, estructura segundo a segundo, ritmo, cierre— y tus guiones la copian en ${esc(c.idioma || 'es')}. Cada semana busca sola las nuevas; las que más vistas te dan se usan más.</p>
+      <div class="fila"><input type="text" id="f-url" placeholder="Pega 1 o varios enlaces (YouTube Shorts, TikTok, Reels) separados por espacio" style="flex:1;min-width:220px"><button class="btn pri" id="f-aprender">Aprender de este video</button><button class="btn" id="f-buscar">🔎 Buscar virales en inglés</button></div>
+      ${(d.errores || []).slice(-2).map(x => `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(x.url)}: ${esc(x.error)}</div>`).join('')}
+      <div style="margin-top:10px">${d.formulas.length ? d.formulas.slice().reverse().map(f => {
+        const mios = vids.filter(v => v.formula === f.id && v.youtube?.stats), prom = mios.length ? Math.round(mios.reduce((a, v) => a + v.youtube.stats.vistas, 0) / mios.length) : null;
+        return `<div class="trabajo" style="align-items:flex-start"><div class="info"><b>${esc(f.nombre || 'Fórmula')}</b>
+        <small>${esc(f.gancho?.tipo || '')}${f.gancho?.plantilla ? ' · «' + esc(f.gancho.plantilla) + '»' : ''}</small>
+        <small>${esc(f.por_que_funciona || '')}</small>
+        <div class="chips" style="margin:4px 0 0"><a class="chip" href="${esc(f.url)}" target="_blank" rel="noopener">↗ original${f.vistas ? ' · 👁 ' + Number(f.vistas).toLocaleString('es-CO') : ''}</a><span class="chip">${(f.estructura || []).length} momentos</span><span class="chip">usada ${f.usos || 0}×</span>${prom != null ? `<span class="chip v">tus videos: 👁 ${prom.toLocaleString('es-CO')} prom.</span>` : ''}</div></div>
+        <label class="interruptor" style="margin:0"><input type="checkbox" data-fact="${esc(f.id)}" ${f.activo !== false ? 'checked' : ''}><span></span></label></div>`; }).join('')
+        : '<div class="ayuda" style="margin:0">Todavía no hay fórmulas. Pega el enlace de un video que quieras copiar o dale a «Buscar virales en inglés».</div>'}</div></div>`;
+    $('#f-aprender').onclick = e => conCarga(e.currentTarget, async () => {
+      const urls = $('#f-url').value.trim().split(/[\s,]+/).filter(u => /^https?:\/\//.test(u));
+      if (!urls.length) throw new Error('Pega el enlace del video');
+      await lanzar({ accion: 'formula', canal: c.id, idea: urls.join(' ').slice(0, 900), cantidad: '1' });
+      $('#f-url').value = ''; toast('🧬 La IA está viendo el video y sacando su fórmula (1-3 min). Vuelve a esta página para verla.', 9000);
+    });
+    $('#f-buscar').onclick = e => conCarga(e.currentTarget, async () => {
+      await lanzar({ accion: 'referentes', canal: c.id, idea: '', cantidad: '3' });
+      toast('🔎 Buscando los videos más virales del nicho en inglés y aprendiendo de los 3 mejores (3-6 min).', 9000);
+    });
+    $$('[data-fact]', el).forEach(x => x.onchange = () => conCarga(x.parentElement, async () => {
+      d = await cambiar(`data/formulas/${c.id}.json`, { formulas: [] }, dd => { dd.formulas.forEach(f => { if (f.id === x.dataset.fact) f.activo = x.checked; }); return dd; }, 'Fórmula'); pintar();
+    }));
+  };
+  pintar();
 }
 
 // ================= CANALES =================
@@ -468,11 +524,16 @@ function editarCanal(c, nuevo = !c) {
     <div><label>Velocidad de voz: <b id="v-vel">${c.velocidad}</b></label><input type="range" id="f-vel" min="-10" max="25" step="1" value="${parseInt(c.velocidad)}" style="width:100%"></div></div>
     <label>Estilo visual del video</label><div class="opciones">${op('estilo_visual', 0, [['real', '📷 Real', 'Fotos y videos reales (Pexels + Wikimedia)'], ['ia', '🤖 IA + internet', 'Imágenes generadas (necesita Cloudflare)'], ['animado3d', '🎨 Animado 3D', 'Íconos 3D animados + gráficos, cualquier tema'], ['animado2d', '✏️ Animado 2D', 'Íconos planos + gráficos, estilo explicador'], ['maqueta3d', '🧱 Maqueta 3D', 'Solo para lugares y construcciones'], ['ugc', '🛍 UGC producto', 'Creador recomendando un producto']])}</div>
     <div id="caja-ugc" class="tarjeta ${c.estilo_visual === 'ugc' ? '' : 'oculto'}" style="padding:12px;margin-top:8px">
-      <label style="margin-top:0">Producto o servicio</label><input type="text" id="f-pnom" value="${esc(c.producto_nombre || '')}" placeholder="Ej: Lámpara de luna 3D">
+      <label style="margin-top:0">📁 Carpeta de productos en Drive (lo que te mandan los proveedores)</label>
+      <input type="url" id="f-pdrive" value="${esc(c.productos_drive || '')}" placeholder="https://drive.google.com/drive/folders/…">
+      <div class="ayuda">Una subcarpeta por producto con sus <b>fotos, videos e instrucciones</b> (PDF, Word o texto). La IA lee todo: qué hay que mostrar, qué decir y qué está prohibido, y usa tus fotos y videos reales en el video. La carpeta debe estar compartida como «Cualquier persona con el enlace» (Lector). Se revisa sola cada día.</div>
+      ${existe ? `<div class="fila" style="margin-top:8px"><button class="btn mini pri" id="f-pleer">🛍 Leer productos ahora</button></div><div id="f-plista" style="margin-top:8px"></div>` : ''}
+      <details style="margin-top:10px"><summary class="ayuda" style="cursor:pointer">Sin carpeta: un solo producto escrito a mano</summary>
+      <label>Producto o servicio</label><input type="text" id="f-pnom" value="${esc(c.producto_nombre || '')}" placeholder="Ej: Lámpara de luna 3D">
       <label>Información real (beneficios, precio, datos). La IA no inventa nada fuera de esto.</label><textarea id="f-pdesc">${esc(c.producto_desc || '')}</textarea>
       <div class="dos"><div><label>Enlace (tienda, TikTok Shop…)</label><input type="url" id="f-purl" value="${esc(c.producto_url || '')}"></div>
       <div><label>Fotos del producto (enlaces directos, separados por coma)</label><input type="text" id="f-pimg" value="${esc((c.producto_imagenes || []).join(', '))}"></div></div>
-      <div class="ayuda">Se agrega «#publicidad» y el aviso de IA a la descripción, como piden TikTok y YouTube para contenido pagado.</div></div>
+      </details><div class="ayuda">Se agrega «#publicidad» y el aviso de IA a la descripción, como piden TikTok y YouTube para contenido pagado.</div></div>
     <label>Fuente de imágenes (estilos Real e IA)</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Necesita cupo de imágenes en Gemini'], ['mixto', 'Mixto', 'Alterna']])}</div>
     <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'Tu Drive o música libre real'], ['libre', 'Música libre', 'Pistas reales CC BY'], ['generada', 'Generada', 'La del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
     <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
@@ -521,6 +582,14 @@ function editarCanal(c, nuevo = !c) {
   refrescar();
   $$('.opcion[data-campo]', capa).forEach(o => o.onclick = () => { c[o.dataset.campo] = o.dataset.val; $$(`.opcion[data-campo="${o.dataset.campo}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); $('#caja-hora', capa).classList.toggle('oculto', c.yt_visibilidad !== 'programado'); $('#caja-ugc', capa).classList.toggle('oculto', c.estilo_visual !== 'ugc'); });
   if ($('#f-tt', capa)) $('#f-tt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarTikTok(c.id));
+  if ($('#f-plista', capa)) pintarProductos(c, capa);
+  if ($('#f-pleer', capa)) $('#f-pleer', capa).onclick = e => conCarga(e.currentTarget, async () => {
+    const url = $('#f-pdrive', capa).value.trim();
+    if (!/drive\.google\.com/.test(url)) throw new Error('Pega el enlace de la carpeta de Drive');
+    if (url !== c.productos_drive) { const d = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) cc.productos_drive = url; return x; }, 'Carpeta de productos'); CANALES = d.canales; c.productos_drive = url; }
+    await lanzar({ accion: 'productos', canal: c.id, idea: '', cantidad: '1' });
+    toast('🛍 Leyendo tu carpeta: fotos, videos e instrucciones (2-5 min). Vuelve a abrir el canal para ver los productos.', 9000);
+  });
   if ($('#f-yt', capa)) $('#f-yt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarYouTube(c.id));
   $$('.opcion[data-pl]', capa).forEach(o => o.onclick = () => {
     c.plantilla[o.dataset.pl] = o.dataset.val; c.plantilla.creativa = false; c.plantilla.usar_guardado = false; $('#f-creativa', capa).checked = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false;
@@ -552,7 +621,7 @@ function editarCanal(c, nuevo = !c) {
       largos_semana: +$('#f-lsem', capa).value, tt_auto: $('#f-ttauto', capa).checked, largo_minutos: +$('#f-lmin', capa).value, largo_hora: $('#f-lhora', capa).value.trim() || '17:00',
       largo_dias: $$('.f-ldia', capa).filter(x => x.checked).map(x => x.value), shorts_por_largo: +$('#f-lsh', capa).value,
       producto_nombre: $('#f-pnom', capa).value.trim(), producto_desc: $('#f-pdesc', capa).value.trim(), producto_url: $('#f-purl', capa).value.trim(),
-      producto_imagenes: $('#f-pimg', capa).value.split(',').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)) });
+      producto_imagenes: $('#f-pimg', capa).value.split(',').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)), productos_drive: $('#f-pdrive', capa).value.trim() });
     if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
     const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
     CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
