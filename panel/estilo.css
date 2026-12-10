@@ -192,3 +192,4 @@ input[type=range]{accent-color:var(--acento)}
 }
 .grupo-largo{grid-column:1/-1;padding:10px 14px;border-radius:12px;background:var(--panel2);border-left:4px solid #ffb020;font-size:14px;margin-top:6px}
 .video.es-largo{outline:2px solid #ffb02088}
+.grupo-fin{grid-column:1/-1;border-top:1px dashed var(--linea);margin:2px 0}

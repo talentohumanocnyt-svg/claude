@@ -73,7 +73,7 @@ function montar(i) {
     if (!el) return;
     el.style.left = '0px'; el.style.top = '0px'; el.style.opacity = 0; box.appendChild(el);  // se mide pegado a la izquierda (sin recorte)
     // que nada se salga de la pantalla: achica textos largos y corre hacia adentro
-    const m = 0.06 * Wd, mx = Wd / 2 - (Wd / 2 - m) / ZM, my = Hd * 0.45 - (Hd * 0.45 - m) / ZM, bajo = Hd * 0.45 + (Hd * 0.61 - Hd * 0.45) / ZM;
+    const m = 0.06 * Wd, mx = Wd / 2 - (Wd / 2 - m) / ZM, my = Hd * 0.45 - (Hd * 0.45 - m) / ZM, bajo = Hd * 0.45 + (Hd * 0.58 - Hd * 0.45) / ZM;
     if (ES_TXT(o)) { let fs = parseFloat(el.style.fontSize) || 90; while (el.offsetWidth > Wd - 2 * mx && fs > 30) { fs *= 0.92; el.style.fontSize = fs + 'px'; } }
     const w = el.offsetWidth, h = el.offsetHeight;
     const cx = Math.max(mx + w / 2, Math.min(Wd - mx - w / 2, x)); el.style.left = cx + 'px';

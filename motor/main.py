@@ -195,7 +195,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             from . import animacion
             anim = animacion.generar(g, escenas_t, carpeta, estilo, canal)
             ed.update(movimiento="estatico", transicion="corte" if estilo == "maqueta3d" else "fade", trans_dur=0.25, grano=0, vhs=False, rec=False)
-            sub["pos"] = 0.72  # debajo de la ilustración
+            sub["pos"] = 0.745  # debajo de la ilustración (la animación deja libre desde el 58 %)
         except Exception as e:
             traceback.print_exc()
             log("⚠ La animación falló; uso imágenes reales:", str(e)[:200])
