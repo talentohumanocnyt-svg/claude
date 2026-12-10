@@ -22,7 +22,11 @@ def _mmss(t):
 def guion_largo(canal, idea, minutos=10):
     from . import gemini, guion as G
     idioma = canal.get("idioma", "es")
-    palabras = int(minutos * 60 * G.PALABRAS_POR_SEG.get(idioma, 2.5))
+    try:  # con voz acelerada caben más palabras en los mismos minutos
+        vel = 1 + int(str(canal.get("velocidad", "+8%")).strip("%+")) / 100
+    except ValueError:
+        vel = 1.08
+    palabras = int(minutos * 60 * G.PALABRAS_POR_SEG.get(idioma, 2.5) * vel)
     prompt = f"""Eres guionista de documentales de YouTube con millones de vistas (retención alta de principio a fin).
 {G._canal_txt(canal)}
 
@@ -44,9 +48,9 @@ Responde SOLO JSON:
 "capitulos":[{{"titulo":"...","escenas":[{{"texto":"...","visual":{{"tipo":"video","busqueda":"...","prompt_ia":"..."}},"enfasis":["..."],"sfx":"ninguno"}}]}}]}}"""
     g = gemini.generar(prompt, json_mode=True, temperatura=0.9)
     contar = lambda x: sum(len(e.get("texto", "").split()) for c in x.get("capitulos", []) for e in c.get("escenas", []))
-    for _ in range(2):  # la IA suele quedarse corta: le pido que amplíe hasta llegar a la duración
+    for _ in range(3):  # la IA suele quedarse corta: le pido que amplíe hasta llegar a la duración
         n = contar(g)
-        if n >= palabras * 0.85:
+        if n >= palabras * 0.95:
             break
         log(f"🎞 Guion de {n} palabras; pido ampliarlo a ~{palabras}")
         try:

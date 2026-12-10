@@ -1,0 +1,7 @@
+PRUEBA INTERNA (no es un proveedor real).
+Producto: NotebookLM de Google (gratis con cuenta de Google).
+Qué es: un cuaderno con IA que entiende tus documentos.
+Mostrar sí o sí: que se sube un PDF y que genera un "Resumen de audio" tipo podcast con 2 voces.
+Decir: es gratis con tu cuenta de Google.
+NO decir: que reemplaza a un profesor ni que es 100% exacto. No mostrar datos personales.
+CTA: búscalo como NotebookLM.

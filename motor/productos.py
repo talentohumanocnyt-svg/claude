@@ -123,7 +123,10 @@ def sincronizar(canal):
     tmp = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica" / f"prod_{canal['id']}"
     shutil.rmtree(tmp, ignore_errors=True)
     try:
-        _bajar_drive(url, tmp)
+        if url.startswith("repo:"):  # carpeta dentro del repositorio (pruebas o subida desde el panel)
+            shutil.copytree(RAIZ / url[5:].strip("/"), tmp)
+        else:
+            _bajar_drive(url, tmp)
     except Exception as e:
         raise RuntimeError(f"No pude abrir la carpeta de Drive. Revisa que esté compartida como «Cualquier persona con el enlace» ({str(e)[:150]})")
     # cada subcarpeta es un producto; si no hay subcarpetas, la carpeta entera es uno
