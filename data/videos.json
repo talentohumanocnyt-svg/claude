@@ -1,6 +1,43 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261210-203216",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "v0 de Vercel: Diseña Páginas Web con IA en Segundos Sin Programar",
+      "fecha": "2026-12-10T20:32:16.411391Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-203216/v0-de-vercel-disena-paginas-web-con-ia-e.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-203216/miniatura.jpg",
+      "descripcion": "v0 de Vercel te permite generar interfaces y páginas web interactivas completas con solo describir lo que necesitas en lenguaje natural. Olvídate de pelear con plantillas aburridas o aprender código complejo durante meses: esta herramienta de inteligencia artificial crea componentes limpios en React, HTML y Tailwind CSS listos para producción. ¿Qué tipo de sitio web vas me a construir primero con esta tecnología?\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0\n\n0:00 El fin del diseño web tradicional\n1:05 Qué es v0 y por qué supera a ChatGPT\n2:32 Prueba en vivo: de una idea a una app en 60 segundos\n3:54 La edición milimétrica: el verdadero superpoder\n5:12 Exportar, publicar y monetizar tus creaciones\n6:34 Las limitaciones que nadie te cuenta y el veredicto",
+      "hashtags": [
+        "#v0",
+        "#Vercel",
+        "#DesarrolloWeb",
+        "#InteligenciaArtificial",
+        "#NoCode"
+      ],
+      "etiquetas": [
+        "v0 vercel tutorial",
+        "v0 ai español",
+        "crear paginas web con ia",
+        "crear landing page con inteligencia artificial",
+        "ia para programar webs",
+        "vercel v0 gratis",
+        "como usar v0 dev",
+        "desarrollo web sin codigo",
+        "chatgpt para paginas web",
+        "alternativas a figma con ia",
+        "generar codigo react con ia",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿Cuál es el proyecto web que siempre has querido lanzar pero nunca pudiste por falta de tiempo o código? Te leemos en los comentarios.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 477.6,
+      "idea": "20261209-454526",
+      "idioma": "es",
+      "formato": "largo"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261210-194050",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
