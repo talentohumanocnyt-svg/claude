@@ -130,7 +130,10 @@
       "idea": "20261206-cfq116-s1",
       "idioma": "es",
       "formato": "derivado",
-      "largo": "el-archivo-de-gust-yl1-20261210-010826"
+      "largo": "el-archivo-de-gust-yl1-20261210-010826",
+      "youtube": {
+        "error": "YouTube rechazó el permiso del canal; reconéctalo en la app ({\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n})"
+      }
     },
     {
       "tag": "el-archivo-de-gust-yl1-20261210-010826",
