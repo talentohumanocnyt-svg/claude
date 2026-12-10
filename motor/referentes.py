@@ -114,6 +114,29 @@ def _buscar_api(canal, consultas, dias=45):
     return sorted(out, key=lambda x: -x["vistas"])
 
 
+def _buscar_ytdlp(consultas):
+    """Búsqueda directa en YouTube (sin cuenta): Shorts del último mes, ordenados por vistas."""
+    import urllib.parse
+    out = {}
+    for q in consultas:
+        for url in (f"https://www.youtube.com/results?search_query={urllib.parse.quote(q + ' #shorts')}&sp=EgIIBA%253D%253D",  # este mes
+                    f"ytsearch25:{q} #shorts"):
+            r = subprocess.run(["yt-dlp", "-J", "--flat-playlist", "--playlist-end", "25", "--no-warnings", url],
+                               capture_output=True, text=True, timeout=120)
+            try:
+                ents = json.loads(r.stdout or "{}").get("entries") or []
+            except json.JSONDecodeError:
+                ents = []
+            for e in ents:
+                if not e.get("id") or (e.get("duration") or 0) > 90:
+                    continue
+                out[e["id"]] = {"url": f"https://www.youtube.com/shorts/{e['id']}", "titulo": e.get("title", ""),
+                                "canal_origen": e.get("channel") or e.get("uploader") or "", "vistas": int(e.get("view_count") or 0)}
+            if ents:
+                break
+    return sorted(out.values(), key=lambda x: -x["vistas"])
+
+
 def _buscar_web(canal, consultas):
     """Sin YouTube conectado: la IA busca en Google y cada enlace se verifica que exista."""
     p = (f"Busca en Google videos de YouTube Shorts EN INGLÉS que se hicieron virales en las últimas semanas sobre: {', '.join(consultas)}.\n"
@@ -141,6 +164,12 @@ def buscar_y_aprender(canal, n=3):
         vids = _buscar_api(canal, consultas)
     except Exception as e:
         log("Búsqueda en YouTube falló; uso Google:", str(e)[:150])
+    if not vids:
+        try:
+            vids = _buscar_ytdlp(consultas)
+            log(f"YouTube directo: {len(vids)} shorts" + (f" (el más visto: {vids[0]['vistas']:,})" if vids else ""))
+        except Exception as e:
+            log("Búsqueda directa falló:", str(e)[:150])
     if not vids:
         vids = _buscar_web(canal, consultas)
     ya = {f.get("url") for f in cargar(canal["id"])["formulas"]}
