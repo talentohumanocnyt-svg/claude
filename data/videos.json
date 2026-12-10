@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261210-205037",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Schlechten Ton GRATIS retten mit ElevenLabs",
+      "fecha": "2026-12-10T20:50:37.094443Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261210-205037/schlechten-ton-gratis-retten-mit-elevenl.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261210-205037/miniatura.jpg",
+      "descripcion": "Entferne Wind, Lärm und Hall aus deinen Videos mit dem kostenlosen ElevenLabs Voice Isolator. Verwandle schlechte Handy-Aufnahmen mit nur einem Klick in professionelle Studio-Audioqualität. Was war der lauteste Ort, an dem du je ein Video aufnehmen musstest?\n\nMusik: \"Ouroboros\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#kitools",
+        "#elevenlabs",
+        "#videobearbeitung",
+        "#kiabkürzung"
+      ],
+      "etiquetas": [
+        "elevenlabs voice isolator",
+        "ton verbessern ki",
+        "hintergrundgeräusche entfernen",
+        "ki tools kostenlos",
+        "studio sound ki",
+        "elevenlabs gratis",
+        "ki abkürzung"
+      ],
+      "comentario_fijado": "Was war der lauteste Ort, an dem du je ein Video aufnehmen musstest?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 28.7,
+      "idea": "20261209-7c2a77-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261210-204906"
+    },
+    {
       "tag": "atajo-ia-es1-20261210-204906",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
