@@ -621,7 +621,8 @@ def main():
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
             if accion in ("formula", "producir") and len(orden) > 2 and not orden[2].isdigit():
-                idea_arg = " ".join(x for x in orden[2:] if not x.startswith("#"))
+                resto = orden[2:]
+                idea_arg = " ".join(resto[:next((k for k, x in enumerate(resto) if x.startswith("#")), len(resto))])
         else:
             accion = "demo"
     todos = canales()
