@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261210-011629",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Tamám Shud: El mensaje oculto del cadáver",
+      "fecha": "2026-12-10T01:16:29.665405Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-011629/tamam-shud-el-mensaje-oculto-del-cadaver.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-011629/miniatura.jpg",
+      "descripcion": "El mensaje secreto Tamám Shud escondido en la ropa del Hombre de Somerton desconcertó a la policía mundial. Un fragmento arrancado de un libro antiguo desató el enigma del siglo. Descubre toda la historia en el video largo del canal.",
+      "hashtags": [
+        "#TamamShud",
+        "#MensajeOculto",
+        "#MisterioReal",
+        "#HombreDeSomerton"
+      ],
+      "etiquetas": [
+        "tamam shud",
+        "mensaje secreto",
+        "hombre de somerton",
+        "omar khayyam",
+        "rubaiyat",
+        "misterios historicos",
+        "enigmas reales",
+        "codigo secreto"
+      ],
+      "comentario_fijado": "¿Crees que 'Tamám Shud' significaba una despedida personal o una sentencia de muerte?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 25.7,
+      "idea": "20261206-cfq116-s3",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261210-010826"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261210-011452",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
