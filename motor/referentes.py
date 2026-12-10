@@ -136,6 +136,7 @@ def _buscar_ytdlp(consultas):
                                 "canal_origen": e.get("channel") or e.get("uploader") or "", "vistas": int(e.get("view_count") or 0)}
             if ents:
                 break
+            log("YouTube directo sin resultados:", (r.stderr or "")[-160:].strip())
     return sorted(out.values(), key=lambda x: -x["vistas"])
 
 
