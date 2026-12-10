@@ -57,6 +57,72 @@
       "titulo": "Image To Video Ai Free Tool",
       "vistas": 626402,
       "canal_origen": "Webbyfans Tech Ai Pro"
+    },
+    {
+      "nombre": "Showcase Tech de 3 Demostraciones Asombrosas",
+      "idioma_original": "en",
+      "tema_original": "Demostración de capacidades de edición y generación de video con IA (Gemini Omni)",
+      "duracion_s": 89,
+      "por_que_funciona": "1. Gancho visual inmediato con transformaciones extremas en los primeros 5 segundos que detienen el scroll. 2. Estructura de 3 casos de uso progresivos (de lo divertido a lo técnicamente impresionante) que mantienen la retención. 3. Formato 'Facecam flotante + pantalla completa' que aporta credibilidad humana sin tapar el contenido visual.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "The Nano Banana for video is here! It's called Gemini Omni.",
+        "plantilla": "¡El [equivalente famoso/tendencia] para [nicho/función] ya está aquí! Se llama [Producto/Herramienta]."
+      },
+      "estructura": [
+        {
+          "seg": "0-7",
+          "que_pasa": "Ráfaga de clips mostrando transformaciones visuales radicales (espejo líquido, marioneta, cómic, wireframe 3D, ciencia ficción).",
+          "texto_pantalla": "Made with Gemini Omni (marca de agua inferior)",
+          "visual": "Montaje acelerado de resultados generados por la herramienta"
+        },
+        {
+          "seg": "7-12",
+          "que_pasa": "Aparece la presentadora en formato vertical sobre fondo espacial, se presenta y promete mostrar varias formas de usarlo.",
+          "texto_pantalla": "Amy - Gemini Omni Team",
+          "visual": "Talking head en ventana vertical flotante sobre fondo CGI"
+        },
+        {
+          "seg": "12-27",
+          "que_pasa": "Caso 1: Muestra un video grabado en bici y cómo la herramienta lo transforma manteniendo la consistencia de movimiento (caballo, esfera de espejo, globos).",
+          "texto_pantalla": "Made with Gemini Omni",
+          "visual": "Video original en pantalla completa, luego pantalla dividida en 4 cuadrículas con diferentes estilos"
+        },
+        {
+          "seg": "27-52",
+          "que_pasa": "Caso 2: Comprensión semántica. Video de skate + hoja de stickers animados. La IA añade efectos automáticamente en los momentos exactos de los trucos.",
+          "texto_pantalla": "SKATE EFFECT MASTER: ANIMATED STICKER SET",
+          "visual": "Video fuente + gráfico de stickers, seguido del video resultante con efectos añadidos en sincronía"
+        },
+        {
+          "seg": "52-74",
+          "que_pasa": "Caso 3: Comprensión física realista. A partir de una mano abierta moviéndose, la IA inserta una bola de cristal con reflejos y refracción óptica precisos.",
+          "texto_pantalla": "Made with Gemini Omni",
+          "visual": "Video de mano real frente a cámara y posterior inserción de orbe de cristal realista"
+        },
+        {
+          "seg": "74-89",
+          "que_pasa": "Conclusión con más ejemplos creativos en pantalla dividida y llamada a la acción invitando a opinar.",
+          "texto_pantalla": "Gemini Omni / Logo Google",
+          "visual": "Pantalla dividida con animación dibujada a mano + presentadora al centro + splash final de marca"
+        }
+      ],
+      "ritmo": "Cambios de plano cada 2 a 4 segundos, acelerándose durante las transiciones y ralentizándose para apreciar los detalles de cada demo.",
+      "textos_pantalla": "Mínimos y discretos. Solo identificación de la presentadora y créditos técnicos; el peso recae totalmente en la imagen generada.",
+      "voz": "Tono profesional, entusiasta y amigable. Ritmo fluido y claro, en primera persona.",
+      "musica_sonidos": "Pista electrónica instrumental moderna de fondo a volumen moderado que da dinamismo sin competir con la voz.",
+      "cierre": "pregunta + CTA",
+      "cta": "How will you reimagine your videos? Tell us in the comments below.",
+      "para_ugc": "Muy aplicable para reviews o promociones de software/apps: grabas un clip tuyo en una esquina explicando brevemente 3 funciones 'secretas' o sorprendentes mientras en el centro muestras la pantalla con el resultado final.",
+      "adaptacion": "Elige una nueva herramienta o función (ej. edición con IA en CapCut, una app de diseño o productividad). Abre con: '¡La alternativa definitiva a [App popular] acaba de salir!'. Muestra tu cara en ventana flotante y enseña 3 ejemplos prácticos breves: 1 básico, 1 creativo y 1 avanzado. Cierra preguntando: '¿Cuál de estas 3 funciones usarías primero? Déjamelo en comentarios'.",
+      "id": "8b2fa2",
+      "url": "https://www.youtube.com/shorts/guv2-EoGUXw",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "How to edit & create videos with Gemini Omni",
+      "vistas": 22853020,
+      "canal_origen": "Google"
     }
   ]
 }

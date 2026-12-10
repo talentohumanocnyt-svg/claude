@@ -1,3 +1,130 @@
 {
-  "formulas": []
+  "formulas": [
+    {
+      "nombre": "Presentador humano + 3 demos visuales de impacto",
+      "idioma_original": "Inglés",
+      "tema_original": "Demostración de capacidades de edición de video de Gemini Omni",
+      "duracion_s": 88,
+      "por_que_funciona": "Combina efectos visuales surrealistas inmediatos con la voz cercana de una desarrolladora real. Estructura el valor en tres casos de uso progresivos que demuestran capacidades avanzadas de forma muy gráfica.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "The nano banana for video is here! It's called Gemini Omni.",
+        "plantilla": "El [tecnología/concepto] para [área/problema] ya está aquí. Se llama [Nombre]."
+      },
+      "estructura": [
+        {
+          "seg": "0-12",
+          "que_pasa": "Efecto visual transformativo en espejo que pasa a animación y al presentador presentándose.",
+          "texto_pantalla": "Amy - Gemini Omni Team",
+          "visual": "Plano medio de cara a cámara con transiciones rápidas de estilo artístico."
+        },
+        {
+          "seg": "13-27",
+          "que_pasa": "Caso 1: Transformación de un video en bici cambiando elementos del entorno manteniendo consistencia.",
+          "texto_pantalla": "Made with Gemini Omni",
+          "visual": "Pantalla dividida y pantalla completa mostrando transformaciones de video (caballo, globo de espejo, globos aerostáticos)."
+        },
+        {
+          "seg": "28-52",
+          "que_pasa": "Caso 2: Edición basada en contexto y movimiento agregando efectos animados a un skater.",
+          "texto_pantalla": "SKATE EFFECT MASTER: ANIMATED STICKER SET",
+          "visual": "Video de skate con elementos dibujados superpuestos dinámicamente en puntos clave."
+        },
+        {
+          "seg": "53-114",
+          "que_pasa": "Caso 3: Comprensión de física e iluminación agregando una esfera de cristal en una mano en movimiento.",
+          "texto_pantalla": "Made with Gemini Omni",
+          "visual": "Primer plano de mano con esfera reflectante generada por IA."
+        },
+        {
+          "seg": "115-128",
+          "que_pasa": "Cierre con llamada a la acción y pantalla final de marca.",
+          "texto_pantalla": "Gemini Omni",
+          "visual": "Presentadora en centro rodeada de ejemplos y logo final sobre fondo blanco."
+        }
+      ],
+      "ritmo": "Cambios visuales constantes cada 2 a 4 segundos para mantener la atención visual constante.",
+      "textos_pantalla": "Subtítulos discretos en la esquina inferior para créditos de IA y nombres de secciones.",
+      "voz": "Tono profesional pero entusiasta, ritmo fluido y natural en primera persona.",
+      "musica_sonidos": "Música lo-fi/synth-pop suave de fondo que no interfiere con la locución.",
+      "cierre": "Pregunta abierta a la audiencia invitando a comentar.",
+      "cta": "Dinos en los comentarios abajo cómo reimaginarás tus videos.",
+      "para_ugc": "Ideal para mostrar las 3 funciones clave de un software, app o producto físico mostrando casos de antes/después.",
+      "adaptacion": "Presenta una nueva herramienta en español introduciendo al creador, seguido de 3 ejemplos visuales rápidos que muestren resultados sorprendentes antes de cerrar con una pregunta de interacción.",
+      "id": "cce90b",
+      "url": "https://www.youtube.com/shorts/guv2-EoGUXw",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "How to edit & create videos with Gemini Omni",
+      "vistas": 22853020,
+      "canal_origen": "Google"
+    },
+    {
+      "nombre": "Tutorial de IA en pantalla con resultado al inicio",
+      "idioma_original": "Inglés",
+      "tema_original": "Cómo convertir imágenes en video usando una herramienta IA gratis (PixVerse AI)",
+      "duracion_s": 65,
+      "por_que_funciona": "Muestra el resultado visual de inmediato para captar atención y ofrece un tutorial paso a paso muy fácil de replicar.",
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "Are you looking for ways to transform images into engaging videos for your social media, website, or presentations?",
+        "plantilla": "¿Buscas formas de convertir [tipo de archivo/contenido] en [nuevo formato atractivo] para tu [plataforma/negocio]?"
+      },
+      "estructura": [
+        {
+          "seg": "0-8",
+          "que_pasa": "Pregunta inicial y muestra de ejemplos visuales transformados.",
+          "texto_pantalla": "IMAGE TO VIDEO / PRESENTATION",
+          "visual": "Imágenes estáticas transformándose en videos animados (helado, té, niña)."
+        },
+        {
+          "seg": "8-20",
+          "que_pasa": "Promesa de revelar la mejor herramienta gratuita.",
+          "texto_pantalla": "Free AI Tool / static images into dynamic videos",
+          "visual": "Texto animado sobre fondo azul y gráfico de cabeza IA."
+        },
+        {
+          "seg": "20-33",
+          "que_pasa": "Paso 1: Búsqueda de la herramienta en Google e inicio de sesión.",
+          "texto_pantalla": "pixverse.ai",
+          "visual": "Grabación de pantalla navegando en Google y haciendo login."
+        },
+        {
+          "seg": "33-50",
+          "que_pasa": "Paso 2: Carga de imagen, escritura de prompt y ajuste de parámetros.",
+          "texto_pantalla": "RUNNING THE CAR",
+          "visual": "Interfaz de la herramienta con indicaciones destacadas mediante círculos."
+        },
+        {
+          "seg": "50-58",
+          "que_pasa": "Demostración del resultado final y descarga.",
+          "texto_pantalla": "Download",
+          "visual": "Video generado del carro en movimiento en el túnel."
+        },
+        {
+          "seg": "58-65",
+          "que_pasa": "Agradecimiento y llamado a la acción.",
+          "texto_pantalla": "PixVerse",
+          "visual": "Ejemplo visual final en formato vertical."
+        }
+      ],
+      "ritmo": "Cambios de toma cada 2 a 3 segundos adaptándose a los clics e instrucciones del navegador.",
+      "textos_pantalla": "Títulos grandes en blanco para la intro; círculos y recuadros blancos para resaltar elementos en la pantalla.",
+      "voz": "Locución en segunda persona, clara, fluida y con tono instructivo.",
+      "musica_sonidos": "Música de fondo suave de estilo tecnológico/corporativo.",
+      "cierre": "CTA directo solicitando me gusta, compartir y comentarios.",
+      "cta": "Like, share and leave a comment below.",
+      "para_ugc": "Sirve para mostrar el uso de cualquier software, plataforma SaaS o herramienta digital en 60 segundos.",
+      "adaptacion": "Elegir otra herramienta de IA (ej. Runway o Luma), mostrar un resultado llamativo al segundo 0 en español, y grabar la pantalla marcando los botones clave.",
+      "id": "d5a4ab",
+      "url": "https://www.youtube.com/shorts/zNV_89TVenU",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "Image To Video Ai Free Tool",
+      "vistas": 626402,
+      "canal_origen": "Webbyfans Tech Ai Pro"
+    }
+  ]
 }
