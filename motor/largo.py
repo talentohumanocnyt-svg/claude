@@ -162,9 +162,18 @@ def hacer_largo(canal, idea, hueco=None):
     res = json.loads(res_p.read_text(encoding="utf-8"))
     vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
     reg = next(v for v in vids if v.get("tag") == res["tag"])
-    cuando_largo = K.momento(hueco) if hueco else None
+    if not hueco:  # creado con el botón: el largo también entra al calendario (mañana a la hora de los largos) para aprobarlo
+        hueco = {"id": uuid.uuid4().hex[:7], "fecha": (K.hoy() + datetime.timedelta(days=1)).isoformat(),
+                 "hora": canal.get("largo_hora", "17:00"), "idea": idea.get("id"), "titulo": reg["titulo"],
+                 "estado": "listo", "tag": reg["tag"], "tipo": "largo"}
+        d = K.cargar()
+        K.de_canal(d, canal["id"])["plan"].append(hueco)
+        K.guardar(d)
+    cuando_largo = K.momento(hueco)
     if canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
-        M.a_youtube(canal, Path(res["video"]), reg, cuando=cuando_largo)
+        yt = M.a_youtube(canal, Path(res["video"]), reg, cuando=cuando_largo)
+        if yt:
+            K.marcar_subido(canal["id"], reg["tag"], yt)
     M.git_guardar(f"🎞 {canal['nombre']}: {reg['titulo']}")
     # shorts derivados
     hechos = []
@@ -173,7 +182,7 @@ def hacer_largo(canal, idea, hueco=None):
     except Exception as e:
         log("No pude sacar los shorts del largo:", str(e)[:200])
         shorts = []
-    base = (datetime.date.fromisoformat(hueco["fecha"]) if hueco else K.hoy())
+    base = datetime.date.fromisoformat(hueco["fecha"])  # los shorts salen uno por día DESPUÉS del largo
     hora = canal.get("hora_derivados", "15:00")
     for n, s in enumerate(shorts):
         try:

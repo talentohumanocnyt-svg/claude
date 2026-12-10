@@ -113,6 +113,24 @@ def subir(canal, video, registro, ocupadas=(), cuando=None):
     raise RuntimeError("YouTube no respondió al subir el video")
 
 
+def poner_enlace(canal, video_id, linea):
+    """Agrega una línea al inicio de la descripción de un video ya subido (p. ej. el enlace al largo)."""
+    token = _token(canal)
+    h = {"Authorization": f"Bearer {token}"}
+    r = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "snippet", "id": video_id}, headers=h, timeout=30)
+    r.raise_for_status()
+    it = (r.json().get("items") or [None])[0]
+    if not it:
+        return False
+    sn = it["snippet"]
+    if linea.strip() in sn.get("description", ""):
+        return True
+    sn["description"] = (linea + "\n\n" + sn.get("description", ""))[:4900]
+    cuerpo = {"id": video_id, "snippet": {k: sn[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in sn}}
+    r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=snippet", json=cuerpo, headers=h, timeout=30)
+    return r.status_code == 200
+
+
 def estadisticas(canal, ids):
     """Vistas, likes y comentarios de los videos (gratis, 1 unidad de cupo por cada 50 videos)."""
     token = _token(canal)

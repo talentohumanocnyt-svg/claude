@@ -305,11 +305,35 @@ def a_youtube(canal, video, registro, cuando=None):
     """Sube y guarda el resultado; un fallo aquí no daña el video ya hecho."""
     try:
         yt = youtube.subir(canal, video, registro, ocupadas(canal["id"]), cuando=cuando)
-        actualizar_video(registro["tag"], {"youtube": yt})
-        return yt
     except Exception as e:
         log("⚠ No se pudo subir a YouTube:", str(e)[:300])
         actualizar_video(registro["tag"], {"youtube": {"error": str(e)[:300]}})
+        if "invalid_grant" in str(e) or "reconéctalo" in str(e):
+            _marcar_canal(canal["id"], {"yt_caido": datetime.date.today().isoformat()})  # el panel avisa en grande
+        return None
+    actualizar_video(registro["tag"], {"youtube": yt})
+    if canal.get("yt_caido"):
+        _marcar_canal(canal["id"], {"yt_caido": None})
+    if registro.get("formato") == "largo":  # los shorts de este largo que ya estaban subidos ganan el enlace al video completo
+        for v in leer_json(DATA / "videos.json", {"videos": []})["videos"]:
+            if v.get("largo") == registro["tag"] and (v.get("youtube") or {}).get("id"):
+                try:
+                    youtube.poner_enlace(canal, v["youtube"]["id"], f"▶ Historia completa: {yt['url']}")
+                except Exception as e:
+                    log("No pude poner el enlace al largo en", v["titulo"], str(e)[:120])
+    return yt
+
+
+def _marcar_canal(cid, cambios):
+    d = leer_json(DATA / "canales.json", {"canales": []})
+    for c in d["canales"]:
+        if c["id"] == cid:
+            for k, v in cambios.items():
+                if v is None:
+                    c.pop(k, None)
+                else:
+                    c[k] = v
+    guardar_json(DATA / "canales.json", d)
 
 
 def actualizar_metricas():
