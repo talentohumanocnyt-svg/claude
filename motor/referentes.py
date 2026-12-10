@@ -120,9 +120,8 @@ def _buscar_ytdlp(consultas):
     out = {}
     for q in consultas:
         qq = urllib.parse.quote(q + " #shorts")
-        for url in (f"https://www.youtube.com/results?search_query={qq}&sp=CAMSBAgEEAE%253D",  # este mes, por vistas
-                    f"https://www.youtube.com/results?search_query={qq}&sp=EgIIBA%253D%253D",  # este mes
-                    f"ytsearch25:{q} #shorts"):
+        for url in (f"https://www.youtube.com/results?search_query={qq}&sp=CAMSAhAB",  # por vistas
+                    f"ytsearch30:{q} shorts"):
             r = subprocess.run(["yt-dlp", "-J", "--flat-playlist", "--playlist-end", "25", "--no-warnings", url],
                                capture_output=True, text=True, timeout=120)
             try:
@@ -158,6 +157,9 @@ def _buscar_web(canal, consultas):
     return out
 
 
+MIN_VISTAS = 200_000  # solo se copia lo que de verdad explotó
+
+
 def buscar_y_aprender(canal, n=3):
     """Encuentra los videos más virales del nicho (en inglés) y aprende la fórmula de los mejores."""
     consultas = _consultas(canal)
@@ -175,6 +177,10 @@ def buscar_y_aprender(canal, n=3):
             log("Búsqueda directa falló:", str(e)[:150])
     if not vids:
         vids = _buscar_web(canal, consultas)
+    vids = [v for v in vids if v.get("vistas", 0) >= MIN_VISTAS]
+    if not vids:
+        log(f"No encontré videos con más de {MIN_VISTAS:,} vistas; no aprendo de videos flojos")
+        return 0
     ya = {f.get("url") for f in cargar(canal["id"])["formulas"]}
     hechas = 0
     for v in vids:
