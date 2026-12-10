@@ -1,0 +1,196 @@
+{
+  "formulas": [
+    {
+      "nombre": "Pregunta retórica + Demo de app paso a paso",
+      "idioma_original": "en",
+      "tema_original": "Aplicación de IA para redacción de tareas académicas (AssignmentGPT)",
+      "duracion_s": 49,
+      "por_que_funciona": "Ataca un dolor directo del público objetivo (estudiantes con tareas pendientes), muestra la interfaz real de la aplicación paso a paso para generar confianza y visualiza el resultado casi al instante, eliminando la fricción de uso.",
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "Do you think AI will write your assignment? Let's explore...",
+        "plantilla": "¿Crees que [herramienta/IA] realmente puede [resolver problema/tarea tediosa] por ti? Vamos a comprobarlo..."
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Planteamiento de la duda con ilustración y presentación del nombre de la app como solución integral.",
+          "texto_pantalla": "Do you think AI will write your assignment? / AssignmentGPT AI is a one-stop solution...",
+          "visual": "Ilustración animada 2D de un estudiante con el móvil sobre fondo morado corporativo."
+        },
+        {
+          "seg": "6-11",
+          "que_pasa": "Instrucción rápida de cómo y dónde descargar la aplicación.",
+          "texto_pantalla": "You can easily download it from the Play Store / Simply search AssignmentGPT and download it",
+          "visual": "Mockup de smartphone mostrando búsqueda y descarga en Google Play Store."
+        },
+        {
+          "seg": "12-20",
+          "que_pasa": "Carrusel rápido de las funciones principales que incluye la herramienta.",
+          "texto_pantalla": "Get amazing features / Assignment Writer / Essay Writer / AI Diagram Generator / Math Problem Solver...",
+          "visual": "Smartphone en perspectiva a la izquierda mientras a la derecha van apareciendo iconos y nombres de funciones."
+        },
+        {
+          "seg": "21-26",
+          "que_pasa": "Registro de usuario y acceso al panel general de herramientas.",
+          "texto_pantalla": "Create an account / Get access to number of tools",
+          "visual": "Grabación de pantalla de la app haciendo login y navegando por el menú principal."
+        },
+        {
+          "seg": "27-35",
+          "que_pasa": "Demostración de uso: selección de herramienta, ingreso del tema y configuración de opciones.",
+          "texto_pantalla": "Go to Assignment Writer Tool / Start writing details about your assignment... / Click on Write Assignment",
+          "visual": "Grabación de pantalla completando los campos de asignatura, pregunta y referencias."
+        },
+        {
+          "seg": "36-41",
+          "que_pasa": "Muestra del resultado generado en segundos y llamada a la acción.",
+          "texto_pantalla": "Within seconds you will get an accurate and detailed answer / Start writing today",
+          "visual": "Scroll por el texto generado por la IA en pantalla completa."
+        },
+        {
+          "seg": "42-49",
+          "que_pasa": "Cierre con logo de la marca y botón de descarga oficial.",
+          "texto_pantalla": "AssignmentGPT / Download on the Play Store",
+          "visual": "Animación del logotipo sobre fondo blanco limpio con badge de Google Play."
+        }
+      ],
+      "ritmo": "Cambio de toma o elemento gráfico cada 2-3 segundos mediante transiciones de cortina curva.",
+      "textos_pantalla": "Títulos grandes en sans-serif blanca y morada oscura; las palabras clave se destacan con cajas de fondo blanco o texto en amarillo.",
+      "voz": "Voz en off femenina sintética o corporativa, tono profesional, pausado y explicativo en 2ª persona.",
+      "musica_sonidos": "Pista electrónica instrumental moderna de tempo medio, volumen bajo para dar prioridad a la voz.",
+      "cierre": "Pantalla final limpia con logo de la marca y botón oficial de descarga en la tienda de apps.",
+      "cta": "Start writing today / Download on the Play Store",
+      "para_ugc": "Ideal para creadores UGC: en lugar de ilustraciones, el creador puede hablar a cámara en los primeros 3 segundos ('¿Te da pereza hacer tus ensayos?') y luego insertar la grabación de pantalla usando la app.",
+      "adaptacion": "Adaptar a cualquier app o SaaS en español (ej. contabilidad, edición de video o estudio): 1) Abrir con pregunta retórica sobre una tarea aburrida, 2) Mostrar la pantalla de descarga en App Store/Google Play, 3) Enumerar 4-5 funciones clave con iconos flotantes, 4) Hacer demo de 8 segundos resolviendo un caso real, 5) Mostrar el resultado final y cerrar con logo + botón de descarga.",
+      "id": "4281ee",
+      "url": "https://www.youtube.com/shorts/-QqbqfBG8ZI",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "Best AI App for assignment Writing | How to Write Your Assignment without Plagiarism | AssignmentGPT",
+      "vistas": 16065,
+      "canal_origen": "AssignmentGPT AI"
+    },
+    {
+      "nombre": "3 herramientas gratis + dolor/solución",
+      "idioma_original": "Inglés",
+      "tema_original": "Aplicaciones de IA gratuitas para practicar inglés hablado",
+      "duracion_s": 60,
+      "por_que_funciona": "Ataca un problema muy empático (saber leer pero bloquearse al hablar). Presenta 3 soluciones directas y breves con formato visual tipo ficha técnica.",
+      "gancho": {
+        "tipo": "error común",
+        "texto_original": "You can read English. You understand movies. But the moment someone talks to you, your mind goes blank.",
+        "plantilla": "Sabes [habilidad A]. Entiendes [habilidad B]. Pero cuando intentas [acción principal], te quedas en blanco."
+      },
+      "estructura": [
+        {
+          "seg": "0-10",
+          "que_pasa": "Planteamiento del problema de bloqueo y replanteamiento a problema de práctica.",
+          "texto_pantalla": "You can read English... It's a practice problem.",
+          "visual": "Texto dinámico centrado sobre fondo blanco con resaltado amarillo."
+        },
+        {
+          "seg": "10-14",
+          "que_pasa": "Presentación rápida de las 3 aplicaciones seleccionadas.",
+          "texto_pantalla": "3 Best FREE AI Apps... Gemini Live, YoFluent, ChatGPT",
+          "visual": "Iconos de las 3 aplicaciones en pantalla."
+        },
+        {
+          "seg": "15-26",
+          "que_pasa": "Explicación de la app 1: uso, características y mejor caso de uso.",
+          "texto_pantalla": "#1 Gemini Live - Voice chat with Google AI",
+          "visual": "Ficha resumen a la izquierda y captura web/interfaz a la derecha."
+        },
+        {
+          "seg": "27-40",
+          "que_pasa": "Explicación de la app 2: uso para situaciones reales y simulaciones.",
+          "texto_pantalla": "#2 YoFluent - AI speaking partner for real situations",
+          "visual": "Ficha técnica a la izquierda y captura del sitio web a la derecha."
+        },
+        {
+          "seg": "41-50",
+          "que_pasa": "Explicación de la app 3: modo voz y corrección de errores de gramática.",
+          "texto_pantalla": "#3 ChatGPT - Voice mode that corrects your mistakes",
+          "visual": "Ficha gráfica explicativa junto a demostración de interfaz."
+        },
+        {
+          "seg": "51-60",
+          "que_pasa": "Conclusión sobre la constancia diaria y llamada a la acción mediante pregunta.",
+          "texto_pantalla": "Fluency doesn't come from more apps... What's the hardest part...?",
+          "visual": "Texto en pantalla sobre fondo limpio con subrayados amarillos."
+        }
+      ],
+      "ritmo": "Cambios de resaltado e impresiones visuales cada 1-2 segundos en sincronía con la locución.",
+      "textos_pantalla": "Tipografía sans-serif limpia en negro y gris. Subtitulado palabra por palabra con resaltado amarillo en conceptos clave.",
+      "voz": "Voz en off masculina, clara, tono instructivo y pausado a velocidad moderada en segunda persona.",
+      "musica_sonidos": "Sin música de fondo destacada; enfoque total en la locución y claridad del mensaje.",
+      "cierre": "Reflexión final seguida de una pregunta abierta invitando a comentar.",
+      "cta": "Tell me below.",
+      "para_ugc": "Ideal para recomendar herramientas digitales o software educativo comparando 3 opciones gratuitas.",
+      "adaptacion": "Usar la estructura para '3 herramientas de IA gratuitas para diseñar logos' o '3 webs para mejorar tu productividad'. Iniciar con el dolor ('Sabes qué diseñar pero no se te ocurre la idea'), mostrar las 3 opciones con fichas lado a lado y cerrar pidiendo la opinión de la audiencia.",
+      "id": "190bd6",
+      "url": "https://www.youtube.com/shorts/gPkwWkztw08",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "3 Best FREE AI Apps to Practice Speaking English in 2026 (No Partner)",
+      "vistas": 4270,
+      "canal_origen": "YoFluent: Learn English Speaking"
+    },
+    {
+      "nombre": "Demostración de App IA con Navegación Móvil",
+      "idioma_original": "Inglés",
+      "tema_original": "Reseña rápida de la herramienta Everygen AI",
+      "duracion_s": 72,
+      "por_que_funciona": "Muestra la interfaz en tiempo real, destaca valor práctico (integraciones con Claude/ChatGPT) y cubre casos de uso reales de forma ágil.",
+      "gancho": {
+        "tipo": "secreto",
+        "texto_original": "So Everygen AI, so this is a new website, app where you can create all kinds of...",
+        "plantilla": "[Nombre de herramienta]: la nueva plataforma para crear [tipo de contenido] en segundos."
+      },
+      "estructura": [
+        {
+          "seg": "0-14",
+          "que_pasa": "Presentación de la herramienta y lista de modelos soportados.",
+          "texto_pantalla": "UI de Everygen.ai",
+          "visual": "Grabación de pantalla vertical de smartphone haciendo scroll por los modelos de IA."
+        },
+        {
+          "seg": "14-30",
+          "que_pasa": "Muestra de casos de uso (Shorts, UGC, Ads) y menú de herramientas.",
+          "texto_pantalla": "Navegación del sitio web",
+          "visual": "Desplazamiento por tarjetas de contenido y menú desplegable."
+        },
+        {
+          "seg": "30-49",
+          "que_pasa": "Explicación de integración con ChatGPT y Claude vía MCP.",
+          "texto_pantalla": "Sección 'Use Everygen inside ChatGPT and Claude'",
+          "visual": "Scroll por la sección de funciones de automatización."
+        },
+        {
+          "seg": "49-72",
+          "que_pasa": "Lectura rápida de preguntas frecuentes y cierre del recorrido.",
+          "texto_pantalla": "Frequently Asked Questions",
+          "visual": "Despliegue de respuestas FAQ y pie de página."
+        }
+      ],
+      "ritmo": "Scroll continuo con cambios de vista cada 3-5 segundos según las pestañas tocadas.",
+      "textos_pantalla": "Sin edición externa; se muestra directamente la interfaz nativa del navegador móvil.",
+      "voz": "Voz masculina informal, tono conversacional de ritmo medio y exploratorio en primera persona.",
+      "musica_sonidos": "Solo voz en off grabada directo desde el micrófono.",
+      "cierre": "Resumen informal conclusivo ('So yeah, that's what it is').",
+      "cta": "Sin CTA explícito.",
+      "para_ugc": "Muestra el flujo exacto de cómo la app genera un anuncio publicitario paso a paso.",
+      "adaptacion": "Graba la pantalla de tu móvil explorando una app de IA en español, comentando de fondo sus 3 funciones clave e integración directa con tu flujo de trabajo.",
+      "id": "296900",
+      "url": "https://www.youtube.com/shorts/hQ_F-NHSKig",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "EVERYGEN AI APP review",
+      "vistas": 2815,
+      "canal_origen": "mrhackio"
+    }
+  ]
+}
