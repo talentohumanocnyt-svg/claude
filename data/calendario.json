@@ -351,6 +351,17 @@
         "idea": "20261206-9ngzq7",
         "titulo": "Las huellas en la nieve que nunca salieron de la casa",
         "estado": "planeado"
+      },
+      {
+        "id": "bf68484",
+        "fecha": "2026-12-10",
+        "hora": "15:00",
+        "idea": "20261206-cfq116-s1",
+        "titulo": "El misterio del hombre sin identidad en Somerton",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261210-011318",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261210-010826"
       }
     ],
     "ciclos": [],
