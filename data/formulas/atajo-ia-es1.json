@@ -1,0 +1,182 @@
+{
+  "formulas": [
+    {
+      "nombre": "Gancho futurista + ráfaga de interfaces tech",
+      "idioma_original": "hi",
+      "tema_original": "Impacto de la inteligencia artificial y herramientas de productividad",
+      "duracion_s": 6,
+      "por_que_funciona": "Atrapa de inmediato con una frase rotunda y estética neón de ciencia ficción; la rápida sucesión de pantallas e infografías da sensación de alto valor y actualidad; su duración ultracorta garantiza más del 100% de retención por repetición en bucle.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "AI Is Changing Everything",
+        "plantilla": "[Tecnología/Tendencia] lo está cambiando absolutamente todo"
+      },
+      "estructura": [
+        {
+          "seg": "0-1",
+          "que_pasa": "Aparición de afirmación contundente con estética digital inmersiva.",
+          "texto_pantalla": "AI Is Changing Everything",
+          "visual": "Fondo abstracto de red de partículas y destellos luminosos con texto central neón."
+        },
+        {
+          "seg": "1-2",
+          "que_pasa": "Corte a una interfaz de procesamiento de texto en laptop simulando trabajo automatizado.",
+          "texto_pantalla": "Project Timeline Update",
+          "visual": "Mockup de ordenador portátil con software en pantalla."
+        },
+        {
+          "seg": "2-3",
+          "que_pasa": "Exhibición de diagrama futurista que evoca procesamiento neuronal/IA.",
+          "texto_pantalla": "HUD / Diagramas técnicos",
+          "visual": "Cerebro holográfico en 3D con paneles de datos flotantes."
+        },
+        {
+          "seg": "3-4",
+          "que_pasa": "Muestra rápida de un panel de control con opciones de productividad.",
+          "texto_pantalla": "Interfaz de usuario tipo dashboard",
+          "visual": "Laptop con lista de funciones y botones de acción."
+        },
+        {
+          "seg": "4-6",
+          "que_pasa": "Ventana flotante final que resume herramientas o prompts recomendados.",
+          "texto_pantalla": "Daily Prompt",
+          "visual": "Tarjeta de interfaz con viñetas moradas sobre fondo con marco de neón."
+        }
+      ],
+      "ritmo": "Cortes cada 1 a 1.2 segundos sin pausas, manteniendo movimiento continuo y transiciones directas.",
+      "textos_pantalla": "Título inicial grande centrado en color blanco con halo azul/morado brillante; luego textos integrados como elementos de diseño dentro de las interfaces mostradas.",
+      "voz": "Voz masculina divulgativa, dicción clara, ritmo moderado-rápido, tono informativo en segunda persona.",
+      "musica_sonidos": "Pista electrónica sutil de fondo combinada con locución continua.",
+      "cierre": "Corte abrupto tras la última tarjeta visual para forzar la reproducción en bucle continuo.",
+      "cta": "",
+      "para_ugc": "Muy útil para SaaS o apps: abrir con 'Esta herramienta va a cambiar cómo trabajas' y pasar 4 clips ultra-rápidos de las funciones principales antes del tutorial detallado.",
+      "adaptacion": "Usar un gancho en español como '3 herramientas de IA que cambiarán tu 2024'. Mostrar en 5 segundos capturas dinámicas de las apps en uso real con zoom digital y terminar con un llamado a guardarlo o comentar una palabra clave para recibir los links.",
+      "id": "14cbf3",
+      "url": "https://www.youtube.com/shorts/P-pfDFlP0yo",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "AI Is Changing Everything 🤖 | AI Simplified India #Shorts",
+      "vistas": 28,
+      "canal_origen": "AI Simplified India"
+    },
+    {
+      "nombre": "tutorial de IA con demo real en pantalla",
+      "idioma_original": "hi",
+      "tema_original": "Google Gemini para productividad en oficina",
+      "duracion_s": 74,
+      "por_que_funciona": [
+        "Resuelve un problema laboral común de forma rápida y práctica.",
+        "Muestra una demo real paso a paso en pantalla dividida que genera confianza.",
+        "Aporta valor directo con plantillas y listas útiles listas para usar."
+      ],
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "नमस्ते। टेक स्मार्टली में आपका स्वागत है। अगर ऑफिस रिपोर्टिंग में ईमेल, चेकलिस्ट और शेड्यूल रोज समय लेते हैं, तो जेमिनी आपकी मदद कर सकता है।",
+        "plantilla": "Si [problema laboral repetitivo] te quita tiempo todos los días, [nombre de IA] puede ayudarte a solucionarlo."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Saludo inicial y presentación del tema de productividad.",
+          "texto_pantalla": "TECH SMARTLY Google Gemini Hindi Tutorial",
+          "visual": "Logo corporativo y título animado sobre fondo azul."
+        },
+        {
+          "seg": "2-14",
+          "que_pasa": "Introducción al prompt de asistente de productividad en Gemini.",
+          "texto_pantalla": "Act as a professional productivity assistant.",
+          "visual": "Pantalla dividida con app móvil a la izquierda y zoom detallado a la derecha."
+        },
+        {
+          "seg": "14-38",
+          "que_pasa": "Generación y revisión de la plantilla de email de seguimiento profesional.",
+          "texto_pantalla": "1. Professional Follow-Up Email Template",
+          "visual": "Scroll continuo sobre el texto generado con subtítulos en hindi abajo."
+        },
+        {
+          "seg": "38-53",
+          "que_pasa": "Presentación de la lista de verificación para reportes de Excel.",
+          "texto_pantalla": "2. Daily Excel Reporting Checklist",
+          "visual": "Visualización detallada de los puntos de la checklist."
+        },
+        {
+          "seg": "53-70",
+          "que_pasa": "Explicación del cronograma de prioridades y formas de reducir tareas repetitivas.",
+          "texto_pantalla": "3. Priority-Wise Work Schedule",
+          "visual": "Desplazamiento por tablas de horarios y sugerencias de automatización."
+        },
+        {
+          "seg": "70-74",
+          "que_pasa": "Llamado a la acción para suscribirse al canal.",
+          "texto_pantalla": "SUBSCRIBE टेक स्मार्टली को सब्सक्राइब करें",
+          "visual": "Pantalla final con branding y lema del canal."
+        }
+      ],
+      "ritmo": "Cambios de plano constantes cada 3-5 segundos con zoom en las secciones clave del texto para mantener la atención.",
+      "textos_pantalla": "Subtítulos limpios en la parte inferior sobre fondo oscuro, con palabras clave resaltadas en negrita.",
+      "voz": "Tono profesional, instructivo, en segunda persona, velocidad moderada y clara.",
+      "musica_sonidos": "Música corporativa de fondo suave y futurista.",
+      "cierre": "CTA directo de suscripción con lema final de marca.",
+      "cta": "Suscríbete a [Nombre del canal] para aprender más trucos de productividad.",
+      "para_ugc": "Muestra la interfaz de la app en primer plano real mientras se ejecuta el prompt, ideal para reviews de software o IA.",
+      "adaptacion": "Cambia el tema de Gemini por otra IA útil (como ChatGPT o Claude) enfocada en otro rol profesional (marketing, finanzas, diseño) manteniendo la estructura de demo en pantalla con plantilla descargable.",
+      "id": "52ecf7",
+      "url": "https://www.youtube.com/shorts/Ia5KL56t6Jc",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "Google Gemini AI Tutorial 🤖 | Powerful AI Tricks You Should Try #Shorts",
+      "vistas": 14,
+      "canal_origen": "Tech Smartly"
+    },
+    {
+      "nombre": "truco secreto de IA + antes y después",
+      "idioma_original": "hi",
+      "tema_original": "Stop ChatGPT from Lying to You! (Secret 1-Line Fix)",
+      "duracion_s": 11,
+      "por_que_funciona": "Alerta inmediata sobre un problema común de la IA, demuestra la solución de forma visual (antes vs después) y aporta una utilidad directa que el espectador querrá guardar y compartir.",
+      "gancho": {
+        "tipo": "secreto",
+        "texto_original": "ChatGPT aapko 100% confidence ke sath galat jankari de sakta hai",
+        "plantilla": "[Herramienta/app popular] te da [problema grave/fallo] con total seguridad"
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Advertencia sobre alucinaciones de ChatGPT con pantallazo de chat",
+          "texto_pantalla": "WARNING: POTENTIAL HALLUCINATION! HIDDEN FEATURE DETECTED",
+          "visual": "monitor de pc con interfaz de chatgpt y avisos superpuestos"
+        },
+        {
+          "seg": "2-7",
+          "que_pasa": "Muestra la línea de texto mágica en un cuadro brillante",
+          "texto_pantalla": "\"Only use verified facts. If you are unsure, say 'I don't know'.\"",
+          "visual": "pantalla de pc con texto resaltado en marco brillante"
+        },
+        {
+          "seg": "7-11",
+          "que_pasa": "Comparativa en pantalla dividida de fake vs verified accurate con check verde",
+          "texto_pantalla": "FAKE STATS / HALLUCINATIONS vs VERIFIED ACCURATE",
+          "visual": "comparativa lado a lado de respuestas con y sin el truco"
+        }
+      ],
+      "ritmo": "Cambios de plano y elementos visuales cada 2-3 segundos para mantener la atención alta con efectos de zoom y gráficos dinámicos.",
+      "textos_pantalla": "Usa textos grandes en negrita con palabras clave en colores de advertencia (rojo/amarillo) y éxito (verde) para resaltar los puntos clave.",
+      "voz": "Tono urgente, directo y conversacional en segunda persona ('tú'), ritmo rápido y enérgico.",
+      "musica_sonidos": "Efectos de sonido de alerta al inicio y sonido de éxito/guardar al final.",
+      "cierre": "CTA directo a guardar y compartir el video.",
+      "cta": "Save karke share zarur karna",
+      "para_ugc": "Ideal para mostrar un truco o función oculta de cualquier app o software de productividad.",
+      "adaptacion": "Reemplaza ChatGPT por otra herramienta popular (Excel, Canva, Notion) y el problema por su fallo más frustrante, mostrando la frase o ajuste exacto que lo soluciona.",
+      "id": "aa87c4",
+      "url": "https://www.youtube.com/shorts/SdnXKQycIFM",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "Stop ChatGPT from Lying to You! (Secret 1-Line Fix) #Shorts",
+      "vistas": 12,
+      "canal_origen": "Agentic Frontier"
+    }
+  ]
+}
