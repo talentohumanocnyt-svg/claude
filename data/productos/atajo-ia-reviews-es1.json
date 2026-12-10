@@ -1,0 +1,77 @@
+{
+  "productos": [
+    {
+      "nombre": "NotebookLM",
+      "marca": "Google",
+      "que_es": "Un cuaderno con IA que entiende tus documentos y puede convertirlos en un resumen de audio tipo podcast.",
+      "para_quien": "Estudiantes, profesionales y cualquier persona con cuenta de Google que trabaje con documentos, PDFs o material de estudio.",
+      "problema": "Tener que leer y procesar documentos extensos o complejos (como informes o clases) sin tiempo para revisarlos a fondo.",
+      "beneficios": [
+        "Entiende tus propios documentos subidos (PDF, web o video).",
+        "Genera un 'Resumen de audio' interactivo tipo podcast con 2 voces conversando.",
+        "Permite organizar múltiples fuentes en un solo cuaderno.",
+        "Es gratis utilizando tu cuenta de Google."
+      ],
+      "datos": [
+        "Precio: Gratis con cuenta de Google."
+      ],
+      "obligatorio_mostrar": [
+        "Que se sube un archivo PDF.",
+        "Que genera un 'Resumen de audio' tipo podcast con 2 voces."
+      ],
+      "obligatorio_decir": [
+        "Es gratis con tu cuenta de Google."
+      ],
+      "prohibido": [
+        "NO decir que reemplaza a un profesor.",
+        "NO decir que es 100% exacto.",
+        "NO mostrar datos personales."
+      ],
+      "cta": "Búscalo como NotebookLM.",
+      "enlace": "",
+      "codigo": "",
+      "hashtags_marca": [
+        "#NotebookLM",
+        "#Google"
+      ],
+      "medios": [
+        {
+          "archivo": "notebooklm__03-audio.jpg",
+          "tipo": "foto",
+          "url": "https://github.com/talentohumanocnyt-svg/claude/releases/download/productos-atajo-ia-reviews-es1/notebooklm__03-audio.jpg",
+          "que_muestra": "Menú de Resumen de audio con opciones de 'Generar podcast', '2 voces conversando' y duración estimada de 8 min.",
+          "uso": "resultado"
+        },
+        {
+          "archivo": "notebooklm__02-fuentes.jpg",
+          "tipo": "foto",
+          "url": "https://github.com/talentohumanocnyt-svg/claude/releases/download/productos-atajo-ia-reviews-es1/notebooklm__02-fuentes.jpg",
+          "que_muestra": "Lista de fuentes añadidas: Informe_ventas.pdf, Clase_biologia.pdf y enlace de YouTube.",
+          "uso": "demo"
+        },
+        {
+          "archivo": "notebooklm__01-inicio.jpg",
+          "tipo": "foto",
+          "url": "https://github.com/talentohumanocnyt-svg/claude/releases/download/productos-atajo-ia-reviews-es1/notebooklm__01-inicio.jpg",
+          "que_muestra": "Pantalla principal de NotebookLM con opciones de '+ Nuevo cuaderno', 'Sube PDF, web o video' y 'Resumen de audio'.",
+          "uso": "gancho"
+        }
+      ],
+      "angulos": [
+        "Problema → Solución: Tienes un PDF larguísimo para estudiar y poco tiempo; lo subes a NotebookLM y lo escuchas como podcast de 2 voces mientras haces otra cosa.",
+        "POV: Descubriendo una herramienta de Google gratis que transforma tus apuntes de clase en una charla entre dos personas.",
+        "Tutorial rápido: Paso a paso de cómo abrir NotebookLM, cargar un PDF y presionar 'Generar podcast' para obtener un resumen en audio en minutos.",
+        "Review honesta: Probando la función de resumen de audio con un informe PDF: qué tan natural suena la conversación de 2 voces y aclarando que no reemplaza a un docente ni es 100% exacto.",
+        "3 cosas que no sabías: Tres funciones clave de NotebookLM (acepta PDFs y videos, crea podcasts explicativos con 2 voces y es gratis con tu cuenta de Google).",
+        "Antes / Después: Antes: horas intentando memorizar o leer un informe denso. Después: escuchando un resumen de audio de 8 minutos conversado por dos voces con IA."
+      ],
+      "id": "notebooklm",
+      "carpeta": "notebooklm",
+      "firma": "3088b2f72ed1",
+      "activo": true,
+      "usos": 0,
+      "instrucciones": "--- instrucciones_marca.txt ---\nPRUEBA INTERNA (no es un proveedor real).\nProducto: NotebookLM de Google (gratis con cuenta de Google).\nQué es: un cuaderno con IA que entiende tus documentos.\nMostrar sí o sí: que se sube un PDF y que genera un \"Resumen de audio\" tipo podcast con 2 voces.\nDecir: es gratis con tu cuenta de Google.\nNO decir: que reemplaza a un profesor ni que es 100% exacto. No mostrar datos personales.\nCTA: búscalo como NotebookLM.",
+      "actualizado": "2026-12-10"
+    }
+  ]
+}
