@@ -1,6 +1,42 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-reviews-es1-20261210-020012",
+      "canal": "atajo-ia-reviews-es1",
+      "canal_nombre": "Atajo IA Reviews",
+      "titulo": "Cómo convertir cualquier PDF en podcast gratis con IA",
+      "fecha": "2026-12-10T02:00:12.100412Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-reviews-es1-20261210-020012/como-convertir-cualquier-pdf-en-podcast.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-reviews-es1-20261210-020012/miniatura.jpg",
+      "descripcion": "NotebookLM convierte tus PDF en podcast con IA. Transforma documentos largos en un resumen de audio interactivo para estudiar o trabajar más rápido. ¿Probarías estudiar escuchando tus archivos?\n\nMúsica: \"Movement Proposition\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0\n\n#publicidad · Voz creada con IA.",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#notebooklm",
+        "#estudiantes",
+        "#productividad",
+        "#NotebookLM",
+        "#Google"
+      ],
+      "etiquetas": [
+        "NotebookLM",
+        "Google IA",
+        "convertir PDF a audio",
+        "podcast con IA",
+        "resumen de documentos",
+        "herramientas para estudiantes",
+        "IA gratis",
+        "Atajo IA Reviews"
+      ],
+      "comentario_fijado": "¿Qué documento o materia convertirías hoy mismo en un podcast?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 32.8,
+      "idea": "libre-427eda",
+      "idioma": "es",
+      "formato": "short",
+      "producto": "notebooklm",
+      "formula": "4281ee"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261210-011802",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
