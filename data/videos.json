@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261210-011802",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El código indescifrable y la pista prohibida",
+      "fecha": "2026-12-10T01:18:02.988378Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-011802/el-codigo-indescifrable-y-la-pista-prohi.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-011802/miniatura.jpg",
+      "descripcion": "Un código secreto militar indescifrable y el teléfono de una misteriosa enfermera marcaron el caso Somerton. La mujer reaccionó con absoluto terror al ver el rostro del cadáver. No te pierdas el análisis a fondo en el video largo del canal.",
+      "hashtags": [
+        "#CodigosSecretos",
+        "#Criptografia",
+        "#EspiasReales",
+        "#HombreDeSomerton"
+      ],
+      "etiquetas": [
+        "codigo secreto",
+        "criptografia militar",
+        "jessica thomson",
+        "hombre de somerton",
+        "espionaje",
+        "fbi misterio",
+        "misterio sin resolver",
+        "casos reales"
+      ],
+      "comentario_fijado": "¿Por qué crees que la enfermera reaccionó con tanto terror al ver la máscara del difunto?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 24.6,
+      "idea": "20261206-cfq116-s4",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261210-010826"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261210-011629",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
