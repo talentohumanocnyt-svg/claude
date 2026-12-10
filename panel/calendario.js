@@ -73,7 +73,7 @@ function pintarCalendario(c) {
     <p class="sub">Planea qué sale cada día en <b>${esc(c.nombre)}</b>. Cada mañana la fábrica hace los videos de hoy y mañana${c.yt_publicar === 'auto' && c.youtube ? ' y los deja programados en YouTube a su hora' : '; tú les das el visto bueno y quedan programados'}.</p></div>
     <div class="fila"><select id="cal-dias" style="width:auto"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select>
     <button class="btn" id="cal-planear">🗓 Planear</button><button class="btn pri" id="cal-ya" title="Hace ya todos los videos planeados de esos días">🎬 Producir todo ese lapso</button></div></div>
-    <div class="tarjeta fila" style="justify-content:space-between;margin-bottom:12px;padding:12px 14px">
+    ${c.yt_caido ? avisoConexion() : ''}<div class="tarjeta fila" style="justify-content:space-between;margin-bottom:12px;padding:12px 14px">
       <label class="interruptor" style="margin:0"><input type="checkbox" id="cal-auto" ${c.yt_publicar === 'auto' ? 'checked' : ''}><span></span><div><b>Publicar sin mi aprobación</b><div class="ayuda" style="margin:0">${c.youtube ? 'Cada video sube solo a YouTube y queda programado a su hora.' : 'Conecta YouTube en el canal para que esto funcione.'}</div></div></label>
       ${porAprobar ? `<button class="btn pri" id="cal-aprobar">✅ Aprobar y programar los ${porAprobar} listos</button>` : ''}</div>
     <div class="chips" style="margin:0 0 12px">${Object.values(ESTADOS).map(([t, col]) => `<span class="chip" style="border-color:${col}55"><span style="color:${col}">●</span> ${t}</span>`).join('')}<span class="chip">Horas: ${horasDe(c).join(', ')} · ${c.por_dia || 1}/día</span></div>
@@ -104,7 +104,8 @@ function pintarCalendario(c) {
   });
   if ($('#cal-aprobar')) $('#cal-aprobar').onclick = e => conCarga(e.currentTarget, async () => {
     if (!c.youtube) throw new Error('Conecta YouTube en el canal primero');
-    const ls = d.plan.filter(h => h.estado === 'listo' && h.tag);
+    if (c.yt_caido) throw new Error('Primero reconecta YouTube (aviso rojo de arriba)');
+    const ls = d.plan.filter(h => h.estado === 'listo' && h.tag).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));  // el largo sube antes que sus shorts
     await lanzar({ accion: 'subir', canal: c.id, idea: ls.map(h => `${h.tag}@${h.fecha}T${h.hora}`).join(','), cantidad: '1' });
     toast(`✅ Subiendo y programando ${ls.length} videos, cada uno a su hora (1-2 min por video).`, 8000);
   });

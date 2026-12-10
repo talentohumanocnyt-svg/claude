@@ -81,7 +81,7 @@ async function guardarSecreto(nombre, valor) {
 function conectarYouTube(cid) {
   if (!cfg.ytId || !cfg.ytSecret) { irA('ajustes'); throw new Error('Primero pon el ID y el secreto de Google en Ajustes → YouTube'); }
   const p = new URLSearchParams({ client_id: cfg.ytId, redirect_uri: REDIRECT, response_type: 'code', access_type: 'offline', prompt: 'consent select_account',
-    scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly', state: 'yt:' + cid });
+    scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/yt-analytics.readonly', state: 'yt:' + cid });
   location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + p;
 }
 function conectarTikTok(cid) {
@@ -118,7 +118,7 @@ async function terminarOAuth() {
     await guardarSecreto('YT_' + slot, d.refresh_token);
     const dd = await cambiar('data/canales.json', { canales: [] }, x => {
       const c = x.canales.find(c => c.id === cid);
-      if (c) { c.yt_slot = slot; c.youtube = { id: info.id, nombre: info.snippet.title, foto: info.snippet.thumbnails?.default?.url || '' }; c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public'; c.yt_hora ||= '18:00'; }
+      if (c) { delete c.yt_caido; c.yt_slot = slot; c.youtube = { id: info.id, nombre: info.snippet.title, foto: info.snippet.thumbnails?.default?.url || '' }; c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public'; c.yt_hora ||= '18:00'; }
       return x;
     }, 'YouTube conectado');
     CANALES = dd.canales;
@@ -336,8 +336,14 @@ function resumenCanal(c) {
     <p class="ayuda">La IA usa estos resultados para elegir las próximas ideas y guiones.</p></div>`;
 }
 function avisoConexion() {
-  if (cfg.token && cfg.gemini) return '';
-  return `<div class="aviso">Falta conectar ${!cfg.token ? 'GitHub' : ''}${!cfg.token && !cfg.gemini ? ' y ' : ''}${!cfg.gemini ? 'Gemini' : ''}. Toma 2 minutos: <a href="#" onclick="irA('ajustes');return false">ir a Ajustes</a>.</div>`;
+  const caidos = CANALES.filter(c => c.yt_caido);
+  const yt = caidos.length ? `<div class="aviso" style="border-color:var(--rojo)"><b>⚠ YouTube le quitó el permiso a ${caidos.map(c => '«' + esc(c.nombre) + '»').join(', ')}</b> y los videos no se están subiendo.<br>
+    Pasa porque la app de Google está en modo «Prueba» (el permiso dura solo 7 días). Arréglalo una vez y para siempre:<br>
+    1. Abre <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Google Auth Platform → Público</a> y toca <b>Publicar app</b> → Confirmar.<br>
+    2. Toca aquí: ${caidos.map(c => `<button class="btn mini pri" onclick="conCarga(this, async () => conectarYouTube('${c.id}'))">🔗 Reconectar ${esc(c.nombre)}</button>`).join(' ')}<br>
+    <small>Si Google dice «app no verificada», toca <b>Configuración avanzada → Ir a Fábrica</b>: es tu propia app. Después ve al Calendario y dale «Aprobar y programar los listos» para subir lo que quedó pendiente.</small></div>` : '';
+  if (cfg.token && cfg.gemini) return yt;
+  return yt + `<div class="aviso">Falta conectar ${!cfg.token ? 'GitHub' : ''}${!cfg.token && !cfg.gemini ? ' y ' : ''}${!cfg.gemini ? 'Gemini' : ''}. Toma 2 minutos: <a href="#" onclick="irA('ajustes');return false">ir a Ajustes</a>.</div>`;
 }
 function pintarCola() {
   const el = $('#cola'); if (!el) return;
@@ -606,14 +612,19 @@ async function verVideos() {
   m.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>Videos</h1><p class="sub">Listos para descargar y subir. Título, descripción y comentario fijado incluidos.</p></div>
   <select id="fv" style="width:auto"><option value="">Todos los canales</option>${CANALES.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</select></div><div class="videos" id="lv"></div>`;
   const pintar = () => {
-    const f = $('#fv').value, ls = VIDEOS.filter(v => !f || v.canal === f);
-    $('#lv').innerHTML = ls.length ? ls.map((v, i) => `<div class="video"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}" ${v.formato === 'largo' ? 'style="aspect-ratio:16/9"' : ''}></video><div class="cuerpo">
+    const f = $('#fv').value, base = VIDEOS.filter(v => !f || v.canal === f), ls = [], puesto = new Set();
+    const poner = v => { if (!v || puesto.has(v.tag)) return; puesto.add(v.tag); ls.push(v); };
+    for (const v of base) {  // cada video largo va primero y debajo sus shorts
+      const L = v.formato === 'largo' ? v : v.largo ? base.find(x => x.tag === v.largo) : null;
+      if (L) { poner(L); base.filter(x => x.largo === L.tag).forEach(poner); } else poner(v);
+    }
+    $('#lv').innerHTML = ls.length ? ls.map((v, i) => `${v.formato === 'largo' ? `<div class="grupo-largo">🎞 <b>Video largo (horizontal, ${Math.round((v.duracion || 0) / 60)} min)</b> y debajo los ${ls.filter(x => x.largo === v.tag).length} shorts que llevan a él</div>` : ''}<div class="video ${v.formato === 'largo' ? 'es-largo' : ''}"><video controls preload="none" playsinline poster="${esc(v.miniatura)}" src="${esc(v.video)}" ${v.formato === 'largo' ? 'style="aspect-ratio:16/9"' : ''}></video><div class="cuerpo">
       <b>${esc(v.titulo)}</b>${v.youtube?.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">YouTube: ${esc(v.youtube.error)}</div>` : ''}<div class="chips" style="margin:0"><span class="chip">${esc(v.canal_nombre || v.canal)}</span><span class="chip">${new Date(v.fecha).toLocaleDateString('es-CO')}</span><span class="chip">${v.duracion || ''} s</span>${v.original ? '<span class="chip a">🌎 versión</span>' : ''}${v.formato === 'largo' ? '<span class="chip a">🎞 Largo</span>' : v.formato === 'derivado' ? '<span class="chip">✂ del largo</span>' : ''}${v.youtube?.stats ? `<span class="chip v">👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</span><span class="chip">❤ ${v.youtube.stats.likes}</span><span class="chip">💬 ${v.youtube.stats.comentarios}</span>${v.youtube.stats.retencion != null ? `<span class="chip a">⏱ ${v.youtube.stats.retencion}% retención</span>` : ''}` : ''}</div>
       <div class="fila"><a class="btn mini pri" href="${esc(v.video)}" download>⬇ Descargar</a>${v.youtube?.url ? `<a class="btn mini" href="${esc(v.youtube.url)}" target="_blank" rel="noopener">▶ ${v.youtube.estado === 'programado' ? 'Programado ' + new Date(v.youtube.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En YouTube'}</a>`
         : (CANALES.find(c => c.id === v.canal)?.youtube ? [CANALES.find(c => c.id === v.canal)] : CANALES.filter(c => c.youtube))
             .map(c => `<button class="btn mini pri" data-yt="${esc(v.tag)}" data-c="${c.id}">▶ Subir a ${esc(c.youtube.nombre)}</button>`).join('')}
       ${v.tiktok?.publish_id ? '<span class="chip v">📲 En TikTok</span>' : CANALES.find(c => c.id === v.canal)?.tiktok && v.formato !== 'largo' ? `<button class="btn mini" data-tt="${esc(v.tag)}">📲 TikTok</button>` : ''}
-      <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini peligro" data-del="${esc(v.tag)}" title="Borrar video">🗑</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button></div></div></div>`).join('')
+      <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini peligro" data-del="${esc(v.tag)}" title="Borrar video">🗑</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button>${v.formato !== 'largo' ? `<button class="btn mini" data-cp="${i}:tk" title="Pie de foto con hashtags para pegar en TikTok">📋 Texto TikTok</button>` : ''}</div></div></div>`).join('')
       : '<div class="vacio">Aún no hay videos. Ve a Producir y dale a «Crear video ahora».</div>';
     $$('[data-yt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'subir', canal: b.dataset.c || '', idea: b.dataset.yt, cantidad: '1' }); toast('▶ Subiendo a YouTube (1-2 min). El botón cambia a «En YouTube» cuando termine.', 7000); }));
     $$('[data-tt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'tiktok', canal: '', idea: b.dataset.tt, cantidad: '1' }); toast('📲 Enviando a tu bandeja de TikTok (1 min). Abre la notificación en TikTok para publicarlo.', 8000); }));
@@ -630,7 +641,7 @@ async function verVideos() {
     });
     $$('[data-cp]').forEach(b => b.onclick = async () => {
       const [i, k] = b.dataset.cp.split(':'), v = ls[+i];
-      const txt = k === 't' ? v.titulo : k === 'd' ? `${v.descripcion}\n\n${(v.hashtags || []).join(' ')}` : v.comentario_fijado;
+      const txt = k === 'tk' ? `${v.titulo} ${(v.hashtags || []).join(' ')} ${(v.tiktok_tags || ['#fyp', '#parati']).join(' ')}`.replace(/#shorts/ig, '').replace(/\s+/g, ' ').trim() : k === 't' ? v.titulo : k === 'd' ? `${v.descripcion}\n\n${(v.hashtags || []).join(' ')}` : v.comentario_fijado;
       try { await navigator.clipboard.writeText(txt); toast('📋 Copiado'); } catch { prompt('Copia:', txt); }
     });
   };
