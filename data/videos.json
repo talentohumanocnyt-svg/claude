@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261210-204001",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Creamos una Aplicación Web Funcional en Menos de 40 Segundos",
+      "fecha": "2026-12-10T20:40:01.514206Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-204001/creamos-una-aplicacion-web-funcional-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-204001/miniatura.jpg",
+      "descripcion": "Ponemos a prueba la IA de v0 de Vercel con un menú interactivo para restaurante.\nObserva cómo pasa de un simple texto a un prototipo funcional en menos de 40 segundos.\nPara ver el paso a paso completo, mira el video largo publicado en el canal.\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#Vercel",
+        "#DemoIA",
+        "#Frontend",
+        "#ReactJS",
+        "#Productividad"
+      ],
+      "etiquetas": [
+        "v0 vercel demo",
+        "crear app en segundos",
+        "prompts para ia",
+        "react componentes",
+        "shadcn ui",
+        "diseño web rápido",
+        "nocode ia",
+        "desarrollo web interactivo"
+      ],
+      "comentario_fijado": "¿Qué tipo de aplicación o sitio web te gustaría crear en menos de un minuto?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 38.1,
+      "idea": "20261209-454526-s3",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "atajo-ia-es1-20261210-203216"
+    },
+    {
       "tag": "atajo-ia-es1-20261210-203746",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
