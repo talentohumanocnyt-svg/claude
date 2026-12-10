@@ -700,6 +700,17 @@
         "tag": "atajo-ia-es1-20261210-203543",
         "tipo": "derivado",
         "largo": "atajo-ia-es1-20261210-203216"
+      },
+      {
+        "id": "b2d157a",
+        "fecha": "2026-12-14",
+        "hora": "15:00",
+        "idea": "20261209-454526-s2",
+        "titulo": "Por qué ChatGPT Falla en Diseño Web y Cómo v0 lo Cambia Todo",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261210-203746",
+        "tipo": "derivado",
+        "largo": "atajo-ia-es1-20261210-203216"
       }
     ],
     "ciclos": [

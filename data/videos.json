@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261210-203746",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Por qué ChatGPT Falla en Diseño Web y Cómo v0 lo Cambia Todo",
+      "fecha": "2026-12-10T20:37:46.531305Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-203746/por-que-chatgpt-falla-en-diseno-web-y-co.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-203746/miniatura.jpg",
+      "descripcion": "Aprende por qué ChatGPT no sirve para diseño web y cómo la tecnología de UI Generativo lo supera.\nv0 de Vercel crea interfaces dinámicas y código listo para usar sin fatiga de configuración.\nLa explicación detallada y los ejemplos completos están en el video largo del canal.\n\nMúsica: \"Funkorama\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#ChatGPT",
+        "#Vercel",
+        "#UIGenerativo",
+        "#ProgramacionIA",
+        "#WebDev"
+      ],
+      "etiquetas": [
+        "chatgpt vs v0",
+        "v0 vercel tutorial",
+        "ui generativo",
+        "react css",
+        "tailwind css",
+        "desarrollo frontend",
+        "inteligencia artificial",
+        "diseño de software"
+      ],
+      "comentario_fijado": "¿Alguna vez intentaste programar una web con ChatGPT y terminaste frustrado?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 38.8,
+      "idea": "20261209-454526-s2",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "atajo-ia-es1-20261210-203216"
+    },
+    {
       "tag": "atajo-ia-es1-20261210-203543",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
