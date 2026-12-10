@@ -121,9 +121,10 @@
       "formato": "antes y después",
       "puntaje": 95,
       "id": "20261209-ae1e3f",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-09T12:13:56.554177Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261210-193337"
     },
     {
       "titulo": "Resume videos de YouTube en esquemas con Mapify",

@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261210-193337",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Recraft AI: crea logos y vectores gratis en segundos",
+      "fecha": "2026-12-10T19:33:37.920761Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-193337/recraft-ai-crea-logos-y-vectores-gratis.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-193337/miniatura.jpg",
+      "descripcion": "Recraft AI te permite crear logos y vectores profesionales gratis en segundos. Aprende a convertir texto en ilustraciones vectoriales editables en formato SVG sin saber diseño gráfico. Esta herramienta de inteligencia artificial es ideal para emprendedores y creadores de contenido. ¿Qué logo o ilustración te gustaría diseñar primero con esta IA?\n\nMúsica: \"Ouroboros\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#recraftai",
+        "#disenografico"
+      ],
+      "etiquetas": [
+        "recraft ai tutorial",
+        "como crear logos con ia",
+        "generador de vectores ia",
+        "inteligencia artificial gratis para disenar",
+        "crear logos gratis",
+        "alternativa a illustrator con ia",
+        "vectores svg gratis ia",
+        "diseno grafico con ia",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿Qué proyecto o marca vas a crear con esta herramienta gratuita?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.9,
+      "idea": "20261209-ae1e3f",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "25b7ae"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261210-191920",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

@@ -530,9 +530,11 @@
         "id": "84k6jm8",
         "fecha": "2026-12-12",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-ae1e3f",
+        "titulo": "Recraft AI: crea logos y vectores gratis en segundos",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261210-193337",
+        "error": null
       },
       {
         "id": "3k7egnd",
