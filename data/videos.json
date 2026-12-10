@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261210-191920",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Las 90 fotos misteriosas de Kris Kremers y Lisanne Froon",
+      "fecha": "2026-12-10T19:19:20.416356Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-191920/las-90-fotos-misteriosas-de-kris-kremers.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-191920/miniatura.jpg",
+      "descripcion": "Kris Kremers y Lisanne Froon: el misterio de las 90 fotos tomadas en la oscuridad absoluta de la jungla panameña. Tras desaparecer en el sendero El Pianista, los forenses hallaron su cámara con perturbadores destellos nocturnos que aún desconciertan al mundo. ¿Crees que las fotos fueron un pedido de auxilio o un registro involuntario de su captor?\n\nImágenes: Wikimedia Commons — Dietmar Rabich (CC BY-SA 4.0); Mendel264 (CC BY-SA 4.0)",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#kriskremers"
+      ],
+      "etiquetas": [
+        "kris kremers",
+        "lisanne froon",
+        "fotos nocturnas panama",
+        "misterios sin resolver",
+        "casos reales",
+        "camara selva panama",
+        "el pianista panama",
+        "desapariciones misteriosas",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Por qué crees que dispararon el flash noventa veces casi hacia el mismo lugar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.5,
+      "idea": "20261210-22d768",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261210-190720",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

@@ -190,9 +190,11 @@
         "id": "9o24d1d",
         "fecha": "2026-12-12",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261210-22d768",
+        "titulo": "Las 90 fotos misteriosas de Kris Kremers y Lisanne Froon",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261210-191920",
+        "error": null
       },
       {
         "id": "jmxe70b",
