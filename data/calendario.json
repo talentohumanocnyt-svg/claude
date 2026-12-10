@@ -180,9 +180,11 @@
         "id": "5cl8xui",
         "fecha": "2026-12-12",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261206-9bah21",
+        "titulo": "El aterrador caso de Cindy James que la policía ignoró",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261210-190720",
+        "error": null
       },
       {
         "id": "9o24d1d",
