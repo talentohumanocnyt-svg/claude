@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261210-011452",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El veneno indetectable del Hombre de Somerton",
+      "fecha": "2026-12-10T01:14:52.812439Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-011452/el-veneno-indetectable-del-hombre-de-som.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261210-011452/miniatura.jpg",
+      "descripcion": "Un veneno indetectable terminó con la vida del Hombre de Somerton sin dejar rastro químico. Los médicos jamás habían visto algo similar en su época. Conoce todos los detalles forenses en el video largo del canal.",
+      "hashtags": [
+        "#CasosMisteriosos",
+        "#Forenses",
+        "#GuerraFria",
+        "#HombreDeSomerton"
+      ],
+      "etiquetas": [
+        "veneno indetectable",
+        "hombre de somerton",
+        "misterio forense",
+        "autopsia misteriosa",
+        "espionaje",
+        "guerra fria",
+        "casos sin resolver",
+        "historia oscura"
+      ],
+      "comentario_fijado": "¿Cómo crees que administraron un tóxico tan potente sin dejar ni una sola huella?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 25.2,
+      "idea": "20261206-cfq116-s2",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261210-010826"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261210-011318",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
