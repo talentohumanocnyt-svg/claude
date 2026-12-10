@@ -689,6 +689,17 @@
         "idea": null,
         "titulo": "",
         "estado": "planeado"
+      },
+      {
+        "id": "6f692a6",
+        "fecha": "2026-12-13",
+        "hora": "15:00",
+        "idea": "20261209-454526-s1",
+        "titulo": "Cómo Diseñar Páginas Web con IA en Segundos Sin Programar",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261210-203543",
+        "tipo": "derivado",
+        "largo": "atajo-ia-es1-20261210-203216"
       }
     ],
     "ciclos": [

@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261210-203543",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Cómo Diseñar Páginas Web con IA en Segundos Sin Programar",
+      "fecha": "2026-12-10T20:35:43.410024Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-203543/como-disenar-paginas-web-con-ia-en-segun.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-203543/miniatura.jpg",
+      "descripcion": "El diseño web con IA acaba de cambiar para siempre con v0 de Vercel.\nDescubre cómo crear interfaces profesionales en cuestión de segundos sin necesidad de programar.\nMira el video completo en nuestro canal para ver la prueba completa en tiempo real.\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#DiseñoWeb",
+        "#InteligenciaArtificial",
+        "#Vercel",
+        "#v0",
+        "#Tecnologia"
+      ],
+      "etiquetas": [
+        "v0 vercel",
+        "diseño web ia",
+        "crear pagina web sin programar",
+        "inteligencia artificial desarrollo web",
+        "nextjs",
+        "frontend ia",
+        "herramientas ia gratis",
+        "desarrollo web 2024"
+      ],
+      "comentario_fijado": "¿Ya habías probado diseñar páginas web utilizando inteligencia artificial?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.8,
+      "idea": "20261209-454526-s1",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "atajo-ia-es1-20261210-203216"
+    },
+    {
       "tag": "atajo-ia-es1-20261210-203216",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
