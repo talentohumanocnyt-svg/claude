@@ -119,7 +119,9 @@ def _buscar_ytdlp(consultas):
     import urllib.parse
     out = {}
     for q in consultas:
-        for url in (f"https://www.youtube.com/results?search_query={urllib.parse.quote(q + ' #shorts')}&sp=EgIIBA%253D%253D",  # este mes
+        qq = urllib.parse.quote(q + " #shorts")
+        for url in (f"https://www.youtube.com/results?search_query={qq}&sp=CAMSBAgEEAE%253D",  # este mes, por vistas
+                    f"https://www.youtube.com/results?search_query={qq}&sp=EgIIBA%253D%253D",  # este mes
                     f"ytsearch25:{q} #shorts"):
             r = subprocess.run(["yt-dlp", "-J", "--flat-playlist", "--playlist-end", "25", "--no-warnings", url],
                                capture_output=True, text=True, timeout=120)
