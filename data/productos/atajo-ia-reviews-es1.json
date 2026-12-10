@@ -1,7 +1,7 @@
 {
   "productos": [
     {
-      "nombre": "NotebookLM",
+      "nombre": "NotebookLM (prueba)",
       "marca": "Google",
       "que_es": "Un cuaderno con IA que entiende tus documentos y puede convertirlos en un resumen de audio tipo podcast.",
       "para_quien": "Estudiantes, profesionales y cualquier persona con cuenta de Google que trabaje con documentos, PDFs o material de estudio.",
@@ -68,7 +68,7 @@
       "id": "notebooklm",
       "carpeta": "notebooklm",
       "firma": "3088b2f72ed1",
-      "activo": true,
+      "activo": false,
       "usos": 1,
       "instrucciones": "--- instrucciones_marca.txt ---\nPRUEBA INTERNA (no es un proveedor real).\nProducto: NotebookLM de Google (gratis con cuenta de Google).\nQué es: un cuaderno con IA que entiende tus documentos.\nMostrar sí o sí: que se sube un PDF y que genera un \"Resumen de audio\" tipo podcast con 2 voces.\nDecir: es gratis con tu cuenta de Google.\nNO decir: que reemplaza a un profesor ni que es 100% exacto. No mostrar datos personales.\nCTA: búscalo como NotebookLM.",
       "actualizado": "2026-12-10"

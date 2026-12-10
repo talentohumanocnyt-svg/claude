@@ -309,7 +309,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             **({"formula": idea["formula"]} if idea.get("formula") else {})}
     if prod:
         productos.contar_uso(cid, prod["id"])
-        info["hashtags"] = list(dict.fromkeys(info["hashtags"] + (prod.get("hashtags_marca") or [])[:2]))
+        vistos = set()
+        info["hashtags"] = [h for h in info["hashtags"] + (prod.get("hashtags_marca") or [])[:2] if not (h.lower() in vistos or vistos.add(h.lower()))]
     guardar_json(carpeta / "info.json", info)
     info["_g"], info["_vis"], info["_tiempos"] = g, vis_escenas, [round(t, 2) for t, _ in escenas_t]
     return salida, mini, carpeta / "info.json", info

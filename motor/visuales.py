@@ -511,16 +511,30 @@ def materializar(visual, prep, orden, ninguna, n, carpeta, idx0, modo_canal, rep
 
 
 def producto(url, destino):
-    """Imagen del producto (enlace directo a la foto) puesta sobre un fondo desenfocado del mismo color."""
+    """Foto/pantalla real del producto como tarjeta con esquinas redondeadas y sombra sobre su propio fondo
+    desenfocado y oscurecido; deja libre la parte de abajo para que el subtítulo se lea siempre."""
+    from PIL import ImageEnhance
     try:
         if str(url).startswith("http"):
             _bajar(url, destino, timeout=60)
         else:
             shutil.copy(url, destino)
         im = Image.open(destino).convert("RGB")
-        fondo = im.resize((W, H)).filter(ImageFilter.GaussianBlur(40))
-        im.thumbnail((int(W * 0.86), int(H * 0.7)))
-        fondo.paste(im, ((W - im.width) // 2, int(H * 0.42 - im.height / 2)))
+        fondo = ImageEnhance.Brightness(im.resize((W, H)).filter(ImageFilter.GaussianBlur(45))).enhance(0.42)
+        maxw, maxh = int(W * (0.62 if HORIZONTAL else 0.84)), int(H * (0.78 if HORIZONTAL else 0.56))
+        im.thumbnail((maxw, maxh), Image.LANCZOS)
+        if im.width < maxw * 0.7 and im.height < maxh * 0.7:  # fotos chicas: se agrandan
+            k = min(maxw / im.width, maxh / im.height)
+            im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+        r = max(18, int(min(im.size) * 0.05))
+        masc = Image.new("L", im.size, 0)
+        ImageDraw.Draw(masc).rounded_rectangle([0, 0, im.width - 1, im.height - 1], r, fill=255)
+        x, y = (W - im.width) // 2, int(H * (0.46 if HORIZONTAL else 0.33) - im.height / 2)
+        y = max(int(H * 0.05), y)
+        sombra = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(sombra).rounded_rectangle([x + 10, y + 22, x + im.width + 10, y + im.height + 22], r, fill=170)
+        fondo.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), sombra.filter(ImageFilter.GaussianBlur(28)))
+        fondo.paste(im, (x, y), masc)
         fondo.save(destino, quality=92)
         return {"tipo": "foto", "ruta": str(destino), "credito": "producto"}
     except Exception as e:

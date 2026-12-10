@@ -129,7 +129,7 @@
       "yt_publicar": "manual",
       "yt_visibilidad": "public",
       "ugc_publicidad": true,
-      "productos_drive": "repo:pruebas/productos",
+      "productos_drive": "",
       "tt_auto": true,
       "largos_semana": 0
     }
