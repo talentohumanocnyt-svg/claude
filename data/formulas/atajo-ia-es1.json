@@ -1,3 +1,62 @@
 {
-  "formulas": []
+  "formulas": [
+    {
+      "nombre": "Convierte imágenes en videos con IA + paso a paso en pantalla",
+      "idioma_original": "en",
+      "tema_original": "Herramientas de IA para animar imágenes",
+      "duracion_s": 65,
+      "por_que_funciona": [
+        "Resuelve un problema muy visual y demandado para creadores de contenido",
+        "Demostración paso a paso sin rodeos ni explicaciones largas",
+        "Uso de ejemplos atractivos (antes y después) en los primeros segundos"
+      ],
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "Are you looking for ways to transform images into engaging videos for your social media, website, or presentations?",
+        "plantilla": "¿Estás buscando formas de [lograr objetivo deseado] para [tu nicho/canal]? Mira esto"
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Muestra ejemplos atractivos de imágenes convertidas en video y plantea el problema",
+          "texto_pantalla": "IMAGE TO VIDEO",
+          "visual": "Ejemplos de imágenes transformadas y cursor interactuando"
+        },
+        {
+          "seg": "5-20",
+          "que_pasa": "Presenta el tutorial y cómo buscar la herramienta gratuita",
+          "texto_pantalla": "Free AI Tool",
+          "visual": "Captura de pantalla de búsqueda en Google"
+        },
+        {
+          "seg": "20-55",
+          "que_pasa": "Paso a paso en la plataforma (login, subida de imagen, prompt, duración y botón de crear)",
+          "texto_pantalla": "PixVerse AI",
+          "visual": "Navegación grabada de la interfaz web"
+        },
+        {
+          "seg": "55-65",
+          "que_pasa": "Resultado final, descarga y llamada a la acción para compartir",
+          "texto_pantalla": "Download",
+          "visual": "Video generado final en bucle"
+        }
+      ],
+      "ritmo": "Cambios visuales constantes cada 3-5 segundos alternando entre ejemplos estéticos y grabación de pantalla en ordenador",
+      "textos_pantalla": "Títulos grandes en la parte superior con fuente sans-serif en blanco y negro, y subtítulos dinámicos resaltando palabras clave",
+      "voz": "Tono tutorial, directo, instructivo, en segunda persona y con ritmo pausado para facilitar el seguimiento",
+      "musica_sonidos": "Música instrumental corporativa y moderna de fondo con efectos de clic discretos",
+      "cierre": "CTA directo invitando a dar like, compartir y dejar comentarios con dudas",
+      "cta": "Dale a like, comparte si te ha servido y deja un comentario si tienes dudas",
+      "para_ugc": "Muestra la pantalla de tu móvil o PC realizando el proceso con tu cara en una esquina pequeña (PIP) para dar más confianza en herramientas o apps",
+      "adaptacion": "Usa una herramienta de IA actual y gratuita de animación de imágenes, graba tu pantalla de forma limpia con anotaciones visuales (flechas o recuadros) y mantén el tutorial por debajo de 60 segundos",
+      "id": "25b7ae",
+      "url": "https://www.youtube.com/shorts/zNV_89TVenU",
+      "activo": true,
+      "fecha": "2026-12-10",
+      "usos": 0,
+      "titulo": "Image To Video Ai Free Tool",
+      "vistas": 626402,
+      "canal_origen": "Webbyfans Tech Ai Pro"
+    }
+  ]
 }
