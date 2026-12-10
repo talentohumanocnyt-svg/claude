@@ -176,9 +176,10 @@
       "formato": "explicación",
       "puntaje": 94,
       "id": "20261209-454526",
-      "estado": "en_produccion",
+      "estado": "hecho",
       "creada": "2026-12-09T12:13:56.554224Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261210-203216"
     },
     {
       "titulo": "Crea música libre de derechos con Suno AI",
@@ -215,9 +216,10 @@
       "formato": "antes y después",
       "puntaje": 93,
       "id": "20261209-7c2a77",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-09T12:13:56.554245Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261210-204906"
     }
   ]
 }

@@ -540,9 +540,11 @@
         "id": "3k7egnd",
         "fecha": "2026-12-12",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-7c2a77",
+        "titulo": "Limpia el audio de tus videos gratis con ElevenLabs",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261210-204906",
+        "error": null
       },
       {
         "id": "3qqs5hw",
@@ -550,8 +552,11 @@
         "hora": "17:00",
         "tipo": "largo",
         "idea": null,
-        "titulo": "",
-        "estado": "produciendo"
+        "titulo": "v0 de Vercel: Diseña Páginas Web con IA en Segundos Sin Programar",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261210-203216",
+        "yt_url": null,
+        "error": null
       },
       {
         "id": "rdvljiq",

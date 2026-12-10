@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261210-204906",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Limpia el audio de tus videos gratis con ElevenLabs",
+      "fecha": "2026-12-10T20:49:06.257587Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-204906/limpia-el-audio-de-tus-videos-gratis-con.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261210-204906/miniatura.jpg",
+      "descripcion": "Limpia el audio de tus videos con ElevenLabs Voice Isolator y elimina cualquier ruido de fondo gratis. Descubre cómo transformar grabaciones con viento, tráfico o eco en sonido de estudio profesional en un solo clic. ¿En qué lugar con más ruido has tenido que grabar un video?\n\nMúsica: \"Ouroboros\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#ediciondevideo",
+        "#elevenlabs",
+        "#herramientasdeia",
+        "#trucosdeia"
+      ],
+      "etiquetas": [
+        "elevenlabs voice isolator",
+        "como limpiar audio de video",
+        "quitar ruido de fondo con ia",
+        "ia gratis audio",
+        "mejora tu microfono con ia",
+        "elevenlabs gratis",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿En qué lugar con más ruido has tenido que grabar un video hasta ahora?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.3,
+      "idea": "20261209-7c2a77",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "8b2fa2"
+    },
+    {
       "tag": "atajo-ia-es1-20261210-204207",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
