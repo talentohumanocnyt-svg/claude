@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261211-114421",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "GEMA-freie Musik kostenlos erstellen mit Suno AI",
+      "fecha": "2026-12-11T11:44:21.556203Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261211-114421/gema-freie-musik-kostenlos-erstellen-mit.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261211-114421/miniatura.jpg",
+      "descripcion": "Wie du kostenlos copyright-freie Musik mit Suno AI erstellst. Generiere komplette Songs mit Gesang und Text ohne Lizenzgebühren für YouTube, TikTok und Reels mit Künstlicher Intelligenz. Welches Musikgenre möchtest du zuerst ausprobieren?\n\nMusik: \"Fearless First\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#kuenstlicheintelligenz",
+        "#sunoai",
+        "#gemafreiemusik",
+        "#kitools"
+      ],
+      "etiquetas": [
+        "suno ai",
+        "gemafreie musik kostenlos",
+        "musik mit ki erstellen",
+        "künstliche intelligenz musik",
+        "musik für videos ohne copyright",
+        "wie benutzt man suno ai",
+        "kostenlose ki tools",
+        "ki musikgenerator",
+        "ki abkürzung"
+      ],
+      "comentario_fijado": "Welches Musikgenre möchtest du als Erstes mit KI erstellen?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 29.7,
+      "idea": "20261209-c32d6a-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261211-114233"
+    },
+    {
       "tag": "atajo-ia-es1-20261211-114233",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
