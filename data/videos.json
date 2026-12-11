@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261211-113254",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Cómo Resumir Videos de YouTube en Segundos con IA (Mapify)",
+      "fecha": "2026-12-11T11:32:54.095436Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261211-113254/como-resumir-videos-de-youtube-en-segund.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261211-113254/miniatura.jpg",
+      "descripcion": "Cómo resumir videos de YouTube en segundos usando la IA de Mapify. Transforma tutoriales o clases largas en esquemas visuales interactivos para aprender mucho más rápido. ¿Qué video o documental largo te gustaría resumir hoy mismo?\n\nMúsica: \"Raving Energy\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#IA",
+        "#Productividad",
+        "#Mapify",
+        "#Estudiantes"
+      ],
+      "etiquetas": [
+        "mapify ia",
+        "resumir videos youtube ia",
+        "mapas mentales inteligencia artificial",
+        "herramientas ia gratis",
+        "como resumir un video largo",
+        "ia para estudiantes",
+        "trucos de productividad",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿Qué video o clase de YouTube te gustaría convertir en mapa mental hoy?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 29.3,
+      "idea": "20261209-0405f0",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "25b7ae"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261211-112400",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

@@ -566,9 +566,11 @@
         "id": "rdvljiq",
         "fecha": "2026-12-13",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-0405f0",
+        "titulo": "Cómo Resumir Videos de YouTube en Segundos con IA (Mapify)",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261211-113254",
+        "error": null
       },
       {
         "id": "3xbaay9",
