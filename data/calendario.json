@@ -576,9 +576,11 @@
         "id": "3xbaay9",
         "fecha": "2026-12-13",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-c32d6a",
+        "titulo": "Cómo crear música sin copyright gratis con Suno AI",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261211-114233",
+        "error": null
       },
       {
         "id": "jej91uy",

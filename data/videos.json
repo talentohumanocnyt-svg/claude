@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261211-114233",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Cómo crear música sin copyright gratis con Suno AI",
+      "fecha": "2026-12-11T11:42:33.021027Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261211-114233/como-crear-musica-sin-copyright-gratis-c.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261211-114233/miniatura.jpg",
+      "descripcion": "Cómo crear música sin copyright gratis con Suno AI. Genera canciones completas con voz y letra libre de derechos para YouTube, TikTok y Reels usando inteligencia artificial. ¿Qué género musical te gustaría probar primero en tu próximo video?\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#sunoai",
+        "#musicasincopyright",
+        "#trucosdeia"
+      ],
+      "etiquetas": [
+        "suno ai",
+        "musica sin copyright gratis",
+        "crear musica con ia",
+        "inteligencia artificial musica",
+        "musica para videos sin copyright",
+        "como usar suno ai",
+        "herramientas ia gratis",
+        "generador de musica ia",
+        "atajo ia"
+      ],
+      "comentario_fijado": "¿De qué género te gustaría crear tu primera canción con IA?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 32.3,
+      "idea": "20261209-c32d6a",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "25b7ae"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261211-113456",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
