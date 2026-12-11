@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261211-113456",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "YouTube-Videos in Sekunden zusammenfassen mit KI (Mapify)",
+      "fecha": "2026-12-11T11:34:56.173999Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261211-113456/youtube-videos-in-sekunden-zusammenfasse.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261211-113456/miniatura.jpg",
+      "descripcion": "So fasst du YouTube-Videos in Sekundenschnelle mit der KI Mapify zusammen! Verwandle lange Tutorials oder Vorlesungen in interaktive Mindmaps, um viel schneller zu lernen. Welches lange Video möchtest du heute zusammenfassen?\n\nMusik: \"Run Amok\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#KI",
+        "#Produktivität",
+        "#Mapify",
+        "#Lernen"
+      ],
+      "etiquetas": [
+        "mapify ki",
+        "youtube videos zusammenfassen ki",
+        "mindmaps künstliche intelligenz",
+        "kostenlose ki tools",
+        "langes video zusammenfassen",
+        "ki für studenten",
+        "produktivität hacks",
+        "ki abkürzung"
+      ],
+      "comentario_fijado": "Welches YouTube-Video möchtest du heute in eine Mindmap verwandeln?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 26.5,
+      "idea": "20261209-0405f0-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261211-113254"
+    },
+    {
       "tag": "atajo-ia-es1-20261211-113254",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
