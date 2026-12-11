@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261211-111414",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El aterrador sonido que la NASA grabó tras la Luna",
+      "fecha": "2026-12-11T11:14:14.306474Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261211-111414/el-aterrador-sonido-que-la-nasa-grabo-tr.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261211-111414/miniatura.jpg",
+      "descripcion": "El aterrador sonido de la Luna que la NASA ocultó por décadas. En 1969 la tripulación del Apolo 10 escuchó una interferencia inexplicable en el lado oculto del satélite. ¿Crees que fue una simple falla técnica o algo más en el espacio?",
+      "hashtags": [
+        "#misterios",
+        "#apolo10",
+        "#nasa",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "apolo 10 sonido luna",
+        "música misteriosa nasa",
+        "lado oculto de la luna",
+        "audios desclasificados nasa",
+        "misterios del espacio real",
+        "historias de astronautas",
+        "casos reales espeluznantes"
+      ],
+      "comentario_fijado": "¿Piensas que fue interferencia de radio o un misterio sin resolver en la Luna?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.0,
+      "idea": "20261210-aae91a",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261210-205037",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
