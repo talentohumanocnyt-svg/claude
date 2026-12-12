@@ -900,7 +900,11 @@
       "formato": "derivado",
       "largo": "el-archivo-de-gust-yl1-20261210-010826",
       "youtube": {
-        "error": "YouTube rechazó el permiso del canal; reconéctalo en la app ({\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n})"
+        "id": "3xIfolMXUVg",
+        "url": "https://youtube.com/shorts/3xIfolMXUVg",
+        "estado": "programado",
+        "publica": "2026-12-14T15:00:00-05:00",
+        "subido": "2026-12-12T14:29:37.343504Z"
       }
     },
     {
