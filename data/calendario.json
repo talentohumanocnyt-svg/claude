@@ -193,9 +193,10 @@
         "hora": "20:00",
         "idea": "20261210-22d768",
         "titulo": "Las 90 fotos misteriosas de Kris Kremers y Lisanne Froon",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261210-191920",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/gN-hL8Dzf_U"
       },
       {
         "id": "jmxe70b",
