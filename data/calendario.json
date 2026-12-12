@@ -220,9 +220,11 @@
         "id": "iak9q4l",
         "fecha": "2026-12-14",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261210-d2d022",
+        "titulo": "El misterio de Kenny Veach y la cueva prohibida",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261212-061112",
+        "error": null
       },
       {
         "id": "fzvdn2b",

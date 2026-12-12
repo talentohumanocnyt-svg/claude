@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261212-061112",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Kenny Veach y la cueva prohibida",
+      "fecha": "2026-12-12T06:11:12.034591Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261212-061112/el-misterio-de-kenny-veach-y-la-cueva-pr.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261212-061112/miniatura.jpg",
+      "descripcion": "Kenny Veach y la Cueva M: el misterio del explorador que desapareció tras encontrar un lugar prohibido en el desierto. Dejó perturbadores comentarios en internet antes de esfumarse y las autoridades solo hallaron su teléfono al borde de un abismo. ¿Crees que descubrió un secreto militar o algo sobrenatural?",
+      "hashtags": [
+        "#misteriosreales",
+        "#kennyveach",
+        "#cuevam",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "kenny veach",
+        "cueva m nevada",
+        "desaparicion kenny veach",
+        "misterios sin resolver",
+        "casos reales de misterio",
+        "cueva prohibida desierto",
+        "explorador desaparecido",
+        "pozo minero misterio",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Qué crees que ocurrió realmente con Kenny dentro de ese desierto?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.6,
+      "idea": "20261210-d2d022",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261211-114421",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
