@@ -226,9 +226,10 @@
         "hora": "11:00",
         "idea": "20261210-d2d022",
         "titulo": "El misterio de Kenny Veach y la cueva prohibida",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261212-061112",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/7PCgQHDx78Y"
       },
       {
         "id": "fzvdn2b",
