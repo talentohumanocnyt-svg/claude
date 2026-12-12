@@ -237,9 +237,10 @@
         "hora": "20:00",
         "idea": "20261210-9f6fd9",
         "titulo": "El misterio de Gloria Ramirez: la mujer más tóxica del mundo",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261212-061505",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/cpnDV89ssvY"
       },
       {
         "id": "sx53z5z",
