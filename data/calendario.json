@@ -414,9 +414,10 @@
         "hora": "17:00",
         "idea": "20261206-cfq116",
         "titulo": "El hombre de Somerton: El mensaje oculto que desconcertó al mundo",
-        "estado": "listo",
+        "estado": "publicado",
         "tag": "el-archivo-de-gust-yl1-20261210-010826",
-        "tipo": "largo"
+        "tipo": "largo",
+        "yt_url": "https://youtu.be/5uCqPZGyDIU"
       },
       {
         "id": "35629cf",

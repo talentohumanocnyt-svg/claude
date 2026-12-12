@@ -974,7 +974,14 @@
       "duracion": 463.3,
       "idea": "20261206-cfq116",
       "idioma": "es",
-      "formato": "largo"
+      "formato": "largo",
+      "youtube": {
+        "id": "5uCqPZGyDIU",
+        "url": "https://youtu.be/5uCqPZGyDIU",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-12T14:28:51.699949Z"
+      }
     },
     {
       "tag": "ki-abkurzung-de1-20261209-123159",
