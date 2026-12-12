@@ -205,9 +205,10 @@
       "formato": "lista",
       "puntaje": 90,
       "id": "20261209-f3219d",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-09T12:13:56.554239Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261212-062058"
     },
     {
       "titulo": "Limpia el audio de tus videos con ElevenLabs",

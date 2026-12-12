@@ -590,9 +590,11 @@
         "id": "jej91uy",
         "fecha": "2026-12-14",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261209-f3219d",
+        "titulo": "Genspark AI: La herramienta para investigar 10 veces más rápido",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261212-062058",
+        "error": null
       },
       {
         "id": "4ijk57b",

@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261212-062058",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Genspark AI: La herramienta para investigar 10 veces más rápido",
+      "fecha": "2026-12-12T06:20:58.507112Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261212-062058/genspark-ai-la-herramienta-para-investig.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261212-062058/miniatura.jpg",
+      "descripcion": "Genspark AI te ayuda a investigar temas difíciles en segundos sin publicidad ni spam de Google. Aprende cómo usar este buscador con inteligencia artificial para estructurar tareas y reportes profesionales al instante. ¿Qué tema vas a investigar con esta herramienta?\n\nMúsica: \"Itty Bitty 8 Bit\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#InteligenciaArtificial",
+        "#GensparkAI",
+        "#HerramientasIA",
+        "#Productividad"
+      ],
+      "etiquetas": [
+        "genspark ai",
+        "como investigar con ia",
+        "alternativas a google con ia",
+        "atajo ia",
+        "herramientas ia gratis",
+        "ia para estudiantes",
+        "buscadores con inteligencia artificial",
+        "productividad con ia"
+      ],
+      "comentario_fijado": "¿Qué tema te gustaría investigar hoy mismo usando Genspark AI?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 32.9,
+      "idea": "20261209-f3219d",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "25b7ae"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261212-061505",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
