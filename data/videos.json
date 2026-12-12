@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261212-063220",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Die kostenlose KI, die Midjourney schlägt: FLUX.1",
+      "fecha": "2026-12-12T06:32:20.570436Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261212-063220/die-kostenlose-ki-die-midjourney-schlagt.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261212-063220/miniatura.jpg",
+      "descripcion": "Die gratis KI, die Midjourney schlägt, heißt FLUX.1 – und du kannst sie heute kostenlos testen. Erstelle hyperrealistische Bilder und perfekten Text auf Fotos ohne einen Cent auszugeben. Hast du sie schon auf Hugging Face ausprobiert?\n\nMusik: \"Desert City\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#künstlicheintelligenz",
+        "#flux1",
+        "#midjourneyalternative",
+        "#kitools"
+      ],
+      "etiquetas": [
+        "flux 1 ki gratis",
+        "midjourney alternative kostenlos",
+        "flux 1 anleitung",
+        "ki bilder generieren gratis",
+        "huggingface flux 1",
+        "gratis ki tools 2026",
+        "ki abkürzung",
+        "chatgpt tipps deutsch"
+      ],
+      "comentario_fijado": "Was wirst du FLUX.1 als Allererstes generieren lassen?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 37.5,
+      "idea": "20261212-24ebb7-de",
+      "idioma": "de",
+      "formato": "short",
+      "formula": "8b2fa2",
+      "original": "atajo-ia-es1-20261212-063109"
+    },
+    {
       "tag": "atajo-ia-es1-20261212-063109",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
