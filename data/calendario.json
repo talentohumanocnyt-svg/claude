@@ -385,10 +385,11 @@
         "hora": "15:00",
         "idea": "20261206-cfq116-s2",
         "titulo": "El veneno indetectable del Hombre de Somerton",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261210-011452",
         "tipo": "derivado",
-        "largo": "el-archivo-de-gust-yl1-20261210-010826"
+        "largo": "el-archivo-de-gust-yl1-20261210-010826",
+        "yt_url": "https://youtube.com/shorts/vm6RVfU_MZw"
       },
       {
         "id": "6c85d9f",
