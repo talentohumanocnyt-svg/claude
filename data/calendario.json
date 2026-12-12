@@ -204,9 +204,10 @@
         "hora": "11:00",
         "idea": "20261210-aae91a",
         "titulo": "El aterrador sonido que la NASA grabó tras la Luna",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261211-111414",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/gxRnPDEh728"
       },
       {
         "id": "yz1piw0",
