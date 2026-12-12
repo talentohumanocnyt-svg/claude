@@ -758,7 +758,14 @@
       "duracion": 38.7,
       "idea": "20261206-9bah21",
       "idioma": "es",
-      "formato": "short"
+      "formato": "short",
+      "youtube": {
+        "id": "j65NV5haHWw",
+        "url": "https://youtube.com/shorts/j65NV5haHWw",
+        "estado": "programado",
+        "publica": "2026-12-12T11:00:00-05:00",
+        "subido": "2026-12-12T14:28:57.123093Z"
+      }
     },
     {
       "tag": "atajo-ia-reviews-es1-20261210-020012",
