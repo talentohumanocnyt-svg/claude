@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261212-062232",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Genspark AI: 10x schneller recherchieren mit KI",
+      "fecha": "2026-12-12T06:22:32.276850Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261212-062232/genspark-ai-10x-schneller-recherchieren.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261212-062232/miniatura.jpg",
+      "descripcion": "Genspark AI hilft dir, komplexe Themen in Sekundenschnelle ohne Werbung oder Google-Spam zu recherchieren. Erfahre, wie du diese KI-Suchmaschine nutzt, um Aufgaben und professionelle Berichte sofort zu strukturieren. Welches Thema wirst du damit recherchieren?\n\nMusik: \"Funkorama\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#KünstlicheIntelligenz",
+        "#GensparkAI",
+        "#KITools",
+        "#Produktivität"
+      ],
+      "etiquetas": [
+        "genspark ai",
+        "recherche mit ki",
+        "google alternative ki",
+        "ki abkürzung",
+        "kostenlose ki tools",
+        "ki für studenten",
+        "ki suchmaschine",
+        "produktivität mit ki"
+      ],
+      "comentario_fijado": "Welches Thema möchtest du heute noch mit Genspark AI recherchieren?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 30.0,
+      "idea": "20261209-f3219d-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261212-062058"
+    },
+    {
       "tag": "atajo-ia-es1-20261212-062058",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
