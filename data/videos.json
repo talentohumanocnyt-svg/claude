@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261212-063109",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "La IA gratis que supera a Midjourney: FLUX.1",
+      "fecha": "2026-12-12T06:31:09.681071Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261212-063109/la-ia-gratis-que-supera-a-midjourney-flu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261212-063109/miniatura.jpg",
+      "descripcion": "La IA gratis que supera a Midjourney se llama FLUX.1 y puedes probarla hoy. Descubre cómo generar imágenes hiperrealistas y texto perfecto en fotos sin pagar nada. ¿Ya la probaste en Hugging Face?\n\nMúsica: \"Prelude and Action\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#flux1",
+        "#midjourneygratis",
+        "#herramientasdia"
+      ],
+      "etiquetas": [
+        "flux 1 ia gratis",
+        "alternativa midjourney gratis",
+        "como usar flux 1",
+        "ia para crear imagenes hiperrealistas",
+        "huggingface flux 1",
+        "herramientas de ia gratis 2026",
+        "atajo ia",
+        "trucos de inteligencia artificial"
+      ],
+      "comentario_fijado": "¿Qué es lo primero que le vas a pedir a FLUX.1 que genere?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 42.0,
+      "idea": "20261212-24ebb7",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "8b2fa2"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261212-062232",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",

@@ -600,9 +600,11 @@
         "id": "4ijk57b",
         "fecha": "2026-12-14",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261212-24ebb7",
+        "titulo": "La IA gratis que supera a Midjourney: FLUX.1",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261212-063109",
+        "error": null
       },
       {
         "id": "emai85u",
