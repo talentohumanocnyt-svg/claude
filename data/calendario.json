@@ -230,9 +230,11 @@
         "id": "fzvdn2b",
         "fecha": "2026-12-14",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261210-9f6fd9",
+        "titulo": "El misterio de Gloria Ramirez: la mujer más tóxica del mundo",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261212-061505",
+        "error": null
       },
       {
         "id": "sx53z5z",

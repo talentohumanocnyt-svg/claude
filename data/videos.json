@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261212-061505",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Gloria Ramirez: la mujer más tóxica del mundo",
+      "fecha": "2026-12-12T06:15:05.762062Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261212-061505/el-misterio-de-gloria-ramirez-la-mujer-m.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261212-061505/miniatura.jpg",
+      "descripcion": "El caso de Gloria Ramirez y la intoxicación masiva en urgencias. En 1994, el cuerpo de una paciente desprendió vapores que dejaron inconscientes a médicos y enfermeras en California. ¿Crees que fue una extraña reacción médica o un encubrimiento químico?",
+      "hashtags": [
+        "#misterio",
+        "#gloriaramirez",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "gloria ramirez",
+        "la mujer toxica",
+        "misterios medicos",
+        "casos reales",
+        "misterios sin resolver",
+        "hospital riverside",
+        "historias reales espeluznantes",
+        "autopsias misteriosas"
+      ],
+      "comentario_fijado": "¿Crees que fue una extraña reacción química o se ocultó algo más peligroso en ese hospital?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 37.4,
+      "idea": "20261210-9f6fd9",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261212-061112",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
