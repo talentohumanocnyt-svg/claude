@@ -453,6 +453,17 @@
         "estado": "listo",
         "tag": "el-archivo-de-gust-yl1-20261213-210504",
         "tipo": "largo"
+      },
+      {
+        "id": "869a1b3",
+        "fecha": "2026-12-15",
+        "hora": "15:00",
+        "idea": "20261210-5f3a13-s1",
+        "titulo": "El código extraterrestre que la ciencia no explica",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261213-210841",
+        "tipo": "derivado",
+        "largo": "el-archivo-de-gust-yl1-20261213-210504"
       }
     ],
     "ciclos": [],
