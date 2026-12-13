@@ -450,9 +450,10 @@
         "hora": "17:00",
         "idea": "20261210-5f3a13",
         "titulo": "Señal Wow: Los 72 segundos del espacio que la ciencia no explica",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261213-210504",
-        "tipo": "largo"
+        "tipo": "largo",
+        "yt_url": "https://youtu.be/GJBKohcnGIk"
       },
       {
         "id": "869a1b3",
