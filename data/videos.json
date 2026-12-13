@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261213-211108",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La misteriosa frecuencia prohibida de la señal Wow",
+      "fecha": "2026-12-13T21:11:08.791998Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-211108/la-misteriosa-frecuencia-prohibida-de-la.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-211108/miniatura.jpg",
+      "descripcion": "La señal Wow utilizó la frecuencia protegida del hidrógeno cósmico. Cualquier transmisión terrestre en esa banda estaba terminantemente prohibida en todo el planeta. La historia completa está en el video largo del canal.",
+      "hashtags": [
+        "#SeñalWow",
+        "#Ciencia",
+        "#EspacioProfundo",
+        "#Universo"
+      ],
+      "etiquetas": [
+        "frecuencia de hidrogeno",
+        "señal wow",
+        "astrofisica",
+        "radioastronomia",
+        "seti",
+        "ondas de radio",
+        "espacio",
+        "misterio espacial"
+      ],
+      "comentario_fijado": "¿Fue una transmisión alienígena o una prueba militar secreta?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 30.5,
+      "idea": "20261210-5f3a13-s2",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261213-210504"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261213-210841",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
