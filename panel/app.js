@@ -719,10 +719,19 @@ async function verVideos() {
 }
 
 // ================= AJUSTES =================
+async function pintarChequeo() {
+  const el = $('#a-estado'); if (!el) return;
+  const d = (await leer('data/chequeo.json', null)).data;
+  if (!d) { el.innerHTML = 'Todavía no se ha revisado. Toca «Revisar conexiones» (tarda ~1 min).'; return; }
+  el.innerHTML = `<small>Última revisión: ${esc(d.fecha.replace('T', ' '))}</small>` + Object.entries(d.resultados).map(([n, r]) =>
+    `<div style="margin-top:4px">${r.ok ? '✅' : r.ok === null ? '⚪' : '❌'} <b>${esc(n)}</b> — ${esc(r.msg)}</div>`).join('');
+}
+
 function verAjustes() {
   const m = $('main');
   const enlaceToken = `https://github.com/settings/tokens/new?scopes=repo,workflow&description=${encodeURIComponent('Fábrica de Shorts')}`;
   m.innerHTML = `<h1>Ajustes</h1><p class="sub">Se guardan en este navegador. Las claves de Gemini y Pexels también se guardan cifradas en GitHub para que el motor trabaje solo.</p>
+  <div class="tarjeta" style="max-width:720px;margin-bottom:14px"><div class="fila" style="justify-content:space-between"><b>🩺 Estado de las conexiones</b><button class="btn mini pri" id="a-chequeo">Revisar conexiones</button></div><div id="a-estado" class="ayuda" style="margin-top:8px">Cargando…</div></div>
   <div class="tarjeta" style="max-width:720px">
     <div class="paso ${cfg.token ? 'listo' : ''}"><div class="n">1</div><div><b>Conectar GitHub</b><div class="ayuda">Abre <a href="${enlaceToken}" target="_blank" rel="noopener">este enlace</a>, en «Expiration» elige <b>No expiration</b>, baja y toca <b>Generate token</b>. Copia el código (empieza por ghp_) y pégalo aquí.</div>
       <input type="password" id="a-token" placeholder="ghp_…" value="${esc(cfg.token)}" style="margin-top:8px"></div></div>
@@ -759,6 +768,12 @@ function verAjustes() {
   <h2>Motor</h2><div class="tarjeta" style="max-width:720px"><p style="margin-top:0">Haz un video de prueba con un guion de ejemplo (no gasta ideas).</p><button class="btn" id="a-demo">🧪 Probar el motor</button>
   <p class="ayuda">Repositorio: <a href="https://github.com/${REPO.o}/${REPO.r}" target="_blank" rel="noopener">${REPO.o}/${REPO.r}</a></p></div>`;
   $('#a-demo').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'demo', canal: '', idea: '', cantidad: '1' }); toast('🧪 Prueba en marcha. Mírala en Producir.'); });
+  pintarChequeo();
+  $('#a-chequeo').onclick = e => conCarga(e.currentTarget, async () => {
+    await lanzar({ accion: 'chequeo', canal: '', idea: '', cantidad: '1' });
+    $('#a-estado').innerHTML = '⏳ Probando cada clave contra su servicio… (~1 min). Vuelve a abrir Ajustes en un momento.';
+    setTimeout(() => { if ($('#a-estado')) pintarChequeo(); }, 90000);
+  });
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
     cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim();
