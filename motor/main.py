@@ -745,7 +745,9 @@ def main():
         # .github/prueba.txt puede pedir una acción: "calendario <canal> [días]", "metricas", "radar <canal>"
         orden = (RAIZ / ".github" / "prueba.txt").read_text(encoding="utf-8").split() if (RAIZ / ".github" / "prueba.txt").exists() else []
         estilos_demo = orden[1].split(",") if orden and orden[0] == "demo" and len(orden) > 1 else []
-        if orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo", "productos", "referentes", "formula", "producir") and os.environ.get("GEMINI_API_KEY"):
+        if orden and orden[0] == "chequeo":
+            accion = "chequeo"
+        elif orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo", "productos", "referentes", "formula", "producir") and os.environ.get("GEMINI_API_KEY"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
             if accion in ("formula", "producir") and len(orden) > 2 and not orden[2].isdigit():
@@ -777,6 +779,11 @@ def main():
         sys.exit(0 if ok else 1)
     if accion == "metricas":
         actualizar_metricas()
+        return
+    if accion == "chequeo":
+        from . import chequeo
+        chequeo.correr(todos, config())
+        git_guardar("🩺 chequeo de conexiones")
         return
     if accion in ("productos", "referentes", "formula"):
         from . import productos, referentes
