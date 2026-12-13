@@ -259,9 +259,10 @@
         "hora": "20:00",
         "idea": "20261210-fe592f",
         "titulo": "El hackeo televisivo que el FBI jamás pudo resolver",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261213-140158",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/B797w2PKvIA"
       },
       {
         "id": "ywumi7k",
