@@ -479,7 +479,9 @@ def elegir_lote(escenas, bloque=12):
                 continue
             el = [mapa[k][int(x)] for x in item.get("elegidas", []) if str(x).isdigit() and int(x) < len(mapa[k])]
             el = list(dict.fromkeys(el))
-            out[k] = (el + [i for i in range(len(escenas[k]["cands"])) if i not in el], bool(item.get("ninguna_sirve")) and not el)
+            # lo que la IA no eligió va después; las fotos de archivo no elegidas, al final (una foto real equivocada se nota mucho)
+            resto = sorted((i for i in range(len(escenas[k]["cands"])) if i not in el), key=lambda i: escenas[k]["cands"][i].get("clave", ("",))[0] == "w")
+            out[k] = (el + resto, bool(item.get("ninguna_sirve")) and not el)
         log(f"La IA eligió las tomas de {len(res.get('escenas', []))} escenas")
         return out
     except Exception as e:

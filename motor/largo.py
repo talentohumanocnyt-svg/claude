@@ -91,6 +91,17 @@ Responde SOLO JSON: {{"escenas":[{ESCENA_JSON}]}}"""
         ec = [e for e in r.get("escenas", []) if isinstance(e, dict) and e.get("texto")]
         if not ec:
             continue
+        hechas = sum(len(e["texto"].split()) for e in ec)
+        if hechas < cupo * 0.85:  # se quedó corto: se amplía este capítulo sin relleno
+            try:
+                r2 = gemini.generar(f"""Este capítulo tiene {hechas} palabras y necesita {cupo}. AMPLÍALO con más detalle real del caso
+(contexto, datos, testimonios documentados, descripciones concretas), sin repetir ni rellenar. Misma forma JSON, devuélvelo COMPLETO.
+{json.dumps({"escenas": ec}, ensure_ascii=False)}""", json_mode=True, temperatura=0.7)
+                ec2 = [e for e in r2.get("escenas", []) if isinstance(e, dict) and e.get("texto")]
+                if sum(len(e["texto"].split()) for e in ec2) > hechas:
+                    ec = ec2
+            except Exception as e:
+                log("No pude ampliar el capítulo:", str(e)[:100])
         caps.append([c.get("titulo", ""), len(escenas)])
         escenas += ec
         previo = " ".join(e["texto"] for e in ec[-2:])
