@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261213-211526",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La señal extraterrestre que se apagó en minutos",
+      "fecha": "2026-12-13T21:15:26.088936Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-211526/la-senal-extraterrestre-que-se-apago-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-211526/miniatura.jpg",
+      "descripcion": "El misterioso pulso de la señal Wow desapareció en menos de cuatro minutos sin dejar rastro. La coordenada apunta directamente a un sistema estelar similar al nuestro. La historia completa está en el video largo del canal.\n\nImágenes: Wikimedia Commons — Credit: Big Ear Radio Observatory and North American AstroPh (Public domain)",
+      "hashtags": [
+        "#SeñalWow",
+        "#Exoplanetas",
+        "#Sagitario",
+        "#Universo"
+      ],
+      "etiquetas": [
+        "señal wow",
+        "constelacion de sagitario",
+        "telescopio big ear",
+        "astronomia moderna",
+        "estrellas solares",
+        "comunicacion espacial",
+        "alienigenas",
+        "misterios cosmicos"
+      ],
+      "comentario_fijado": "¿Por qué crees que la señal nunca volvió a repetirse?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 30.1,
+      "idea": "20261210-5f3a13-s4",
+      "idioma": "es",
+      "formato": "derivado",
+      "largo": "el-archivo-de-gust-yl1-20261213-210504"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261213-211313",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
