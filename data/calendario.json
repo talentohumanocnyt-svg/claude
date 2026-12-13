@@ -248,9 +248,10 @@
         "hora": "11:00",
         "idea": "20261210-66cf6e",
         "titulo": "El misterio del Ourang Medan: El barco que murió de terror",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261213-135724",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/_w4_62sqlNA"
       },
       {
         "id": "h64brio",
