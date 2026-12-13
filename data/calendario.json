@@ -636,9 +636,11 @@
         "id": "agqnjrv",
         "fecha": "2026-12-15",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261212-a6c31f",
+        "titulo": "Mistral Le Chat: la alternativa gratis a ChatGPT Plus",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261213-141723",
+        "error": null
       },
       {
         "id": "k5qg88u",
