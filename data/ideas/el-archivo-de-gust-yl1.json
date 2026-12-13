@@ -460,6 +460,16 @@
       "estado": "pendiente",
       "creada": "2026-12-10T19:12:14.965439Z",
       "fuentes": []
+    },
+    {
+      "id": "libre-08eb38",
+      "titulo": "El misterio del Paso Dyatlov: nueve excursionistas muertos y una tienda rasgada desde dentro",
+      "angulo": "El misterio del Paso Dyatlov: nueve excursionistas muertos y una tienda rasgada desde dentro",
+      "estado": "hecho",
+      "creada": "2026-12-13T19:53:20.564604Z",
+      "puntaje": 100,
+      "referencia": "idea propia",
+      "video": "el-archivo-de-gust-yl1-20261213-195916"
     }
   ]
 }

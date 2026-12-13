@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261213-195916",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio del Paso Dyatlov: el enigma que la ciencia no explica",
+      "fecha": "2026-12-13T19:59:16.564477Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-195916/el-misterio-del-paso-dyatlov-el-enigma-q.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-195916/miniatura.jpg",
+      "descripcion": "El misterio del Paso Dyatlov sigue sin respuesta definitiva. En 1959, nueve excursionistas soviéticos murieron en circunstancias aterradoras con fracturas internas y signos de radiación. ¿Crees que fue una avalancha extraña o un experimento militar secreto?\n\nImágenes: Wikimedia Commons — AnonymousUnknown author / Soviet investigators (Public domain)",
+      "hashtags": [
+        "#misteriosreales",
+        "#pasodyatlov",
+        "#casossinresolver"
+      ],
+      "etiquetas": [
+        "paso dyatlov",
+        "misterio del paso dyatlov",
+        "caso dyatlov explicacion",
+        "misterios sin resolver",
+        "casos reales espeluznantes",
+        "expedientes secretos urss",
+        "montes urales 1959",
+        "enigmas historicos"
+      ],
+      "comentario_fijado": "¿Cuál teoría crees que explica mejor lo que les pasó: fenómeno natural o secreto militar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.6,
+      "idea": "libre-08eb38",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261213-142001",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
