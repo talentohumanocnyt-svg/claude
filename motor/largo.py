@@ -235,7 +235,11 @@ def hacer_largo(canal, idea, hueco=None):
             info["formato"], info["largo"] = "derivado", reg["tag"]
             r2 = M.publicar(canal, salida, mini, info_p, info)
             M.a_tiktok(canal, salida, r2)
-            fecha = (base + datetime.timedelta(days=n + 1)).isoformat()
+            ocupadas = {x["fecha"] for x in K.de_canal(K.cargar(), canal["id"])["plan"] if x.get("hora") == hora}
+            dia = base + datetime.timedelta(days=1)
+            while dia.isoformat() in ocupadas:  # un short por día a esa hora: busca el siguiente día libre
+                dia += datetime.timedelta(days=1)
+            fecha = dia.isoformat()
             h = {"id": uuid.uuid4().hex[:7], "fecha": fecha, "hora": hora, "idea": idea_s["id"], "titulo": info["titulo"],
                  "estado": "listo", "tag": r2["tag"], "tipo": "derivado", "largo": reg["tag"]}
             if canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
