@@ -186,14 +186,19 @@ def ia(prompt, destino, semilla, estilo=""):
 
 def _cands_wiki(busq, n=5):
     """Fotos reales de Wikimedia Commons (eventos, lugares, personajes históricos), con licencia libre."""
-    try:
-        r = requests.get("https://commons.wikimedia.org/w/api.php", timeout=30, headers={"User-Agent": "FabricaDeShorts/1.0 (github.com)"},
-                         params={"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{busq} filetype:bitmap",
-                                 "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600})
-        paginas = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    except Exception as e:
-        log("Wikimedia falló:", str(e)[:100])
-        return []
+    paginas = None
+    for intento in range(3):  # Wikimedia a veces responde vacío si se le pregunta muy seguido
+        try:
+            r = requests.get("https://commons.wikimedia.org/w/api.php", timeout=30, headers={"User-Agent": "FabricaDeShorts/1.0 (https://github.com/talentohumanocnyt-svg/claude)"},
+                             params={"action": "query", "format": "json", "generator": "search", "gsrsearch": f"{busq} filetype:bitmap",
+                                     "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1600})
+            paginas = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+            break
+        except Exception as e:
+            if intento == 2:
+                log("Wikimedia falló:", str(e)[:100])
+                return []
+            time.sleep(2 + intento * 3)
     out = []
     for p in paginas:
         ii = (p.get("imageinfo") or [{}])[0]
