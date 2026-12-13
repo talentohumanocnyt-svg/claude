@@ -120,12 +120,20 @@ Reglas de retención:
 - Números escritos como se pronuncian si son ambiguos. Sin emojis ni hashtags en la narración.
 Divide el guion en escenas (una escena = 1 a 3 frases, un cambio visual). Para los visuales {reglas_visual}
 "busqueda" va en INGLÉS, 2-4 palabras concretas y filmables (ej. "ancient roman soldiers", "storm ocean night").
+TOMAS (lo más importante para que la gente no deslice): en cada escena, "tomas" es la lista de imágenes en orden, UNA NUEVA CADA ~2 SEGUNDOS
+(unas 5-6 palabras de narración). Cada toma muestra LITERALMENTE lo que se está diciendo en ese momento: si la frase dice "encontraron una cámara",
+se ve una cámara vieja tirada en el suelo, no un lago; si dice "su madre lloró", una mujer llorando. Respeta la ÉPOCA y el LUGAR
+(caso de 1922 en Alemania → "1920s german farmhouse snow black and white", nunca algo moderno). En "real" pon el nombre propio
+(persona, lugar, objeto, documento del caso) cuando exista una foto real de archivo que valga más que cualquier stock; si no, vacío.
+"dato": etiqueta corta en pantalla cuando la escena dice una fecha, lugar, cifra o nombre clave (máx. 4 palabras, ej. "1922 · BAVIERA", "23 INTOXICADOS"); si no, vacío.
+"sfx": el sonido del momento: boom (revelación/impacto), riser (tensión que sube), suspenso, susto, giro (todo cambia), golpe, ding (dato/acierto), dinero, camara (foto), error, whoosh, pop o ninguno.
 "prompt_ia" va en INGLÉS, detallado, vertical 9:16, cinematográfico, sin texto en la imagen.{rep}{ugc}{formula}
 {estilo}
 Responde SOLO JSON:
 {{"titulo":"título para publicar: 40-70 caracteres, la palabra clave que la gente buscaría al inicio, genera curiosidad sin mentir, sin hashtags ni emojis","texto_gancho":"texto en pantalla del inicio, máx 5 palabras",
 "escenas":[{{"texto":"narración de la escena","visual":{{"tipo":"video|foto|ia|repertorio","busqueda":"...","prompt_ia":"...","archivo":""}},
-"enfasis":["1-2 palabras clave exactas del texto"],"sfx":"ninguno|whoosh|boom|pop|riser|ding"}}],
+"tomas":[{{"frase":"las primeras 3-5 palabras EXACTAS del texto donde entra esta imagen","busqueda":"inglés, 2-5 palabras, época y lugar correctos","real":"nombre propio para foto de archivo o vacío","prompt_ia":"inglés, la imagen exacta de esa frase, cinematográfica"}}],
+"dato":"","enfasis":["1-2 palabras clave exactas del texto"],"sfx":"ninguno|whoosh|boom|pop|riser|ding|suspenso|susto|giro|golpe|dinero|camara|error"}}],
 "musica":"energia|epica|misterio|tension|lofi|divertida (la emoción de la música de fondo)","descripcion":"línea 1: la palabra clave principal + el gancho (es lo que se ve en la vista previa). Luego 1-2 frases de contexto con 2-3 palabras clave naturales. Cierra con una pregunta concreta para comentar. Sin hashtags dentro.","hashtags":["3 a 5 hashtags en el idioma del canal, sin espacios: 1 amplio del nicho, 2 específicos del tema, 1 de formato"],"etiquetas":["8 a 15 palabras o frases de búsqueda, sin #"],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
     g = gemini.generar(prompt, json_mode=True, temperatura=0.95)
     if not g.get("escenas"):

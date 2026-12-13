@@ -155,6 +155,9 @@ Style: Sub,{fuente},{fs_ass(fuente, tam)},{col},{res},{outcol},&H64000000,0,0,0,
 Style: Golpe,{fuente},{fs_ass(fuente, int(tam * 1.8))},{res},{col},{borde},&H50000000,0,0,0,0,100,100,1,0,1,{max(10, outline + 3 if not caja else 12)},{max(5, sombra)},5,60,60,0,1
 Style: Trazo,Arial,20,{res},{res},{borde},&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
 Style: Gancho,{fuente},{fs_ass(fuente, tam_g)},{res},{col},{'&H30101018' if edicion.get('gancho_caja') else borde},&H50000000,0,0,0,0,100,100,1,0,{3 if edicion.get('gancho_caja') else 1},{22 if edicion.get('gancho_caja') else max(8, outline if not caja else 10)},{0 if edicion.get('gancho_caja') else max(4, sombra)},5,60,60,0,1
+Style: Dato,{fuente},{fs_ass(fuente, int(tam_g * 0.62))},&H00101010,&H00101010,&H0019E1FF,&H00000000,0,0,0,0,100,100,1,0,3,16,0,5,60,60,0,1
+Style: Capitulo,{fuente},{fs_ass(fuente, int(tam_g * 0.95))},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,80,80,0,1
+Style: CapNum,{fuente},{fs_ass(fuente, int(tam_g * 0.55))},&H0019E1FF,&H0019E1FF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,4,0,5,80,80,0,1
 Style: Rec,VT323,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,3,0,1,3,2,7,60,60,60,1
 
 [Events]
@@ -227,11 +230,30 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     # Golpes: palabra clave gigante + destello (como en las ediciones a mano)
     if e.get("golpes") and modo != "palabra":
+        ventanas = []
         for t0, w in tiempos_golpe(palabras):
             pal = re.sub(r"[.,;:!?…¡¿\"]+", "", txt(w))
             t_css = ajustar(pal, fuente, min(210, tam * 1.8), int(W * 0.68))  # margen para la sacudida y el giro
-            ev.append((4, t0, t0 + 0.8, "Golpe", rf"{{\pos({W // 2},{int(H * 0.36)})\fs{fs_ass(fuente, t_css)}\frz-3\fscx190\fscy190\t(0,110,\fscx92\fscy92)\t(110,190,\fscx100\fscy100)\fad(0,160)}}{pal}"))
-            ev.append((5, t0, t0 + 0.22, "Trazo", rf"{{\an7\pos(0,0)\bord0\1c&HFFFFFF&\alpha&H70&\t(0,200,\alpha&HFF&)\p1}}m 0 0 l {W} 0 l {W} {H} l 0 {H}{{\p0}}"))
+            ventanas.append((t0, t0 + 0.75))
+            # como en TikTok: la palabra clave REEMPLAZA al subtítulo en su mismo lugar (no dos textos a la vez)
+            ev.append((4, t0, t0 + 0.75, "Golpe", rf"{{\pos({x if not HORIZONTAL else W // 2},{int(y - tam * 0.05)})\fs{fs_ass(fuente, t_css)}\frz-3\fscx190\fscy190\t(0,110,\fscx92\fscy92)\t(110,190,\fscx100\fscy100)\fad(0,160)}}{pal}"))
+            ev.append((5, t0, t0 + 0.18, "Trazo", rf"{{\an7\pos(0,0)\bord0\1c&HFFFFFF&\alpha&H70&\t(0,200,\alpha&HFF&)\p1}}m 0 0 l {W} 0 l {W} {H} l 0 {H}{{\p0}}"))
+
+        nuevo = []
+        for item in ev:  # el subtítulo normal se aparta mientras dura la palabra golpe
+            l, a, b, est, t_ = item
+            if est not in ("Sub",) and not (est == "Trazo" and l == 0):
+                nuevo.append(item)
+                continue
+            for v0, v1 in ventanas:
+                if a < v1 and b > v0:
+                    if a < v0:
+                        b = min(b, v0)
+                    else:
+                        a = v1
+            if b - a >= 0.06:
+                nuevo.append((l, a, b, est, t_))
+        ev = nuevo
 
     # Gancho (texto grande al inicio)
     if gancho:
@@ -244,6 +266,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         tam_l = min(ajustar(l, fuente, tam_g, 880) for l in g.split(r"\N"))  # cada línea cabe a lo ancho
         fs_g = rf"\fs{fs_ass(fuente, tam_l)}" if tam_l < tam_g else ""
         ev.append((2, 0.0, fin_g, "Gancho", rf"{{\pos({x},{int(H * (0.15 if edicion.get("gancho_caja") else 0.2))}){fs_g}\fscx60\fscy60\t(0,110,\fscx112\fscy112)\t(110,200,\fscx100\fscy100)\fad(0,220)}}{g}"))
+
+    # Datos en pantalla (fecha, lugar, cifra): etiqueta amarilla que entra de golpe arriba
+    for t0, dur, dato in edicion.get("datos", []):
+        tam_d = ajustar(dato.upper(), fuente, int(tam_g * 0.62), 820)
+        fsd = rf"\fs{fs_ass(fuente, tam_d)}" if tam_d < int(tam_g * 0.62) else ""
+        yd = int(H * (0.2 if HORIZONTAL else 0.17))
+        ev.append((3, t0, min(dur_total, t0 + dur), "Dato", rf"{{\pos({x},{yd}){fsd}\frz-2\fscx40\fscy40\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)\fad(0,180)}}{_limpia(dato).upper()}"))
+
+    # Tarjeta de capítulo (videos largos): pantalla oscurecida + número + título
+    for t0, num, titulo in edicion.get("capitulos_txt", []):
+        t1 = min(dur_total, t0 + 2.6)
+        ev.append((6, t0, t1, "Trazo", rf"{{\an7\pos(0,0)\bord0\shad0\1c&H000000&\alpha&HFF&\t(0,250,\alpha&H50&)\t(2300,2600,\alpha&HFF&)\p1}}m 0 0 l {W} 0 l {W} {H} l 0 {H}{{\p0}}"))
+        tam_c = ajustar(_limpia(titulo).upper(), fuente, int(tam_g * 0.95), int(W * 0.8))
+        ev.append((7, t0 + 0.1, t1, "CapNum", rf"{{\pos({W // 2},{int(H * 0.4)})\fad(150,250)}}{'CAPÍTULO' if idioma == 'es' else 'KAPITEL' if idioma == 'de' else 'CHAPTER'} {num}"))
+        ev.append((7, t0 + 0.2, t1, "Capitulo", rf"{{\pos({W // 2},{int(H * 0.52)})\fs{fs_ass(fuente, tam_c)}\fscx85\fscy85\t(0,250,\fscx100\fscy100)\fad(150,250)}}{_limpia(titulo).upper()}"))
 
     # Overlay de cámara VHS
     if edicion.get("rec"):

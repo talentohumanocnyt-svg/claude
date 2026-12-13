@@ -19,59 +19,87 @@ def _mmss(t):
     return f"{t // 60}:{t % 60:02d}" if t < 3600 else f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}"
 
 
-def guion_largo(canal, idea, minutos=10):
+ESCENA_JSON = ('{"texto":"narración (1-3 frases)","visual":{"tipo":"video|foto|ia","busqueda":"inglés","prompt_ia":"inglés, 16:9"},'
+               '"tomas":[{"frase":"3-5 palabras EXACTAS del texto donde entra la imagen","busqueda":"inglés, época y lugar correctos","real":"nombre propio para foto de archivo o vacío","prompt_ia":"inglés"}],'
+               '"dato":"fecha/lugar/cifra en pantalla o vacío","enfasis":["1-2 palabras del texto"],"sfx":"ninguno|whoosh|boom|riser|suspenso|giro|ding|camara"}')
+
+
+def guion_largo(canal, idea, minutos=12):
+    """Documental en dos pasos: (1) investigación + escaleta con actos y minutos; (2) cada capítulo se escribe aparte,
+    continuando donde quedó el anterior, con su cupo exacto de palabras. Así dura lo que debe y tiene hilo."""
     from . import gemini, guion as G
     idioma = canal.get("idioma", "es")
     try:  # con voz acelerada caben más palabras en los mismos minutos
         vel = 1 + int(str(canal.get("velocidad", "+8%")).strip("%+")) / 100
     except ValueError:
         vel = 1.08
-    palabras = int(minutos * 60 * G.PALABRAS_POR_SEG.get(idioma, 2.5) * vel)
-    prompt = f"""Eres guionista de documentales de YouTube con millones de vistas (retención alta de principio a fin).
+    pps = G.PALABRAS_POR_SEG.get(idioma, 2.5) * vel
+    palabras = int(minutos * 60 * pps)
+
+    # 1. Investigación y escaleta
+    p1 = f"""Eres productor de documentales de YouTube con millones de vistas (estilo misterio/true crime/historia bien investigado).
 {G._canal_txt(canal)}
-
-TEMA DEL VIDEO: {json.dumps(idea, ensure_ascii=False)}
-
-Escribe un video LARGO narrado en {IDIOMAS.get(idioma)} de MÍNIMO {palabras} palabras en total (~{minutos} minutos). Es largo: no resumas.
-Estructura:
-- 0:00-0:30 GANCHO: abre con lo más impactante, plantea la gran pregunta y promete la respuesta (sin "hola", sin "en este video").
-- 4 a 6 CAPÍTULOS con título corto. Cada capítulo cierra con un mini suspenso que obliga a seguir viendo.
-- Re-enganche cada ~60 s (dato inesperado, giro, pregunta). Datos concretos: fechas, nombres, cifras reales; si algo es incierto, dilo.
-- A los 2/3 del video, una sola invitación natural a suscribirse. Final con la respuesta prometida y una pregunta para comentar.
-Divide TODO en escenas (1-3 frases, un cambio visual cada una). Para cada escena: "busqueda" en INGLÉS (2-4 palabras filmables),
-"tipo" video|foto|ia, "prompt_ia" en inglés (16:9, cinematográfico, sin texto). "enfasis": 1-2 palabras del texto. "sfx": ninguno|whoosh|boom|pop|riser|ding.
+TEMA: {json.dumps(idea, ensure_ascii=False)}
+Investiga el caso con búsqueda (fuentes serias) y arma la ESCALETA de un documental de {minutos} minutos en {IDIOMAS.get(idioma)}.
+Estructura obligatoria (los minutos deben sumar {minutos}):
+1. GANCHO (0:00-0:45): la escena más inquietante del caso, la gran pregunta y la promesa de responderla.
+2. CONTEXTO: quién, dónde, cuándo; el mundo de la época.
+3-6. CAPÍTULOS de la investigación en orden cronológico, cada uno con un descubrimiento nuevo y un giro.
+7. TEORÍAS: las 2-3 explicaciones serias, con lo que las apoya y lo que las contradice.
+8. CIERRE: lo que hoy se sabe, la respuesta (o por qué sigue abierta) y una pregunta para comentar.
 Responde SOLO JSON:
-{{"titulo":"40-70 caracteres, palabra clave al inicio, curiosidad sin mentir","texto_miniatura":"2 a 4 palabras GIGANTES para la miniatura",
-"texto_gancho":"máx 5 palabras en pantalla al inicio","musica":"energia|epica|misterio|tension|lofi|divertida",
-"descripcion":"línea 1 con palabra clave + gancho; 2-3 frases de contexto; pregunta para comentar (sin hashtags)",
-"hashtags":["3 a 5"],"etiquetas":["10 a 15 búsquedas"],"comentario_fijado":"pregunta",
-"capitulos":[{{"titulo":"...","escenas":[{{"texto":"...","visual":{{"tipo":"video","busqueda":"...","prompt_ia":"..."}},"enfasis":["..."],"sfx":"ninguno"}}]}}]}}"""
-    g = gemini.generar(prompt, json_mode=True, temperatura=0.9)
-    contar = lambda x: sum(len(e.get("texto", "").split()) for c in x.get("capitulos", []) for e in c.get("escenas", []))
-    for _ in range(3):  # la IA suele quedarse corta: le pido que amplíe hasta llegar a la duración
-        n = contar(g)
-        if n >= palabras * 0.95:
-            break
-        log(f"🎞 Guion de {n} palabras; pido ampliarlo a ~{palabras}")
+{{"titulo":"40-70 caracteres, palabra clave al inicio, curiosidad sin mentir","texto_miniatura":"2 a 4 palabras GIGANTES",
+"texto_gancho":"máx 5 palabras","musica":"misterio|tension|epica|energia|lofi|divertida",
+"descripcion":"línea 1 con palabra clave + gancho; 2-3 frases; pregunta para comentar","hashtags":["3 a 5"],"etiquetas":["10 a 15"],"comentario_fijado":"pregunta",
+"hechos":["15-30 hechos verificables: fechas, nombres, lugares, cifras, citas documentadas"],
+"pregunta_central":"","respuesta_final":"",
+"capitulos":[{{"titulo":"título corto del capítulo","minutos":1.5,"objetivo":"qué cuenta y qué descubre el espectador","hechos":["los hechos que usa"],"cierre":"el mini suspenso con que termina"}}]}}"""
+    try:
+        esc = gemini.generar(p1, json_mode=True, temperatura=0.6, buscar=True)
+    except Exception as e:
+        log("Investigación con búsqueda falló, sigo sin búsqueda:", str(e)[:120])
+        esc = gemini.generar(p1, json_mode=True, temperatura=0.6)
+    caps_plan = [c for c in esc.get("capitulos", []) if isinstance(c, dict)][:10]
+    if len(caps_plan) < 4:
+        raise RuntimeError("La escaleta del documental vino incompleta")
+    suma = sum(float(c.get("minutos") or 1) for c in caps_plan) or 1
+    log(f"🎞 Escaleta: {len(caps_plan)} capítulos · " + " | ".join(f"{c['titulo']} ({c.get('minutos')}m)" for c in caps_plan))
+
+    # 2. Cada capítulo por separado, con continuidad
+    g = {k: v for k, v in esc.items() if k not in ("capitulos",)}
+    escenas, caps, previo = [], [], ""
+    for n, c in enumerate(caps_plan):
+        cupo = int(palabras * float(c.get("minutos") or 1) / suma)
+        p2 = f"""Escribe el CAPÍTULO {n + 1} de {len(caps_plan)} de este documental, narrado en {IDIOMAS.get(idioma)}.
+{G._canal_txt(canal)}
+ESCALETA COMPLETA (para que todo tenga hilo): {json.dumps([{"titulo": x["titulo"], "objetivo": x.get("objetivo")} for x in caps_plan], ensure_ascii=False)}
+HECHOS DEL CASO (usa solo estos o los igual de seguros; si algo es incierto, dilo): {json.dumps(esc.get("hechos", []), ensure_ascii=False)}
+ESTE CAPÍTULO: {json.dumps(c, ensure_ascii=False)}
+{"VIENE DE (continúa exactamente desde aquí, sin repetir): " + previo if previo else "Es el inicio: arranca directo con la escena más inquietante, sin saludar."}
+Largo: {cupo} palabras (±10 %). Narración de documental: frases claras, ritmo, imágenes concretas, nada de relleno ni repetir lo ya dicho.
+{"Termina con este suspenso: " + str(c.get("cierre")) if n < len(caps_plan) - 1 else "Cierra con la respuesta final y una pregunta para comentar."}
+{"A mitad de este capítulo, una sola invitación natural a suscribirse." if n == len(caps_plan) * 2 // 3 else ""}
+Divide en escenas de 1-3 frases. En cada escena, "tomas": una imagen nueva cada ~5 segundos que muestre LITERALMENTE lo que se dice,
+de la época y el lugar correctos (nada moderno en un caso antiguo); en "real" el nombre propio cuando exista foto de archivo del caso.
+"dato" cuando se dice una fecha, lugar o cifra clave.
+Responde SOLO JSON: {{"escenas":[{ESCENA_JSON}]}}"""
         try:
-            g2 = gemini.generar(f"""Este guion de video largo tiene {n} palabras y necesita unas {palabras} (~{minutos} minutos).
-AMPLÍALO sin relleno: agrega escenas nuevas dentro de cada capítulo con más contexto, datos reales, testimonios documentados, giros y re-enganches.
-Mantén las escenas existentes, el mismo estilo y la misma forma JSON (mismos campos). Devuelve el JSON COMPLETO.
-{json.dumps(g, ensure_ascii=False)}""", json_mode=True, temperatura=0.8)
-            if contar(g2) > n:
-                g = {**g, **g2}
+            r = gemini.generar(p2, json_mode=True, temperatura=0.8)
         except Exception as e:
-            log("No pude ampliar el guion:", str(e)[:150])
-            break
-    escenas, caps = [], []
-    for c in g.get("capitulos", []):
-        if c.get("escenas"):
-            caps.append([c.get("titulo", ""), len(escenas)])
-            escenas += c["escenas"]
+            log(f"Capítulo {n + 1} falló, reintento:", str(e)[:120])
+            r = gemini.generar(p2, json_mode=True, temperatura=0.7)
+        ec = [e for e in r.get("escenas", []) if isinstance(e, dict) and e.get("texto")]
+        if not ec:
+            continue
+        caps.append([c.get("titulo", ""), len(escenas)])
+        escenas += ec
+        previo = " ".join(e["texto"] for e in ec[-2:])
+        log(f"🎞 Capítulo {n + 1}: {sum(len(e['texto'].split()) for e in ec)}/{cupo} palabras")
     if len(escenas) < 10:
         raise RuntimeError("El guion largo vino muy corto")
     g["escenas"], g["_capitulos"] = escenas, caps
-    g.pop("capitulos", None)
+    total_p = sum(len(e["texto"].split()) for e in escenas)
+    log(f"🎞 Guion largo: {total_p} palabras (~{total_p / pps / 60:.1f} min)")
     return G.pulir_metadatos(g, idioma)
 
 
@@ -109,10 +137,10 @@ def _proceso_largo(canal_id, idea_path, salida_json):
     from . import main as M
     canal = next(c for c in M.canales() if c["id"] == canal_id)
     idea = json.loads(Path(idea_path).read_text(encoding="utf-8"))
-    minutos = int(canal.get("largo_minutos", 10))
+    minutos = max(10, int(canal.get("largo_minutos", 12)))
     g = guion_largo(canal, idea, minutos)
     log(f"🎞 Guion largo: {len(g['escenas'])} escenas, {len(g['_capitulos'])} capítulos")
-    c2 = {**canal, "_ritmo_min": 5.0, "bucle": False, "duracion": minutos * 60}
+    c2 = {**canal, "_ritmo_min": 4.5, "bucle": False, "duracion": minutos * 60}
     salida, mini, info_p, info = M.producir(c2, idea, g_base=g)
     tiempos = info["_tiempos"]
     caps = [(t, tiempos[i] if i < len(tiempos) else 0) for t, i in g["_capitulos"]]

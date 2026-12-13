@@ -99,6 +99,57 @@ def _norm(w):
     return re.sub(r"[^\w]", "", w.lower())
 
 
+SFX_GUION = ("whoosh", "boom", "pop", "riser", "ding", "suspenso", "susto", "giro", "dinero", "camara", "golpe", "error")
+
+
+def _cortes_escena(esc, i, ini, d, palabras, max_largo):
+    """Divide la escena en tomas que siguen la narración: cada toma del guion entra justo cuando se dice su frase.
+    Devuelve [(inicio, largo, visual, frase)]."""
+    v0 = esc.get("visual") or {}
+    tl = [t for t in (esc.get("tomas") or []) if isinstance(t, dict) and (t.get("busqueda") or t.get("real"))][:8]
+    if not tl:
+        return None
+    pals = [p for p in palabras if p["escena"] == i]
+    inicios, pos = [ini], 0
+    for t in tl[1:]:
+        clave = [w for w in (_norm(x) for x in str(t.get("frase", "")).split()) if w][:2]
+        hallado = None
+        for j in range(pos, len(pals)):
+            if clave and all(j + q < len(pals) and _norm(pals[j + q]["w"]) == clave[q] for q in range(len(clave))):
+                hallado = j
+                break
+        inicios.append(pals[hallado]["s"] if hallado is not None else None)
+        if hallado is not None:
+            pos = hallado + 1
+    # las frases que no se encontraron se reparten entre las vecinas
+    inicios.append(ini + d)
+    k = 0
+    while k < len(inicios):
+        if inicios[k] is None:
+            j = k
+            while inicios[j] is None:
+                j += 1
+            a, b = inicios[k - 1], inicios[j]
+            for q in range(k, j):
+                inicios[q] = a + (b - a) * (q - k + 1) / (j - k + 1)
+            k = j
+        k += 1
+    cortes = []
+    for k, t in enumerate(tl):
+        a, b = max(inicios[k], ini), min(inicios[k + 1], ini + d)
+        if b - a < 0.7 and cortes:  # demasiado corta: la anterior se alarga
+            cortes[-1][1] += max(0, b - a)
+            continue
+        vis = {"tipo": t.get("tipo") or v0.get("tipo") or "video", "busqueda": t.get("busqueda") or v0.get("busqueda"),
+               "prompt_ia": t.get("prompt_ia") or t.get("busqueda"), "real": t.get("real") or ""}
+        cortes.append([a, b - a, vis, t.get("frase") or esc["texto"]])
+    out = []
+    for a, L, vis, fr in cortes:  # tomas muy largas se parten en dos (misma idea, otra imagen)
+        partes = max(1, int(np.ceil(L / (max_largo * 1.15))))
+        out += [(a + q * L / partes, L / partes, vis, fr) for q in range(partes)]
+    return out
+
+
 def _toma_producto(m, base, largo):
     """Foto o video real del proveedor convertido en toma."""
     try:
@@ -187,6 +238,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
 
     # 3. Visuales: candidatos de cada escena -> la IA elige en una sola consulta -> descarga
     tomas, eventos, vis_escenas = [], [], []
+    import random as _rnd
+    azar_sfx = _rnd.Random(len(g.get("titulo", "")) * 7 + len(g["escenas"]))
     estilo = canal.get("estilo_visual", "real")
     modo_visual = "ia" if estilo == "ia" else canal.get("visual", "auto")
     anim = None
@@ -200,17 +253,41 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             traceback.print_exc()
             log("⚠ La animación falló; uso imágenes reales:", str(e)[:200])
             anim = None
-    plan = []
+    plan, por_frase = [], {}
+    max_largo = 5.5 if HORIZONTAL else 2.6  # en shorts la imagen cambia cada ~2 s (como los virales)
     for i, esc in enumerate(g["escenas"]):
         ini, d = escenas_t[i]
         es_anim = vis_base and i < len(vis_base) and len(vis_base[i]) == 1 and vis_base[i][0].get("credito") == "animación propia"
-        n = 1 if (anim or es_anim) else max(1, int(round(d / ed["ritmo"])))
-        if i == 0 and n == 1 and d > 2.4 and ed["ritmo"] < 3 and not anim and not es_anim:
+        es_prod = estilo == "ugc" and (esc.get("visual") or {}).get("tipo") == "producto"
+        cortes = None if (vis_base or anim or es_prod) else _cortes_escena(esc, i, ini, d, palabras, max_largo)
+        if cortes:
+            por_frase[i] = [(a, L, vis, fr, visuales.preparar(vis, modo_visual, L, estilo)) for a, L, vis, fr in cortes]
+            plan.append((ini, d, len(cortes), {"tipo": "frases", "cands": []}))
+            continue
+        n = 1 if (anim or es_anim) else max(1, int(round(d / min(ed["ritmo"], max_largo))))
+        if i == 0 and n == 1 and d > 2.4 and not anim and not es_anim:
             n = 2
         prep = {"tipo": "base", "cands": []} if (vis_base or anim) else visuales.preparar(esc.get("visual", {}), modo_visual, d / n, estilo)
         plan.append((ini, d, n, prep))
-    elecciones = [([], False)] * len(plan) if (vis_base or anim) else visuales.elegir_lote([{"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0}
-                                       for i, esc in enumerate(g["escenas"])])
+    if vis_base or anim:
+        elecciones, elec_frase = [([], False)] * len(plan), {}
+    else:  # la IA mira las opciones de TODAS las tomas y elige la que muestra literalmente cada frase
+        items, idx = [], []
+        for i, esc in enumerate(g["escenas"]):
+            if i in por_frase:
+                for k, (a, L, vis, fr, pr) in enumerate(por_frase[i]):
+                    items.append({"texto": fr, "n": 1, "cands": pr["cands"], "gancho": i == 0 and k == 0})
+                    idx.append((i, k))
+            else:
+                items.append({"texto": esc["texto"], "n": plan[i][2], "cands": plan[i][3]["cands"], "gancho": i == 0})
+                idx.append((i, None))
+        res = visuales.elegir_lote(items)
+        elecciones, elec_frase = [([], False)] * len(plan), {}
+        for (i, k), r in zip(idx, res):
+            if k is None:
+                elecciones[i] = r
+            else:
+                elec_frase[(i, k)] = r
     for i, esc in enumerate(g["escenas"]):
         ini, d, n, prep = plan[i]
         largo = d / n
@@ -233,22 +310,30 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
         elif vis_base:  # versión en otro idioma: mismas tomas, nuevos tiempos
             base_i = vis_base[i] if i < len(vis_base) and vis_base[i] else [x for v in vis_base for x in v]
             vs = [base_i[k % len(base_i)] for k in range(n)]
+        elif i in por_frase:
+            vs, largos = [], []
+            for k, (a, L, vis, fr, pr) in enumerate(por_frase[i]):
+                o, ning = elec_frase.get((i, k), (list(range(len(pr["cands"]))), False))
+                r = visuales.materializar(vis, pr, o, ning, 1, carpeta, len(tomas) + len(vs), modo_visual, rep["visuales"], L, estilo)
+                vs += r[:1]
+                largos.append(L)
         else:
             vs = visuales.materializar(esc.get("visual", {}), prep, orden, ninguna, n, carpeta, len(tomas), modo_visual,
                                        rep["visuales"], largo, estilo)
+        if i not in por_frase or anim:
+            largos = [largo] * len(vs)
         vis_escenas.append([{k: v[k] for k in v if k != "largo"} for v in vs])
+        tc = ini
         for k, v in enumerate(vs):
-            tomas.append({**v, "largo": largo})
-            tc = ini + k * largo
-            if k > 0 and ed["sfx"] != "ninguno":
-                eventos.append((tc, ed["sfx"], {"whoosh": 0.22, "suave": 0.18, "estatica": 0.3, "pop": 0.3}.get(ed["sfx"], 0.2)))
+            tomas.append({**v, "largo": largos[k]})
+            if (k > 0 or i > 0) and ed["sfx"] != "ninguno" and azar_sfx.random() < (0.3 if HORIZONTAL else 0.75):  # casi cada corte lleva su whoosh
+                eventos.append((tc, "whoosh" if ed["sfx"] in ("whoosh", "suave", "estatica") else ed["sfx"], 0.25))
+            tc += largos[k]
         sx = esc.get("sfx", "ninguno")
         if i == 0:
             eventos.append((0.0, "boom", 0.55))
-        elif sx in ("whoosh", "boom", "pop", "riser", "ding"):
-            eventos.append((ini, sx, 0.45 if sx != "boom" else 0.4))
-        elif ed["sfx"] != "ninguno":
-            eventos.append((ini, ed["sfx"], 0.3))
+        elif sx in SFX_GUION:
+            eventos.append((ini, sx, 0.45))
     buenas = [t for t in tomas if not t.get("respaldo")]
     for i, t in enumerate(tomas):
         if t.get("respaldo") and buenas:
@@ -268,15 +353,57 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             musica, credito_musica = sonido.musica_libre(estilo_musica, total + 0.2, carpeta, semilla=int(time.time()))
         if musica is None:
             musica = sonido.musica(estilo_musica, total + 0.2, semilla=len(idea.get("titulo", "")))
+    tono_sfx = canal.get("sfx_tono") or ("chiste" if re.search(r"humor|gracios|comedia|memes|chistes", (canal.get("tema", "") + canal.get("notas", "")).lower()) else "serio")
     if sub.get("golpes") and sub.get("modo") != "palabra":
-        for t_g, _ in subtitulos.tiempos_golpe(palabras):
-            eventos.append((t_g, "golpe", 0.55))
+        for q, (t_g, _) in enumerate(subtitulos.tiempos_golpe(palabras)):
+            eventos.append((t_g, "golpe" if q % 2 == 0 else "pop", 0.5))
+    # datos en pantalla (fecha, lugar, cifra) con su golpecito de sonido
+    datos = []
+    for i, esc in enumerate(g["escenas"]):
+        dt = str(esc.get("dato") or "").strip()
+        if dt and len(dt) <= 32:
+            t0 = escenas_t[i][0] + (2.5 if i == 0 else 0.25)
+            if t0 < total - 1:
+                datos.append((t0, min(2.4, escenas_t[i][1] + 0.6), dt))
+                eventos.append((t0, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
+    ed["datos"] = datos
+    # videos largos: tarjeta de capítulo (documental) con subida + golpe al entrar
+    ed["capitulos_txt"] = []
+    if HORIZONTAL and g.get("_capitulos"):
+        for n_c, (titulo_c, idx_c) in enumerate(g["_capitulos"]):
+            if 0 < idx_c < len(escenas_t) and titulo_c:
+                t_c = escenas_t[idx_c][0]
+                ed["capitulos_txt"].append((t_c, n_c + 1, titulo_c))
+                eventos += [(t_c, "riser", 0.3), (t_c, "boom", 0.45)]
+        ed["datos"] = [d_ for d_ in datos if not any(abs(d_[0] - c_[0]) < 3 for c_ in ed["capitulos_txt"])]
+    # palabras que piden su sonido (dinero, fotos), máximo 2 de cada uno
+    usados = {}
+    for p_ in palabras:
+        w = _norm(p_["w"])
+        cat = "dinero" if re.match(r"(dólar|dolar|millon|millones|dinero|pesos|euros|fortuna|money|dollar|geld)", w) else \
+              "camara" if re.match(r"(foto|fotos|fotografía|fotografias|cámara|camara|photo|camera|kamera)", w) else None
+        if cat and usados.get(cat, 0) < 2:
+            eventos.append((p_["s"], cat, 0.4))
+            usados[cat] = usados.get(cat, 0) + 1
+    # antes de la última escena (el giro/revelación): subida que explota justo cuando entra
+    if len(escenas_t) >= 4 and total > 15:
+        t_ult = escenas_t[-1][0]
+        eventos += [(t_ult, "riser", 0.38), (t_ult, "boom", 0.5)]
+    # no amontonar sonidos: si dos caen casi juntos, queda el más fuerte
+    eventos.sort(key=lambda e: (e[0], -e[2]))
+    limpio_ev = []
+    for e in eventos:
+        if e[1] != "riser" and any(abs(e[0] - x[0]) < 0.22 and x[1] != "riser" for x in limpio_ev):
+            continue
+        limpio_ev.append(e)
+    eventos = limpio_ev
     propios = {}
     for nombre in ("whoosh", "boom", "pop", "riser", "ding", "estatica"):
         r = repertorio.sonido_para(rep, nombre)
         if r:
             propios[nombre] = voz.decodificar(r)
-    audio_wav = sonido.mezclar(voz_total, eventos, musica, ed["musica_vol"], carpeta / "mezcla.wav", propios)
+    audio_wav = sonido.mezclar(voz_total, eventos, musica, ed["musica_vol"], carpeta / "mezcla.wav", propios, tono=tono_sfx,
+                               semilla=len(g.get("titulo", "")) + int(total * 10))
 
     # 5. Subtítulos + edición
     golpes = [t for t, _ in subtitulos.tiempos_golpe(palabras)] if sub.get("golpes") and sub.get("modo") != "palabra" else []

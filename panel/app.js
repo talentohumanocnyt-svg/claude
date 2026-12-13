@@ -504,7 +504,7 @@ function editarCanal(c, nuevo = !c) {
   c.idioma ||= 'es'; c.plantilla ||= {}; c.plantilla.subtitulos ||= 'karaoke'; c.plantilla.edicion ||= 'dinamica';
   c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public';
   c.estilo_visual ||= 'real';
-  c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto';
+  c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto'; c.sfx_tono ??= '';
   const existe = !!(c.id && CANALES.find(x => x.id === c.id));
   const capa = document.createElement('div'); capa.className = 'capa-modal';
   const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${c[nombre] === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
@@ -535,6 +535,7 @@ function editarCanal(c, nuevo = !c) {
       <div><label>Fotos del producto (enlaces directos, separados por coma)</label><input type="text" id="f-pimg" value="${esc((c.producto_imagenes || []).join(', '))}"></div></div>
       </details><div class="ayuda">Se agrega «#publicidad» y el aviso de IA a la descripción, como piden TikTok y YouTube para contenido pagado.</div></div>
     <label>Fuente de imágenes (estilos Real e IA)</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Necesita cupo de imágenes en Gemini'], ['mixto', 'Mixto', 'Alterna']])}</div>
+    <label>Efectos de sonido (de tu banco de sonidos)</label><div class="opciones">${op('sfx_tono', 0, [['', 'Automático', 'Según el tema del canal'], ['serio', 'Serios', 'Whoosh, booms, risers, suspenso'], ['chiste', 'Con memes', 'También vine boom, bonk, fahhh…']])}</div>
     <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'Tu Drive o música libre real'], ['libre', 'Música libre', 'Pistas reales CC BY'], ['generada', 'Generada', 'La del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
     <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.youtube ? `<div class="fila">${c.youtube.foto ? `<img src="${esc(c.youtube.foto)}" style="width:32px;height:32px;border-radius:50%">` : ''}<b>${esc(c.youtube.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}
@@ -739,7 +740,7 @@ function verAjustes() {
       5. Copia el <b>ID de cliente</b> y el <b>Secreto</b> aquí abajo. Después conecta cada canal desde Canales → Editar → Conectar YouTube.</div>
       <input type="text" id="a-ytid" placeholder="ID de cliente (…apps.googleusercontent.com)" value="${esc(cfg.ytId)}" style="margin-top:8px">
       <input type="password" id="a-ytsec" placeholder="Secreto del cliente (GOCSPX-…)" value="${esc(cfg.ytSecret)}" style="margin-top:8px"></div></div>
-    <div class="paso ${cfg.cfId ? 'listo' : ''}"><div class="n">6</div><div><b>Imágenes con IA (gratis, opcional)</b><div class="ayuda">Para los estilos «IA + internet»: crea una cuenta gratis en <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a>, entra a <b>AI → Workers AI → Use REST API</b>, toca <b>Create a Workers AI API Token</b> y copia el token y tu <b>Account ID</b>. Da unas 100+ imágenes gratis al día.</div>
+    <div class="paso ${cfg.cfId ? 'listo' : ''}"><div class="n">6</div><div><b>Imágenes con IA (gratis, muy recomendado)</b><div class="ayuda">Cuando no hay foto o video que muestre exactamente lo que se narra, la IA crea esa imagen (de la época y el lugar correctos) en vez de poner algo genérico. También para los estilos «IA + internet»: crea una cuenta gratis en <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">Cloudflare</a>, entra a <b>AI → Workers AI → Use REST API</b>, toca <b>Create a Workers AI API Token</b> y copia el token y tu <b>Account ID</b>. Da unas 100+ imágenes gratis al día.</div>
       <input type="text" id="a-cfid" placeholder="Account ID" value="${esc(cfg.cfId)}" style="margin-top:8px"><input type="password" id="a-cftok" placeholder="API Token" value="${esc(cfg.cfTok)}" style="margin-top:8px"></div></div>
     <div class="paso ${cfg.ttKey ? 'listo' : ''}"><div class="n">7</div><div><b>TikTok (gratis, ~15 min)</b><div class="ayuda">Los videos te llegan como <b>borrador</b> a la app de TikTok: tocas la notificación, le pones un sonido en tendencia, pegas el texto (botón «📋 Texto TikTok» en Videos) y publicas.<br>
       1. Entra a <a href="https://developers.tiktok.com/apps" target="_blank" rel="noopener">developers.tiktok.com</a> con tu cuenta de TikTok → <b>Manage apps → Connect an app</b> (tipo individual). Nómbrala «Fabrica».<br>
@@ -750,6 +751,8 @@ function verAjustes() {
       6. Copia el <b>Client key</b> y el <b>Client secret</b> del sandbox aquí abajo → Guardar. Luego en Canales → Editar → <b>Conectar TikTok</b>.<br>
       <small>Si TikTok no te deja publicar en público el borrador que llega desde el sandbox, toca «Submit for review» en la app (solo con «Upload», la revisión es más sencilla). Mientras tanto puedes bajar el video y subirlo tú con el mismo texto.</small></div>
       <input type="text" id="a-ttkey" placeholder="Client Key" value="${esc(cfg.ttKey)}" style="margin-top:8px"><input type="password" id="a-ttsec" placeholder="Client Secret" value="${esc(cfg.ttSec)}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.sfx ? 'listo' : ''}"><div class="n">8</div><div><b>Tus sonidos de edición</b><div class="ayuda">Tus efectos (whoosh, risers, booms, golpes, suspenso…) están guardados cifrados en la fábrica. Pega aquí la clave que te pasé en el chat y la fábrica los usa en cada video.</div>
+      <input type="password" id="a-sfx" placeholder="Clave de sonidos" value="${esc(cfg.sfx || '')}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
     <div id="a-res" style="margin-top:14px"></div>
   </div>
@@ -758,7 +761,7 @@ function verAjustes() {
   $('#a-demo').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'demo', canal: '', idea: '', cantidad: '1' }); toast('🧪 Prueba en marcha. Mírala en Producir.'); });
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
-    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim();
+    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim();
     ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
     let repoOk = false;
     try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
@@ -766,7 +769,7 @@ function verAjustes() {
     if (cfg.pexels) { try { const r = await fetch('https://api.pexels.com/v1/search?query=ocean&per_page=1', { headers: { Authorization: cfg.pexels } }); ok(r.ok, r.ok ? 'Pexels funciona' : 'Pexels: clave inválida'); } catch { ok(true, 'Pexels guardada (se usa en el motor)'); } }
     if (repoOk) {
       try {
-        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec]]) if (v) await guardarSecreto(n, v);
+        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec], ['SFX_CLAVE', cfg.sfx]]) if (v) await guardarSecreto(n, v);
         ok(true, 'Claves guardadas cifradas para el motor');
       } catch (er) { ok(false, 'No pude guardar las claves en GitHub: ' + er.message); }
       const rep = $('#a-rep').value.trim();

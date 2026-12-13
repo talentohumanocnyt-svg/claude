@@ -422,8 +422,14 @@ def preparar(visual, modo_canal, largo, estilo="real"):
                 cands = (_cands_foto(busq) + _cands_video(busq, largo)) if tipo in ("foto", "ia") else (_cands_video(busq, largo) + _cands_foto(busq))
         except Exception as e:
             log("Pexels falló:", str(e)[:120])
-    if estilo == "real" and tipo in ("foto", "ia", "video"):
-        wiki = _cands_wiki(busq, 3)
+    real = (visual.get("real") or "").strip()
+    if real and estilo in ("real", "ia"):  # foto de archivo del caso real: va primero
+        wiki = _cands_wiki(real, 3)
+        if wiki:
+            log(f"📷 Archivo real: {real} ({len(wiki)})")
+        cands = wiki + cands
+    elif estilo == "real" and tipo in ("foto", "ia", "video") and not HORIZONTAL:
+        wiki = _cands_wiki(busq, 2)
         cands = (wiki + cands) if tipo != "video" else (cands[:4] + wiki)
     return {"tipo": tipo, "cands": cands[:8]}
 
@@ -454,8 +460,10 @@ def elegir_lote(escenas, bloque=12):
                 continue
         mapa.append(validos)
     instr = ("Eres editor de shorts virales verticales. Para cada ESCENA hay opciones de imagen etiquetadas 'escena-opción'. "
-             "Elige para cada escena las que mejor muestran LITERALMENTE lo que dice su frase, nítidas, sin texto ni logos, "
-             "que se vean bien en vertical; ordénalas de mejor a peor. Si ninguna tiene relación real con la frase, marca ninguna_sirve. "
+             "Elige para cada escena las que mejor muestran LITERALMENTE lo que dice su frase (el objeto, la persona o la acción que se nombra), "
+             "de la época y el lugar correctos (nada moderno si la historia es antigua), nítidas, sin texto ni logos, que se vean bien en vertical; "
+             "ordénalas de mejor a peor. Una foto de archivo real del caso gana siempre. Una imagen bonita pero que no muestra lo que se dice NO sirve: "
+             "si ninguna muestra lo que dice la frase, marca ninguna_sirve. "
              'Responde SOLO JSON: {"escenas":[{"escena":0,"elegidas":[2,0],"ninguna_sirve":false}]}')
     try:
         res = gemini.generar([{"text": instr}] + partes, json_mode=True, temperatura=0.2, intentos=2)

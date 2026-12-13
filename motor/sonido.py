@@ -1,10 +1,53 @@
 """Efectos de sonido y música de fondo generados por código (gratis, sin derechos de autor),
 más mezcla final con la voz (la música baja sola cuando hay voz)."""
-import random, wave
+import io, json, os, random, tarfile, wave
 from pathlib import Path
 import numpy as np
 from scipy import signal
-from .util import SR, log
+from .util import SR, RAIZ, log
+
+# ---------- banco de sonidos del dueño (efectos de edición estilo TikTok, guardados cifrados) ----------
+SFX_DIR = RAIZ / "assets" / "sfx"
+_banco_cat, _banco_cache = None, {}
+# volumen de cada tipo de efecto respecto a la voz
+GANANCIA = {"whoosh": 0.32, "pop": 0.34, "golpe": 0.5, "boom": 0.6, "riser": 0.38, "ding": 0.36, "suspenso": 0.32, "susto": 0.45,
+            "giro": 0.45, "dinero": 0.42, "camara": 0.5, "error": 0.45, "gracioso": 0.45}
+
+
+def _catalogo():
+    global _banco_cat
+    if _banco_cat is not None:
+        return _banco_cat
+    _banco_cat = {}
+    if not (SFX_DIR / "catalogo.json").exists():
+        clave, cif = os.environ.get("SFX_CLAVE", "").strip(), RAIZ / "assets" / "sfx.cifrado"
+        if clave and cif.exists():
+            try:
+                from cryptography.fernet import Fernet
+                datos = Fernet(clave.encode()).decrypt(cif.read_bytes())
+                with tarfile.open(fileobj=io.BytesIO(datos), mode="r:gz") as t:
+                    t.extractall(SFX_DIR.parent, filter="data")
+            except Exception as e:
+                log("No pude abrir tus sonidos (¿clave correcta en Ajustes?):", str(e)[:100])
+    if (SFX_DIR / "catalogo.json").exists():
+        _banco_cat = {k: v for k, v in json.loads((SFX_DIR / "catalogo.json").read_text()).items() if not k.startswith("_")}
+        log(f"🔊 Banco de sonidos: {sum(len(v) for v in _banco_cat.values())} efectos")
+    return _banco_cat
+
+
+def banco(cat, azar, tono="serio", max_dur=None):
+    """Un efecto de la categoría (variado), o None si no hay banco."""
+    items = [x for x in _catalogo().get(cat, []) if (tono == "chiste" or x.get("tono") == "serio") and (not max_dur or x["dur"] <= max_dur)]
+    if not items:
+        return None
+    x = azar.choice(items)
+    if x["archivo"] not in _banco_cache:
+        from .voz import decodificar
+        try:
+            _banco_cache[x["archivo"]] = decodificar(SFX_DIR / x["archivo"])
+        except Exception:
+            return None
+    return _banco_cache[x["archivo"]]
 
 rng = np.random.default_rng(7)
 
@@ -306,8 +349,10 @@ def cargar_audio(ruta, dur):
     return _norm(a, 0.9)
 
 
-def mezclar(voz, eventos_sfx, musica_arr, vol_musica, salida, propios=None):
-    """voz: numpy; eventos_sfx: [(t, nombre, ganancia)]; musica_arr: numpy o None."""
+def mezclar(voz, eventos_sfx, musica_arr, vol_musica, salida, propios=None, tono="serio", semilla=1):
+    """voz: numpy; eventos_sfx: [(t, nombre, ganancia)]; musica_arr: numpy o None.
+    Cada efecto sale del banco del dueño si lo hay (variado), si no, de los sintetizados."""
+    azar = random.Random(semilla)
     n = len(voz) + int(0.2 * SR)
     mix = np.zeros(n)
     mix[: len(voz)] += _norm(voz, 0.9)
@@ -320,13 +365,18 @@ def mezclar(voz, eventos_sfx, musica_arr, vol_musica, salida, propios=None):
         env = env / (np.percentile(env, 95) or 1)
         duck = 1 - 0.6 * np.clip(env, 0, 1)
         mix += m * vol_musica * duck * 1.6
-    for t, nombre, g in eventos_sfx:
+    for t, nombre, g in sorted(eventos_sfx):
         x = (propios or {}).get(nombre)
+        if x is None:
+            cat = {"suave": "whoosh", "estatica": "whoosh"}.get(nombre, nombre)
+            x = banco(cat, azar, tono, max_dur=4.5 if cat == "riser" else None)
+            if x is not None:
+                g = GANANCIA.get(cat, g) * (0.8 if nombre == "suave" else 1)
         x = _norm(x, 0.8) if x is not None else sfx(nombre)
         if x is None:
             continue
         i = int(max(0, t) * SR)
-        if nombre == "riser":
+        if nombre == "riser":  # la subida termina justo en el momento marcado
             i = max(0, i - len(x))
         _poner(mix, x, i, g)
     mix = np.tanh(mix * 1.1) * 0.95
