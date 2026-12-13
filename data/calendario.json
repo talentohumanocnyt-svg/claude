@@ -499,10 +499,11 @@
         "hora": "15:00",
         "idea": "20261210-5f3a13-s4",
         "titulo": "La señal extraterrestre que se apagó en minutos",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261213-211526",
         "tipo": "derivado",
-        "largo": "el-archivo-de-gust-yl1-20261213-210504"
+        "largo": "el-archivo-de-gust-yl1-20261213-210504",
+        "yt_url": "https://youtube.com/shorts/YaOWCkAXu_M"
       }
     ],
     "ciclos": [],
