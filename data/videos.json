@@ -1,6 +1,42 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261213-210504",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Señal Wow: Los 72 segundos del espacio que la ciencia no explica",
+      "fecha": "2026-12-13T21:05:04.344172Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-210504/senal-wow-los-72-segundos-del-espacio-qu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261213-210504/miniatura.jpg",
+      "descripcion": "Señal Wow: el misterio alienígena que la ciencia todavía no puede resolver tras casi medio siglo. El 15 de agosto de 1977, un radiotelescopio captó una ráfaga perfecta de 72 segundos en la frecuencia del hidrógeno. ¿Fue el único mensaje extraterrestre verificado de la historia o un evento cósmico que apenas empezamos a comprender?\n\nImágenes: Wikimedia Commons — ArnoldReinhold (CC BY-SA 4.0); Credit: Big Ear Radio Observatory and North American AstroPh (Public domain); GoldenArtists (CC BY 4.0); 壽山動物園 Shoushan Zoo (Attribution)\n\n0:00 El pulso perfecto\n1:14 El coloso de Ohio y la línea de hidrógeno\n2:38 La anatomía de 6EQUJ5\n4:06 Las coordenadas vacías de Sagitario\n5:38 El choque de hipótesis\n7:37 El veredicto contemporáneo",
+      "hashtags": [
+        "#SenalWow",
+        "#MisteriosDelEspacio",
+        "#Astronomía",
+        "#SETI"
+      ],
+      "etiquetas": [
+        "señal wow",
+        "misterio espacial",
+        "vida extraterrestre",
+        "jerry ehman",
+        "big ear",
+        "6equj5",
+        "documental misterio",
+        "astronomia misterios",
+        "radioastronomia",
+        "seti senal",
+        "senales del espacio",
+        "constelacion sagitario"
+      ],
+      "comentario_fijado": "¿Crees que los 72 segundos de la Señal Wow provinieron de una civilización inteligente o de un fenómeno natural extremo que aún no catalogamos?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 578.5,
+      "idea": "20261210-5f3a13",
+      "idioma": "es",
+      "formato": "largo"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261213-195916",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
