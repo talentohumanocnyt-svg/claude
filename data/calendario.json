@@ -246,9 +246,11 @@
         "id": "sx53z5z",
         "fecha": "2026-12-15",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261210-66cf6e",
+        "titulo": "El misterio del Ourang Medan: El barco que murió de terror",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261213-135724",
+        "error": null
       },
       {
         "id": "h64brio",
