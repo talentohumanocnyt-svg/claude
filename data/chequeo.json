@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-13T23:26",
+  "resultados": {
+    "Gemini": {
+      "ok": true,
+      "msg": "funciona"
+    },
+    "Pexels": {
+      "ok": true,
+      "msg": "funciona"
+    },
+    "Cloudflare (imágenes IA)": {
+      "ok": true,
+      "msg": "genera imágenes"
+    },
+    "Tus sonidos": {
+      "ok": true,
+      "msg": "256 efectos listos"
+    },
+    "YouTube (app de Google)": {
+      "ok": true,
+      "msg": "ID y secreto puestos"
+    },
+    "YouTube · El archivo de gust": {
+      "ok": true,
+      "msg": "conectado a «El archivo de Guss»"
+    },
+    "YouTube · Atajo IA": {
+      "ok": null,
+      "msg": "sin conectar (opcional)"
+    },
+    "YouTube · KI Abkürzung": {
+      "ok": null,
+      "msg": "sin conectar (opcional)"
+    },
+    "YouTube · Atajo IA Reviews": {
+      "ok": null,
+      "msg": "sin conectar (opcional)"
+    },
+    "Carpeta de repertorio (Drive)": {
+      "ok": false,
+      "msg": "no se puede abrir: compártela como «Cualquier persona con el enlace»"
+    }
+  }
+}
