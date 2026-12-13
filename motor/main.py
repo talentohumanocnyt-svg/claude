@@ -362,10 +362,10 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     for i, esc in enumerate(g["escenas"]):
         dt = str(esc.get("dato") or "").strip()
         if dt and len(dt) <= 32:
-            t0 = escenas_t[i][0] + (2.5 if i == 0 else 0.25)
-            if t0 < total - 1:
-                datos.append((t0, min(2.4, escenas_t[i][1] + 0.6), dt))
-                eventos.append((t0, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
+            t_d = escenas_t[i][0] + (2.5 if i == 0 else 0.25)
+            if t_d < total - 1:
+                datos.append((t_d, min(2.4, escenas_t[i][1] + 0.6), dt))
+                eventos.append((t_d, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
     ed["datos"] = datos
     # videos largos: tarjeta de capítulo (documental) con subida + golpe al entrar
     ed["capitulos_txt"] = []

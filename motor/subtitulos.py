@@ -155,7 +155,7 @@ Style: Sub,{fuente},{fs_ass(fuente, tam)},{col},{res},{outcol},&H64000000,0,0,0,
 Style: Golpe,{fuente},{fs_ass(fuente, int(tam * 1.8))},{res},{col},{borde},&H50000000,0,0,0,0,100,100,1,0,1,{max(10, outline + 3 if not caja else 12)},{max(5, sombra)},5,60,60,0,1
 Style: Trazo,Arial,20,{res},{res},{borde},&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
 Style: Gancho,{fuente},{fs_ass(fuente, tam_g)},{res},{col},{'&H30101018' if edicion.get('gancho_caja') else borde},&H50000000,0,0,0,0,100,100,1,0,{3 if edicion.get('gancho_caja') else 1},{22 if edicion.get('gancho_caja') else max(8, outline if not caja else 10)},{0 if edicion.get('gancho_caja') else max(4, sombra)},5,60,60,0,1
-Style: Dato,{fuente},{fs_ass(fuente, int(tam_g * 0.62))},&H00101010,&H00101010,&H0019E1FF,&H00000000,0,0,0,0,100,100,1,0,3,16,0,5,60,60,0,1
+Style: Dato,{fuente},{fs_ass(fuente, int(tam_g * 0.74))},&H00101010,&H00101010,&H0019E1FF,&H00000000,0,0,0,0,100,100,1,0,3,16,0,5,60,60,0,1
 Style: Capitulo,{fuente},{fs_ass(fuente, int(tam_g * 0.95))},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,80,80,0,1
 Style: CapNum,{fuente},{fs_ass(fuente, int(tam_g * 0.55))},&H0019E1FF,&H0019E1FF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,4,0,5,80,80,0,1
 Style: Rec,VT323,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,3,0,1,3,2,7,60,60,60,1
@@ -236,7 +236,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             t_css = ajustar(pal, fuente, min(210, tam * 1.8), int(W * 0.68))  # margen para la sacudida y el giro
             ventanas.append((t0, t0 + 0.75))
             # como en TikTok: la palabra clave REEMPLAZA al subtítulo en su mismo lugar (no dos textos a la vez)
-            ev.append((4, t0, t0 + 0.75, "Golpe", rf"{{\pos({x if not HORIZONTAL else W // 2},{int(y - tam * 0.05)})\fs{fs_ass(fuente, t_css)}\frz-3\fscx190\fscy190\t(0,110,\fscx92\fscy92)\t(110,190,\fscx100\fscy100)\fad(0,160)}}{pal}"))
+            ev.append((4, t0, t0 + 0.75, "Golpe", rf"{{\pos({x if not HORIZONTAL else W // 2},{int(y - tam * 0.05)})\fs{fs_ass(fuente, t_css)}\frz-3\fscx140\fscy140\t(0,100,\fscx94\fscy94)\t(100,180,\fscx100\fscy100)\fad(0,160)}}{pal}"))
             ev.append((5, t0, t0 + 0.18, "Trazo", rf"{{\an7\pos(0,0)\bord0\1c&HFFFFFF&\alpha&H70&\t(0,200,\alpha&HFF&)\p1}}m 0 0 l {W} 0 l {W} {H} l 0 {H}{{\p0}}"))
 
         nuevo = []
@@ -269,8 +269,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     # Datos en pantalla (fecha, lugar, cifra): etiqueta amarilla que entra de golpe arriba
     for t0, dur, dato in edicion.get("datos", []):
-        tam_d = ajustar(dato.upper(), fuente, int(tam_g * 0.62), 820)
-        fsd = rf"\fs{fs_ass(fuente, tam_d)}" if tam_d < int(tam_g * 0.62) else ""
+        tam_d = ajustar(dato.upper(), fuente, int(tam_g * 0.74), 820)
+        fsd = rf"\fs{fs_ass(fuente, tam_d)}" if tam_d < int(tam_g * 0.74) else ""
         yd = int(H * (0.2 if HORIZONTAL else 0.17))
         ev.append((3, t0, min(dur_total, t0 + dur), "Dato", rf"{{\pos({x},{yd}){fsd}\frz-2\fscx40\fscy40\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)\fad(0,180)}}{_limpia(dato).upper()}"))
 
