@@ -715,9 +715,11 @@
         "id": "k5qg88u",
         "fecha": "2026-12-16",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261212-2062a5",
+        "titulo": "Hedra AI: cómo hacer hablar cualquier foto gratis paso a paso",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261215-223806",
+        "error": null
       },
       {
         "id": "t9h84os",
