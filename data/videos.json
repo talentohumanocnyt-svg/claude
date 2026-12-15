@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261215-221731",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio de Trevor Deely: La sombra que lo acechaba",
+      "fecha": "2026-12-15T22:17:31.341143Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-221731/el-misterio-de-trevor-deely-la-sombra-qu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-221731/miniatura.jpg",
+      "descripcion": "El caso Trevor Deely y la misteriosa figura que lo siguió bajo la lluvia. En el año 2000, Trevor Deely desapareció tras ser captado por cámaras de seguridad en Dublín siendo acechado por un hombre desconocido. ¿Crees que este hombre era un extraño al azar o alguien que lo conocía?",
+      "hashtags": [
+        "#casosreales",
+        "#trevordeely",
+        "#misteriosinresolver"
+      ],
+      "etiquetas": [
+        "trevor deely",
+        "caso trevor deely",
+        "misterios reales",
+        "casos sin resolver",
+        "camaras de seguridad misterio",
+        "hombre de negro dublin",
+        "desapariciones misteriosas",
+        "el archivo de gust",
+        "casos reales espeluznantes",
+        "cctv footage misterio"
+      ],
+      "comentario_fijado": "¿Crees que el hombre de negro lo estaba esperando a él o fue un ataque al azar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.0,
+      "idea": "20261215-2814c4",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261215-220813",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
