@@ -17,7 +17,7 @@ on:
         description: "cuántos videos"
         default: "1"
   schedule:
-    - cron: "37 */3 * * *"   # cada 3 horas: si GitHub retrasa una corrida, la siguiente se pone al día (solo hace lo pendiente)
+    - cron: "17 * * * *"   # cada hora: GitHub a veces se salta corridas; la siguiente se pone al día (solo hace lo pendiente)
   push:
     branches: [main]
     paths: [".github/prueba.txt"]
@@ -42,7 +42,10 @@ jobs:
           cache: pip
           cache-dependency-path: motor/requirements.txt
       - name: Instalar ffmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null || (sudo apt-get update -qq --allow-releaseinfo-change || true; sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null)
       - name: Instalar motor
         run: pip install -q -r motor/requirements.txt
       - name: Producir
