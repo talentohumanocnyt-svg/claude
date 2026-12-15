@@ -51,6 +51,24 @@ def correr(canales, config):
             res[nombre] = _r(r.status_code == 200, f"conectado a «{it.get('snippet', {}).get('title', '?')}»" if r.status_code == 200 else f"error {r.status_code}")
         except Exception as e:
             res[nombre] = _r(False, "permiso vencido o revocado: reconéctalo" if "invalid_grant" in str(e) else str(e)[:140])
+    # estado real de los videos publicados con pocas vistas (restricciones, "para niños", rechazos)
+    import json as _j
+    vids = _j.loads((DATA / "videos.json").read_text())["videos"]
+    for c in canales:
+        if not youtube.conectado(c) or c.get("yt_caido"):
+            continue
+        ids = [v["youtube"]["id"] for v in vids if v.get("canal") == c["id"] and (v.get("youtube") or {}).get("id")
+               and ((v["youtube"].get("stats") or {}).get("vistas") or 0) < 150 and (v["youtube"].get("publica") or "") < datetime.datetime.now().isoformat()]
+        if not ids:
+            continue
+        h = {"Authorization": f"Bearer {youtube._token(c)}"}
+        r = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=h, timeout=30,
+                         params={"part": "status,contentDetails,statistics,snippet", "id": ",".join(ids[:50])})
+        for it in r.json().get("items", []):
+            st, cd = it.get("status", {}), it.get("contentDetails", {})
+            log("🔍", it["snippet"]["title"][:45], "| privacidad:", st.get("privacyStatus"), "| subida:", st.get("uploadStatus"),
+                "| rechazo:", st.get("rejectionReason"), "| para niños:", st.get("madeForKids"), "| restricción edad:", (cd.get("contentRating") or {}).get("ytRating"),
+                "| bloqueo región:", cd.get("regionRestriction"), "| vistas:", it.get("statistics", {}).get("viewCount"), "| publicado:", it["snippet"].get("publishedAt"))
     url = config.get("repertorio", "")
     if url:
         try:
