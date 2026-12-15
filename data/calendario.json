@@ -735,9 +735,11 @@
         "id": "jrwxcdy",
         "fecha": "2026-12-17",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261212-7d1569",
+        "titulo": "Julius AI: la IA gratis que analiza tus datos de Excel sin usar fórmulas",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261215-225156",
+        "error": null
       },
       {
         "id": "pbm8dri",
