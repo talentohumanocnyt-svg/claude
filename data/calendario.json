@@ -268,9 +268,11 @@
         "id": "ywumi7k",
         "fecha": "2026-12-16",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261215-705062",
+        "titulo": "El caso Ray Rivera y el agujero imposible del hotel Belvedere",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261215-220233",
+        "error": null
       },
       {
         "id": "uaek27v",

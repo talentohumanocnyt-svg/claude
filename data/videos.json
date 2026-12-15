@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261215-220233",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El caso Ray Rivera y el agujero imposible del hotel Belvedere",
+      "fecha": "2026-12-15T22:02:33.647137Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-220233/el-caso-ray-rivera-y-el-agujero-imposibl.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-220233/miniatura.jpg",
+      "descripcion": "El caso Ray Rivera y el agujero imposible en el Hotel Belvedere. En 2006, un hombre apareció sin vida tras atravesar un techo de metal a una distancia físicamente inalcanzable, dejando una misteriosa nota microscópica. ¿Crees que fue arrojado desde un helicóptero o qué ocurrió realmente?",
+      "hashtags": [
+        "#misteriosreales",
+        "#rayrivera",
+        "#casossinresolver"
+      ],
+      "etiquetas": [
+        "ray rivera hotel belvedere",
+        "caso ray rivera",
+        "misterio hotel belvedere",
+        "casos reales de misterio",
+        "misterios sin resolver",
+        "crimenes reales sin resolver",
+        "el archivo de gust",
+        "agujero imposible hotel belvedere"
+      ],
+      "comentario_fijado": "¿Cómo crees que llegó Ray Rivera a ese punto exacto del techo si saltar era físicamente imposible?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.7,
+      "idea": "20261215-705062",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261213-211526",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
