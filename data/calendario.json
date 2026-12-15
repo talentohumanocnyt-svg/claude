@@ -745,9 +745,11 @@
         "id": "pbm8dri",
         "fecha": "2026-12-17",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261212-53c82c",
+        "titulo": "Groq: La IA gratis que destruye a ChatGPT en velocidad",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261215-225819",
+        "error": null
       },
       {
         "id": "lx9qwed",

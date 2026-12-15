@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261215-225819",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Groq: La IA gratis que destruye a ChatGPT en velocidad",
+      "fecha": "2026-12-15T22:58:19.340336Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261215-225819/groq-la-ia-gratis-que-destruye-a-chatgpt.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261215-225819/miniatura.jpg",
+      "descripcion": "Groq es la IA gratis más rápida del mundo y procesa texto en milisegundos. Descubre cómo funciona su chip LPU y compara su velocidad con ChatGPT en tiempo real. ¿Crees que esta velocidad superará a OpenAI?\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#groq",
+        "#chatgpt",
+        "#trucosia"
+      ],
+      "etiquetas": [
+        "groq ia",
+        "groq vs chatgpt",
+        "ia mas rapida del mundo",
+        "chip lpu",
+        "ia gratis",
+        "herramientas ia gratis",
+        "trucos chatgpt",
+        "inteligencia artificial 2026"
+      ],
+      "comentario_fijado": "¿Qué harías si pudieras generar respuestas de IA en menos de un segundo?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 31.6,
+      "idea": "20261212-53c82c",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "8b2fa2"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261215-225314",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",

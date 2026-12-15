@@ -331,9 +331,10 @@
       "formula": "8b2fa2",
       "puntaje": 90,
       "id": "20261212-53c82c",
-      "estado": "pendiente",
+      "estado": "hecho",
       "creada": "2026-12-12T06:26:13.836868Z",
-      "fuentes": []
+      "fuentes": [],
+      "video": "atajo-ia-es1-20261215-225819"
     },
     {
       "titulo": "Convierte notas de voz desordenadas en reportes con Voicenotes",
