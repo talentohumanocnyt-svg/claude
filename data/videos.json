@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261215-223223",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El caso de Dorothy Scott: 4 años de llamadas del asesino",
+      "fecha": "2026-12-15T22:32:23.915938Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-223223/el-caso-de-dorothy-scott-4-anos-de-llama.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-223223/miniatura.jpg",
+      "descripcion": "El caso de Dorothy Scott y las llamadas del asesino que atormentaron a su madre durante cuatro años. Dorothy desapareció de un hospital en 1980 y su acosador nunca dejó de llamar a la familia. ¿Crees que el culpable era alguien de su círculo cercano?",
+      "hashtags": [
+        "#misteriosreales",
+        "#casosreales",
+        "#dorothyscott",
+        "#crimenesreales"
+      ],
+      "etiquetas": [
+        "dorothy jane scott",
+        "el caso de dorothy scott",
+        "llamadas aterradoras",
+        "misterios sin resolver",
+        "casos reales de misterio",
+        "acosador telefono",
+        "historias de terror reales",
+        "crimen real documental"
+      ],
+      "comentario_fijado": "¿Crees que el acosador era un compañero de trabajo o un completo desconocido?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 39.3,
+      "idea": "20261215-52cf94",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261215-221731",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

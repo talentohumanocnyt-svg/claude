@@ -298,9 +298,11 @@
         "id": "nsawesj",
         "fecha": "2026-12-17",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261215-52cf94",
+        "titulo": "El caso de Dorothy Scott: 4 años de llamadas del asesino",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261215-223223",
+        "error": null
       },
       {
         "id": "d320ed7",
