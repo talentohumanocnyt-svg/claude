@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261215-220813",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Familia Jamison: el perturbador trance captado en video",
+      "fecha": "2026-12-15T22:08:13.457153Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-220813/familia-jamison-el-perturbador-trance-ca.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261215-220813/miniatura.jpg",
+      "descripcion": "Familia Jamison y el aterrador video que grabó sus últimos momentos. En 2009, esta familia de Oklahoma desapareció tras actuar como si estuvieran bajo un trance frente a sus propias cámaras de seguridad. ¿Crees que fueron víctimas de alguien o de un delirio colectivo?",
+      "hashtags": [
+        "#misteriosreales",
+        "#familiajamison",
+        "#casossinresolver",
+        "#historiasreales"
+      ],
+      "etiquetas": [
+        "familia jamison",
+        "caso familia jamison",
+        "misterios sin resolver",
+        "desapariciones misteriosas",
+        "casos reales espeluznantes",
+        "oklahoma misterio",
+        "camara de seguridad misterio",
+        "archivo policial misterios",
+        "casos bizarros reales"
+      ],
+      "comentario_fijado": "¿Qué crees que les ocurrió a los Jamison en esa montaña? Los leo en comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.5,
+      "idea": "20261215-6c383d",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261215-220233",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
