@@ -1,6 +1,42 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261216-105051",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Voicenotes AI: Chaos-Sprachnachrichten in Berichte verwandeln",
+      "fecha": "2026-12-16T10:50:51.307862Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261216-105051/voicenotes-ai-chaos-sprachnachrichten-in.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261216-105051/miniatura.jpg",
+      "descripcion": "Voicenotes AI verwandelt deine chaotischen Sprachnachrichten in Sekundenschnelle in strukturierte Berichte. Perfekt, wenn du unterwegs einfach deine Gedanken einsprechen willst. Die KI erstellt Zusammenfassungen und Protokolle ohne Ähms und Öhs. Wie machst du bisher deine Notizen?\n\nMusik: \"Raving Energy\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#ki",
+        "#produktivität",
+        "#voicenotes",
+        "#kitools",
+        "#chatgpttipps"
+      ],
+      "etiquetas": [
+        "voicenotes ai",
+        "künstliche intelligenz notizen",
+        "audio in text ki",
+        "bericht erstellen ki",
+        "sprachnachricht zusammenfassen",
+        "kostenlose ki tools",
+        "ki abkürzung",
+        "zeit sparen ki",
+        "ki tricks"
+      ],
+      "comentario_fijado": "Schreibst du Notizen noch per Hand oder sprichst du sie lieber in eine KI ein? Ab in die Kommentare damit!",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 31.5,
+      "idea": "20261212-7db548-de",
+      "idioma": "de",
+      "formato": "short",
+      "formula": "25b7ae",
+      "original": "atajo-ia-es1-20261216-104851"
+    },
+    {
       "tag": "atajo-ia-es1-20261216-104851",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
