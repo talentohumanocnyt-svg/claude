@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261216-110400",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Pika 2.0 trucos: como derretir e inflar tus fotos gratis",
+      "fecha": "2026-12-16T11:04:00.713688Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261216-110400/pika-2-0-trucos-como-derretir-e-inflar-t.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261216-110400/miniatura.jpg",
+      "descripcion": "Pika 2.0 trucos: cómo derretir e inflar tus fotos gratis. Descubre cómo usar los nuevos Pikaffects para transformar cualquier imagen en video animado sin pagar nada. ¿Cuál de estos efectos vas a probar primero?\n\nMúsica: \"Pixel Peeker Polka - faster\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#pikaai",
+        "#trucoschatgpt",
+        "#ediciondevideo",
+        "#shortsia"
+      ],
+      "etiquetas": [
+        "pika 2.0",
+        "pika ia gratis",
+        "como usar pika 2.0",
+        "efectos de video ia",
+        "derretir fotos ia",
+        "inflar objetos foto ia",
+        "pikaffects tutorial",
+        "herramientas ia gratis video"
+      ],
+      "comentario_fijado": "¿Cuál efecto te pareció más loco: derretir, inflar o explotar?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 39.7,
+      "idea": "20261216-848486",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "8b2fa2"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261216-105051",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
