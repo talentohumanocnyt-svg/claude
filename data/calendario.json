@@ -303,9 +303,10 @@
         "hora": "20:00",
         "idea": "20261215-52cf94",
         "titulo": "El caso de Dorothy Scott: 4 años de llamadas del asesino",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261215-223223",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/Je68u4qUK88"
       },
       {
         "id": "d320ed7",
