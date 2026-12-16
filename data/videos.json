@@ -370,7 +370,14 @@
       "duracion": 34.5,
       "idea": "20261215-6c383d",
       "idioma": "es",
-      "formato": "short"
+      "formato": "short",
+      "youtube": {
+        "id": "93uHpOlQW5o",
+        "url": "https://youtube.com/shorts/93uHpOlQW5o",
+        "estado": "programado",
+        "publica": "2026-12-16T20:00:00-05:00",
+        "subido": "2026-12-16T00:07:41.360236Z"
+      }
     },
     {
       "tag": "el-archivo-de-gust-yl1-20261215-220233",

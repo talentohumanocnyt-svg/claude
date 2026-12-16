@@ -281,9 +281,10 @@
         "hora": "20:00",
         "idea": "20261215-6c383d",
         "titulo": "Familia Jamison: el perturbador trance captado en video",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261215-220813",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/93uHpOlQW5o"
       },
       {
         "id": "9dn8uu4",
