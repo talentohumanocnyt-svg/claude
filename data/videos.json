@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261216-102150",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Caso Emma Fillipoff: La policía habló con ella y desapareció",
+      "fecha": "2026-12-16T10:21:50.949305Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261216-102150/caso-emma-fillipoff-la-policia-hablo-con.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261216-102150/miniatura.jpg",
+      "descripcion": "Emma Fillipoff: La policía habló con ella 45 minutos y luego se esfumó. En noviembre de 2012, Emma fue vista descalza y desorientada frente a un hotel en Canadá, pero los agentes la dejaron ir minutos antes de que su madre llegara a rescatarla. ¿Crees que la policía debió retenerla?",
+      "hashtags": [
+        "#misteriosreales",
+        "#casosreales",
+        "#emmafillipoff"
+      ],
+      "etiquetas": [
+        "caso emma fillipoff",
+        "desaparicion emma fillipoff",
+        "casos reales de misterio",
+        "desapariciones inexplicables",
+        "misterios sin resolver",
+        "hotel empress victoria",
+        "el archivo de gust",
+        "crimen real documental"
+      ],
+      "comentario_fijado": "¿Crees que la policía cometió una negligencia al dejarla ir bajo esa lluvia helada?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.2,
+      "idea": "20261215-393d10",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261215-225930",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
