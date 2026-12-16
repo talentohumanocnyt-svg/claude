@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261216-104851",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Voicenotes AI: Convierte audios desordenados en reportes",
+      "fecha": "2026-12-16T10:48:51.702018Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261216-104851/voicenotes-ai-convierte-audios-desordena.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261216-104851/miniatura.jpg",
+      "descripcion": "Voicenotes AI transforma tus audios en reportes en segundos. Si sueles dictar notas desordenadas mientras caminas o trabajas, esta herramienta de inteligencia artificial crea resúmenes y minutas automáticas sin muletillas. ¿Qué herramienta usas actualmente para tomar notas?\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#ia",
+        "#productividad",
+        "#voicenotes",
+        "#herramientasdeia",
+        "#trucoschatgpt"
+      ],
+      "etiquetas": [
+        "voicenotes ai",
+        "inteligencia artificial notas de voz",
+        "convertir audio a texto ia",
+        "crear reportes con ia",
+        "resumir audios con ia",
+        "herramientas de ia gratis",
+        "atajo ia",
+        "productividad con ia",
+        "trucos de ia"
+      ],
+      "comentario_fijado": "¿Prefieres escribir tus notas a mano o dictárselas a una IA? Te leo en los comentarios.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.9,
+      "idea": "20261212-7db548",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "25b7ae"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261216-102824",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

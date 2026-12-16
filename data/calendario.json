@@ -763,9 +763,11 @@
         "id": "lx9qwed",
         "fecha": "2026-12-18",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261212-7db548",
+        "titulo": "Voicenotes AI: Convierte audios desordenados en reportes",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261216-104851",
+        "error": null
       },
       {
         "id": "8q9gtvd",
