@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261217-084314",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "MV Joyita: El barco fantasma con los relojes congelados",
+      "fecha": "2026-12-17T08:43:14.269148Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261217-084314/mv-joyita-el-barco-fantasma-con-los-relo.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261217-084314/miniatura.jpg",
+      "descripcion": "El misterio del MV Joyita y el barco fantasma hallado con los relojes detenidos. En 1955, un navío insumergible apareció en el Pacífico con comida servida y vendas con sangre, pero sin un solo rastro de sus 25 tripulantes. ¿Qué crees que obligó a todos a abandonar el barco?",
+      "hashtags": [
+        "#misteriosreales",
+        "#mvjoyita",
+        "#barcofantasma",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "mv joyita",
+        "barco fantasma",
+        "misterios del oceano",
+        "casos reales sin resolver",
+        "el archivo de gust",
+        "desapariciones misteriosas",
+        "misterios maritimos",
+        "relojes detenidos",
+        "historia de misterio",
+        "pacifico sur 1955"
+      ],
+      "comentario_fijado": "¿Crees que los atacaron piratas o que algo a bordo los obligó a saltar al mar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 30.0,
+      "idea": "20261215-ce147f",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "5b15f1"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261216-110548",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
