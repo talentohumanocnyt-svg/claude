@@ -808,7 +808,8 @@
         "tipo": "largo",
         "idea": null,
         "titulo": "",
-        "estado": "planeado"
+        "estado": "error",
+        "error": "Falló el video largo (mira el detalle de la corrida)"
       },
       {
         "id": "agm3wu8",

@@ -425,9 +425,10 @@
       "formula": "8b2fa2",
       "puntaje": 94,
       "id": "20261216-790415",
-      "estado": "pendiente",
+      "estado": "error",
       "creada": "2026-12-16T10:54:29.890907Z",
-      "fuentes": []
+      "fuentes": [],
+      "error": "Falló el video largo (mira el detalle de la corrida)"
     },
     {
       "titulo": "Crea mundos 360 grados gratis con Skybox AI",
