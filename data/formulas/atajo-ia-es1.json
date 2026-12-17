@@ -123,6 +123,126 @@
       "titulo": "How to edit & create videos with Gemini Omni",
       "vistas": 22853020,
       "canal_origen": "Google"
+    },
+    {
+      "nombre": "Conversación absurda con IA + giro cómico",
+      "idioma_original": "en",
+      "tema_original": "Meme de chat simulado tras tragar unos AirPods",
+      "duracion_s": 48,
+      "por_que_funciona": "Escalación del humor absurdo, ritmo rápido de mensajes y contraste drástico de tono al final.",
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Asking ChatGPT after swallowing AirPods 😭",
+        "plantilla": "Preguntando a [IA/Persona] después de [acción absurda o problema exagerado]"
+      },
+      "estructura": [
+        {
+          "seg": "0-10",
+          "que_pasa": "El usuario afirma haber tragado el AirPod izquierdo; la IA responde con advertencias de pánico.",
+          "texto_pantalla": "HELP!! i just swallowed my left airpod / Stay calm, DO NOT PANIC!",
+          "visual": "Interfaz de chat sobre fondo negro"
+        },
+        {
+          "seg": "11-20",
+          "que_pasa": "El usuario dice haber tragado el derecho para equilibrar; la IA reacciona alarmada.",
+          "texto_pantalla": "i swallowed the right one so its balanced / WHY DID YOU DO THAT?!",
+          "visual": "Interfaz de chat animada"
+        },
+        {
+          "seg": "21-31",
+          "que_pasa": "El usuario agrega que se comió el estuche de carga; la IA le ruega no conectar Bluetooth y pedir ayuda.",
+          "texto_pantalla": "I also ate the charging case... / YOU ATE THE WHOLE CASE?!",
+          "visual": "Interfaz de chat animada"
+        },
+        {
+          "seg": "32-46",
+          "que_pasa": "El usuario cambia de tema pidiendo una receta de hamburguesa y la IA responde entusiasmada con los pasos.",
+          "texto_pantalla": "give me 3 steps to make a huge burger / Let's make a MASSIVE BURGER!",
+          "visual": "Interfaz de chat animada"
+        },
+        {
+          "seg": "47-48",
+          "que_pasa": "Corte repentino a una imagen meme con grito exagerado.",
+          "texto_pantalla": "",
+          "visual": "Meme en video con efecto de distorsión"
+        }
+      ],
+      "ritmo": "Aparición progresiva de texto cada 2-4 segundos con sonidos de tipeo y voz ajustada a cada mensaje.",
+      "textos_pantalla": "Burbujas de chat tipo iMessage (azul/blanco). Palabras clave en mayúsculas y negrita para enfatizar emoción.",
+      "voz": "Voces sintetizadas con pitch alterado: aguda para el usuario y dramática/cambiante para la IA.",
+      "musica_sonidos": "Efectos sonoros de popping/tipeo para el texto y remate auditivo estruendoso al final.",
+      "cierre": "Giro de remate rápido con meme en pantalla completa.",
+      "cta": "",
+      "para_ugc": "Simular chats graciosos donde se mencione un problema común que resuelve el producto de forma exagerada.",
+      "adaptacion": "Reemplazar el tema de los AirPods por otra premisa absurda (ej. lavar un portátil con jabón) manteniendo la estructura de diálogo y el cambio repentino de tema al final.",
+      "id": "cbc504",
+      "url": "https://www.youtube.com/shorts/aGLM4I-QxW8",
+      "activo": true,
+      "fecha": "2026-12-17",
+      "usos": 0,
+      "titulo": "Asking ChatGPT during a panic💀#memes #funny #conversation #chatgpt #comedy #humor #dankmemes #shorts",
+      "vistas": 4895546,
+      "canal_origen": "StreakRants"
+    },
+    {
+      "nombre": "ChatGPT vs Creador: Acertijo trampa de IA",
+      "idioma_original": "Hindi",
+      "tema_original": "Poner a prueba el modo de voz de ChatGPT con una trampa matemática clásica",
+      "duracion_s": 73,
+      "por_que_funciona": "Genera curiosidad al enfrentar al usuario contra una IA, mantiene la retención mediante un cálculo paso a paso fácil de seguir y remata con humor cuando la IA cae en la trampa.",
+      "gancho": {
+        "tipo": "reto",
+        "texto_original": "Hoy le voy a hacer preguntas trampas a ChatGPT. Si gana le pido perdón, si pierde me pide perdón.",
+        "plantilla": "Hoy voy a poner a prueba a [IA / Persona] con [tipo de reto]. Si [resultado A] hago [castigo A], si [resultado B] hace [castigo B]."
+      },
+      "estructura": [
+        {
+          "seg": "00:00-00:10",
+          "que_pasa": "Presenta el reto y las condiciones del juego sosteniendo su teléfono con el modo voz activado.",
+          "texto_pantalla": "ChatGPT / SORRY 🤬",
+          "visual": "Primer plano del creador sosteniendo el teléfono y un juguete."
+        },
+        {
+          "seg": "00:10-00:43",
+          "que_pasa": "Dicta el problema matemático en restas sucesivas a la IA (1000-400, 600-300, 300-180, 120-120).",
+          "texto_pantalla": "1000 - 400 = 600, 600 - 300 = 300, etc.",
+          "visual": "Expresiones faciales exageradas del creador con gráficos de compras e ilustraciones sobre su cabeza."
+        },
+        {
+          "seg": "00:43-00:50",
+          "que_pasa": "Pide a la IA que sume los residuos acumulados (600+300+120) obteniendo 1020.",
+          "texto_pantalla": "600 + 300 + 120 = 1020",
+          "visual": "Creador sonriendo anticipando el fallo de la IA."
+        },
+        {
+          "seg": "00:50-01:02",
+          "que_pasa": "Confronta a la IA preguntando cómo se gastó 1020 si solo tenía 1000. La IA pide disculpas.",
+          "texto_pantalla": "KAISE KHARCH KIYE? / SORRY / MAI THODI CONFUSED HO GAYI",
+          "visual": "Plano medio con gestos de victoria del creador."
+        },
+        {
+          "seg": "01:02-01:13",
+          "que_pasa": "El creador le exige a la IA disculparse con sus suscriptores y pedir likes.",
+          "texto_pantalla": "SUBSCRIBER / IS VIDEO KO LIKE KARE / CHANNEL KO SUBSCRIBE KARE",
+          "visual": "Superposición gráfica de emoji y cierre animado."
+        }
+      ],
+      "ritmo": "Muy dinámico, con cortes y apariciones de texto/gráficos cada 1-2 segundos.",
+      "textos_pantalla": "Texto en color verde y amarillo brillante en la parte superior central con animaciones rápidas e iconos.",
+      "voz": "Primera persona, muy enérgica, divertida y expresiva.",
+      "musica_sonidos": "Efectos sonoros de cómics, pops, reloj tick-tack para dar tensión y sonido de victoria al final.",
+      "cierre": "La propia voz de la IA pide al espectador darle me gusta al video y suscribirse al canal.",
+      "cta": "Dale me gusta al video y suscríbete al canal.",
+      "para_ugc": "Se puede adaptar para probar la inteligencia de un asistente de voz o app al resolver tareas imposibles.",
+      "adaptacion": "Escribir un acertijo de lógica o contabilidad falsa en español, hacérselo a ChatGPT Voice en vivo, mostrar sus respuestas erróneas con texto animado en pantalla y pedirle a la IA que haga el cierre llamando a la acción.",
+      "id": "bb39d2",
+      "url": "https://www.youtube.com/shorts/Ge76gvNJL6E",
+      "activo": true,
+      "fecha": "2026-12-17",
+      "usos": 0,
+      "titulo": "I Ask The Tricky Questions From ChatGPT 💀😱 she Didn’t Know : Aura -9999  #tech  #chatgpt #ai #ai",
+      "vistas": 4183125,
+      "canal_origen": "TechAkshay 2.0"
     }
   ]
 }

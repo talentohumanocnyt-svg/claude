@@ -125,6 +125,130 @@
       "titulo": "Image To Video Ai Free Tool",
       "vistas": 626402,
       "canal_origen": "Webbyfans Tech Ai Pro"
+    },
+    {
+      "nombre": "Alerta de privacidad + Solución tutorial paso a paso",
+      "idioma_original": "Tamil",
+      "tema_original": "Advertencia sobre la función Meta AI en WhatsApp y cómo desactivarla/reiniciarla con /reset-ai",
+      "duracion_s": 38,
+      "por_que_funciona": "Genera urgencia por temor a la privacidad de datos personales y ofrece una solución rápida y práctica mediante un truco visual.",
+      "gancho": {
+        "tipo": "error común",
+        "texto_original": "WhatsApp usa todos los usuarios atentos, compartan este video con todos.",
+        "plantilla": "Si usas [Aplicación/Producto], ten mucho cuidado con este icono/opción..."
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Advertencia inicial a todos los usuarios mostrando imagen de alerta y el rostro del presentador.",
+          "texto_pantalla": "",
+          "visual": "Pantalla dividida: arriba video de contexto/alerta, abajo presentador hablando a la cámara."
+        },
+        {
+          "seg": "4-13",
+          "que_pasa": "Explicación del problema sobre la recopilación de datos por parte del icono de IA.",
+          "texto_pantalla": "",
+          "visual": "Tomas de primer plano de pantalla de teléfono mostrando el icono de Meta AI."
+        },
+        {
+          "seg": "14-25",
+          "que_pasa": "Demostración de la solución enviando el comando de reinicio en el chat.",
+          "texto_pantalla": "/reset-ai",
+          "visual": "Demostración en pantalla del teléfono escribiendo y enviando el comando."
+        },
+        {
+          "seg": "26-36",
+          "que_pasa": "Llamado a compartir el video con amigos y seguir la cuenta para más consejos.",
+          "texto_pantalla": "",
+          "visual": "Presentador en pantalla dividida haciendo gestos de despedida y llamado a la acción."
+        },
+        {
+          "seg": "37-38",
+          "que_pasa": "Pantalla final con texto de cierre.",
+          "texto_pantalla": "vibe.with.sajju keep follow for more videos",
+          "visual": "Fondo negro con texto en pantalla."
+        }
+      ],
+      "ritmo": "Cambio de clips B-roll o capturas de pantalla cada 3-5 segundos sobre el video base del hablante.",
+      "textos_pantalla": "Uso minimalista de texto enfocado únicamente en comandos clave o códigos en pantalla.",
+      "voz": "Voz en segunda persona, tono directo, urgente y explicativo a velocidad media-alta.",
+      "musica_sonidos": "Música de fondo en segundo plano para mantener la tensión y atención.",
+      "cierre": "CTA directo a compartir por seguridad y seguir la cuenta para más trucos.",
+      "cta": "Comparte este video con tus amigos y sígueme para más consejos.",
+      "para_ugc": "Se adapta mostrando un problema común de un producto o servicio y revelando una función o truco poco conocido para resolverlo.",
+      "adaptacion": "Usa una pantalla dividida (hablante abajo, demostración arriba). Empieza con una advertencia urgente sobre una función oculta de una app o dispositivo en español, demuestra el truco de 10 segundos para resolverlo y cierra pidiendo compartir la alerta.",
+      "id": "cc0d43",
+      "url": "https://www.youtube.com/shorts/AHuPkHHhUFQ",
+      "activo": true,
+      "fecha": "2026-12-17",
+      "usos": 0,
+      "titulo": "WhatsApp Users! Do You Know What This AI Icon Really Does?  #Shorts #awareness #ytshorts #viral #fyp",
+      "vistas": 1334336,
+      "canal_origen": "vibe_with_sajju"
+    },
+    {
+      "nombre": "Trampa del profesor IA pillado",
+      "idioma_original": "en",
+      "tema_original": "Estudiante utiliza IA para escribir un ensayo y es descubierto por el profesor",
+      "duracion_s": 42,
+      "por_que_funciona": [
+        "Genera alta tensión y humor con una situación escolar muy común hoy en día.",
+        "El giro argumental del estudiante usando prompts de IA impresos tal cual crea un momento cómico irresistible.",
+        "Ritmo dinámico con cambios rápidos de plano y subtítulos grandes."
+      ],
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Here's your test back, Luke. Zero?!",
+        "plantilla": "Aquí tienes tu [documento/examen], [nombre]. [Reacción exagerada]"
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "El profesor le entrega la nota al alumno, quien descubre que tiene un cero.",
+          "texto_pantalla": "When You Use AI On Your Essay:",
+          "visual": "Plano medio en aula, profesor con capucha amarilla y alumno sorprendido."
+        },
+        {
+          "seg": "4-15",
+          "que_pasa": "El profesor le hace leer la primera línea del ensayo donde se evidencia que copió el prompt de la IA.",
+          "texto_pantalla": "Here's an essay that sounds like a high school student wrote it",
+          "visual": "Plano contraplano y primer plano del papel con texto resaltado."
+        },
+        {
+          "seg": "16-24",
+          "que_pasa": "El alumno intenta explicarse pero el profesor lo manda a sentarse sin discusión.",
+          "texto_pantalla": "Zero! Now go sit down.",
+          "visual": "Profesor firme con gesto de OK y alumno resignado."
+        },
+        {
+          "seg": "25-34",
+          "que_pasa": "El alumno revisa sus papeles y encuentra un comentario del profesor generado por IA.",
+          "texto_pantalla": "Here's a disappointing but supportive comment for a student who used AI",
+          "visual": "Alumno hojeando papeles en su pupitre con cara de descubrimiento."
+        },
+        {
+          "seg": "35-42",
+          "que_pasa": "El alumno confronta al profesor con la evidencia y este le cambia la nota a 100 de inmediato.",
+          "texto_pantalla": "Actually, you got 100.",
+          "visual": "Id y vuelta entre alumno exigente y profesor asustado."
+        }
+      ],
+      "ritmo": "Cambio de plano cada 2-4 segundos con cortes secos y primeros planos de los papeles para mantener la atención.",
+      "textos_pantalla": "Subtítulos automáticos blancos grandes con palabras clave resaltadas en amarillo en la parte superior central.",
+      "voz": "Tono teatral, expresivo, comedia dramática en primera y segunda persona con energía alta.",
+      "musica_sonidos": "Efectos de sonido dramáticos en revelaciones clave y ambiente de aula.",
+      "cierre": "Giro final cómico donde el alumno chantajea al profesor y consigue la máxima nota.",
+      "cta": "",
+      "para_ugc": "Ideal para mostrar cómo las marcas detectan o manejan herramientas de IA con un enfoque divertido.",
+      "adaptacion": "Crea una situación similar en español (ej. un empleado usando ChatGPT para el reporte de la empresa y dejando el prompt impreso), mantén la misma estructura de chantaje y giro final.",
+      "id": "419284",
+      "url": "https://www.youtube.com/shorts/iXOirXuNUy8",
+      "activo": true,
+      "fecha": "2026-12-17",
+      "usos": 0,
+      "titulo": "When You Use AI On Your Essay #Shorts",
+      "vistas": 1226476,
+      "canal_origen": "Luke Davidson"
     }
   ]
 }

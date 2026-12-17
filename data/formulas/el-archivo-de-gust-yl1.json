@@ -1,0 +1,148 @@
+{
+  "formulas": [
+    {
+      "nombre": "Historia de Misterio Real en Animación 2D con Giros Cronológicos",
+      "idioma_original": "hi",
+      "tema_original": "El misterio sin resolver de D.B. Cooper y el secuestro aéreo",
+      "duracion_s": 176,
+      "por_que_funciona": "1) Plantea un enigma irresistible desde el segundo 0 (alguien roba millones, salta de un avión en pleno vuelo y desaparece sin rastro). 2) La animación 2D minimalista ilustra visualmente cada detalle intrigante manteniendo la atención constante. 3) Estructura narrativa cronológica con revelación de pistas posteriores (el hallazgo del dinero, análisis científico) que renuevan el interés justo cuando parece decaer.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "एक आदमी ने passenger plane hijack किया, 2 लाख डॉलर की फिरौती ली और फिर हज़ारों फ़ीट की ऊँचाई से उड़ते विमान से parachute लगाकर कूद गया! (Un hombre secuestró un avión de pasajeros, cobró un rescate de 200.000 dólares y luego saltó en paracaídas desde miles de pies de altura...)",
+        "plantilla": "Un [sujeto] hizo [hazaña criminal/increíble], se llevó [recompensa o botín] y luego [escape o giro imposible]. Pero lo más aterrador es que..."
+      },
+      "estructura": [
+        {
+          "seg": "0-19",
+          "que_pasa": "Hook narrativo: resumen del suceso más impactante (el salto y la desaparición absoluta sin pistas ni cadáver).",
+          "texto_pantalla": "Subtítulos dinámicos con palabras clave resaltadas en amarillo.",
+          "visual": "Animación nocturna del avión en plena tormenta eléctrica, hombre saltando en paracaídas y desapareciendo en el bosque."
+        },
+        {
+          "seg": "20-56",
+          "que_pasa": "Inicio de la historia real con fecha exacta, compra del boleto, abordaje y la amenaza con la nota y la bomba.",
+          "texto_pantalla": "Fechas y lugares (24 Noviembre 1971, Portland Airport, USA) y subtítulos.",
+          "visual": "Animación de aeropuerto, mostrador de boletos, el interior del avión mostrando el maletín con cables rojos."
+        },
+        {
+          "seg": "57-109",
+          "que_pasa": "Las demandas insólitas: dinero en billetes específicos, 4 paracaídas, liberación de rehenes y re-despegue.",
+          "texto_pantalla": "Cifras clave ($200.000, 36 pasajeros, Seattle, Mexico City).",
+          "visual": "Montón de billetes cayendo, paracaídas numerados, aterrizaje nocturno y salida de pasajeros."
+        },
+        {
+          "seg": "110-144",
+          "que_pasa": "El clímax del crimen: las instrucciones absurdas a los pilotos, la apertura de las escaleras traseras y el salto en la noche.",
+          "texto_pantalla": "Subtítulos descriptivos en sincronía con la narración.",
+          "visual": "Cabina de mando, escaleras traseras desplegándose en pleno vuelo tormentoso, salto al vacío."
+        },
+        {
+          "seg": "145-192",
+          "que_pasa": "La investigación del FBI: sospechosos, búsqueda masiva terrestre y aérea sin resultados.",
+          "texto_pantalla": "800+ sospechosos, FBI.",
+          "visual": "Soldados peinando el bosque, helicóptero, muro de fichas policiales con lupa examinadora."
+        },
+        {
+          "seg": "193-233",
+          "que_pasa": "Giro de la trama años después: un niño encuentra parte del dinero enterrado junto al río; coincidencia de números de serie.",
+          "texto_pantalla": "1980 Columbia River, $5.800 dólares.",
+          "visual": "Niño cavando en la orilla del río con una pala, desenterrando paquetes de dinero, lista de números de serie."
+        },
+        {
+          "seg": "234-256",
+          "que_pasa": "Nuevas investigaciones modernas, aclaración de la confusión del nombre y pregunta final abierta sobre su paradero.",
+          "texto_pantalla": "D.B. Cooper / Dan Cooper, 55 años después.",
+          "visual": "Laboratorio con microscopio analizando partículas en la corbata, periódicos antiguos, silueta caminando hacia el atardecer."
+        }
+      ],
+      "ritmo": "Cambio de plano o movimiento de cámara cada 2-4 segundos. Animación continua estilo 'storyboard' animado con paneos suaves.",
+      "textos_pantalla": "Subtítulos sincronizados palabra por palabra o frase corta en la parte inferior, con palabras clave destacadas en color amarillo llamativo.",
+      "voz": "Narrador documental en tercera persona, tono dramático, pausado pero cautivador, transmitiendo misterio y seriedad.",
+      "musica_sonidos": "Música de tensión/suspenso ambiental de fondo. Efectos de sonido realistas (truenos, viento, lluvia, motor de avión, clic de maletín, dinero, pala cavando).",
+      "cierre": "Pregunta de reflexión abierta sobre si sobrevivió o murió + remate de que décadas después el misterio sigue intacto.",
+      "cta": "Sin CTA explícito comercial; busca la retención total hasta el último segundo y la discusión en comentarios sobre las teorías.",
+      "para_ugc": "",
+      "adaptacion": "Elige un misterio histórico sin resolver de habla hispana o internacional (ej. el robo del siglo en Argentina, la fuga de Alcatraz, o la desaparición de Agatha Christie). Usa un formato de animación simple 2D o estilo 'motion comic'. Empieza directamente con el momento más loco (ej. 'Tres hombres cavaron un túnel con cucharas y escaparon de la prisión más segura del mundo'). Revela pistas forenses posteriores para reactivar el interés a la mitad del video.",
+      "id": "5b15f1",
+      "url": "https://www.youtube.com/shorts/FjE67mPJX4w",
+      "activo": true,
+      "fecha": "2026-12-17",
+      "usos": 0,
+      "titulo": "He Hijacked a Plane, Took $2,00,000… Then Vanished! | D.B. Cooper #shorts",
+      "vistas": 4839963,
+      "canal_origen": "Gautam Uncovers"
+    },
+    {
+      "nombre": "Misterio conspiranoico con analogía pop y mapas 'prohibidos'",
+      "idioma_original": "te",
+      "tema_original": "La teoría conspirativa del muro de hielo de la Antártida y civilizaciones ocultas",
+      "duracion_s": 72,
+      "por_que_funciona": "Usa una referencia de película masiva para que cualquiera visualice el concepto en 2 segundos, y luego escala la conspiración paso a paso (muro -> puertas secretas -> simulación -> dioses) usando capturas creíbles de Google y mapas que parecen 'secretos'.",
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "బాహుబలి మూవీ చూసారా? అందులో హీరోకి అసలు కొండవతల ఏముందో తెలియదు... (¿Viste la película Baahubali? En ella el héroe no sabe qué hay al otro lado de la cascada/montaña...)",
+        "plantilla": "¿Viste la película [película famosa]? En ella [personaje] no sabía qué había detrás de [barrera/límite]. Pues en la vida real pasa exactamente lo mismo con [lugar misterioso]..."
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "El presentador lanza la analogía cinematográfica y corta a escenas de la película.",
+          "texto_pantalla": "",
+          "visual": "Presentador a cámara con iluminación roja -> corte a metraje de la película corriendo hacia la gran cascada"
+        },
+        {
+          "seg": "5-11",
+          "que_pasa": "Introduce el misterio real de la Tierra: el muro de hielo gigante.",
+          "texto_pantalla": "Antarctica's giant ice wall",
+          "visual": "Presentador -> video viral de un barco navegando frente a una pared vertical interminable de hielo"
+        },
+        {
+          "seg": "11-18",
+          "que_pasa": "Muestra la prueba 'social' buscando en Google qué hay detrás del muro.",
+          "texto_pantalla": "whats behind the ice wall...",
+          "visual": "Grabación de pantalla tecleando en Google -> resultado de IA destacando 'Hidden Continents'"
+        },
+        {
+          "seg": "18-30",
+          "que_pasa": "Muestra el supuesto 'mapa real' alternativo donde la Tierra está rodeada de hielo y otros mundos.",
+          "texto_pantalla": "AIR AGE MAP OF THE WORLD / THE ICE WALL",
+          "visual": "Mapa polar histórico proyectado -> mapa conspirativo animado con anillos de hielo y continentes exteriores"
+        },
+        {
+          "seg": "31-45",
+          "que_pasa": "Explica que existen 'puertas secretas' protegidas y por qué nadie puede cruzar.",
+          "texto_pantalla": "Locating Secret Entrances / The Serpent's Gate / The Sentinel's Gate",
+          "visual": "Captura de texto -> zoom sobre las puertas en el mapa -> barco entrando a una cueva de hielo impenetrable"
+        },
+        {
+          "seg": "45-65",
+          "que_pasa": "Escalada al punto cumbre de la teoría: tecnología superior, simulación o seres avanzados.",
+          "texto_pantalla": "advanced civilizations / a coded limitation",
+          "visual": "Presentador -> clips de sci-fi con ciudades futuristas, lanzamientos espaciales y arte conceptual de dioses míticos"
+        },
+        {
+          "seg": "66-72",
+          "que_pasa": "Cierre directo preguntando la opinión al espectador para reventar los comentarios.",
+          "texto_pantalla": "",
+          "visual": "Presentador a cámara pidiendo opinión"
+        }
+      ],
+      "ritmo": "Cortes cada 2 a 3 segundos. Alterna sistemáticamente: Rostro del presentador -> Evidencia gráfica (Google/Mapas) -> Escenas cinematográficas/CGI.",
+      "textos_pantalla": "No usa subtítulos continuos; solo muestra las capturas reales de Google con palabras clave subrayadas/resaltadas ('Hidden Continents', 'Entrances', 'Advanced Civilizations') para dar sensación de investigación documental.",
+      "voz": "Tono conspirativo, de suspenso y revelación, hablando directamente al espectador en segunda persona, ritmo pausado pero intrigante.",
+      "musica_sonidos": "Pista cinematográfica de tensión y misterio constante con sintetizadores y cuerdas graves.",
+      "cierre": "Pregunta de debate abierta ('¿Ustedes qué opinan? Déjenmelo en los comentarios') para generar discusión polarizada.",
+      "cta": "Díganme en la sección de comentarios qué piensan.",
+      "para_ugc": "",
+      "adaptacion": "Replicar con 'La Fosa de las Marianas' o 'El lado oscuro de la Luna': 1) Iniciar con analogía a una película popular (ej. Avatar o Interestelar). 2) Mostrar metraje real del abismo/mar. 3) Grabar búsqueda en Google de teorías ocultas. 4) Mostrar un mapa o diagrama no oficial con 'zonas prohibidas'. 5) Escalar a la teoría de civilizaciones o bases secretas. 6) Preguntar si creen que nos ocultan la verdad.",
+      "id": "fa3021",
+      "url": "https://www.youtube.com/shorts/_p1zl046dOU",
+      "activo": true,
+      "fecha": "2026-12-17",
+      "usos": 0,
+      "titulo": "📍PART 885 : \" ICE WALL MYSTERY IS SCARY \"😱😳| #teluguhorrorstories #amarraghu #shorts #shortfeed",
+      "vistas": 3092153,
+      "canal_origen": "Amar Raghu"
+    }
+  ]
+}
