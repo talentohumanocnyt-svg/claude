@@ -797,9 +797,11 @@
         "id": "kscqi7p",
         "fecha": "2026-12-19",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261216-e624dd",
+        "titulo": "Anima cualquier foto gratis con Viggle AI paso a paso",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261217-095300",
+        "error": null
       },
       {
         "id": "ylezl04",
