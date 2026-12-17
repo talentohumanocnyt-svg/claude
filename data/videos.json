@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261217-091937",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Hailuo AI: Crea videos de cine gratis con texto",
+      "fecha": "2026-12-17T09:19:37.856508Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261217-091937/hailuo-ai-crea-videos-de-cine-gratis-con.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261217-091937/miniatura.jpg",
+      "descripcion": "Hailuo AI es la nueva herramienta gratuita para crear videos cinemáticos hiperrealistas con solo texto. Aprende paso a paso cómo generar tomas de calidad de película sin pagar suscripciones ni instalar programas pesados. ¿Qué escena de película vas a crear primero?\n\nMúsica: \"Itty Bitty 8 Bit\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#hailuoai",
+        "#videoia"
+      ],
+      "etiquetas": [
+        "hailuo ai tutorial",
+        "crear videos con ia gratis",
+        "ia para video",
+        "video generativo ia",
+        "hailuo ai gratis",
+        "como usar hailuo ai",
+        "texto a video ia",
+        "mejores ia gratis 2026",
+        "herramientas de ia para creadores",
+        "ia cinematografica"
+      ],
+      "comentario_fijado": "¿Qué tipo de video vas a generar con Hailuo AI? Cuéntame tu prompt en los comentarios.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 33.7,
+      "idea": "20261216-659f7f",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "25b7ae"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261217-090859",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

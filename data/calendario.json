@@ -787,9 +787,11 @@
         "id": "ix8w5vc",
         "fecha": "2026-12-19",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261216-659f7f",
+        "titulo": "Hailuo AI: Crea videos de cine gratis con texto",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261217-091937",
+        "error": null
       },
       {
         "id": "kscqi7p",
