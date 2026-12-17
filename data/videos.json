@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261217-090859",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El extraño caso de la familia que huyó por un delirio real",
+      "fecha": "2026-12-17T09:08:59.137382Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261217-090859/el-extrano-caso-de-la-familia-que-huyo-p.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261217-090859/miniatura.jpg",
+      "descripcion": "El misterio de la familia Tromp y su aterradora huida por un delirio real. En 2016, cinco miembros de una familia millonaria huyeron aterrados de una amenaza que solo existía en sus mentes, un caso documentado de locura compartida. ¿Crees que la mente humana puede contagiarse de terror de esta forma?",
+      "hashtags": [
+        "#misteriosreales",
+        "#familiatromp",
+        "#casosextraños"
+      ],
+      "etiquetas": [
+        "familia tromp misterio",
+        "folie a deux caso real",
+        "casos reales espeluznantes",
+        "misterios sin resolver",
+        "delirio compartido australia",
+        "familia tromp documental",
+        "historias de misterio reales",
+        "casos psicologicos reales",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Crees que fue solo un delirio colectivo o descubrieron algo real que nunca quisieron confesar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 41.2,
+      "idea": "20261215-df0e35",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "fa3021"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261217-084314",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
