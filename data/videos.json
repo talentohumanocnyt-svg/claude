@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "ki-abkurzung-de1-20261218-065906",
+      "canal": "ki-abkurzung-de1",
+      "canal_nombre": "KI Abkürzung",
+      "titulo": "Consensus AI: Wissenschaftliche Daten kostenlos recherchieren",
+      "fecha": "2026-12-18T06:59:06.701929Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261218-065906/consensus-ai-wissenschaftliche-daten-kos.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/ki-abkurzung-de1-20261218-065906/miniatura.jpg",
+      "descripcion": "Consensus AI findet echte wissenschaftliche Fakten, ohne dass du stundenlang Hunderte Artikel lesen musst. Dieses Tool analysiert akademische Paper und liefert dir evidenzbasierte Antworten. Welches wissenschaftliche Thema willst du heute recherchieren?\n\nMusik: \"Ouroboros\" von Kevin MacLeod (incompetech.com) · Lizenz CC BY 4.0",
+      "hashtags": [
+        "#künstlicheintelligenz",
+        "#kitools",
+        "#studium",
+        "#produktivität"
+      ],
+      "etiquetas": [
+        "consensus ai",
+        "ki für recherche",
+        "wissenschaftliche arbeiten ki",
+        "chatgpt tricks",
+        "kostenlose ki tools",
+        "akademische recherche",
+        "pdf zusammenfassen ki",
+        "ki für bachelorarbeit"
+      ],
+      "comentario_fijado": "Nutzt du ChatGPT für Recherchen oder bevorzugst du Tools mit verifizierten Quellen wie Consensus?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 36.5,
+      "idea": "20261216-66636d-de",
+      "idioma": "de",
+      "formato": "short",
+      "original": "atajo-ia-es1-20261218-065544"
+    },
+    {
       "tag": "atajo-ia-es1-20261218-065544",
       "canal": "atajo-ia-es1",
       "canal_nombre": "Atajo IA",
