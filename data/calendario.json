@@ -817,9 +817,11 @@
         "id": "agm3wu8",
         "fecha": "2026-12-20",
         "hora": "12:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261216-533864",
+        "titulo": "Skybox AI: Crea mundos 360 interactivos gratis en segundos",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261218-064628",
+        "error": null
       },
       {
         "id": "pwuuaoz",
