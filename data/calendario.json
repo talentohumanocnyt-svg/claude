@@ -827,9 +827,11 @@
         "id": "pwuuaoz",
         "fecha": "2026-12-20",
         "hora": "19:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261216-66636d",
+        "titulo": "Consensus AI: cómo investigar datos científicos gratis",
+        "estado": "listo",
+        "tag": "atajo-ia-es1-20261218-065544",
+        "error": null
       },
       {
         "id": "6f692a6",

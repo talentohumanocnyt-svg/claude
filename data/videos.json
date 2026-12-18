@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "atajo-ia-es1-20261218-065544",
+      "canal": "atajo-ia-es1",
+      "canal_nombre": "Atajo IA",
+      "titulo": "Consensus AI: cómo investigar datos científicos gratis",
+      "fecha": "2026-12-18T06:55:44.328497Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261218-065544/consensus-ai-como-investigar-datos-cient.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/atajo-ia-es1-20261218-065544/miniatura.jpg",
+      "descripcion": "Consensus AI encuentra evidencia científica real sin perder tiempo leyendo cientos de artículos. Esta herramienta analiza papers académicos y te da respuestas respaldadas por expertos. ¿Qué tema científico te gustaría investigar hoy mismo?\n\nMúsica: \"Movement Proposition\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#inteligenciaartificial",
+        "#herramientasdigitales",
+        "#estudiantes",
+        "#productividad"
+      ],
+      "etiquetas": [
+        "consensus ai",
+        "inteligencia artificial para investigar",
+        "como buscar papers cientificos",
+        "trucos chatgpt",
+        "herramientas de ia gratis",
+        "investigacion academica ia",
+        "resumir pdf ia",
+        "ia para tesis"
+      ],
+      "comentario_fijado": "¿Usas ChatGPT para investigar o prefieres herramientas con fuentes verficadas como Consensus?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 34.6,
+      "idea": "20261216-66636d",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "cbc504"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261218-064945",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
