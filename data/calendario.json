@@ -884,8 +884,14 @@
         "nombre": "Arranque: qué tipo de video de IA pega",
         "inicio": "2026-12-07",
         "fin": "2026-12-20",
-        "estado": "activo",
-        "objetivo": "¿Rinden más los videos de una herramienta concreta o las noticias/trucos de IA?"
+        "estado": "cerrado",
+        "objetivo": "¿Rinden más los videos de una herramienta concreta o las noticias/trucos de IA?",
+        "metricas": {
+          "videos": 0
+        },
+        "analisis": {
+          "resumen": "En este ciclo no hubo videos publicados en YouTube, así que no hay nada que medir todavía."
+        }
       }
     ],
     "lecciones": []
