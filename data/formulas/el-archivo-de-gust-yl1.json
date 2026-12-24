@@ -143,6 +143,144 @@
       "titulo": "📍PART 885 : \" ICE WALL MYSTERY IS SCARY \"😱😳| #teluguhorrorstories #amarraghu #shorts #shortfeed",
       "vistas": 3092153,
       "canal_origen": "Amar Raghu"
+    },
+    {
+      "nombre": "Reto de contraste y jump scare",
+      "idioma_original": "Inglés",
+      "tema_original": "Reto de susto con imágenes relajantes y jump scares",
+      "duracion_s": 36,
+      "por_que_funciona": "Genera curiosidad inicial con una pregunta directa y usa el contraste entre escenas relajantes y sustos repentinos para maximizar el impacto emocional.",
+      "gancho": {
+        "tipo": "reto",
+        "texto_original": "CAN I SCARE YOU?",
+        "plantilla": "¿PUEDO HACERTE [EMOCIÓN/ACCIÓN] CON ESTE VIDEO?"
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Pregunta inicial para captar la atención del espectador.",
+          "texto_pantalla": "CAN I SCARE YOU?",
+          "visual": "Fondo desenfocado de agua con texto en rojo."
+        },
+        {
+          "seg": "2-16",
+          "que_pasa": "Muestra paisajes naturales calmos para bajar la guardia.",
+          "texto_pantalla": "",
+          "visual": "Planos detallados de flores rojas y moradas al aire libre."
+        },
+        {
+          "seg": "16-20",
+          "que_pasa": "Primer susto repentino con multitud y personas gritando.",
+          "texto_pantalla": "",
+          "visual": "Montaje rápido de gente huyendo y caras aterrorizadas."
+        },
+        {
+          "seg": "20-34",
+          "que_pasa": "Falsa calma con la famosa escena del coche en la carretera.",
+          "texto_pantalla": "",
+          "visual": "Plano panorámico de un coche circulando por un valle verde."
+        },
+        {
+          "seg": "34-36",
+          "que_pasa": "Susto final inesperado.",
+          "texto_pantalla": "",
+          "visual": "Primer plano repentino de un monstruo gritando a cámara."
+        }
+      ],
+      "ritmo": "Alterna tomas largas y pacíficas (5-14s) con cortes bruscos e intensos en los momentos de susto.",
+      "textos_pantalla": "Texto inicial en tipografía estilo terror roja; sin texto adicional durante el resto del video.",
+      "voz": "Sin voz narrativa. Solo gritos agudos y estridentes durante los jump scares.",
+      "musica_sonidos": "Música suave y relajante interrumpida bruscamente por efectos de sonido de terror y gritos.",
+      "cierre": "Susto repentino al final que interrumpe la escena de forma drástica.",
+      "cta": "",
+      "para_ugc": "Adaptable a anuncios de bebidas energéticas o experiencias de terror/escape rooms mostrando reacciones reales.",
+      "adaptacion": "Plantear un reto inicial al espectador, alternar momentos extremadamente tranquilos con un giro inesperado o gracioso al final.",
+      "id": "db322a",
+      "url": "https://www.youtube.com/shorts/phpjcP2fAvw",
+      "activo": true,
+      "fecha": "2026-12-24",
+      "usos": 0,
+      "titulo": "Random pop-up video (Scary?)",
+      "vistas": 40775254,
+      "canal_origen": "TwistedHorrorFilms"
+    },
+    {
+      "nombre": "Micro-terror cinematográfico: Avistamiento inocente que se convierte en pesadilla",
+      "idioma_original": "Sin diálogo (títulos en inglés)",
+      "tema_original": "Un fotógrafo de naturaleza confunde a una criatura mitológica con un ciervo en un bosque siniestro",
+      "duracion_s": 75,
+      "por_que_funciona": "Genera retención mediante una subversión de expectativas instantánea (antorchas/cornamenta de ciervo que se convierte en monstruo bípedo), diseño sonoro hiperrealista que sustituye al diálogo y una escalada de pánico con clímax y jumpscare contundente.",
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Tomas cenitales y pasos sigilosos de un fotógrafo acechando en un bosque oscuro",
+        "plantilla": "[Profesión solitaria o explorador] busca [elemento natural común] en [entorno aislado y oscuro]"
+      },
+      "estructura": [
+        {
+          "seg": "0-8",
+          "que_pasa": "Introducción y ambientación: el protagonista avanza sigiloso entre helechos con teleobjetivo.",
+          "texto_pantalla": "",
+          "visual": "Plano cenital descendente hacia el suelo del bosque, seguido de plano medio bajo del caminante."
+        },
+        {
+          "seg": "9-18",
+          "que_pasa": "Primer avistamiento: vislumbra cornamentas ocultas entre el musgo y prepara la cámara.",
+          "texto_pantalla": "",
+          "visual": "Primer plano de astas asomando entre la vegetación y plano del sujeto enfocando con la lente."
+        },
+        {
+          "seg": "19-33",
+          "que_pasa": "La revelación: la criatura levanta la cabeza y se yergue sobre dos patas gigantescas.",
+          "texto_pantalla": "",
+          "visual": "Plano medio de la bestia emergiendo lentamente detrás del árbol, revelando anatomía humanoide aterradora."
+        },
+        {
+          "seg": "34-39",
+          "que_pasa": "El rugido: primer plano a los ojos del hombre aterrorizado y rugido ensordecedor del monstruo.",
+          "texto_pantalla": "",
+          "visual": "Primerísimo primer plano de ojos temblorosos y contraplano de las fauces carnívoras rugiendo hacia el cielo."
+        },
+        {
+          "seg": "40-50",
+          "que_pasa": "Fuga desesperada: el fotógrafo corre huyendo entre ramas hasta detenerse en seco en shock.",
+          "texto_pantalla": "",
+          "visual": "Cámara en mano persiguiendo al protagonista y corte a su rostro desencajado mirando arriba."
+        },
+        {
+          "seg": "51-54",
+          "que_pasa": "El descubrimiento siniestro: cadáveres mutilados y ensangrentados colgando entre las copas de los árboles.",
+          "texto_pantalla": "",
+          "visual": "Contrapicado amenazante hacia los cuerpos atados y sangrantes en las ramas altas."
+        },
+        {
+          "seg": "55-103",
+          "que_pasa": "El acecho final: mientras el protagonista tiembla, garras inhumanas emergen junto a sus pies.",
+          "texto_pantalla": "",
+          "visual": "Detalle de los pies del protagonista con garras monstruosas rodeándolo por detrás."
+        },
+        {
+          "seg": "104-115",
+          "que_pasa": "Jumpscare y desenlace: la bestia ruge directo a cámara, salpicadura de sangre y título final.",
+          "texto_pantalla": "THE WENDIGO",
+          "visual": "Primer plano frontal del monstruo abriendo la mandíbula, sangre goteando en hojas y título en letras rojas."
+        }
+      ],
+      "ritmo": "Tomas atmosféricas y lentas (3-4 s) para construir suspenso al inicio; transiciones rápidas y enérgicas (1-2 s) durante la huida, ralentizándose justo antes del jumpscare final.",
+      "textos_pantalla": "Cero texto en pantalla durante la historia para máxima inmersión; únicamente un título estilizado en rojo sangre con tipografía serifa al rematar.",
+      "voz": "Sin locución ni diálogos; se sostiene con respiraciones agitadas, jadeos humanos y gruñidos viscerales.",
+      "musica_sonidos": "Efectos foley detallados (crujidos de ramas, pisadas en lodo, obturador de cámara) combinados con un drone de tensión grave y sfx estridentes de jumpscare con mordisco/desgarro.",
+      "cierre": "Jumpscare frontal de la criatura atacando a la cámara, fundido a negro con impacto de sangre y título que contextualiza la leyenda.",
+      "cta": "",
+      "para_ugc": "Adaptable para promocionar calzado/ropa de trekking o mochilas tácticas usando el formato de 'found footage' o ficción de aventura donde el protagonista confía en su equipo para escapar.",
+      "adaptacion": "Replicar en un bosque o descampado local utilizando mitología en español (el Lobizón, la Llorona o el Chupacabras). Iniciar con un creador buscando hongos, haciendo senderismo o grabando un vlog inocente, encontrar huellas o un falso animal que se transforma en monstruo, huida corta y remate con jumpscare de la leyenda elegida.",
+      "id": "317085",
+      "url": "https://www.youtube.com/shorts/tXhoOuLV4cY",
+      "activo": true,
+      "fecha": "2026-12-24",
+      "usos": 0,
+      "titulo": "The Wendigo | Scary Short Horror Film (Sony FX3 + SIRUI 40mm)",
+      "vistas": 1057108,
+      "canal_origen": "CO2"
     }
   ]
 }
