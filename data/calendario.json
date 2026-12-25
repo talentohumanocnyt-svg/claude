@@ -520,8 +520,10 @@
         "fecha": "2026-12-27",
         "hora": "20:00",
         "idea": "20261225-6wxl8h",
-        "titulo": "Asha Degree: La niña que caminó en la tormenta",
-        "estado": "planeado"
+        "titulo": "Asha Degree: El misterio de la niña bajo la tormenta",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-231925",
+        "error": null
       },
       {
         "id": "t03hg2v",

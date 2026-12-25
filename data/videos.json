@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-231925",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Asha Degree: El misterio de la niña bajo la tormenta",
+      "fecha": "2026-12-25T23:19:25.351068Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231925/asha-degree-el-misterio-de-la-nina-bajo.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231925/miniatura.jpg",
+      "descripcion": "Asha Degree: La niña que caminó en la tormenta. Un caso desconcertante donde una pequeña abandonó su casa a medianoche. ¿Qué la obligó a huir?",
+      "hashtags": [
+        "#misterio",
+        "#ashadegree",
+        "#casosreales",
+        "#misteriosunsolved"
+      ],
+      "etiquetas": [
+        "asha degree",
+        "misterios reales",
+        "casos sin resolver",
+        "ninos desaparecidos",
+        "misterios sin resolver",
+        "investigacion policial",
+        "historias reales",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Crees que alguien la engañó para salir de casa? Déjalo en comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 24.6,
+      "idea": "20261225-6wxl8h",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-231656",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
