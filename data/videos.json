@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-232724",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterioso cadáver sobre carbón sin huellas",
+      "fecha": "2026-12-25T23:27:24.351320Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-232724/el-misterioso-cadaver-sobre-carbon-sin-h.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-232724/miniatura.jpg",
+      "descripcion": "El caso de Zigmund Adamski: Su cadáver apareció en la cima de una pila de carbón de tres metros sin una sola pisada en los alrededores. Un misterio real sin explicación lógica en Inglaterra. ¿Cómo llegó el cuerpo hasta ahí sin dejar huellas?",
+      "hashtags": [
+        "#misterios",
+        "#casosreales",
+        "#investigacion"
+      ],
+      "etiquetas": [
+        "misterios reales",
+        "casos sin resolver",
+        "zigmund adamski",
+        "crímenes sin resolver",
+        "documental misterio",
+        "evidencias reales",
+        "misterios espeluznantes",
+        "expedientes X reales"
+      ],
+      "comentario_fijado": "¿Cómo crees que llegó el cuerpo a la cima sin dejar huellas? Déjalo en los comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 19.5,
+      "idea": "20261225-un5lal",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "db322a"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-232536",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
