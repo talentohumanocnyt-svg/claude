@@ -637,9 +637,11 @@
         "id": "d9g4dzp",
         "fecha": "2027-01-02",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-c2d7dc",
+        "titulo": "La mujer de Isdal: El misterio de la espía sin nombre",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-235724",
+        "error": null
       },
       {
         "id": "y9lmhkn",

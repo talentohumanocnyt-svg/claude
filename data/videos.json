@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-235724",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La mujer de Isdal: El misterio de la espía sin nombre",
+      "fecha": "2026-12-25T23:57:24.038876Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-235724/la-mujer-de-isdal-el-misterio-de-la-espi.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-235724/miniatura.jpg",
+      "descripcion": "La mujer de Isdal: Identidad borrada con ácido en Noruega. Un caso real de espionaje internacional y misterio sin resolver que sigue aterrorizando a los investigadores. ¿Crees que era una espía encubierta?",
+      "hashtags": [
+        "#misterios",
+        "#mujervisionisdal",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "mujer de isdal",
+        "misterios sin resolver",
+        "casos reales",
+        "espionaje internacional",
+        "noruega 1970",
+        "crimenes misteriosos",
+        "el archivo de gust",
+        "documental corto",
+        "investigacion"
+      ],
+      "comentario_fijado": "¿Crees que los servicios secretos borraron su identidad a propósito? Déjamelo en los comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 42.9,
+      "idea": "20261225-c2d7dc",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "fa3021"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-235318",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
