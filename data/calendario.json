@@ -480,8 +480,10 @@
         "fecha": "2026-12-25",
         "hora": "20:00",
         "idea": "20261225-kmuosc",
-        "titulo": "Upsweep: El misterioso latido en el Pacífico",
-        "estado": "planeado"
+        "titulo": "Upsweep: El aterrador latido detectado en el océano Pacífico",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-225500",
+        "error": null
       },
       {
         "id": "xkpc122",

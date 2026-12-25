@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-225500",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Upsweep: El aterrador latido detectado en el océano Pacífico",
+      "fecha": "2026-12-25T22:55:00.790598Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-225500/upsweep-el-aterrador-latido-detectado-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-225500/miniatura.jpg",
+      "descripcion": "Upsweep es el misterioso latido submarino captado en el Pacífico que la ciencia aún no logra explicar. Registrado por la NOAA en 1991, este sonido se repite cada otoño desde las profundidades del océano. ¿Crees que se trata de un fenómeno geológico desconocido o algo viviente en el fondo del mar?",
+      "hashtags": [
+        "#MisteriosDelMar",
+        "#Upsweep",
+        "#SonidosSubmarinos",
+        "#DatosCuriosos"
+      ],
+      "etiquetas": [
+        "upsweep sonido misterioso",
+        "sonidos del oceano noaa",
+        "misterios del oceano pacifico",
+        "audio julia oceano",
+        "misterios marinos sin resolver",
+        "sonidos extranos mar profundo",
+        "casos reales de misterio"
+      ],
+      "comentario_fijado": "¿Qué crees que produce el sonido Upsweep en el fondo del océano: volcanes ocultos o algo vivo?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 36.3,
+      "idea": "20261225-kmuosc",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "fa3021"
+    },
+    {
       "tag": "ki-abkurzung-de1-20261218-065906",
       "canal": "ki-abkurzung-de1",
       "canal_nombre": "KI Abkürzung",
