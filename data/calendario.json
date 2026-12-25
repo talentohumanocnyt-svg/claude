@@ -617,9 +617,11 @@
         "id": "aqkop3j",
         "fecha": "2027-01-01",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-5c2d9d",
+        "titulo": "El misterio del faro de las Islas Flannan y el banquete",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-235101",
+        "error": null
       },
       {
         "id": "av62yfu",

@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-235101",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterio del faro de las Islas Flannan y el banquete",
+      "fecha": "2026-12-25T23:51:01.841553Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-235101/el-misterio-del-faro-de-las-islas-flanna.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-235101/miniatura.jpg",
+      "descripcion": "El faro de las Islas Flannan y el misterio de los tres hombres que desaparecieron dejando la comida caliente servida. Un caso real sin explicación lógica en 1900. ¿Crees que huyeron de algo real o sobrenatural? Déjalo en los comentarios.",
+      "hashtags": [
+        "#misterios",
+        "#islasflannan",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "faro de las islas flannan",
+        "misterios maritimos",
+        "casos sin resolver",
+        "misterios reales",
+        "desapariciones misteriosas",
+        "historia perturbadora",
+        "documental corto"
+      ],
+      "comentario_fijado": "¿Qué crees que hizo que dejaran la comida caliente y salieran corriendo?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 35.0,
+      "idea": "20261225-5c2d9d",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "fa3021"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-234751",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
