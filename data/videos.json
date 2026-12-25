@@ -30,7 +30,10 @@
       "idea": "20261225-kmuosc",
       "idioma": "es",
       "formato": "short",
-      "formula": "fa3021"
+      "formula": "fa3021",
+      "youtube": {
+        "error": "YouTube rechazó el permiso del canal; reconéctalo en la app ({\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n})"
+      }
     },
     {
       "tag": "ki-abkurzung-de1-20261218-065906",
