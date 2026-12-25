@@ -510,8 +510,10 @@
         "fecha": "2026-12-27",
         "hora": "11:00",
         "idea": "20261225-4e12wv",
-        "titulo": "El enigma de Hamar-Daban: Tragedia en Siberia",
-        "estado": "planeado"
+        "titulo": "Hamar-Daban: La misteriosa tragedia en Siberia",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-231656",
+        "error": null
       },
       {
         "id": "bbkqhvd",

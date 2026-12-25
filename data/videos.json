@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-231656",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Hamar-Daban: La misteriosa tragedia en Siberia",
+      "fecha": "2026-12-25T23:16:56.744298Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231656/hamar-daban-la-misteriosa-tragedia-en-si.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231656/miniatura.jpg",
+      "descripcion": "El enigma de Hamar-Daban: Seis excursionistas entrenados murieron en Siberia sangrando por los ojos en cuestión de minutos. Conoce los detalles de esta tragedia inexplicable de mil novecientos noventa y tres y el aterrador testimonio de la única sobreviviente. ¿Qué provocó esta masiva y repentina pérdida de control? Déjame tu teoría en los comentarios.",
+      "hashtags": [
+        "#misterios",
+        "#hamardaban",
+        "#casosreales",
+        "#misteriosunsolved"
+      ],
+      "etiquetas": [
+        "hamar daban",
+        "misterios rusia",
+        "casos reales",
+        "excursionistas muertos",
+        "misterios sin resolver",
+        "tragedia en siberia",
+        "sobreviviente hamar daban",
+        "documental misterio",
+        "casos espeluznantes",
+        "misterios inexplicables"
+      ],
+      "comentario_fijado": "¿Fue un gas tóxico militar o un fenómeno desconocido de la naturaleza? ¿Qué opinas?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 23.9,
+      "idea": "20261225-4e12wv",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "5b15f1"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-231444",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
