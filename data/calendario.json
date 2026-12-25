@@ -607,9 +607,11 @@
         "id": "i4t8xt1",
         "fecha": "2027-01-01",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-2e374a",
+        "titulo": "El manuscrito Voynich: el libro que nadie puede leer",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-234751",
+        "error": null
       },
       {
         "id": "aqkop3j",
