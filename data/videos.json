@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-231444",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La perturbadora foto que apareció en el suelo",
+      "fecha": "2026-12-25T23:14:44.164447Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231444/la-perturbadora-foto-que-aparecio-en-el.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231444/miniatura.jpg",
+      "descripcion": "La perturbadora foto que apareció en el suelo y el misterio detrás de la desaparición de Tara Calico. Un caso real lleno de evidencias escalofriantes que te dejarán sin dormir. ¿Crees que la policía ignoró la mejor pista? Déjalo en los comentarios.",
+      "hashtags": [
+        "#misterio",
+        "#taracalico",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "tara calico",
+        "polaroid misteriosa",
+        "misterios reales",
+        "casos sin resolver",
+        "evidencias perturbadoras",
+        "el archivo de gust",
+        "misterios sin resolver"
+      ],
+      "comentario_fijado": "¿Habías visto esta fotografía antes o crees que es una broma pesada?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 20.9,
+      "idea": "20261225-lcolq8",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "db322a"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-231104",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

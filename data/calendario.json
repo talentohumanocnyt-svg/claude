@@ -501,7 +501,9 @@
         "hora": "20:00",
         "idea": "20261225-lcolq8",
         "titulo": "La perturbadora foto que apareció en el suelo",
-        "estado": "planeado"
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-231444",
+        "error": null
       },
       {
         "id": "i67ww2n",
