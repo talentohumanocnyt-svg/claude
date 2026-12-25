@@ -540,8 +540,10 @@
         "fecha": "2026-12-28",
         "hora": "20:00",
         "idea": "20261225-arbceo",
-        "titulo": "El hombre que murió aterrado por una maldición",
-        "estado": "planeado"
+        "titulo": "Christopher Case: El hombre que murió por una maldición",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-232536",
+        "error": null
       },
       {
         "id": "ye0za8s",
