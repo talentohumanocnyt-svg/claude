@@ -647,9 +647,11 @@
         "id": "y9lmhkn",
         "fecha": "2027-01-03",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-b00c32",
+        "titulo": "Vuelo 19: El misterio del Triángulo de las Bermudas",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-235938",
+        "error": null
       },
       {
         "id": "4xjqkgm",
