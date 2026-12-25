@@ -531,7 +531,9 @@
         "hora": "11:00",
         "idea": "20261225-9s4gmb",
         "titulo": "Andrew Gosden: El niño que el andén se tragó",
-        "estado": "planeado"
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-232134",
+        "error": null
       },
       {
         "id": "c10u0y4",
