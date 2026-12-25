@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-233913",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El misterioso sonido submarino que asustó a la ciencia",
+      "fecha": "2026-12-25T23:39:13.869861Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-233913/el-misterioso-sonido-submarino-que-asust.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-233913/miniatura.jpg",
+      "descripcion": "El misterioso sonido submarino que asustó a la ciencia. Un registro de audio inexplicable en las profundidades del océano que dejó perplejos a los investigadores por décadas. ¿Qué crees que provocó este sonido?",
+      "hashtags": [
+        "#misterio",
+        "#fosadelasmarianas",
+        "#casosreales",
+        "#archivos"
+      ],
+      "etiquetas": [
+        "sonido marianas",
+        "misterios del oceano",
+        "sonido julia",
+        "casos sin resolver",
+        "misterios reales",
+        "ciencia misterio",
+        "audio inexplicable",
+        "fosa de las marianas",
+        "terror submarino",
+        "fenomenos inexplicables"
+      ],
+      "comentario_fijado": "¿Qué animal o cosa crees que produjo este sonido en el fondo del mar?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 19.3,
+      "idea": "20261225-d84938",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-232724",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

@@ -577,9 +577,11 @@
         "id": "zbwjz6x",
         "fecha": "2026-12-30",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-d84938",
+        "titulo": "El misterioso sonido submarino que asustó a la ciencia",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-233913",
+        "error": null
       },
       {
         "id": "mg7yg0f",
