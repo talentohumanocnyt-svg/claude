@@ -1,6 +1,42 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-234445",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La misteriosa desaparición de la familia Martin",
+      "fecha": "2026-12-25T23:44:45.567909Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-234445/la-misteriosa-desaparicion-de-la-familia.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-234445/miniatura.jpg",
+      "descripcion": "La misteriosa desaparición de la familia Martin en 1958 dejó un vehículo abandonado y muchas preguntas sin respuesta. Analizamos este caso real de misterio sin resolver. ¿Qué crees que les pasó a los Martin aquel día?",
+      "hashtags": [
+        "#misterios",
+        "#casosreales",
+        "#desaparecidos",
+        "#documental",
+        "#misteriosinresolver"
+      ],
+      "etiquetas": [
+        "familia martin",
+        "misterios sin resolver",
+        "casos reales espeluznantes",
+        "desapariciones misteriosas",
+        "archivo de gust",
+        "misterios 1958",
+        "autos abandonados misterio",
+        "documental misterio",
+        "casos frios",
+        "crímenes sin resolver"
+      ],
+      "comentario_fijado": "¿Crees que fue un accidente o decidieron irse por voluntad propia? Déjalo en comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 24.7,
+      "idea": "20261225-95f3b5",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "5b15f1"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-234135",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
