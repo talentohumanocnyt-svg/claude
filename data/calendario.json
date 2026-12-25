@@ -627,9 +627,11 @@
         "id": "av62yfu",
         "fecha": "2027-01-02",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-6ba0e5",
+        "titulo": "Colonia penal desapareció en una noche: El misterio",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-235318",
+        "error": null
       },
       {
         "id": "d9g4dzp",
