@@ -587,9 +587,11 @@
         "id": "mg7yg0f",
         "fecha": "2026-12-31",
         "hora": "11:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado"
+        "idea": "20261225-45feaf",
+        "titulo": "El extraño caso de Elisa Lam y el tanque de agua",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-234135",
+        "error": null
       },
       {
         "id": "nf2euec",

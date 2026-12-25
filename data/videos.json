@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-234135",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El extraño caso de Elisa Lam y el tanque de agua",
+      "fecha": "2026-12-25T23:41:35.550111Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-234135/el-extrano-caso-de-elisa-lam-y-el-tanque.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-234135/miniatura.jpg",
+      "descripcion": "El extraño caso de Elisa Lam y el tanque de agua. Revisión cronológica de las extrañas imágenes del Cecil Hotel. ¿Fue accidente o algo más? Déjalo en los comentarios.",
+      "hashtags": [
+        "#misterio",
+        "#elisalam",
+        "#truecrime"
+      ],
+      "etiquetas": [
+        "elisa lam",
+        "cecil hotel",
+        "misterios reales",
+        "casos sin resolver",
+        "true crime español",
+        "videos de terror",
+        "misterios sin resolver",
+        "investigación policial",
+        "enigmas",
+        "casos paranormales"
+      ],
+      "comentario_fijado": "¿Crees que fue un accidente o intervención externa? Comenta tu teoría.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 22.0,
+      "idea": "20261225-45feaf",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-233913",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
