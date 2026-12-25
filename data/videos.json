@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261225-231104",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El mensaje de voz de Henry McCabe que la ciencia no explica",
+      "fecha": "2026-12-25T23:11:04.065982Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231104/el-mensaje-de-voz-de-henry-mccabe-que-la.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261225-231104/miniatura.jpg",
+      "descripcion": "El escalofriante mensaje de Henry McCabe que la policía nunca pudo descifrar. En 2015, una llamada de dos minutos llena de ruidos inhumanos precedió al hallazgo de su cuerpo en un lago sin una sola herida. ¿Qué crees que grabó realmente ese contestador?",
+      "hashtags": [
+        "#misteriosreales",
+        "#casosreales",
+        "#henrymccabe"
+      ],
+      "etiquetas": [
+        "henry mccabe audio",
+        "llamada henry mccabe",
+        "misterios sin resolver",
+        "casos reales espeluznantes",
+        "audios perturbadores reales",
+        "desapariciones misteriosas",
+        "casos policiacos reales",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Crees que fue un ataque de alguien o algo inexplicable acechaba en ese pantano? Los leo.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 34.3,
+      "idea": "20261225-o97him",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085"
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-225500",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

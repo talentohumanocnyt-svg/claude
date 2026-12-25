@@ -490,8 +490,10 @@
         "fecha": "2026-12-26",
         "hora": "11:00",
         "idea": "20261225-o97him",
-        "titulo": "El escalofriante mensaje de voz de Henry McCabe",
-        "estado": "planeado"
+        "titulo": "El mensaje de voz de Henry McCabe que la ciencia no explica",
+        "estado": "listo",
+        "tag": "el-archivo-de-gust-yl1-20261225-231104",
+        "error": null
       },
       {
         "id": "47tsqpp",
