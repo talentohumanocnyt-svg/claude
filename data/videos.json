@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-210424",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Brutal Reality Check on Early Startup Valuations",
+      "fecha": "2026-12-26T21:04:24.457289Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210424/clip-7.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210424/miniatura.jpg",
+      "descripcion": "A top venture partner gives a masterclass on startup valuations before placing his offer. Check out @ParrotFinance! Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#VentureCapital",
+        "#StartupAdvice",
+        "#AngelInvesting"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 36.0,
+      "idea": "clip-v8ah5n2-7",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "consejo",
+      "gancho": "Seed Round Valuations Are Not Real",
+      "tramo": [
+        504.0,
+        540.0
+      ],
+      "por_que": "Brinda una lección cruda y educativa sobre capital de riesgo que los emprendedores guardarán y compartirán masivamente."
+    },
+    {
       "tag": "clips-virales-es1-20261226-210314",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
