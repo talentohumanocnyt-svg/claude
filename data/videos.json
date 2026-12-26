@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-174709",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "¿Cómo espían los móviles a los usuarios?",
+      "fecha": "2026-12-26T17:47:09.213885Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-174709/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-174709/miniatura.jpg",
+      "descripcion": "Richard Stallman explica la función oculta del procesador de comunicación en los teléfonos. ¿Qué opinas?",
+      "hashtags": [
+        "#tecnologia",
+        "#privacidad",
+        "#softwarelibre",
+        "#seguridad",
+        "#clips"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 42.0,
+      "idea": "clip-prueba-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "prueba",
+      "tipo_momento": "dato",
+      "gancho": "¿Por qué tu móvil te escucha siempre?",
+      "tramo": [
+        46.0,
+        88.0
+      ],
+      "por_que": "Revela un detalle técnico impactante sobre cómo funciona el micrófono del móvil."
+    },
+    {
       "tag": "clips-virales-es1-20261226-172700",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
