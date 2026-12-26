@@ -82,7 +82,10 @@ def transcribir(audio_wav, idioma):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
         from faster_whisper import WhisperModel
     modelo = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = modelo.transcribe(str(audio_wav), language=idioma, word_timestamps=True, vad_filter=True)
+    import wave
+    with wave.open(str(audio_wav)) as w:  # el audio va directo (16 kHz mono): evita la librería de video que cambió
+        datos = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    segs, _ = modelo.transcribe(datos, language=idioma, word_timestamps=True, vad_filter=True)
     out = []
     for s in segs:
         for w in s.words or []:
