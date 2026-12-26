@@ -1,4 +1,33 @@
 {
-  "campanas": [],
+  "campanas": [
+    {
+      "id": "v8ah5n2",
+      "nombre": "Parrot Finance — Pitch",
+      "enlace": "https://contentrewards.com/c/campaigns/44d6e9e6-42b6-4ff3-b646-4e5a1395b601",
+      "fuentes": [
+        "https://drive.google.com/file/d/1KH2AE-efobEhQwYX_z2j5N0pU_g--8HX/view?usp=drive_link"
+      ],
+      "brief": "Shark Tank pitch of the Parrot investing app. Strong hook in the first 2 seconds. Highlight key pitch moments, intense negotiations, sharks' reactions. On-screen text overlay required on every clip: \"Download Parrot on iOS & Android\". Clear high-contrast burned-in subtitles. 9:16 vertical 1080x1920. No raw unedited rips, no low resolution. NEVER write \"Shark Tank\" or \"ABC\" in titles, captions or on-screen text. No financial advice, no stock recommendations, no earnings guarantees. Caption must tag @ParrotFinance, include #ParrotPartner and the CTA \"Link in bio to download Parrot\". No music. Drafts need approval from the brand before publishing.",
+      "hashtags": [
+        "#ParrotPartner"
+      ],
+      "mencion": "@ParrotFinance",
+      "logo": "",
+      "idioma": "en",
+      "cpm": {
+        "youtube": 1.5,
+        "tiktok": 1.5,
+        "instagram": 1.5
+      },
+      "tope": {
+        "youtube": 250,
+        "tiktok": 250,
+        "instagram": 250
+      },
+      "min_seg": 15,
+      "max_seg": 59,
+      "activa": true
+    }
+  ],
   "usados": {}
 }
