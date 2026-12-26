@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-205926",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Early Fintech Backer Explains How Brokerages Profit",
+      "fecha": "2026-12-26T20:59:26.272051Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-205926/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-205926/miniatura.jpg",
+      "descripcion": "An early backer of major fintech apps explains how retail trading really works. Discover @ParrotFinance today! Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#Fintech",
+        "#BrokerageTips",
+        "#Investing101"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 31.0,
+      "idea": "clip-v8ah5n2-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "dato",
+      "gancho": "Top Investor Breaks Down The Fintech Playbook",
+      "tramo": [
+        185.0,
+        216.0
+      ],
+      "por_que": "El inversor valida el modelo de negocio citando su experiencia temprana en gigantes del sector, lo que otorga enorme credibilidad."
+    },
+    {
       "tag": "clips-virales-es1-20261226-205811",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
