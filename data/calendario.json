@@ -631,9 +631,10 @@
         "hora": "20:00",
         "idea": "20261225-5c2d9d",
         "titulo": "El misterio del faro de las Islas Flannan y el banquete",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-235101",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/Uier0Ibx8Oo"
       },
       {
         "id": "av62yfu",
