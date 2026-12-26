@@ -492,9 +492,10 @@
         "hora": "11:00",
         "idea": "20261225-o97him",
         "titulo": "El mensaje de voz de Henry McCabe que la ciencia no explica",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-231104",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/rTtL__rmvec"
       },
       {
         "id": "47tsqpp",
