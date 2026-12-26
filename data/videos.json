@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-195413",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Young Founders Stun Investors With Huge Numbers",
+      "fecha": "2026-12-26T19:54:13.925020Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-195413/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-195413/miniatura.jpg",
+      "descripcion": "25,000 users and $85M in connected assets in just months with organic virality! Tagging @ParrotFinance. Link in bio to download Parrot. What do you think of this growth?\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#StartupGrowth",
+        "#WomenInTech",
+        "#Finance"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 39.5,
+      "idea": "clip-v8ah5n2-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "reaccion",
+      "gancho": "They Connected $85M In Record Time",
+      "tramo": [
+        254.0,
+        293.5
+      ],
+      "por_que": "High credibility builder showcasing explosive traction, viral growth metrics, and genuine investor surprise."
+    },
+    {
       "tag": "clips-virales-es1-20261226-195306",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
