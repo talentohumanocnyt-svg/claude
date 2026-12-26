@@ -481,9 +481,10 @@
         "hora": "20:00",
         "idea": "20261225-kmuosc",
         "titulo": "Upsweep: El aterrador latido detectado en el océano Pacífico",
-        "estado": "listo",
+        "estado": "publicado",
         "tag": "el-archivo-de-gust-yl1-20261225-225500",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/ucWGZvgFlvs"
       },
       {
         "id": "xkpc122",

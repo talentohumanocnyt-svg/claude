@@ -532,7 +532,11 @@
       "formato": "short",
       "formula": "fa3021",
       "youtube": {
-        "error": "YouTube rechazó el permiso del canal; reconéctalo en la app ({\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Token has been expired or revoked.\"\n})"
+        "id": "ucWGZvgFlvs",
+        "url": "https://youtube.com/shorts/ucWGZvgFlvs",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-26T02:54:41.267246Z"
       }
     },
     {
