@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-174909",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "La verdadera cara del software privativo",
+      "fecha": "2026-12-26T17:49:09.720286Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-174909/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-174909/miniatura.jpg",
+      "descripcion": "Richard Stallman analiza el control abusivo de los desarrolladores sobre los usuarios. ¿Estás de acuerdo?",
+      "hashtags": [
+        "#softwarelibre",
+        "#tecnologia",
+        "#privacidad",
+        "#richardstallman",
+        "#clips"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 48.0,
+      "idea": "clip-prueba-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "prueba",
+      "tipo_momento": "polémica",
+      "gancho": "La gran injusticia del software privativo",
+      "tramo": [
+        88.0,
+        136.0
+      ],
+      "por_que": "Ofrece un discurso crítico y contundente sobre el control digital actual."
+    },
+    {
       "tag": "clips-virales-es1-20261226-174709",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
