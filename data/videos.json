@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-205811",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Hilarious Mascot Entrance Stuns Everyone on Set",
+      "fecha": "2026-12-26T20:58:11.678607Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-205811/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-205811/miniatura.jpg",
+      "descripcion": "When your pitch has a dancing parrot making it rain cash! Check out @ParrotFinance to learn more. Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#ViralMoments",
+        "#FintechStartup",
+        "#FunnyMoments"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 24.0,
+      "idea": "clip-v8ah5n2-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "reaccion",
+      "gancho": "Mascot Makes It Rain During Pitch",
+      "tramo": [
+        131.0,
+        155.0
+      ],
+      "por_que": "El caos visual y la sorpresa del disfraz bailando y tirando dinero provocan retención instantánea y risas de los jueces."
+    },
+    {
       "tag": "clips-virales-es1-20261226-205659",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
