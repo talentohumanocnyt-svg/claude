@@ -653,9 +653,10 @@
         "hora": "20:00",
         "idea": "20261225-c2d7dc",
         "titulo": "La mujer de Isdal: El misterio de la espía sin nombre",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-235724",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/lXBfm_iokT4"
       },
       {
         "id": "y9lmhkn",
