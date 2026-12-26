@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-210203",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Young Founders Reveal Shocking Hedge Fund Resume",
+      "fecha": "2026-12-26T21:02:03.864848Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210203/clip-5.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210203/miniatura.jpg",
+      "descripcion": "Think they're inexperienced? One founder came straight out of a $20 billion hedge fund! Follow @ParrotFinance. Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#WomenInFintech",
+        "#StartupStory",
+        "#Entrepreneurship"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 38.0,
+      "idea": "clip-v8ah5n2-5",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "historia",
+      "gancho": "Don't Judge Founders By Their Age",
+      "tramo": [
+        312.0,
+        350.0
+      ],
+      "por_que": "El contraste entre el prejuicio inicial sobre la edad y sus impresionantes credenciales en fondos multimillonarios cautiva a la audiencia."
+    },
+    {
       "tag": "clips-virales-es1-20261226-210044",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
