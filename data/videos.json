@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-210314",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Investor Reveals Why Tracking Politicians Is So Big",
+      "fecha": "2026-12-26T21:03:14.212336Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210314/clip-6.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210314/miniatura.jpg",
+      "descripcion": "Why do people follow politician stock portfolios so closely? Learn how with @ParrotFinance! Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#MarketInsights",
+        "#TradingHacks",
+        "#FintechNews"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 35.0,
+      "idea": "clip-v8ah5n2-6",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "polémica",
+      "gancho": "Why People Track Politician Trades",
+      "tramo": [
+        440.0,
+        475.0
+      ],
+      "por_que": "El tema del seguimiento de inversiones de políticos es altamente viral y genera miles de comentarios y debates acalorados."
+    },
+    {
       "tag": "clips-virales-es1-20261226-210203",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
