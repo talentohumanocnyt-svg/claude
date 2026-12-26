@@ -609,9 +609,10 @@
         "hora": "20:00",
         "idea": "20261225-95f3b5",
         "titulo": "La misteriosa desaparición de la familia Martin",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-234445",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/wuFmVunsEkM"
       },
       {
         "id": "i4t8xt1",
