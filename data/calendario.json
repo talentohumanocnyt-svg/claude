@@ -620,9 +620,10 @@
         "hora": "11:00",
         "idea": "20261225-2e374a",
         "titulo": "El manuscrito Voynich: el libro que nadie puede leer",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-234751",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/u9zqlhG8V08"
       },
       {
         "id": "aqkop3j",
