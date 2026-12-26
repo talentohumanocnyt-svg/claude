@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-205659",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Brilliant Pitch Roasts Wall Street Gatekeepers",
+      "fecha": "2026-12-26T20:56:59.617608Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-205659/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-205659/miniatura.jpg",
+      "descripcion": "Wall Street shouldn't just be for the ultra-wealthy. Head over to @ParrotFinance to see the future of copy trading! Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#InvestingApp",
+        "#FinanceTips",
+        "#MoneyTok"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 29.0,
+      "idea": "clip-v8ah5n2-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "humor",
+      "gancho": "How Everyday People Can Invest Like Billionaires",
+      "tramo": [
+        26.0,
+        55.0
+      ],
+      "por_que": "Abre con una cifra impactante de valoración y un remate humorístico sobre Wall Street que genera identificación inmediata en redes."
+    },
+    {
       "tag": "clips-virales-es1-20261226-195555",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
