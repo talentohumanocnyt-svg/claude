@@ -569,8 +569,8 @@
         "hora": "20:00",
         "idea": null,
         "titulo": "",
-        "estado": "error",
-        "error": "'list' object has no attribute 'get'"
+        "estado": "planeado",
+        "error": null
       },
       {
         "id": "mkfk0ba",
