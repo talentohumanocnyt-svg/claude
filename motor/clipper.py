@@ -40,11 +40,22 @@ def bajar_fuente(url, carpeta):
             with open(carpeta / "fuente.mp4", "wb") as f:
                 for b in r.iter_content(1 << 20):
                     f.write(b)
+    elif url.startswith("archive:"):  # archive.org (dominio público / Creative Commons): "archive:búsqueda"
+        q = url[8:].strip()
+        r = requests.get("https://archive.org/advancedsearch.php", timeout=60,
+                         params={"q": f"({q}) AND mediatype:movies", "fl[]": "identifier", "rows": 5, "output": "json", "sort[]": "downloads desc"})
+        for doc in r.json().get("response", {}).get("docs", []):
+            meta = requests.get(f"https://archive.org/metadata/{doc['identifier']}", timeout=60).json()
+            mp4 = sorted((f for f in meta.get("files", []) if f.get("name", "").lower().endswith(".mp4")), key=lambda f: -int(f.get("size") or 0))
+            if mp4 and int(mp4[0].get("size") or 0) < 1_500_000_000:
+                return bajar_fuente(f"https://archive.org/download/{doc['identifier']}/{requests.utils.quote(mp4[0]['name'])}", carpeta)
+        raise RuntimeError("No encontré un video en archive.org con esa búsqueda")
     else:
         r = subprocess.run(["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
                             "--merge-output-format", "mp4", "-o", str(carpeta / "fuente.%(ext)s"), url], capture_output=True, text=True, timeout=1800)
         if r.returncode:
-            raise RuntimeError("No pude bajar ese video (" + (r.stderr or "")[-180:].strip() + "). Si es de YouTube, súbelo a Drive y pega ese enlace.")
+            raise RuntimeError("No pude bajar ese video. YouTube no deja bajar desde los servidores de GitHub: usa el enlace de Drive que da la campaña "
+                               "(«Reference materials») o baja el video y súbelo a tu Drive.")
     vids = sorted((f for f in carpeta.rglob("*") if f.suffix.lower() in VIDEO and f.stat().st_size > 200_000), key=lambda f: -f.stat().st_size)
     if not vids:
         raise RuntimeError("No encontré videos en ese enlace. En Drive: clic derecho → Compartir → «Cualquier persona con el enlace».")

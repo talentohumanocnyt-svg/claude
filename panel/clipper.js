@@ -76,7 +76,7 @@ async function verClipper() {
       return `<div class="trabajo" style="align-items:flex-start;margin-bottom:8px"><div class="info"><b>${esc(k.nombre)}</b>${k.activa === false ? ' <span class="chip">pausada</span>' : ''}
         <small>${REDES_CLIP.filter(([r]) => +k.cpm?.[r]).map(([r, n]) => `${n.split(' ')[1]} $${k.cpm[r]}/1K`).join(' · ') || 'sin tarifas'} · ${k.idioma || 'es'} · ${mios.length} clips · 👁 ${vis.toLocaleString('es-CO')} · ~US$ ${pl.toFixed(2)}</small>
         <small>${(k.fuentes || []).length} video(s) original(es)${k.enlace ? ` · <a href="${esc(k.enlace)}" target="_blank" rel="noopener">abrir campaña ↗</a>` : ''}</small></div>
-        <div class="fila" style="gap:6px"><select data-n="${esc(k.id)}" title="Cuántos clips">${[3, 5, 8, 10].map(n => `<option>${n}</option>`).join('')}</select>
+        <div class="fila" style="gap:6px"><select data-n="${esc(k.id)}" title="Cuántos clips" style="width:auto;padding:6px 10px">${[3, 5, 8, 10].map(n => `<option>${n}</option>`).join('')}</select>
         <button class="btn mini pri" data-hacer="${esc(k.id)}">✂ Hacer clips</button><button class="btn mini" data-edcamp="${esc(k.id)}">Editar</button></div></div>`;
     }).join('') : '<div class="tarjeta ayuda">Aún no hay campañas. Únete a una en Content Rewards y toca «+ Nueva campaña».</div>';
     $$('[data-hacer]').forEach(b => b.onclick = () => conCarga(b, async () => {
@@ -129,15 +129,15 @@ function editarCampana(c, k, listo) {
   const capa = document.createElement('div');
   capa.className = 'capa-modal';
   capa.innerHTML = `<div class="modal" style="max-width:680px"><h2>${nueva ? 'Nueva campaña' : 'Editar campaña'}</h2>
-    <label>Nombre</label><input id="k-nom" value="${esc(k.nombre)}" placeholder="Ej: Carlos Esparraga — Clips hablando">
-    <label>Enlace de la campaña (Content Rewards u otra)</label><input id="k-enl" value="${esc(k.enlace)}" placeholder="https://contentrewards.com/…">
+    <label>Nombre</label><input type="text" id="k-nom" value="${esc(k.nombre)}" placeholder="Ej: Carlos Esparraga — Clips hablando">
+    <label>Enlace de la campaña (Content Rewards u otra)</label><input type="text" id="k-enl" value="${esc(k.enlace)}" placeholder="https://contentrewards.com/…">
     <label>Video(s) original(es) — uno por línea</label><textarea id="k-fue" rows="3" placeholder="Enlace de Drive (archivo o carpeta), YouTube, Twitch o Kick">${esc((k.fuentes || []).join('\n'))}</textarea>
     <div class="ayuda">Usa los que da la campaña en «Reference materials». Si un enlace de YouTube no baja, súbelo a Drive y pega ese.</div>
     <label>Reglas de la campaña (pégalas tal cual)</label><textarea id="k-brf" rows="5" placeholder="Duración mínima, qué mostrar, qué no, si piden logo, menciones, hashtags…">${esc(k.brief)}</textarea>
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
-      <div><label>Hashtags obligatorios</label><input id="k-hash" value="${esc((k.hashtags || []).join(' '))}" placeholder="#marca #clips"></div>
-      <div><label>Mención obligatoria</label><input id="k-men" value="${esc(k.mencion)}" placeholder="@creador"></div>
-      <div><label>Logo (enlace a imagen, si lo piden)</label><input id="k-logo" value="${esc(k.logo)}" placeholder="https://… o Drive"></div>
+      <div><label>Hashtags obligatorios</label><input type="text" id="k-hash" value="${esc((k.hashtags || []).join(' '))}" placeholder="#marca #clips"></div>
+      <div><label>Mención obligatoria</label><input type="text" id="k-men" value="${esc(k.mencion)}" placeholder="@creador"></div>
+      <div><label>Logo (enlace a imagen, si lo piden)</label><input type="text" id="k-logo" value="${esc(k.logo)}" placeholder="https://… o Drive"></div>
       <div><label>Idioma de los clips</label><select id="k-idi">${Object.entries(PL.idiomas || { es: 'Español' }).map(([i, x]) => `<option value="${i}" ${i === k.idioma ? 'selected' : ''}>${esc(typeof x === 'string' ? x : (x.nombre || i))}</option>`).join('')}</select></div>
       <div><label>Duración mínima (s)</label><input type="number" id="k-min" value="${k.min_seg}"></div>
       <div><label>Duración máxima (s)</label><input type="number" id="k-max" value="${k.max_seg}"></div>

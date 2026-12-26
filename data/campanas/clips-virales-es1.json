@@ -5,7 +5,7 @@
       "nombre": "PRUEBA interna (no publicar)",
       "enlace": "",
       "fuentes": [
-        "ytsearch1:TEDx español charla historia personal superación"
+        "archive:entrevista AND language:(spa OR Spanish)"
       ],
       "brief": "Clips de 20 a 50 segundos que se entiendan solos. Subtítulos grandes. Sin música.",
       "hashtags": [
