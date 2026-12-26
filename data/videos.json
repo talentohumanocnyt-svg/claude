@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-195306",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "How To Automatically Copy Pro Trades On Your Phone",
+      "fecha": "2026-12-26T19:53:06.031028Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-195306/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-195306/miniatura.jpg",
+      "descripcion": "Imagine getting an instant alert every time top investors make a move. Tagging @ParrotFinance! Link in bio to download Parrot. Would you mimic billionaire portfolios?\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#Fintech",
+        "#InvestingApp",
+        "#Stocks"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 35.5,
+      "idea": "clip-v8ah5n2-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "dato",
+      "gancho": "Copy Trades From Top Investors Instantly",
+      "tramo": [
+        79.5,
+        115.0
+      ],
+      "por_que": "Shows the exact app functionality and app demo screen, directly addressing the campaign's core value proposition with a great punchline at the end."
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-235938",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
