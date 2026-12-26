@@ -107,7 +107,11 @@ Responde SOLO JSON: {{"clips":[{{"inicio":12.5,"fin":44.0,"foco_x":0.5,"encuadre
 "subtitulos_quemados":false,"titulo":"40-70 caracteres en {idioma}","descripcion":"1-2 frases + pregunta","hashtags":["3-5"],"por_que":"por qué va a funcionar"}}]}}"""
     res = gemini.generar([{"file_data": {"mime_type": "video/mp4", "file_uri": archivo["uri"]}}, {"text": prompt}], json_mode=True, temperatura=0.4)
     out = []
-    for c in res.get("clips", []):
+    # Gemini a veces responde la lista sola en vez de {"clips": [...]}
+    lista = res if isinstance(res, list) else (res or {}).get("clips", [])
+    for c in lista:
+        if not isinstance(c, dict):
+            continue
         try:
             a, b = max(0.0, float(c["inicio"])), min(dur, float(c["fin"]))
         except (KeyError, TypeError, ValueError):
