@@ -1,0 +1,261 @@
+"""Modo Clipper: campañas pagadas (Content Rewards y similares) donde el dueño del video te paga por cada 1.000 vistas.
+Le das el enlace del video original de la campaña y sus reglas; la IA lo ve completo, elige los mejores momentos,
+los corta en vertical con subtítulos y gancho, y aprende de las vistas de cada clip qué tipo de momento funciona.
+Solo se cortan videos de campañas (con permiso del dueño) y no se agrega música: así no hay problemas de derechos."""
+import datetime, json, os, re, subprocess, uuid
+from pathlib import Path
+import requests
+from . import gemini, subtitulos, edicion, sonido
+from .gameplay import subir_a_gemini, transcribir
+from .util import DATA, log, run, duracion, W, H, FPS, SR, plantillas, leer_json, guardar_json
+
+VIDEO = {".mp4", ".mov", ".mkv", ".webm", ".m4v"}
+
+
+def ruta(cid):
+    return DATA / "campanas" / f"{cid}.json"
+
+
+def cargar(cid):
+    return leer_json(ruta(cid), {"campanas": [], "usados": {}})
+
+
+# ---------- bajar el video original ----------
+def bajar_fuente(url, carpeta):
+    """Drive (archivo o carpeta), YouTube, Twitch, Kick, X… o enlace directo. Devuelve la lista de videos bajados."""
+    carpeta.mkdir(parents=True, exist_ok=True)
+    if "drive.google.com" in url:
+        import gdown
+        if "/folders/" in url:
+            try:
+                gdown.download_folder(url=url, output=str(carpeta), quiet=True, use_cookies=False, remaining_ok=True)
+            except TypeError:
+                gdown.download_folder(url=url, output=str(carpeta), quiet=True, use_cookies=False)
+        else:
+            m = re.search(r"/d/([\w-]{20,})|id=([\w-]{20,})", url)
+            gdown.download(id=m.group(1) or m.group(2), output=str(carpeta / "fuente.mp4"), quiet=True)
+    elif re.search(r"\.(mp4|mov|webm|mkv)(\?|$)", url):
+        with requests.get(url, stream=True, timeout=600) as r:
+            r.raise_for_status()
+            with open(carpeta / "fuente.mp4", "wb") as f:
+                for b in r.iter_content(1 << 20):
+                    f.write(b)
+    else:
+        r = subprocess.run(["yt-dlp", "-q", "--no-warnings", "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
+                            "--merge-output-format", "mp4", "-o", str(carpeta / "fuente.%(ext)s"), url], capture_output=True, text=True, timeout=1800)
+        if r.returncode:
+            raise RuntimeError("No pude bajar ese video (" + (r.stderr or "")[-180:].strip() + "). Si es de YouTube, súbelo a Drive y pega ese enlace.")
+    vids = sorted((f for f in carpeta.rglob("*") if f.suffix.lower() in VIDEO and f.stat().st_size > 200_000), key=lambda f: -f.stat().st_size)
+    if not vids:
+        raise RuntimeError("No encontré videos en ese enlace. En Drive: clic derecho → Compartir → «Cualquier persona con el enlace».")
+    return vids
+
+
+# ---------- aprendizaje ----------
+def _vistas(v):
+    """Vistas totales del clip sumando cada red donde salió."""
+    return sum(int(((v.get(r) or {}).get("stats") or {}).get("vistas") or 0) for r in ("youtube", "instagram", "facebook", "tiktok"))
+
+
+def aprendizaje(cid, camp_id=None):
+    vids = [v for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if v.get("canal") == cid and v.get("formato") == "clip"
+            and any((v.get(r) or {}).get("stats") for r in ("youtube", "instagram", "facebook"))]
+    if len(vids) < 3:
+        return ""
+    vids.sort(key=_vistas, reverse=True)
+    linea = lambda v: (f'- {_vistas(v)} vistas · {v.get("duracion")} s · tipo «{v.get("tipo_momento", "?")}» · gancho «{v.get("gancho", "")}»'
+                       + (" · esta campaña" if v.get("campana") == camp_id else ""))
+    tipos = {}
+    for v in vids:
+        tipos.setdefault(v.get("tipo_momento", "?"), []).append(_vistas(v))
+    prom = sorted(((t, sum(x) // len(x), len(x)) for t, x in tipos.items()), key=lambda t: -t[1])
+    return ("LO QUE YA APRENDIMOS CON LOS CLIPS PUBLICADOS (repite lo que funciona, evita lo que no):\n"
+            + "Promedio de vistas por tipo de momento: " + "; ".join(f"{t}: {p} ({n} clips)" for t, p, n in prom) + "\n"
+            + "Mejores:\n" + "\n".join(map(linea, vids[:5])) + "\nPeores:\n" + "\n".join(map(linea, vids[-3:])))
+
+
+# ---------- elegir momentos ----------
+def momentos(archivo, camp, n, dur, ya_usados, aprendido):
+    idioma = camp.get("idioma") or "es"
+    prompt = f"""Eres el mejor clipper de TikTok/Reels/Shorts: cortas momentos de streams, podcasts y entrevistas que hacen millones de vistas.
+Mira y escucha TODO este video ({dur:.0f} s). Es material de una campaña pagada: «{camp.get('nombre', '')}».
+REGLAS DE LA CAMPAÑA (cúmplelas al pie de la letra): {camp.get('brief') or 'sin reglas extra'}
+{aprendido}
+No uses estos tramos (ya se cortaron antes): {json.dumps(ya_usados[-40:])}
+Elige los {n} MEJORES momentos (que no se pisen), de {camp.get('min_seg', 15)} a {camp.get('max_seg', 59)} s cada uno:
+historias que enganchan, opiniones polémicas, frases que se vuelven meme, risas, reacciones, datos que sorprenden, consejos concretos.
+Cada clip se entiende SOLO (sin contexto), arranca en la frase más fuerte (nada de "bueno, entonces…") y termina en el remate.
+Para cada uno indica:
+- foco_x: dónde está la cara/acción principal en horizontal (0=izquierda, 1=derecha) para recortar a vertical;
+- encuadre: "recorte" si hay una sola persona o acción clara, "marco" si hay varias personas lejos entre sí o pantalla con texto (se ve el video completo con fondo desenfocado);
+- gancho: título fijo arriba del video, en {idioma}, máx 8 palabras, que dé curiosidad sin mentir;
+- tipo_momento: una palabra (historia, polémica, humor, reacción, consejo, dato, emoción, pelea);
+- golpes: segundos absolutos de las frases o reacciones más fuertes (para zoom).
+Responde SOLO JSON: {{"clips":[{{"inicio":12.5,"fin":44.0,"foco_x":0.5,"encuadre":"recorte","gancho":"","tipo_momento":"","golpes":[20.1],
+"titulo":"40-70 caracteres en {idioma}","descripcion":"1-2 frases + pregunta","hashtags":["3-5"],"por_que":"por qué va a funcionar"}}]}}"""
+    res = gemini.generar([{"file_data": {"mime_type": "video/mp4", "file_uri": archivo["uri"]}}, {"text": prompt}], json_mode=True, temperatura=0.4)
+    out = []
+    for c in res.get("clips", []):
+        try:
+            a, b = max(0.0, float(c["inicio"])), min(dur, float(c["fin"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if b - a < 8 or any(a < u[1] and b > u[0] for u in ya_usados):
+            continue
+        c["inicio"], c["fin"] = a, min(b, a + float(camp.get("max_seg", 59)))
+        out.append(c)
+    return out[:n]
+
+
+# ---------- edición ----------
+def _logo(url, carpeta):
+    if not url:
+        return None
+    try:
+        if "drive.google.com" in url:
+            import gdown
+            m = re.search(r"/d/([\w-]{20,})|id=([\w-]{20,})", url)
+            gdown.download(id=m.group(1) or m.group(2), output=str(carpeta / "logo_crudo"), quiet=True)
+        else:
+            (carpeta / "logo_crudo").write_bytes(requests.get(url, timeout=60).content)
+        from PIL import Image
+        im = Image.open(carpeta / "logo_crudo").convert("RGBA")
+        im.thumbnail((int(W * 0.22), int(W * 0.22)))
+        im.save(carpeta / "logo.png")
+        return carpeta / "logo.png"
+    except Exception as e:
+        log("No pude usar el logo de la campaña:", str(e)[:120])
+        return None
+
+
+def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
+    a, b = clip["inicio"], clip["fin"]
+    dur = b - a
+    pl = plantillas()
+    sub = dict(pl["subtitulos"].get((canal.get("plantilla") or {}).get("subtitulos", "pro"), pl["subtitulos"]["pro"]))
+    ed = dict(pl["edicion"]["dinamica"])
+    ed.update(contraste=1.04, saturacion=1.08, grano=0, vineta=False, vhs=False)
+    golpes = [g - a for g in clip.get("golpes", []) if a <= g <= b]
+    zoom = "+".join(f"0.10*max(0,1-abs(t-{g:.2f})/0.35)" for g in golpes) or "0"
+    base = Path(carpeta) / f"cl_{k}_base.mp4"
+    if clip.get("encuadre") == "marco":  # video completo al centro sobre su propio fondo desenfocado
+        vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,eq=brightness=-0.12[f];"
+              f"[b]scale={W}:-2[v];[f][v]overlay=0:(H-h)/2-{int(H * 0.04)},"
+              f"scale=w='2*trunc({W}*(1+{zoom})/2)':h='2*trunc({H}*(1+{zoom})/2)':eval=frame,crop={W}:{H},fps={FPS},format=yuv420p")
+        sub["pos"] = 0.74
+    else:  # recorte vertical siguiendo la cara/acción
+        fx = min(1, max(0, float(clip.get("foco_x", 0.5))))
+        vf = (f"crop=w='min(iw,ih*9/16)':h=ih:x='(iw-min(iw,ih*9/16))*{fx:.3f}':y=0,scale={W}:{H},"
+              f"scale=w='2*trunc({W}*(1+{zoom})/2)':h='2*trunc({H}*(1+{zoom})/2)':eval=frame,crop={W}:{H},fps={FPS},format=yuv420p")
+    entradas, fc = ["-ss", f"{a:.2f}", "-t", f"{dur:.2f}", "-i", str(origen)], f"[0:v]{vf}" + ("[vb]" if logo else "[v0]")
+    if logo:  # logo de la campaña arriba a la derecha (muchas campañas lo exigen)
+        entradas += ["-i", str(logo)]
+        fc += f";[vb][1:v]overlay=W-w-{int(W * 0.04)}:{int(H * 0.04)}[v0]"
+    run(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex", fc, "-map", "[v0]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(base)])
+    wav = Path(carpeta) / f"cl_{k}.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{dur:.2f}", "-i", str(origen), "-vn", "-ac", "1", "-ar", str(SR), str(wav)])
+    from .voz import decodificar
+    audio = decodificar(wav)
+    eventos = [(0.0, "boom", 0.35)] + [(g, "golpe" if q % 2 == 0 else "pop", 0.4) for q, g in enumerate(golpes)]
+    mezcla = sonido.mezclar(audio, eventos, None, 0, Path(carpeta) / f"cl_{k}_mix.wav", tono="serio", semilla=k + 7)  # sin música: cero problemas de derechos
+    palabras = [{**p, "s": p["s"] - a, "e": p["e"] - a} for p in palabras_todas if a <= p["s"] < b]
+    ed["titulo_fijo"] = clip.get("gancho", "")
+    ass = subtitulos.generar(palabras, sub, "", dur, ed, Path(carpeta) / f"cl_{k}.ass", camp.get("idioma") or canal.get("idioma", "es"))
+    salida = Path(carpeta) / f"clip-{k + 1}.mp4"
+    edicion.final(base, mezcla, ass, ed, salida, dur, carpeta, golpes=golpes, zona=0.72)
+    mini = edicion.miniatura(salida, Path(carpeta) / f"cl_{k}_mini.jpg", min(1.0, dur / 2))
+    return salida, mini
+
+
+# ---------- todo junto ----------
+def hacer(canal, camp_id, n=5):
+    from . import main as M
+    datos = cargar(canal["id"])
+    camp = next((c for c in datos["campanas"] if c["id"] == camp_id), None) or next((c for c in datos["campanas"] if c.get("activa", True)), None)
+    if not camp:
+        raise RuntimeError("El canal no tiene campañas: agrega una en la página Clipper")
+    fuentes = [f for f in camp.get("fuentes", []) if f.strip()]
+    if not fuentes:
+        raise RuntimeError("La campaña no tiene enlace del video original")
+    carpeta = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica" / f"clips-{uuid.uuid4().hex[:6]}"
+    aprendido = aprendizaje(canal["id"], camp["id"])
+    logo = _logo(camp.get("logo"), carpeta.parent)
+    hechos = []
+    for fu in fuentes:
+        if len(hechos) >= n:
+            break
+        try:
+            videos = bajar_fuente(fu, carpeta / f"f{len(hechos)}")
+        except Exception as e:
+            log("⚠", str(e)[:250])
+            continue
+        for origen in videos[:3]:
+            if len(hechos) >= n:
+                break
+            clave = f"{fu}#{origen.name}"
+            usados = datos["usados"].get(clave, [])
+            dur = duracion(origen)
+            liviano = origen.with_name("liviano.mp4")
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(origen), "-vf", "scale=-2:360,fps=8", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31",
+                 "-c:a", "aac", "-b:a", "48k", "-ac", "1", str(liviano)])
+            log(f"✂ La IA está viendo «{origen.name}» ({dur / 60:.1f} min)…")
+            clips = momentos(subir_a_gemini(liviano), camp, n - len(hechos), dur, usados, aprendido)
+            if not clips:
+                log("No encontré momentos nuevos en", origen.name)
+                continue
+            wav = origen.with_name("voz.wav")
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(origen), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
+            try:
+                palabras = transcribir(wav, camp.get("idioma") or canal.get("idioma", "es"))
+            except Exception as e:
+                log("Sin subtítulos:", str(e)[:150])
+                palabras = []
+            for c in clips:
+                k = len(hechos)
+                try:
+                    salida, mini = editar(origen, c, canal, camp, carpeta, k, palabras, logo)
+                    tags = list(dict.fromkeys((c.get("hashtags") or [])[:4] + [h if h.startswith("#") else "#" + h for h in camp.get("hashtags", [])]))
+                    desc = (c.get("descripcion", "") + (f"\n\n{camp['mencion']}" if camp.get("mencion") else "")).strip()
+                    info = {"titulo": c.get("titulo") or c.get("gancho") or f"Clip {k + 1}", "descripcion": desc, "hashtags": tags, "etiquetas": [],
+                            "comentario_fijado": "", "estilo": "Clipper", "duracion": round(c["fin"] - c["inicio"], 1), "formato": "clip",
+                            "idea": f"clip-{camp['id']}-{k + 1}"}
+                    info_p = carpeta / f"cl_{k}_info.json"
+                    info_p.write_text(json.dumps(info, ensure_ascii=False), encoding="utf-8")
+                    reg = M.publicar(canal, salida, mini, info_p, info)
+                    M.actualizar_video(reg["tag"], {"campana": camp["id"], "tipo_momento": c.get("tipo_momento", ""), "gancho": c.get("gancho", ""),
+                                                    "tramo": [round(c["inicio"], 1), round(c["fin"], 1)], "por_que": c.get("por_que", "")})
+                    usados.append([round(c["inicio"], 1), round(c["fin"], 1)])
+                    datos = cargar(canal["id"])
+                    datos["usados"][clave] = usados
+                    guardar_json(ruta(canal["id"]), datos)
+                    if canal.get("clip_auto"):  # publicar solo apenas sale (si el dueño lo pidió)
+                        publicar_ya(canal, reg, salida, canal.get("clip_redes") or ["youtube", "instagram", "facebook", "tiktok"])
+                    M.git_guardar(f"✂ {canal['nombre']}: {info['titulo']}")
+                    hechos.append(reg)
+                    log(f"✂ Clip {k + 1}/{n} listo: {info['titulo']} ({c.get('tipo_momento')})")
+                except Exception as e:
+                    log(f"⚠ Clip {k + 1} falló:", str(e)[:250])
+    return hechos
+
+
+def publicar_ya(canal, reg, video, redes):
+    """Publica el clip AHORA en las redes elegidas y guarda los enlaces (para mandarlos a la campaña en menos de 30 min)."""
+    from . import main as M, youtube, meta, tiktok
+    info = {"titulo": reg["titulo"], "descripcion": reg.get("descripcion", ""), "hashtags": reg.get("hashtags", [])}
+    hechos = {}
+    for red in redes:
+        try:
+            if red == "youtube" and youtube.conectado(canal):
+                hechos["youtube"] = youtube.subir(canal, video, reg, set(), cuando=datetime.datetime.now(youtube.COLOMBIA))
+            elif red == "instagram" and meta.conectado(canal):
+                hechos["instagram"] = meta.subir_instagram(canal, video, info)
+            elif red == "facebook" and meta.conectado(canal):
+                hechos["facebook"] = meta.subir_facebook(canal, video, info)
+            elif red == "tiktok" and tiktok.conectado(canal):
+                hechos["tiktok"] = tiktok.subir(canal, video)
+        except Exception as e:
+            log(f"⚠ {red}:", str(e)[:250])
+            hechos[red] = {"error": str(e)[:300]}
+    hechos["publicado_en"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    M.actualizar_video(reg["tag"], hechos)
+    return hechos

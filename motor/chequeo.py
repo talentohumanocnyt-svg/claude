@@ -33,6 +33,19 @@ def correr(canales, config):
     from . import sonido
     n = sum(len(v) for v in sonido._catalogo().values())
     res["Tus sonidos"] = _r(n > 0, f"{n} efectos listos" if n else ("falta la clave" if not os.environ.get("SFX_CLAVE") else "la clave no abre el banco (revisa que esté completa)"))
+    mi, ms = os.environ.get("META_APP_ID", "").strip(), os.environ.get("META_APP_SECRET", "").strip()
+    if mi and ms:
+        r = requests.get(f"https://graph.facebook.com/v25.0/{mi}", params={"fields": "name", "access_token": f"{mi}|{ms}"}, timeout=30)
+        res["Meta (app de Instagram/Facebook)"] = _r(r.status_code == 200, f"app «{r.json().get('name', '')}» lista" if r.status_code == 200 else f"rechazada ({r.text[:120]})")
+    from . import meta as _meta
+    for c in canales:
+        if c.get("meta") or _meta.conectado(c):
+            try:
+                d = _meta._datos(c["id"])
+                r = requests.get(f"https://graph.facebook.com/v25.0/{d['pagina_id']}", params={"fields": "name", "access_token": d["token"]}, timeout=30)
+                res[f"Instagram/Facebook · {c['nombre']}"] = _r(r.status_code == 200, f"página «{d.get('pagina')}» · Instagram @{d.get('ig_usuario') or '—'}" if r.status_code == 200 else f"permiso vencido: reconecta ({r.text[:100]})")
+            except Exception as e:
+                res[f"Instagram/Facebook · {c['nombre']}"] = _r(False, str(e)[:140])
     from . import youtube
     yi, ys = os.environ.get("YT_CLIENT_ID", "").strip(), os.environ.get("YT_CLIENT_SECRET", "").strip()
     res["YouTube (app de Google)"] = _r(bool(yi and ys), "ID y secreto puestos" if yi and ys else "falta ID o secreto del cliente")

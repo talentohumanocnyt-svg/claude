@@ -1,0 +1,33 @@
+{
+  "campanas": [
+    {
+      "id": "prueba",
+      "nombre": "PRUEBA interna (no publicar)",
+      "enlace": "",
+      "fuentes": [
+        "ytsearch1:TEDx español charla historia personal superación"
+      ],
+      "brief": "Clips de 20 a 50 segundos que se entiendan solos. Subtítulos grandes. Sin música.",
+      "hashtags": [
+        "#clips"
+      ],
+      "mencion": "",
+      "logo": "",
+      "idioma": "es",
+      "cpm": {
+        "instagram": 1.0,
+        "tiktok": 0.3,
+        "youtube": 0.1
+      },
+      "tope": {
+        "instagram": 100,
+        "tiktok": 50,
+        "youtube": 25
+      },
+      "min_seg": 20,
+      "max_seg": 50,
+      "activa": true
+    }
+  ],
+  "usados": {}
+}

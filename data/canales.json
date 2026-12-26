@@ -131,6 +131,22 @@
       "productos_drive": "",
       "tt_auto": true,
       "largos_semana": 0
+    },
+    {
+      "id": "clips-virales-es1",
+      "nombre": "Clips Virales",
+      "idioma": "es",
+      "tema": "clips de streams, podcasts y entrevistas para campañas pagadas por vistas",
+      "estilo_visual": "clipper",
+      "plantilla": {
+        "subtitulos": "pro",
+        "edicion": "dinamica"
+      },
+      "yt_publicar": "manual",
+      "auto": false,
+      "por_dia": 3,
+      "clip_auto": false,
+      "bucle": false
     }
   ]
 }

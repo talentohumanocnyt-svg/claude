@@ -156,6 +156,7 @@ Style: Golpe,{fuente},{fs_ass(fuente, int(tam * 1.8))},{res},{col},{borde},&H500
 Style: Trazo,Arial,20,{res},{res},{borde},&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
 Style: Gancho,{fuente},{fs_ass(fuente, tam_g)},{res},{col},{'&H30101018' if edicion.get('gancho_caja') else borde},&H50000000,0,0,0,0,100,100,1,0,{3 if edicion.get('gancho_caja') else 1},{22 if edicion.get('gancho_caja') else max(8, outline if not caja else 10)},{0 if edicion.get('gancho_caja') else max(4, sombra)},5,60,60,0,1
 Style: Dato,{fuente},{fs_ass(fuente, int(tam_g * 0.74))},&H00101010,&H00101010,&H0019E1FF,&H00000000,0,0,0,0,100,100,1,0,3,16,0,5,60,60,0,1
+Style: TituloFijo,{fuente},{fs_ass(fuente, int(tam_g * 0.62))},&H00101010,&H00101010,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,3,18,0,5,60,60,0,1
 Style: Capitulo,{fuente},{fs_ass(fuente, int(tam_g * 0.95))},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,6,0,5,80,80,0,1
 Style: CapNum,{fuente},{fs_ass(fuente, int(tam_g * 0.55))},&H0019E1FF,&H0019E1FF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,4,0,5,80,80,0,1
 Style: Rec,VT323,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,3,0,1,3,2,7,60,60,60,1
@@ -273,6 +274,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         fsd = rf"\fs{fs_ass(fuente, tam_d)}" if tam_d < int(tam_g * 0.74) else ""
         yd = int(H * (0.2 if HORIZONTAL else 0.17))
         ev.append((3, t0, min(dur_total, t0 + dur), "Dato", rf"{{\pos({x},{yd}){fsd}\frz-2\fscx40\fscy40\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)\fad(0,180)}}{_limpia(dato).upper()}"))
+
+    # Título fijo arriba durante todo el video (clips: el gancho no se va)
+    if edicion.get("titulo_fijo"):
+        tf = _limpia(edicion["titulo_fijo"]).upper()
+        partes = tf.split()
+        if len(partes) > 3 and ancho(tf, fuente, int(tam_g * 0.62)) > 860:
+            mitad = len(partes) // 2
+            tf = " ".join(partes[:mitad]) + r"\N" + " ".join(partes[mitad:])
+        tam_t = min(ajustar(l, fuente, int(tam_g * 0.62), 860) for l in tf.split(r"\N"))
+        ev.append((3, 0.0, dur_total, "TituloFijo", rf"{{\pos({W // 2},{int(H * 0.13)})\fs{fs_ass(fuente, tam_t)}\fscx70\fscy70\t(0,160,\fscx100\fscy100)}}{tf}"))
 
     # Tarjeta de capítulo (videos largos): pantalla oscurecida + número + título
     for t0, num, titulo in edicion.get("capitulos_txt", []):

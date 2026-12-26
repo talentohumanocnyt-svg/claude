@@ -549,6 +549,23 @@ def actualizar_metricas():
                     hist.append({"d": hoy[:10], "v": st[y["id"]]["vistas"]})
                 y["historial"] = hist[-60:]
                 n += 1
+    from . import meta
+    for c in canales():
+        if not meta.conectado(c):
+            continue
+        ig = [v["instagram"]["id"] for v in vids["videos"] if v.get("canal") == c["id"] and (v.get("instagram") or {}).get("id")]
+        fb = [v["facebook"]["id"] for v in vids["videos"] if v.get("canal") == c["id"] and (v.get("facebook") or {}).get("id")]
+        try:
+            st = meta.estadisticas(c, ig[:80], fb[:80])
+        except Exception as e:
+            log("No pude leer Instagram/Facebook de", c["nombre"], str(e)[:150])
+            continue
+        for v in vids["videos"]:
+            for red in ("instagram", "facebook"):
+                x = v.get(red) or {}
+                if x.get("id") in st:
+                    x["stats"] = {**st[x["id"]], "actualizado": hoy}
+                    n += 1
     guardar_json(DATA / "videos.json", vids)
     log(f"Estadísticas actualizadas: {n} videos")
     git_guardar("📊 estadísticas de YouTube")
@@ -700,6 +717,9 @@ def versiones(canal, idea, info, reg):
 
 
 def trabajo_canal(canal, idea_arg, cantidad, demo=False):
+    if canal.get("estilo_visual") == "clipper":  # los canales clipper no inventan videos: cortan los de sus campañas
+        from . import clipper
+        return len(clipper.hacer(canal, "", n=cantidad))
     hechos = 0
     for n in range(cantidad):
         try:
@@ -747,6 +767,10 @@ def main():
         estilos_demo = orden[1].split(",") if orden and orden[0] == "demo" and len(orden) > 1 else []
         if orden and orden[0] == "chequeo":
             accion = "chequeo"
+        elif orden and orden[0] in ("clips", "publicar_ya"):
+            accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
+            idea_arg = orden[2] if len(orden) > 2 and not orden[2].startswith("#") else ""
+            cantidad = int(orden[3]) if len(orden) > 3 and orden[3].isdigit() else 3
         elif orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo", "productos", "referentes", "formula", "producir") and os.environ.get("GEMINI_API_KEY"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
@@ -839,6 +863,51 @@ def main():
                 actualizar_video(tag, {"tiktok": {"error": str(e)[:300]}})
             git_guardar(f"📲 TikTok: {reg['titulo']}")
         return
+    if accion == "meta_conectar":
+        from . import meta
+        p = json.loads(idea_arg)
+        try:
+            info = meta.conectar({"id": cid}, p["code"], p["redirect"], p.get("pagina", ""))
+        except Exception as e:
+            log("⚠", str(e)[:300])
+            _marcar_canal(cid, {"meta_error": str(e)[:200]})
+            git_guardar("⚠ Meta no conectó")
+            sys.exit(1)
+        _marcar_canal(cid, {"meta": info, "meta_error": None})
+        git_guardar("📸 Instagram y Facebook conectados")
+        log("📸 Conectado:", info)
+        return
+    if accion == "clips":
+        from . import clipper
+        c = next((x for x in todos if x["id"] == cid), None)
+        if not c:
+            log("Canal no encontrado"); sys.exit(1)
+        try:
+            hechos = clipper.hacer(c, idea_arg.strip(), n=max(1, min(cantidad, 10)))
+        except Exception as e:
+            traceback.print_exc()
+            log("⚠", str(e)[:300]); sys.exit(1)
+        log(f"✂ {len(hechos)} clips listos")
+        if not hechos:
+            sys.exit(1)
+        return
+    if accion == "publicar_ya":  # idea: "tag1,tag2|youtube,instagram,facebook,tiktok"
+        from . import clipper
+        tags, _, redes = idea_arg.partition("|")
+        redes = [r for r in redes.split(",") if r] or ["youtube", "instagram", "facebook", "tiktok"]
+        vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+        todos_c = {x["id"]: x for x in todos}
+        for tag in [t for t in tags.split(",") if t]:
+            reg = next((v for v in vids if v.get("tag") == tag), None)
+            c = todos_c.get((reg or {}).get("canal"))
+            if not reg or not c:
+                continue
+            destino = TMP / f"{tag}.mp4"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(__import__("requests").get(reg["video"], timeout=600).content)
+            clipper.publicar_ya(c, reg, destino, redes)
+            git_guardar(f"🚀 Publicado: {reg['titulo']}")
+        return
     if accion == "gameplay":
         from . import gameplay
         c = next((x for x in todos if x["id"] == cid), None)
@@ -911,6 +980,13 @@ def main():
         todos_auto = [c for c in todos if c.get("auto") and c["id"] not in con_plan and c["id"] not in hechos_hoy]
         total = hechos_cal
         for c in todos_auto:
+            if c.get("estilo_visual") == "clipper":  # canal clipper: clips de su campaña activa
+                from . import clipper
+                try:
+                    total += len(clipper.hacer(c, "", n=int(c.get("por_dia", 3))))
+                except Exception as e:
+                    log("⚠ Clipper", c["nombre"], str(e)[:200])
+                continue
             total += trabajo_canal(c, "", int(c.get("por_dia", 1)))
         log(f"Día terminado: {total} video(s)")
         return

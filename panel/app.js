@@ -15,7 +15,7 @@ const LS = {
   get: k => { try { return localStorage.getItem('fabrica.' + k) || ''; } catch { return ''; } },
   set: (k, v) => { try { localStorage.setItem('fabrica.' + k, v); } catch { } },
 };
-const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec'), sfx: LS.get('sfx') };
+const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec'), sfx: LS.get('sfx'), metaId: LS.get('metaId'), metaSec: LS.get('metaSec') };
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
 
 let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
@@ -91,6 +91,13 @@ function conectarTikTok(cid) {
 }
 async function terminarOAuth() {
   const q = new URLSearchParams(location.search), code = q.get('code'), st = q.get('state') || '', err = q.get('error');
+  if (st.startsWith('mt:')) {
+    history.replaceState(null, '', REDIRECT);
+    if (err || !code) { toast('⚠ No se conectó Instagram/Facebook (' + esc(q.get('error_description') || err || 'cancelado') + ')', 7000); return; }
+    try { await lanzar({ accion: 'meta_conectar', canal: st.slice(3), idea: JSON.stringify({ code, redirect: REDIRECT }), cantidad: '1' }); toast('📸 Conectando Instagram y Facebook… en 1 minuto aparece en la página Clipper.', 9000); }
+    catch (e) { toast('⚠ ' + esc(e.message), 8000); }
+    return;
+  }
   if (st.startsWith('tt:')) {
     history.replaceState(null, '', REDIRECT);
     if (err || !code) { toast('⚠ No se conectó TikTok (' + esc(err || 'cancelado') + ')', 6000); return; }
@@ -522,7 +529,7 @@ function editarCanal(c, nuevo = !c) {
     ${c.plantilla.estilo_ia ? `<label class="interruptor"><input type="checkbox" id="f-fijo" ${c.plantilla.usar_guardado ? 'checked' : ''}><span></span><div><b>Usar mi estilo fijo «${esc(c.plantilla.estilo_ia.nombre || '')}»</b><div class="ayuda" style="margin:0">El que guardaste desde Plantillas.</div></div></label>` : ''}
     <div class="dos"><div><label>Duración: <b id="v-dur">${c.duracion}</b> s</label><input type="range" id="f-dur" min="20" max="90" step="5" value="${c.duracion}" style="width:100%"></div>
     <div><label>Velocidad de voz: <b id="v-vel">${c.velocidad}</b></label><input type="range" id="f-vel" min="-10" max="25" step="1" value="${parseInt(c.velocidad)}" style="width:100%"></div></div>
-    <label>Estilo visual del video</label><div class="opciones">${op('estilo_visual', 0, [['real', '📷 Real', 'Fotos y videos reales (Pexels + Wikimedia)'], ['ia', '🤖 IA + internet', 'Imágenes generadas (necesita Cloudflare)'], ['animado3d', '🎨 Animado 3D', 'Íconos 3D animados + gráficos, cualquier tema'], ['animado2d', '✏️ Animado 2D', 'Íconos planos + gráficos, estilo explicador'], ['maqueta3d', '🧱 Maqueta 3D', 'Solo para lugares y construcciones'], ['ugc', '🛍 UGC producto', 'Creador recomendando un producto']])}</div>
+    <label>Estilo visual del video</label><div class="opciones">${op('estilo_visual', 0, [['real', '📷 Real', 'Fotos y videos reales (Pexels + Wikimedia)'], ['ia', '🤖 IA + internet', 'Imágenes generadas (necesita Cloudflare)'], ['animado3d', '🎨 Animado 3D', 'Íconos 3D animados + gráficos, cualquier tema'], ['animado2d', '✏️ Animado 2D', 'Íconos planos + gráficos, estilo explicador'], ['maqueta3d', '🧱 Maqueta 3D', 'Solo para lugares y construcciones'], ['ugc', '🛍 UGC producto', 'Creador recomendando un producto'], ['clipper', '✂ Clipper', 'Clips de campañas pagadas por vistas']])}</div>
     <div id="caja-ugc" class="tarjeta ${c.estilo_visual === 'ugc' ? '' : 'oculto'}" style="padding:12px;margin-top:8px">
       <label style="margin-top:0">📁 Carpeta de productos en Drive (lo que te mandan los proveedores)</label>
       <input type="url" id="f-pdrive" value="${esc(c.productos_drive || '')}" placeholder="https://drive.google.com/drive/folders/…">
@@ -762,6 +769,13 @@ function verAjustes() {
       <input type="text" id="a-ttkey" placeholder="Client Key" value="${esc(cfg.ttKey)}" style="margin-top:8px"><input type="password" id="a-ttsec" placeholder="Client Secret" value="${esc(cfg.ttSec)}" style="margin-top:8px"></div></div>
     <div class="paso ${cfg.sfx ? 'listo' : ''}"><div class="n">8</div><div><b>Tus sonidos de edición</b><div class="ayuda">Tus efectos (whoosh, risers, booms, golpes, suspenso…) están guardados cifrados en la fábrica. Pega aquí la clave que te pasé en el chat y la fábrica los usa en cada video.</div>
       <input type="password" id="a-sfx" placeholder="Clave de sonidos" value="${esc(cfg.sfx || '')}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.metaId ? 'listo' : ''}"><div class="n">9</div><div><b>Instagram y Facebook Reels (gratis, ~15 min)</b><div class="ayuda">Para publicar Reels solo. Necesitas una <b>página de Facebook</b> y tu Instagram en modo <b>profesional</b> (Creador) vinculado a esa página (en Instagram: Configuración → Tipo de cuenta → Cambiar a profesional; luego Centro de cuentas → vincula la página).<br>
+      1. Entra a <a href="https://developers.facebook.com/apps/creation/" target="_blank" rel="noopener">developers.facebook.com → Crear app</a>, nómbrala «Fabrica», en casos de uso elige <b>Otro</b> → tipo <b>Empresa</b>.<br>
+      2. En la app: <b>Agregar producto → Inicio de sesión con Facebook (Facebook Login)</b> → Configuración → en «URI de redireccionamiento de OAuth válidos» pega <code>${esc(REDIRECT)}</code> → Guardar.<br>
+      3. En <b>Configuración de la app → Básica</b>: pega en «URL de la política de privacidad» <code>${esc(REDIRECT)}privacidad.html</code> y en «Términos» <code>${esc(REDIRECT)}terminos.html</code>. Copia el <b>Identificador de la app</b> y la <b>Clave secreta</b> aquí abajo → Guardar.<br>
+      4. Deja la app en modo <b>Desarrollo</b>: así funciona con tus propias cuentas sin revisión de Meta. Luego en la página ✂ Clipper toca <b>Conectar Instagram y Facebook</b> y acepta todos los permisos.</div>
+      <input type="text" id="a-metaid" placeholder="Identificador de la app (App ID)" value="${esc(cfg.metaId || '')}" style="margin-top:8px">
+      <input type="password" id="a-metasec" placeholder="Clave secreta de la app (App Secret)" value="${esc(cfg.metaSec || '')}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
     <div id="a-res" style="margin-top:14px"></div>
   </div>
@@ -776,15 +790,15 @@ function verAjustes() {
   });
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
-    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim();
-    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec', 'sfx'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
+    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim(); cfg.metaId = $('#a-metaid').value.trim(); cfg.metaSec = $('#a-metasec').value.trim();
+    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec', 'sfx', 'metaId', 'metaSec'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
     let repoOk = false;
     try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
     if (cfg.gemini) { try { const ms = await modelos(); ok(true, `Gemini funciona (${ms[0]})`); } catch (er) { ok(false, 'Gemini: ' + er.message); } }
     if (cfg.pexels) { try { const r = await fetch('https://api.pexels.com/v1/search?query=ocean&per_page=1', { headers: { Authorization: cfg.pexels } }); ok(r.ok, r.ok ? 'Pexels funciona' : 'Pexels: clave inválida'); } catch { ok(true, 'Pexels guardada (se usa en el motor)'); } }
     if (repoOk) {
       try {
-        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec], ['SFX_CLAVE', cfg.sfx]]) if (v) await guardarSecreto(n, v);
+        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec], ['SFX_CLAVE', cfg.sfx], ['META_APP_ID', cfg.metaId], ['META_APP_SECRET', cfg.metaSec]]) if (v) await guardarSecreto(n, v);
         ok(true, 'Claves guardadas cifradas para el motor');
       } catch (er) { ok(false, 'No pude guardar las claves en GitHub: ' + er.message); }
       const rep = $('#a-rep').value.trim();
