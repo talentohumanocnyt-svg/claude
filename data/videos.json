@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-172700",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "El teléfono que NUNCA se apaga",
+      "fecha": "2026-12-26T17:27:00.306147Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-172700/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-172700/miniatura.jpg",
+      "descripcion": "Los programas privativos convierten tu móvil en un dispositivo de escucha permanente. ¿Sabes lo que pasa cuando 'apagas' tu celular?",
+      "hashtags": [
+        "privacidad",
+        "tecnologia",
+        "seguridad",
+        "ciberseguridad",
+        "#clips"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 25.0,
+      "idea": "clip-prueba-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "prueba",
+      "tipo_momento": "dato",
+      "gancho": "¿Tu teléfono te escucha incluso apagado?",
+      "tramo": [
+        21.0,
+        46.0
+      ],
+      "por_que": "Un dato aterrador y directo sobre la privacidad que genera desconfianza inmediata en la audiencia."
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20261225-235938",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
