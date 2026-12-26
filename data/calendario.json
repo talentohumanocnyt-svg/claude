@@ -664,9 +664,10 @@
         "hora": "11:00",
         "idea": "20261225-b00c32",
         "titulo": "Vuelo 19: El misterio del Triángulo de las Bermudas",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-235938",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/tgC1-Nq5JZ8"
       },
       {
         "id": "4xjqkgm",
