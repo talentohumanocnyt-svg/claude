@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-175902",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "¿Tu teléfono te espía sin que lo sepas?",
+      "fecha": "2026-12-26T17:59:02.689040Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-175902/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-175902/miniatura.jpg",
+      "descripcion": "Richard Stallman revela el peligro del software privativo y la puerta trasera oculta en los móviles. ¿Sientes que tu teléfono te escucha?",
+      "hashtags": [
+        "#privacidad",
+        "#softwarelibre",
+        "#tecnologia",
+        "#ciberseguridad",
+        "#clips"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 20.0,
+      "idea": "clip-prueba-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "prueba",
+      "tipo_momento": "dato",
+      "gancho": "Tu móvil tiene una puerta trasera",
+      "tramo": [
+        1.0,
+        21.0
+      ],
+      "por_que": "Abre directamente con una afirmación alarmante sobre el espionaje en smartphones que capta la atención inmediata de cualquier usuario de móvil."
+    },
+    {
       "tag": "clips-virales-es1-20261226-174909",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
