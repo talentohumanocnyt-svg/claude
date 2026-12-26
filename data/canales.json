@@ -146,7 +146,15 @@
       "auto": false,
       "por_dia": 3,
       "clip_auto": false,
-      "bucle": false
+      "bucle": false,
+      "yt_slot": 2,
+      "youtube": {
+        "id": "UCfU0W0syKBy4sVdGUREYvcw",
+        "nombre": "MarkusFintech",
+        "foto": "https://yt3.ggpht.com/CRSCpQBvV0TirrplQ5SguNODAwxZ_zFBTy6AkyxuQX9JAiqqcSHrrg3o1adFY-yvtAIHGjdsyg=s88-c-k-c0x00ffffff-no-rj"
+      },
+      "yt_visibilidad": "public",
+      "yt_hora": "18:00"
     }
   ]
 }
