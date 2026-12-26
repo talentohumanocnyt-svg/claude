@@ -686,7 +686,8 @@
         "hora": "11:00",
         "idea": null,
         "titulo": "",
-        "estado": "planeado"
+        "estado": "error",
+        "error": "'list' object has no attribute 'get'"
       },
       {
         "id": "415e50i",
