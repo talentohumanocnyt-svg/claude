@@ -48,7 +48,7 @@ async function verClipper() {
   <p class="sub">${vids.length} clips · 👁 ${total.toLocaleString('es-CO')} vistas · 💵 ~US$ ${plata.toFixed(2)} estimados (ya con el 10 % de la plataforma)</p>
   <div class="tarjeta" style="margin-bottom:14px"><b>Cuentas de este canal</b>
     <div class="fila" style="margin-top:8px;flex-wrap:wrap;gap:8px">
-      <span class="chip ${ytOk ? 'v' : ''}">▶ YouTube ${ytOk ? '✓ ' + esc(c.youtube.titulo || '') : '— conéctalo en Canales → Editar'}</span>
+      <span class="chip ${ytOk ? 'v' : ''}">▶ YouTube ${ytOk ? '✓ ' + esc(c.youtube.nombre || '') : '— conéctalo en Canales → Editar'}</span>
       <span class="chip ${ttOk ? 'v' : ''}">📲 TikTok ${ttOk ? '✓ ' + esc(c.tiktok.nombre || '') : '— Canales → Editar'}</span>
       <span class="chip ${metaOk ? 'v' : ''}">📸 Instagram ${metaOk && c.meta.instagram ? '✓ @' + esc(c.meta.instagram) : '—'}</span>
       <span class="chip ${metaOk ? 'v' : ''}">📘 Facebook ${metaOk ? '✓ ' + esc(c.meta.pagina || '') : '—'}</span>
