@@ -101,9 +101,10 @@ Para cada uno indica:
 - encuadre: "recorte" si hay una sola persona o acción clara, "marco" si hay varias personas lejos entre sí o pantalla con texto (se ve el video completo con fondo desenfocado);
 - gancho: título fijo arriba del video, en {idioma}, máx 8 palabras, que dé curiosidad sin mentir;
 - tipo_momento: una palabra (historia, polémica, humor, reacción, consejo, dato, emoción, pelea);
-- golpes: segundos absolutos de las frases o reacciones más fuertes (para zoom).
+- golpes: segundos absolutos de las frases o reacciones más fuertes (para zoom);
+- subtitulos_quemados: true si el video original YA trae subtítulos o texto escrito en pantalla (así no se ponen dos subtítulos encima).
 Responde SOLO JSON: {{"clips":[{{"inicio":12.5,"fin":44.0,"foco_x":0.5,"encuadre":"recorte","gancho":"","tipo_momento":"","golpes":[20.1],
-"titulo":"40-70 caracteres en {idioma}","descripcion":"1-2 frases + pregunta","hashtags":["3-5"],"por_que":"por qué va a funcionar"}}]}}"""
+"subtitulos_quemados":false,"titulo":"40-70 caracteres en {idioma}","descripcion":"1-2 frases + pregunta","hashtags":["3-5"],"por_que":"por qué va a funcionar"}}]}}"""
     res = gemini.generar([{"file_data": {"mime_type": "video/mp4", "file_uri": archivo["uri"]}}, {"text": prompt}], json_mode=True, temperatura=0.4)
     out = []
     for c in res.get("clips", []):
@@ -146,6 +147,9 @@ def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
     sub = dict(pl["subtitulos"].get((canal.get("plantilla") or {}).get("subtitulos", "pro"), pl["subtitulos"]["pro"]))
     ed = dict(pl["edicion"]["dinamica"])
     ed.update(contraste=1.04, saturacion=1.08, grano=0, vineta=False, vhs=False)
+    quemados = bool(clip.get("subtitulos_quemados"))
+    if quemados:  # el original ya trae subtítulos: se ve completo y no se ponen otros encima
+        clip["encuadre"] = "marco"
     golpes = [g - a for g in clip.get("golpes", []) if a <= g <= b]
     zoom = "+".join(f"0.10*max(0,1-abs(t-{g:.2f})/0.35)" for g in golpes) or "0"
     base = Path(carpeta) / f"cl_{k}_base.mp4"
@@ -169,7 +173,7 @@ def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
     audio = decodificar(wav)
     eventos = [(0.0, "boom", 0.35)] + [(g, "golpe" if q % 2 == 0 else "pop", 0.4) for q, g in enumerate(golpes)]
     mezcla = sonido.mezclar(audio, eventos, None, 0, Path(carpeta) / f"cl_{k}_mix.wav", tono="serio", semilla=k + 7)  # sin música: cero problemas de derechos
-    palabras = [{**p, "s": p["s"] - a, "e": p["e"] - a} for p in palabras_todas if a <= p["s"] < b]
+    palabras = [] if quemados else [{**p, "s": p["s"] - a, "e": p["e"] - a} for p in palabras_todas if a <= p["s"] < b]
     ed["titulo_fijo"] = clip.get("gancho", "")
     ass = subtitulos.generar(palabras, sub, "", dur, ed, Path(carpeta) / f"cl_{k}.ass", camp.get("idioma") or canal.get("idioma", "es"))
     salida = Path(carpeta) / f"clip-{k + 1}.mp4"
