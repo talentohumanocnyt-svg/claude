@@ -642,9 +642,10 @@
         "hora": "11:00",
         "idea": "20261225-6ba0e5",
         "titulo": "Colonia penal desapareció en una noche: El misterio",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-235318",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/q9sj6beDWTs"
       },
       {
         "id": "d9g4dzp",
