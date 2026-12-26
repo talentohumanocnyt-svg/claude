@@ -558,9 +558,10 @@
         "hora": "11:00",
         "idea": "20261225-un5lal",
         "titulo": "El misterioso cadáver sobre carbón sin huellas",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-232724",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/aAzVkRJm0W4"
       },
       {
         "id": "7gcdj7b",
