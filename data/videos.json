@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-210044",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "The Clever Tech Letting Retail Copy Hedge Funds",
+      "fecha": "2026-12-26T21:00:44.352662Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210044/clip-4.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210044/miniatura.jpg",
+      "descripcion": "Hedge funds have traded on institutional filings for decades—now retail can too. Explore @ParrotFinance! Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#StockMarket",
+        "#TradingStrategy",
+        "#Fintech"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 27.5,
+      "idea": "clip-v8ah5n2-4",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "polémica",
+      "gancho": "Copying Top Hedge Funds In Real Time",
+      "tramo": [
+        226.0,
+        253.5
+      ],
+      "por_que": "Plantea un debate directo sobre la democratización financiera frente a las barreras institucionales tradicionales."
+    },
+    {
       "tag": "clips-virales-es1-20261226-205926",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
