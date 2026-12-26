@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-195555",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Brilliant Counter Offer Sparks Bidding War",
+      "fecha": "2026-12-26T19:55:55.748667Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-195555/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-195555/miniatura.jpg",
+      "descripcion": "Watch these founders masterfully negotiate their valuation against competing multi-millionaires. Tagging @ParrotFinance! Link in bio to download Parrot. Did they make the right deal?\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#Pitch",
+        "#Negotiation",
+        "#Fintech"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 40.5,
+      "idea": "clip-v8ah5n2-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "pelea",
+      "gancho": "Intense Counter Offer Seals The Deal",
+      "tramo": [
+        570.0,
+        610.5
+      ],
+      "por_que": "Peak drama and tension with Kevin trying to steal the deal, Lori clapping back, and an ecstatic winning close."
+    },
+    {
       "tag": "clips-virales-es1-20261226-195413",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
