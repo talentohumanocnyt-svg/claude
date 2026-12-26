@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261226-210536",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Pure Joy as Founders Walk Away With Dream Deal",
+      "fecha": "2026-12-26T21:05:36.713610Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210536/clip-8.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261226-210536/miniatura.jpg",
+      "descripcion": "That feeling when two powerhouse investors team up to back your vision! Join the journey at @ParrotFinance. Link in bio to download Parrot.\n\n@ParrotFinance",
+      "hashtags": [
+        "#ParrotPartner",
+        "#StartupWin",
+        "#FoundersJourney",
+        "#Inspiration"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 29.0,
+      "idea": "clip-v8ah5n2-8",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "v8ah5n2",
+      "tipo_momento": "emoción",
+      "gancho": "When Hard Work Pays Off In Seconds",
+      "tramo": [
+        611.0,
+        640.0
+      ],
+      "por_que": "Transmite pura euforia y victoria emprendedora, dejando al espectador inspirado y con ganas de conocer el producto."
+    },
+    {
       "tag": "clips-virales-es1-20261226-210424",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
