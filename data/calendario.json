@@ -547,9 +547,10 @@
         "hora": "20:00",
         "idea": "20261225-arbceo",
         "titulo": "Christopher Case: El hombre que murió por una maldición",
-        "estado": "listo",
+        "estado": "programado",
         "tag": "el-archivo-de-gust-yl1-20261225-232536",
-        "error": null
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/e0SDzTsMV5k"
       },
       {
         "id": "ye0za8s",

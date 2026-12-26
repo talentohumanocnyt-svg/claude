@@ -333,7 +333,14 @@
       "idea": "20261225-arbceo",
       "idioma": "es",
       "formato": "short",
-      "formula": "fa3021"
+      "formula": "fa3021",
+      "youtube": {
+        "id": "e0SDzTsMV5k",
+        "url": "https://youtube.com/shorts/e0SDzTsMV5k",
+        "estado": "programado",
+        "publica": "2026-12-28T20:00:00-05:00",
+        "subido": "2026-12-26T02:55:48.552619Z"
+      }
     },
     {
       "tag": "el-archivo-de-gust-yl1-20261225-232134",
