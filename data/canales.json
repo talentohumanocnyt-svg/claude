@@ -137,7 +137,9 @@
       "visual": "auto",
       "plantilla": {
         "subtitulos": "pro",
-        "edicion": "dinamica"
+        "edicion": "dinamica",
+        "creativa": true,
+        "usar_guardado": false
       },
       "duracion": 45,
       "velocidad": "+10%",
