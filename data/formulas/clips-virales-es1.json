@@ -1,0 +1,124 @@
+{
+  "formulas": [
+    {
+      "nombre": "Ironía extrema + Obediencia literal",
+      "idioma_original": "Hindi",
+      "tema_original": "Comedia de drama familiar / nuera y suegra",
+      "duracion_s": 89,
+      "por_que_funciona": "Humor absurdo por cumplimiento literal de una orden estricta, ironía de la víctima atrapada en su propio reclamo y ritmo cómico escalonado.",
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Bahu... Are baba!",
+        "plantilla": "[Conflicto doméstico exagerado expresado en los primeros 2 segundos]"
+      },
+      "estructura": [
+        {
+          "seg": "0-8",
+          "que_pasa": "La suegra descubre que la nuera cocinó sin pedir autorización.",
+          "texto_pantalla": "आज्ञाकारी बहू 😜🤪",
+          "visual": "Plano medio en cocina."
+        },
+        {
+          "seg": "9-23",
+          "que_pasa": "La suegra se drama frente al hijo sobre la falta de respeto.",
+          "texto_pantalla": "आज्ञाकारी बहू 😜🤪",
+          "visual": "Planos alternados entre la cocina y la entrada."
+        },
+        {
+          "seg": "24-35",
+          "que_pasa": "El hijo le advierte a su esposa que pida permiso para absolutamente todo.",
+          "texto_pantalla": "आज्ञाकारी बहू 😜🤪",
+          "visual": "Plano medio del esposo confrontando a la nuera."
+        },
+        {
+          "seg": "36-58",
+          "que_pasa": "La suegra sufre una descarga eléctrica planchando; la nuera insiste en pedirle permiso antes de apagar el enchufe.",
+          "texto_pantalla": "",
+          "visual": "Plano medio con maquillaje cómico de quemado y electricidad."
+        },
+        {
+          "seg": "59-89",
+          "que_pasa": "El esposo descubre la escena y la nuera justifica su conducta siguiendo la regla impuesta.",
+          "texto_pantalla": "",
+          "visual": "Plano conjunto en la sala con el remate del diálogo."
+        }
+      ],
+      "ritmo": "Cambios de plano cada 2 a 4 segundos, marcados por efectos sonoros cómicos y reacciones físicas expresivas.",
+      "textos_pantalla": "Texto superior/inferior estático al inicio con emojis para captar atención visual.",
+      "voz": "Tono teatral, expresivo y con cambios drásticos de volumen entre personajes.",
+      "musica_sonidos": "Efectos sonoros caricaturescos (golpes, corriente eléctrica, risas pregrabadas).",
+      "cierre": "Remate cómico directo sin llamado a la acción, dejando la situación en un absurdo resuelto.",
+      "cta": "",
+      "para_ugc": "Útil para promocionar soluciones simples a problemas absurdos por seguir instrucciones al pie de la letra.",
+      "adaptacion": "Recrear un sketch en español ambientado en una oficina: un jefe exige 'no hagas nada sin mi permiso explícito', ocurre un imprevisto menor y el empleado consulta reiteradamente mientras el problema empeora.",
+      "id": "b2812c",
+      "url": "https://www.youtube.com/shorts/bH3EzUXMHgY",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "आज्ञाकारी बहू 😜🤪 Comedy Shorts #viral #funny #trending #comedy #shorts",
+      "vistas": 47281411,
+      "canal_origen": "Keshav Shashi Vlogs"
+    },
+    {
+      "nombre": "Ranking de momentos divertidos (Lista descendente)",
+      "idioma_original": "en",
+      "tema_original": "Fails y momentos graciosos con realidad virtual",
+      "duracion_s": 32,
+      "por_que_funciona": "Genera curiosidad progresiva al revelar las posiciones del 5 al 1. El humor físico breve mantiene alta la retención.",
+      "gancho": {
+        "tipo": "lista",
+        "texto_original": "Ranking The Funniest VR Fails Moments - 5. Wtf...",
+        "plantilla": "Ranking de los [número] momentos más [adjetivo] de [tema]"
+      },
+      "estructura": [
+        {
+          "seg": "00:00 - 00:06",
+          "que_pasa": "Puesto 5: Mujer reacciona asustada en silla jugando VR.",
+          "texto_pantalla": "Ranking The Funniest VR Fails Moments / 5. Wtf... 💀",
+          "visual": "Plano medio de mujer sentada con visor VR"
+        },
+        {
+          "seg": "00:06 - 00:13",
+          "que_pasa": "Puesto 4: Hombre reacciona en asiento simulador VR.",
+          "texto_pantalla": "4. Hehe boy 👦",
+          "visual": "Plano medio de persona en simulador en arcade"
+        },
+        {
+          "seg": "00:13 - 00:20",
+          "que_pasa": "Puesto 3: Personas gateando y chocando desorientadas por la casa.",
+          "texto_pantalla": "3. Crawling 🤣",
+          "visual": "Tomas en plano bajo de usuarios en el suelo"
+        },
+        {
+          "seg": "00:20 - 00:26",
+          "que_pasa": "Puesto 2: Mujer recostada patea al aire jugando VR.",
+          "texto_pantalla": "2. High kick 🦶",
+          "visual": "Plano lateral de mujer en sofá levantando la pierna"
+        },
+        {
+          "seg": "00:26 - 00:32",
+          "que_pasa": "Puesto 1: Hombre corriendo desenfrenadamente en omnidireccional VR.",
+          "texto_pantalla": "1. Run 🏃‍♂️",
+          "visual": "Plano general de usuario corriendo en arnés VR"
+        }
+      ],
+      "ritmo": "Transiciones y cambios de clip cada 5 a 7 segundos siguiendo el orden del ranking.",
+      "textos_pantalla": "Encabezado superior llamativo. Lista vertical numerada al lado izquierdo con emojis por nivel.",
+      "voz": "Sin locución principal, solo reacciones audibles y efectos de sonido de memes.",
+      "musica_sonidos": "Efectos sonoros de humor sincronizados con los golpes y momentos cómicos.",
+      "cierre": "Finaliza de manera repentina en la posición número 1 sin despedida.",
+      "cta": "",
+      "para_ugc": "Crear un top 5 de errores graciosos o comunes de clientes al probar un servicio o producto nuevo.",
+      "adaptacion": "Elegir un tema de nicho (ej. gimnasio, cocina, mascotas) y recopilar 5 clips breves clasificados del 5 al 1 con plantilla lateral.",
+      "id": "43109a",
+      "url": "https://www.youtube.com/shorts/hW16ytZqvOY",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "Ranking The Funniest VR Headset Moments 😂 #shorts #vr #vrfails #gaming",
+      "vistas": 31716695,
+      "canal_origen": "CrazoVibe "
+    }
+  ]
+}
