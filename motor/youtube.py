@@ -33,15 +33,16 @@ def _token(canal):
 
 def _hora_programada(canal, ocupadas):
     """Siguiente hora libre: la hora elegida del canal; si ya hay un video ahí, 3 h después o antes; si no, al otro día."""
-    hh, mm = (canal.get("yt_hora") or "18:00").split(":")
-    h, m = int(hh), int(mm)
+    elegidas = [x.strip() for x in str(canal.get("yt_horas") or canal.get("yt_hora") or "18:00").split(",") if re.fullmatch(r"\d{1,2}:\d{2}", x.strip())] or ["18:00"]
+    hm = sorted({(int(x.split(":")[0]), int(x.split(":")[1])) for x in elegidas})  # las horas del piloto automático
     ahora = datetime.datetime.now(COLOMBIA)
     for dia in range(30):
-        base = (ahora + datetime.timedelta(days=dia)).replace(minute=m, second=0, microsecond=0)
-        for hora in [h, h + 3, h - 3, h + 2, h - 2]:
+        base = (ahora + datetime.timedelta(days=dia)).replace(second=0, microsecond=0)
+        candidatas = hm + [(h + d, m) for h, m in hm[:1] for d in (3, -3, 2, -2)]
+        for hora, mi in candidatas:
             if not 7 <= hora <= 22:
                 continue
-            t = base.replace(hour=hora)
+            t = base.replace(hour=hora, minute=mi)
             if t > ahora + datetime.timedelta(minutes=20) and t.isoformat() not in ocupadas:
                 return t
     return ahora + datetime.timedelta(hours=1)

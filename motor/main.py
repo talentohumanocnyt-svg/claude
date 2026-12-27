@@ -601,14 +601,24 @@ def a_tiktok(canal, video, registro):
         actualizar_video(registro["tag"], {"tiktok": {"error": str(e)[:300]}})
 
 
-def a_meta(canal, video, registro):
-    """Si el canal tiene «publicar también como Reel», lo sube a Instagram y a la página de Facebook conectadas."""
-    if not canal.get("meta_auto") or registro.get("formato") == "largo":
+def a_meta(canal, video, registro, cuando=None):
+    """Reels: en el Instagram/Facebook del canal (si tiene «publicar también como Reel») y en la página de Facebook
+    de imágenes vinculada al canal (fb_pagina), programado a la hora del calendario si la hay."""
+    if registro.get("formato") == "largo":
         return
     from . import meta
-    if not meta.conectado(canal):
+    from . import facebook
+    pag = next((x for x in facebook.paginas() if x["id"] == canal.get("fb_pagina")), None)
+    if pag and pag.get("publicar") == "auto" and meta.conectado({"id": "fbp-" + pag["id"]}):  # «los apruebo yo» = no sube sola
+        try:
+            actualizar_video(registro["tag"], {"facebook": meta.subir_facebook({"id": "fbp-" + canal["fb_pagina"]}, video, registro, cuando)})
+        except Exception as e:
+            log("⚠ Reel en la página de Facebook:", str(e)[:200])
+            actualizar_video(registro["tag"], {"facebook": {"error": str(e)[:300]}})
+    if not canal.get("meta_auto") or not meta.conectado(canal):
         return
-    for red, fn in (("instagram", meta.subir_instagram), ("facebook", meta.subir_facebook)):
+    redes = [("instagram", meta.subir_instagram)] + ([] if canal.get("fb_pagina") else [("facebook", lambda c, v, r: meta.subir_facebook(c, v, r, cuando))])
+    for red, fn in redes:
         try:
             actualizar_video(registro["tag"], {red: fn(canal, video, registro)})
         except Exception as e:

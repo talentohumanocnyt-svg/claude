@@ -69,24 +69,43 @@ function pintarCalendario(c) {
       ${sueltos.map(v => `<a class="cal-h" style="--c:${ESTADOS.publicado[1]}" href="${esc(v.youtube.url)}" target="_blank" rel="noopener"><b>✔</b> ${esc(v.titulo.slice(0, 42))}${v.youtube.stats ? `<i>👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</i>` : ''}</a>`).join('')}
     </div>`;
   }
-  m.innerHTML = `<div class="fila" style="justify-content:space-between;align-items:flex-end"><div><h1>Calendario</h1>
-    <p class="sub">Planea qué sale cada día en <b>${esc(c.nombre)}</b>. Cada mañana la fábrica hace los videos de hoy y mañana${c.yt_publicar === 'auto' && c.youtube ? ' y los deja programados en YouTube a su hora' : '; tú les das el visto bueno y quedan programados'}.</p></div>
-    <div class="fila"><select id="cal-dias" style="width:auto"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select>
-    <button class="btn" id="cal-planear">🗓 Planear</button><button class="btn pri" id="cal-ya" title="Hace ya todos los videos planeados de esos días">🎬 Producir todo ese lapso</button></div></div>
-    ${c.yt_caido ? avisoConexion() : ''}<div class="tarjeta fila" style="justify-content:space-between;margin-bottom:12px;padding:12px 14px">
-      <label class="interruptor" style="margin:0"><input type="checkbox" id="cal-auto" ${c.yt_publicar === 'auto' ? 'checked' : ''}><span></span><div><b>Publicar sin mi aprobación</b><div class="ayuda" style="margin:0">${c.youtube ? 'Cada video sube solo a YouTube y queda programado a su hora.' : 'Conecta YouTube en el canal para que esto funcione.'}</div></div></label>
-      ${porAprobar ? `<button class="btn pri" id="cal-aprobar">✅ Aprobar y programar los ${porAprobar} listos</button>` : ''}</div>
-    <div class="chips" style="margin:0 0 12px">${Object.values(ESTADOS).map(([t, col]) => `<span class="chip" style="border-color:${col}55"><span style="color:${col}">●</span> ${t}</span>`).join('')}<span class="chip">Horas: ${horasDe(c).join(', ')} · ${c.por_dia || 1}/día</span></div>
-    ${porAprobar ? `<div class="aviso">Tienes ${porAprobar} video(s) listo(s) esperando tu visto bueno. Tócalos en el calendario para programarlos.</div>` : ''}
-    <div class="cal-nav"><button class="btn mini" id="cal-ant">◀</button><b>${MESES[mes - 1]} ${a}</b><button class="btn mini" id="cal-sig">▶</button><span class="ayuda" style="margin:0 0 0 auto">${pendientes} por salir${activo_ ? ` · ciclo activo: «${esc(activo_.nombre)}»` : ''}</span></div>
+  const hs = horasDe(c), manana = sumarDias(hoy, 1);
+  const cuantosManana = d.plan.filter(h => h.fecha === manana && h.estado !== 'error').length;
+  m.innerHTML = `<h1>Calendario · ${esc(c.nombre)}</h1>
+    ${c.yt_caido ? avisoConexion() : ''}
+    <div class="tarjeta resalta" style="margin:12px 0 14px"><div class="fila" style="justify-content:space-between"><b style="font-size:17px">🤖 Piloto automático</b>
+      <span class="ayuda" style="margin:0">${c.auto ? `Cada día hace ${c.por_dia || 1} short${(c.por_dia || 1) > 1 ? 's' : ''} para las ${hs.join(', ')}${c.yt_publicar === 'auto' && c.youtube ? ' y los programa en YouTube' : ' y espera tu visto bueno'}${c.fb_pagina ? ' · también salen como Reel en tu página' : ''}.` : 'Apagado: solo se hace lo que planees o pidas a mano.'}</span></div>
+      <div class="dos" style="margin-top:6px">
+        <label class="interruptor"><input type="checkbox" id="pil-auto" ${c.auto ? 'checked' : ''}><span></span><div><b>Hacer videos solo todos los días</b></div></label>
+        <label class="interruptor"><input type="checkbox" id="pil-pub" ${c.yt_publicar === 'auto' ? 'checked' : ''}><span></span><div><b>Publicar sin mi aprobación</b><div class="ayuda" style="margin:0">${c.youtube ? 'Suben solos a YouTube a su hora.' : 'Conecta YouTube en el canal.'}</div></div></label></div>
+      <div class="dos"><div><label>Shorts por día</label><select id="pil-n">${[1, 2, 3, 4, 5].map(n => `<option ${n === (+c.por_dia || 1) ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        <div><label>Horas de publicación (Colombia)</label><input type="text" id="pil-h" value="${esc(hs.join(', '))}" placeholder="12:00, 18:00, 21:00"></div></div>
+      <label class="interruptor"><input type="checkbox" id="auto-mejora" ${c.auto_mejora ? 'checked' : ''}><span></span><div><b>Mejora automática</b><div class="ayuda" style="margin:0">Cada 2 semanas la IA revisa qué funcionó y ajusta el canal sola.</div></div></label>
+      <div class="fila" style="margin-top:12px"><button class="btn pri" id="pil-ok">Guardar</button>${porAprobar ? `<button class="btn pri" id="cal-aprobar">✅ Aprobar y programar los ${porAprobar} listos</button>` : ''}<span class="ayuda" style="margin:0">${pendientes} por salir${cuantosManana ? ` · mañana ${cuantosManana}` : ''}${activo_ ? ` · ciclo: «${esc(activo_.nombre)}»` : ''}</span></div></div>
+    ${porAprobar ? `<div class="aviso">Tienes ${porAprobar} video(s) listo(s) esperando tu visto bueno: botón «Aprobar» de arriba, o tócalos en el calendario.</div>` : ''}
+    <div class="cal-nav"><button class="btn mini" id="cal-ant">◀</button><b>${MESES[mes - 1]} ${a}</b><button class="btn mini" id="cal-sig">▶</button>
+      <span class="chips" style="margin:0 0 0 auto">${Object.values(ESTADOS).map(([t, col]) => `<span class="chip" style="border-color:${col}55"><span style="color:${col}">●</span> ${t.split(' ·')[0]}</span>`).join('')}</span></div>
     <div class="cal-grid">${DIAS.map(x => `<div class="cal-cab">${x}</div>`).join('')}${celdas}</div>
     <h2>📋 Ideas de los próximos días</h2><div id="cal-lista" class="cola"></div>
-    <div class="fila" style="justify-content:space-between;margin-top:26px"><div><h2 style="margin:0">🔬 Ciclos de aprendizaje</h2><p class="sub" style="margin:4px 0 0">Marca un lapso (por ejemplo 2 semanas), di qué quieres probar y al terminar la IA analiza esos videos, te dice qué funcionó y qué cambiar.</p></div>
-    <div class="fila"><label class="interruptor" style="margin:0"><input type="checkbox" id="auto-mejora" ${c.auto_mejora ? 'checked' : ''}><span></span><div><b>Mejora automática</b><div class="ayuda" style="margin:0">Al cerrar cada ciclo aplica lo que la IA recomienda y arranca el siguiente solo</div></div></label>
-    <button class="btn pri" id="ciclo-nuevo">＋ Nuevo ciclo</button></div></div>
-    <div id="ciclo-form" class="tarjeta oculto" style="margin-top:12px"></div>
-    <div id="ciclos" class="cola" style="margin-top:12px"></div>
-    ${d.lecciones?.length ? `<h2>📚 Lo que la fábrica ya aprendió</h2><div class="tarjeta"><ul class="lista">${d.lecciones.slice(-8).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ayuda">Estas lecciones se usan automáticamente en cada idea y guion nuevo.</p></div>` : ''}`;
+    ${d.lecciones?.length ? `<h2>📚 Lo que la fábrica ya aprendió</h2><div class="tarjeta"><ul class="lista">${d.lecciones.slice(-8).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="ayuda">Se usan solas en cada idea y guion nuevo.</p></div>` : ''}
+    <details class="tarjeta plegable" style="margin-top:18px"><summary><b>🛠 Herramientas avanzadas</b> <span class="ayuda">— planear días a mano, producir un lapso, ciclos de aprendizaje</span></summary>
+      <div class="fila" style="margin-top:12px"><select id="cal-dias" style="width:auto"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option></select>
+        <button class="btn" id="cal-planear">🗓 Planear esos días</button><button class="btn" id="cal-ya" title="Hace ya todos los videos planeados de esos días">🎬 Producir todo ese lapso</button></div>
+      <p class="ayuda">Planear llena el calendario con ideas a las horas del piloto; puedes tocar cualquier día para cambiar la idea, la hora o agregar un video (＋).</p>
+      <div class="fila" style="justify-content:space-between;margin-top:16px"><div><b>🔬 Ciclos de aprendizaje</b><p class="ayuda" style="margin:2px 0 0">Marca un lapso, di qué quieres probar y al final la IA te dice qué funcionó y qué cambiar.</p></div>
+      <button class="btn" id="ciclo-nuevo">＋ Nuevo ciclo</button></div>
+      <div id="ciclo-form" class="tarjeta oculto" style="margin-top:12px"></div>
+      <div id="ciclos" class="cola" style="margin-top:12px"></div></details>`;
+  $('#pil-ok').onclick = e => conCarga(e.currentTarget, async () => {
+    const horas = $('#pil-h').value.split(',').map(x => x.trim()).filter(Boolean);
+    if (horas.some(x => !/^\d{1,2}:\d{2}$/.test(x))) throw new Error('Escribe las horas así: 12:00, 18:00, 21:00');
+    const val = { auto: $('#pil-auto').checked, yt_publicar: $('#pil-pub').checked ? 'auto' : 'manual', por_dia: +$('#pil-n').value, yt_horas: horas.map(x => x.padStart(5, '0')).join(','), auto_mejora: $('#auto-mejora').checked };
+    if (val.yt_publicar === 'auto' && !c.youtube) toast('Ojo: para publicar solo, conecta YouTube en Canales → Editar → Redes.', 7000);
+    const nuevo = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) Object.assign(cc, val); return x; }, `Piloto automático de ${c.nombre}`);
+    CANALES = nuevo.canales; Object.assign(c, val);
+    toast(val.auto ? `🤖 Piloto activo: ${val.por_dia}/día a las ${val.yt_horas.replaceAll(',', ', ')}` : '✋ Piloto apagado', 6000);
+    pintarCalendario(c);
+  });
   $('#cal-ant').onclick = () => { CAL_MES = sumarDias(CAL_MES + '-01', -1).slice(0, 7); pintarCalendario(c); };
   $('#cal-sig').onclick = () => { CAL_MES = sumarDias(CAL_MES + '-28', 7).slice(0, 7); pintarCalendario(c); };
   $('#cal-planear').onclick = e => conCarga(e.currentTarget, () => planear(c, +$('#cal-dias').value));
@@ -95,12 +114,6 @@ function pintarCalendario(c) {
     if (!cuantos) throw new Error('No hay videos planeados en ese lapso. Toca «Planear» primero.');
     await lanzar({ accion: 'calendario', canal: c.id, idea: 'dias:' + n, cantidad: '1' });
     toast(`🎬 Produciendo ${cuantos} videos (unos 8-12 min cada uno). Van apareciendo en naranja para tu visto bueno.`, 8000);
-  });
-  $('#cal-auto').onchange = ev => conCarga(ev.target.parentElement, async () => {
-    const val = ev.target.checked ? 'auto' : 'manual';
-    const nuevo = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) cc.yt_publicar = val; return x; }, `Publicación ${val}`);
-    CANALES = nuevo.canales; c.yt_publicar = val;
-    toast(val === 'auto' ? '🤖 Listo: desde ahora cada video se programa solo en YouTube.' : '✋ Listo: cada video espera tu visto bueno.', 6000);
   });
   if ($('#cal-aprobar')) $('#cal-aprobar').onclick = e => conCarga(e.currentTarget, async () => {
     if (!c.youtube) throw new Error('Conecta YouTube en el canal primero');
@@ -112,11 +125,6 @@ function pintarCalendario(c) {
   $$('[data-h]').forEach(x => x.onclick = () => editarHueco(c, d.plan.find(h => h.id === x.dataset.h)));
   $$('[data-nuevo]').forEach(x => x.onclick = ev => { ev.stopPropagation(); editarHueco(c, { id: uid(), fecha: x.dataset.nuevo, hora: horasDe(c)[0], idea: null, titulo: '', estado: 'planeado', nuevo: true }); });
   $('#ciclo-nuevo').onclick = () => formCiclo(c);
-  $('#auto-mejora').onchange = ev => conCarga(ev.target.parentElement, async () => {
-    const val = ev.target.checked;
-    const nuevo = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) cc.auto_mejora = val; return x; }, 'Mejora automática');
-    CANALES = nuevo.canales; c.auto_mejora = val; toast(val ? '🤖 La fábrica aplicará sola las mejoras al cerrar cada ciclo' : 'Mejora automática apagada');
-  });
   pintarCiclos(c);
   pintarLista(c);
 }

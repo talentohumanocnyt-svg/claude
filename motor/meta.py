@@ -97,7 +97,8 @@ def subir_instagram(canal, video, info):
     return {"id": m["id"], "url": link, "subido": datetime.datetime.now(datetime.timezone.utc).isoformat()}
 
 
-def subir_facebook(canal, video, info):
+def subir_facebook(canal, video, info, cuando=None):
+    """Reel en la página. Con `cuando` (más de 15 min adelante) queda programado a esa hora."""
     d = _datos(canal["id"])
     if not d:
         raise RuntimeError("El canal no está conectado a Facebook")
@@ -106,12 +107,15 @@ def subir_facebook(canal, video, info):
     datos = Path(video).read_bytes()
     _ok(requests.post(f"https://rupload.facebook.com/video-upload/{V}/{ini['video_id']}", timeout=600, data=datos,
                       headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(len(datos))}), "la subida a Facebook")
-    _ok(requests.post(f"{G}/{d['pagina_id']}/video_reels", timeout=60,
-                      data={"access_token": tok, "video_id": ini["video_id"], "upload_phase": "finish", "video_state": "PUBLISHED",
-                            "description": _leyenda(info)}), "la publicación en Facebook")
+    fin = {"access_token": tok, "video_id": ini["video_id"], "upload_phase": "finish", "video_state": "PUBLISHED", "description": _leyenda(info)}
+    programado = cuando and (cuando - datetime.datetime.now(cuando.tzinfo)).total_seconds() > 15 * 60
+    if programado:
+        fin.update(video_state="SCHEDULED", scheduled_publish_time=int(cuando.timestamp()))
+    _ok(requests.post(f"{G}/{d['pagina_id']}/video_reels", timeout=60, data=fin), "la publicación en Facebook")
     link = f"https://www.facebook.com/reel/{ini['video_id']}"
-    log("📘 Facebook:", link)
-    return {"id": ini["video_id"], "url": link, "subido": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    log("📘 Facebook:", link, "· programado " + cuando.isoformat(timespec="minutes") if programado else "")
+    return {"id": ini["video_id"], "url": link, "subido": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            **({"estado": "programado", "publica": cuando.isoformat(timespec="minutes")} if programado else {})}
 
 
 def estadisticas(canal, ig_ids=(), fb_ids=()):
