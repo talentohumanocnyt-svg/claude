@@ -27,53 +27,81 @@
       "min_seg": 15,
       "max_seg": 59,
       "activa": true
+    },
+    {
+      "id": "b4hbfo0",
+      "nombre": "Ali Siddiq — The Dog (storytelling)",
+      "enlace": "https://contentrewards.com/c/campaigns/c70a9675-d864-4e24-b7db-dcf3eab8b2b9",
+      "fuentes": [
+        "https://drive.google.com/drive/folders/1SzeTZjht5KJLsBdc9x7dOFgLcobxiWEz?usp=sharing"
+      ],
+      "brief": "Fuente: SOLO el especial ALI SIDDIQ: THE DOG (youtube.com/watch?v=r8UnLi6lZ-o / carpeta Drive de la campaña). Debe aparecer Ali Siddiq. Narrativa positiva: Ali como 'el mejor contador de historias del mundo'. Elegir momentos con gancho inmediato, buena construcción de la historia y remate claro, graciosos sin mucho contexto. Texto en pantalla orgánico tipo 'Nobody tells a story like Ali Siddiq' / 'Ali Siddiq's storytelling needs to be studied', conectado con el clip, nunca engañoso. Prohibido: narrativa negativa, polémica inventada, cortar para cambiar lo que dijo, aura edits, skull edits, edición excesiva, tono publicitario, música agregada. Caption del post: etiquetar @alisiddiq y elogiar su forma de contar historias PRIMERO; luego decir que su especial completo THE DOG ya salió; luego mención suave de que las fechas de gira están en el link de la bio (sin listar fechas). Ej: 'Nobody tells a story like @alisiddiq. His full special THE DOG is out now. Tour dates are live — link in bio.' Requisito de cuenta: alisiddiq.com en la bio. Plataformas: TikTok, Reels, Shorts, Facebook Reels. 9:16 con subtítulos.",
+      "hashtags": [],
+      "mencion": "@alisiddiq",
+      "logo": "",
+      "idioma": "en",
+      "cpm": {
+        "youtube": 0.75,
+        "tiktok": 1,
+        "instagram": 1,
+        "facebook": 0.8
+      },
+      "tope": {
+        "youtube": 120,
+        "tiktok": 125,
+        "instagram": 125,
+        "facebook": 125
+      },
+      "min_seg": 20,
+      "max_seg": 60,
+      "activa": true
     }
   ],
   "usados": {
     "https://drive.google.com/file/d/1KH2AE-efobEhQwYX_z2j5N0pU_g--8HX/view?usp=drive_link#fuente.mp4": [
       [
         79.5,
-        115.0
+        115
       ],
       [
-        254.0,
+        254,
         293.5
       ],
       [
-        570.0,
+        570,
         610.5
       ],
       [
-        26.0,
-        55.0
+        26,
+        55
       ],
       [
-        131.0,
-        155.0
+        131,
+        155
       ],
       [
-        185.0,
-        216.0
+        185,
+        216
       ],
       [
-        226.0,
+        226,
         253.5
       ],
       [
-        312.0,
-        350.0
+        312,
+        350
       ],
       [
-        440.0,
-        475.0
+        440,
+        475
       ],
       [
-        504.0,
-        540.0
+        504,
+        540
       ],
       [
-        611.0,
-        640.0
+        611,
+        640
       ]
     ]
   }
