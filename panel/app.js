@@ -98,6 +98,15 @@ async function terminarOAuth() {
     catch (e) { toast('⚠ ' + esc(e.message), 8000); }
     return;
   }
+  if (st.startsWith('fb:')) {
+    history.replaceState(null, '', REDIRECT);
+    if (err || !code) { toast('⚠ No se conectó la página (' + esc(q.get('error_description') || err || 'cancelado') + ')', 7000); return; }
+    const pid = st.slice(3), pag = (await leer('data/facebook/paginas.json', { paginas: [] })).data.paginas.find(x => x.id === pid);
+    try { await lanzar({ accion: 'meta_conectar', canal: 'fbp-' + pid, idea: JSON.stringify({ code, redirect: REDIRECT, pagina: pag?.nombre_fb || pag?.nombre || '' }), cantidad: '1' }); toast('📘 Conectando tu página de Facebook… en 1 minuto aparece conectada.', 9000); }
+    catch (e) { toast('⚠ ' + esc(e.message), 8000); }
+    setTimeout(() => irA('facebook'), 400);
+    return;
+  }
   if (st.startsWith('tt:')) {
     history.replaceState(null, '', REDIRECT);
     if (err || !code) { toast('⚠ No se conectó TikTok (' + esc(err || 'cancelado') + ')', 6000); return; }
@@ -255,7 +264,7 @@ let vistaActual = 'producir', VISTAS_VIVAS = [];
 const VISTAS = { producir: verProducir, calendario: () => verCalendario(), ideas: verIdeas, canales: verCanales, plantillas: verPlantillas, videos: verVideos, ajustes: verAjustes };
 function irA(v) {
   vistaActual = v;
-  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === v));
+  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === (v === 'plantillas' ? 'canales' : v)));
   VISTAS_VIVAS.forEach(x => x.destruir()); VISTAS_VIVAS = [];
   VISTAS[v]();
   window.scrollTo(0, 0);
@@ -305,9 +314,9 @@ function verProducir() {
     <textarea id="txt-idea" placeholder="Ej: la verdadera razón por la que los faraones tenían mascotas"></textarea>
     <div class="fila" style="margin-top:10px"><button class="btn pri" id="crear-idea">Crear este video</button></div></div>
   ${resumenCanal(c)}
-  <div class="tarjeta" style="margin-top:12px"><b>🎮 Editar un gameplay</b><p class="sub" style="margin:4px 0 10px">Sube tu grabación cruda a Drive (Compartir → «Cualquier persona con el enlace»), pega el enlace y di en qué enfocarse. La IA ve todo el video, saca los mejores momentos y los edita como shorts.</p>
+  <details class="tarjeta plegable" style="margin-top:12px"><summary><b>🎮 Editar un gameplay</b> <span class="ayuda">— tus grabaciones crudas convertidas en shorts</span></summary><p class="sub" style="margin:10px 0 10px">Sube tu grabación cruda a Drive (Compartir → «Cualquier persona con el enlace»), pega el enlace y di en qué enfocarse. La IA ve todo el video, saca los mejores momentos y los edita como shorts.</p>
     <div class="dos"><div><input type="url" id="gp-url" placeholder="https://drive.google.com/file/d/…"></div><div><input type="text" id="gp-tema" placeholder="Ej: las muertes más chistosas, el bug del pico, reacciones"></div></div>
-    <div class="fila" style="margin-top:10px"><select id="gp-n" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="ayuda" style="margin:0">shorts</span><button class="btn pri" id="gp-ir">🎮 Editar gameplay</button></div></div>
+    <div class="fila" style="margin-top:10px"><select id="gp-n" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="ayuda" style="margin:0">shorts</span><button class="btn pri" id="gp-ir">🎮 Editar gameplay</button></div></details>
   <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>
   <h2>Otros canales</h2><div class="grid" id="otros"></div>`;
   $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
@@ -349,8 +358,8 @@ function avisoConexion() {
     1. Abre <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Google Auth Platform → Público</a> y toca <b>Publicar app</b> → Confirmar.<br>
     2. Toca aquí: ${caidos.map(c => `<button class="btn mini pri" onclick="conCarga(this, async () => conectarYouTube('${c.id}'))">🔗 Reconectar ${esc(c.nombre)}</button>`).join(' ')}<br>
     <small>Si Google dice «app no verificada», toca <b>Configuración avanzada → Ir a Fábrica</b>: es tu propia app. Después ve al Calendario y dale «Aprobar y programar los listos» para subir lo que quedó pendiente.</small></div>` : '';
-  if (cfg.token && cfg.gemini) return yt;
-  return yt + `<div class="aviso">Falta conectar ${!cfg.token ? 'GitHub' : ''}${!cfg.token && !cfg.gemini ? ' y ' : ''}${!cfg.gemini ? 'Gemini' : ''}. Toma 2 minutos: <a href="#" onclick="irA('ajustes');return false">ir a Ajustes</a>.</div>`;
+  if (cfg.token) return yt;  // Gemini en el navegador solo hace falta para los botones de ideas: el motor usa su propia clave
+  return yt + `<div class="aviso">Falta conectar GitHub (sin eso el panel no puede crear ni guardar nada). Toma 2 minutos: <a href="#" onclick="irA('ajustes');return false">ir a Ajustes</a>.</div>`;
 }
 function pintarCola() {
   const el = $('#cola'); if (!el) return;
@@ -361,7 +370,7 @@ function pintarCola() {
     const ini = new Date(r.run_started_at || r.created_at), min = Math.max(0, (Date.now() - ini) / 60000);
     const partes = (r.display_title || '').split(' ');
     const cn = CANALES.find(c => c.id === partes[1]);
-    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'productos' ? 'Leyendo productos' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'formula' || partes[0] === 'referentes' ? 'Aprendiendo fórmulas' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'gameplay' ? 'Gameplay' + (cn ? ' · ' + cn.nombre : '') : partes[0].startsWith('tiktok') ? 'TikTok' : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
+    let titulo = r.event === 'schedule' ? 'Producción diaria' : r.event === 'push' || partes[0] === 'demo' ? 'Prueba del motor' : partes[0] === 'subir' ? 'Subiendo a YouTube' : partes[0] === 'metricas' ? 'Actualizando estadísticas' : partes[0] === 'largo' ? 'Video largo' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'productos' ? 'Leyendo productos' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'formula' || partes[0] === 'referentes' ? 'Aprendiendo fórmulas' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'gameplay' ? 'Gameplay' + (cn ? ' · ' + cn.nombre : '') : partes[0].startsWith('tiktok') ? 'TikTok' : partes[0] === 'facebook' ? '📘 Posts de Facebook' : partes[0] === 'fb_estudiar' ? '📘 Estudiando páginas de referencia' : partes[0] === 'fb_programar' ? '📘 Programando posts' : partes[0] === 'referencia' ? '🧲 Estudiando canales de referencia' + (cn ? ' · ' + cn.nombre : '') : partes[0] === 'clonar_canal' ? '🧲 Creando canal desde un referente' : partes[0] === 'calendario' ? 'Calendario' + (cn ? ' · ' + cn.nombre : '') : (partes[0] === 'radar' ? 'Buscando ideas' : 'Video') + (cn ? ' · ' + cn.nombre : '');
     const estado = vivo ? (r.status === 'queued' ? 'En cola' : `Produciendo · ${min.toFixed(0)} min`) : ok ? 'Listo ✔' : r.conclusion === 'cancelled' ? 'Cancelado' : 'Falló';
     return `<div class="trabajo"><div class="info"><b>${esc(titulo)}</b><small>${ini.toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' })} · ${estado}</small>
       ${vivo ? `<div class="barrita"><i style="width:${Math.min(95, 8 + min * 14)}%"></i></div>` : ''}</div>
@@ -378,6 +387,7 @@ const hoy = new Date().toISOString().slice(0, 10);
   const forms = ((await leer(`data/formulas/${c.id}.json`, { formulas: [] })).data.formulas || []).filter(f => f.activo !== false);
   let extra = '';
   if (prods.length) extra += `\n\nEs un canal UGC (reseñas/recomendaciones de productos). Investiga también qué formatos UGC están pegando AHORA en inglés (TikTok Made Me Buy It, POV, "apps que no sabías que existían", antes/después, review honesta, "stop doing X, use Y"), en especial con herramientas y productos de IA. Cada idea es para UNO de estos productos (su id en "producto"); reparte entre todos:\n${JSON.stringify(prods.map(p => ({ id: p.id, nombre: p.nombre, que_es: p.que_es, angulos: (p.angulos || []).slice(0, 6) })))}`;
+  extra += await refsTxt(c);
   if (forms.length) extra += `\n\nFórmulas virales ya aprendidas de videos en inglés (asigna a cada idea la que mejor encaje en "formula"):\n${JSON.stringify(forms.map(f => ({ id: f.id, nombre: f.nombre, gancho: f.gancho?.tipo })))}`;
   const prompt = `Eres un estratega de contenido viral para YouTube Shorts, TikTok y Reels. Hoy es ${hoy}.\n${canalTxt(c)}${res_}\n\nInvestiga con la búsqueda de Google qué está funcionando AHORA (últimas semanas) en este nicho en canales de habla inglesa y de otros idiomas (inglés, portugués, hindi, coreano, japonés, alemán…): formatos, ganchos, temas y series que acumulan millones de vistas.\nLuego propone 8 ideas concretas de shorts para ESTE canal, adaptadas a su idioma, que se puedan producir solo con narración + imágenes/video de stock o IA (sin grabar personas).\nNo repitas: ${JSON.stringify(datos.ideas.map(i => i.titulo).slice(-60))}${extra}\n\nResponde SOLO con JSON válido: {"ideas":[{"titulo":"título del short en el idioma del canal (máx 70 caracteres)","gancho":"primera frase exacta que se dice en el segundo 0 (idioma del canal)","angulo":"de qué trata y cómo se cuenta, 1-2 frases en español","referencia":"qué canal/video/tendencia lo inspira y en qué idioma","por_que":"por qué va a funcionar, 1 frase en español","formato":"lista|historia|dato curioso|misterio|ranking|explicación","producto":"id del producto (solo UGC)","formula":"id de fórmula (si hay)","puntaje":0-100}]}`;
   const { res, fuentes } = await gemini(prompt, { buscar: true, temp: 1 });
@@ -389,11 +399,15 @@ async function verIdeas() {
   const m = $('main');
   if (!CANALES.length) { m.innerHTML = '<div class="vacio"><h2>Primero crea un canal</h2></div>'; return; }
   const c = canal();
-  m.innerHTML = `<h1>Radar viral</h1><p class="sub">La IA busca en internet qué está explotando ahora en canales de inglés y otros idiomas sobre <b>${esc(c.tema)}</b> y lo adapta a <b>${esc(c.nombre)}</b>.</p>
+  m.innerHTML = `<h1>🧠 Aprender · ${esc(c.nombre)}</h1><p class="sub">Lo que la fábrica estudia para que este canal haga videos virales: canales que imita, recetas de videos que explotaron e ideas nuevas. Todo se usa solo al producir.</p>
+  <div class="pestanas" data-grupo="aprender"><button data-t="ref">🧲 Canales de referencia</button><button data-t="for">🧬 Fórmulas virales</button><button data-t="ide">💡 Ideas</button></div>
+  <section data-t="ref"><div id="referencias"></div></section>
+  <section data-t="for"><div id="formulas"></div></section>
+  <section data-t="ide"><p class="sub" style="margin:0 0 12px">La IA busca en internet qué está explotando ahora sobre <b>${esc(c.tema)}</b> (y en tus canales de referencia) y lo adapta a <b>${esc(c.nombre)}</b>.</p>
   <div class="fila"><button class="btn pri gde" id="radar">🔎 Buscar ideas virales ahora</button><select id="filtro" style="width:auto"><option value="pendiente">Pendientes</option><option value="todas">Todas</option><option value="hecho">Hechas</option><option value="error">Con error</option></select></div>
-  <div id="formulas" style="margin-top:18px"></div>
-  <div id="lista" class="grid" style="margin-top:18px;grid-template-columns:1fr"></div>`;
-  pintarFormulas(c);
+  <div id="lista" class="grid" style="margin-top:18px;grid-template-columns:1fr"></div></section>`;
+  pestanas($('main'), 'aprender');
+  pintarFormulas(c); pintarReferencias(c);
   let datos = (await leer(`data/ideas/${c.id}.json`, { ideas: [] })).data;
   const pintar = () => {
     const f = $('#filtro').value;
@@ -420,6 +434,59 @@ async function verIdeas() {
     const nuevas = { length: datos.ideas.length - antes };
     $('#filtro').value = 'pendiente'; pintar(); toast(`💡 ${nuevas.length} ideas nuevas`);
   });
+}
+
+// pestañas simples: <div class="pestanas" data-grupo="x"><button data-t="a">…</button></div> + <section data-t="a">…</section>
+function pestanas(raiz, grupo, defecto) {
+  const bar = $(`.pestanas[data-grupo="${grupo}"]`, raiz); if (!bar) return;
+  const ir = t => { $$('button', bar).forEach(b => b.classList.toggle('activo', b.dataset.t === t)); $$(':scope > section[data-t], .editor section[data-t]', raiz).forEach(x => x.classList.toggle('oculto', x.dataset.t !== t)); LS.set('pest.' + grupo, t); };
+  $$('button', bar).forEach(b => b.onclick = () => ir(b.dataset.t));
+  const guard = LS.get('pest.' + grupo);
+  ir($$('button', bar).some(b => b.dataset.t === guard) ? guard : (defecto || $('button', bar).dataset.t));
+}
+
+async function refsTxt(c) {  // para el radar de ideas del navegador
+  if (!(c.referencias || []).length) return '';
+  const d = (await leer(`data/referencias/${c.id}.json`, { canales: [] })).data;
+  const rs = (d.canales || []).filter(r => r.perfil && c.referencias.includes(r.url)).slice(0, 3)
+    .map(r => ({ canal: r.nombre, formato: r.perfil.formato, temas_ganadores: r.perfil.temas_ganadores, patron_titulos: r.perfil.patron_titulos, sus_mas_vistos: (r.top || []).slice(0, 8).map(t => `${t.titulo} (${(t.vistas || 0).toLocaleString('es-CO')})`) }));
+  return rs.length ? `\n\nCANALES DE REFERENCIA del dueño (este canal debe parecerse a ellos: mismo formato, tipo de temas y de títulos; la mayoría de las ideas deben salir de aquí, pero NUNCA un video suyo copiado):\n${JSON.stringify(rs)}` : '';
+}
+
+async function pintarReferencias(c) {
+  const el = $('#referencias'); if (!el) return;
+  const d = (await leer(`data/referencias/${c.id}.json`, { canales: [] })).data;
+  const refs = c.referencias || [];
+  const fmt = n => Number(n || 0).toLocaleString('es-CO');
+  el.innerHTML = `<div class="tarjeta"><b>Canales que este canal debe imitar</b>
+    <p class="ayuda" style="margin:4px 0 10px">Pega el enlace de canales de <b>YouTube</b> o perfiles de <b>TikTok</b> que ya la rompen en tu tema (uno por línea). La fábrica lee todos sus videos, ve cuáles explotan, saca su receta (gancho, ritmo, estructura, títulos) y tus videos copian ese <b>formato</b> con contenido propio. No resube sus videos: eso tumba el canal por derechos de autor. Se re-estudian solos cada semana.</p>
+    <textarea id="r-urls" placeholder="https://www.youtube.com/@canal\nhttps://www.tiktok.com/@usuario">${esc(refs.join('\n'))}</textarea>
+    <div class="fila" style="margin-top:10px"><button class="btn pri" id="r-guardar">🧲 Guardar y estudiar</button>${refs.length ? '<button class="btn" id="r-otra">↻ Volver a estudiar</button>' : ''}</div></div>
+    ${(d.canales || []).filter(r => refs.includes(r.url)).map(r => {
+      const p = r.perfil || {};
+      return `<div class="tarjeta" style="margin-top:12px"><div class="fila" style="justify-content:space-between"><div><h3 style="margin:0">${r.plataforma === 'tiktok' ? '📲' : '▶'} ${esc(r.nombre || r.url)}</h3>
+        <div class="ayuda" style="margin:2px 0 0">${r.seguidores ? fmt(r.seguidores) + ' seguidores · ' : ''}${r.total_videos || 0} videos leídos · ${r.formulas || 0} recetas aprendidas · ${esc(r.actualizado || '')}</div></div><a class="btn mini" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir ↗</a></div>
+        ${r.error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(r.error)}</div>` : ''}
+        ${p.formato ? `<p style="margin:10px 0 4px"><b>Formato:</b> ${esc(p.formato)}</p>` : ''}${p.por_que_funciona ? `<p class="ayuda" style="margin:0">${esc(Array.isArray(p.por_que_funciona) ? p.por_que_funciona.join(' · ') : p.por_que_funciona)}</p>` : ''}
+        ${(p.temas_ganadores || []).length ? `<div class="chips">${p.temas_ganadores.map(t => `<span class="chip v">${esc(t)}</span>`).join('')}</div>` : ''}
+        ${(r.top || []).length ? `<details style="margin-top:6px"><summary class="ayuda" style="cursor:pointer">Sus videos más vistos</summary>${r.top.slice(0, 10).map(t => `<div class="ayuda">👁 ${fmt(t.vistas)} · <a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.titulo)}</a></div>`).join('')}</details>` : ''}
+        ${(p.ideas_para_nosotros || []).length ? `<details open style="margin-top:6px"><summary class="ayuda" style="cursor:pointer">Ideas con su mismo formato para ti</summary>${p.ideas_para_nosotros.map((t, i) => `<div class="fila" style="justify-content:space-between;margin-top:6px"><span style="flex:1;font-size:14px">${esc(t)}</span><button class="btn mini pri" data-rprod="${esc(t)}">🎬 Producir</button></div>`).join('')}</details>` : ''}</div>`;
+    }).join('')}
+    ${refs.length && !(d.canales || []).some(r => refs.includes(r.url)) ? '<div class="ayuda" style="margin-top:10px">Todavía no se han estudiado. Toca «Guardar y estudiar» (tarda 3-8 min).</div>' : ''}`;
+  const estudiar = async urls => {
+    const dd = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) cc.referencias = urls; return x; }, `Referencias de ${c.nombre}`);
+    CANALES = dd.canales; c.referencias = urls;
+    if (urls.length) { await lanzar({ accion: 'referencia', canal: c.id, idea: '', cantidad: '2' }); toast('🧲 Estudiando tus canales de referencia: sus videos más vistos, títulos y recetas (3-8 min). Vuelve aquí para ver lo que aprendió.', 9000); }
+    else toast('Referencias borradas');
+    pintarReferencias(c);
+  };
+  $('#r-guardar').onclick = e => conCarga(e.currentTarget, async () => {
+    const urls = [...new Set($('#r-urls').value.split(/[\s,]+/).map(u => u.trim()).filter(u => /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com)\//.test(u)))].slice(0, 5);
+    if (!urls.length && $('#r-urls').value.trim()) throw new Error('Pega enlaces de canales de YouTube (youtube.com/@…) o de TikTok (tiktok.com/@…)');
+    await estudiar(urls);
+  });
+  if ($('#r-otra')) $('#r-otra').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'referencia', canal: c.id, idea: '', cantidad: '2' }); toast('🧲 Re-estudiando (3-8 min)', 6000); });
+  $$('[data-rprod]', el).forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: b.dataset.rprod.slice(0, 300), cantidad: '1' }); toast('🚀 Produciendo esa idea'); }));
 }
 
 async function pintarProductos(c, capa) {
@@ -474,16 +541,27 @@ async function pintarFormulas(c) {
 // ================= CANALES =================
 function verCanales() {
   const m = $('main');
-  m.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>Canales</h1><p class="sub">Cada canal tiene su tema, idioma, voz, estrategia y plantillas. Todo el contenido se hace según el canal.</p></div>
-  <div class="fila"><button class="btn" id="btn-desc">🧭 Descubrir nichos con IA</button><button class="btn pri" id="nuevo">＋ Nuevo canal</button></div></div>
+  m.innerHTML = `<div class="fila" style="justify-content:space-between;margin-bottom:14px"><div><h1>Canales</h1><p class="sub">Cada canal tiene su tema, idioma, voz, estrategia y plantillas. Todo el contenido se hace según el canal.</p></div>
+  <div class="fila"><button class="btn" onclick="irA('plantillas')">🎨 Ver plantillas</button><button class="btn" id="btn-desc">🧭 Descubrir nichos</button><button class="btn" id="btn-clonar">🧲 Copiar un canal que funciona</button><button class="btn pri" id="nuevo">＋ Nuevo canal</button></div></div>
+  <div id="caja-clonar" class="tarjeta oculto" style="margin-bottom:14px"><b>🧲 Crear un canal a partir de otro que ya funciona</b>
+    <p class="ayuda" style="margin:4px 0 10px">Pega el enlace de un canal de YouTube o un perfil de TikTok. La IA lee sus videos, ve qué le da vistas y te arma un canal nuevo con el mismo formato y tipo de temas, en el idioma que elijas, con contenido propio (nunca copia sus videos). Queda en modo manual para que lo revises.</p>
+    <div class="fila"><input type="url" id="cl-url" placeholder="https://www.youtube.com/@canal  o  https://www.tiktok.com/@usuario" style="flex:1;min-width:240px">
+    <select id="cl-idi" style="width:auto">${Object.entries(PL.idiomas).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="btn pri" id="cl-ir">Crear canal</button></div></div>
   <div class="grid" id="lista"></div><div id="nichos"></div>`;
   $('#lista').innerHTML = CANALES.map(c => `<div class="tarjeta ${c.id === activo ? 'resalta' : ''}"><h3>${esc(c.nombre)}</h3><div class="sub" style="margin:0">${esc(c.tema)}</div>
-    <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}</div>
+    <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}${(c.referencias || []).length ? `<span class="chip a">🧲 ${c.referencias.length} referente${c.referencias.length > 1 ? 's' : ''}</span>` : ''}${c.youtube ? '<span class="chip v">▶</span>' : ''}${c.tiktok ? '<span class="chip v">📲</span>' : ''}${c.meta ? '<span class="chip v">📸</span>' : ''}</div>
     <div class="fila"><button class="btn mini" data-ed="${c.id}">Editar</button><button class="btn mini" data-act="${c.id}">Usar este</button></div></div>`).join('') || '<div class="sub">Aún no tienes canales.</div>';
   $('#nuevo').onclick = () => editarCanal(null);
   $$('[data-ed]').forEach(b => b.onclick = () => editarCanal(CANALES.find(c => c.id === b.dataset.ed)));
   $$('[data-act]').forEach(b => b.onclick = () => { activo = b.dataset.act; LS.set('canal', activo); pintarSelector(); irA('producir'); });
   $('#btn-desc').onclick = e => conCarga(e.currentTarget, descubrir);
+  $('#btn-clonar').onclick = () => $('#caja-clonar').classList.toggle('oculto');
+  $('#cl-ir').onclick = e => conCarga(e.currentTarget, async () => {
+    const url = $('#cl-url').value.trim();
+    if (!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com)\//.test(url)) throw new Error('Pega el enlace de un canal de YouTube o un perfil de TikTok');
+    await lanzar({ accion: 'clonar_canal', canal: '', idea: `${url}|${$('#cl-idi').value}`, cantidad: '1' });
+    $('#cl-url').value = ''; toast('🧲 Estudiando ese canal y armando el tuyo (3-8 min). Aparece aquí en Canales cuando termine.', 10000);
+  });
 }
 async function descubrir() {
   toast('🧭 Buscando oportunidades… (20-60 s)', 60000);
@@ -517,12 +595,15 @@ function editarCanal(c, nuevo = !c) {
   const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${c[nombre] === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
   capa.innerHTML = `<div class="modal"><div class="modal-cab"><h1 style="font-size:24px">${existe ? 'Editar canal' : 'Nuevo canal'}</h1><button class="btn mini" id="cerrar">✕</button></div>
   <div class="editor"><div>
+    <div class="pestanas" data-grupo="editor"><button data-t="b">📝 Básico</button><button data-t="e">🎨 Estilo</button><button data-t="r">📡 Redes</button><button data-t="p">🗓 Publicación</button><button data-t="i">🧠 IA y referentes</button></div>
+    <section data-t="b">
     <div class="dos"><div><label>Nombre del canal</label><input type="text" id="f-nombre" value="${esc(c.nombre || '')}" placeholder="Ej: Historia Bestia"></div>
     <div><label>Idioma de publicación</label><select id="f-idioma">${Object.entries(PL.idiomas).map(([k, v]) => `<option value="${k}" ${c.idioma === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div>
     <label>Tema / nicho (sé específico)</label><input type="text" id="f-tema" value="${esc(c.tema || '')}" placeholder="Ej: misterios reales de la historia antigua">
     <div class="dos"><div><label>Público</label><input type="text" id="f-publico" value="${esc(c.publico || '')}" placeholder="Ej: hombres 18-34 que aman los datos curiosos"></div>
     <div><label>Voz</label><select id="f-voz"></select></div></div>
     <label>Estrategia de ideas</label><div class="opciones">${op('estrategia', 0, [['replicar', '📈 Replicar lo viral', 'Toma lo que ya funciona en otros idiomas y lo adapta'], ['creativa', '✨ Creativa', 'Ángulos nuevos que nadie está haciendo']])}</div>
+    </section><section data-t="e">
     <label>Plantilla de subtítulos</label><div class="opciones">${Object.entries(PL.subtitulos).map(([k, v]) => `<div class="opcion ${c.plantilla.subtitulos === k && !c.plantilla.creativa ? 'sel' : ''}" data-pl="subtitulos" data-val="${k}"><b>${v.nombre}</b></div>`).join('')}</div>
     <label>Tipo de edición</label><div class="opciones">${Object.entries(PL.edicion).map(([k, v]) => `<div class="opcion ${c.plantilla.edicion === k && !c.plantilla.creativa ? 'sel' : ''}" data-pl="edicion" data-val="${k}"><b>${v.nombre}</b></div>`).join('')}</div>
     <label class="interruptor"><input type="checkbox" id="f-creativa" ${c.plantilla.creativa ? 'checked' : ''}><span></span><div><b>Plantilla creativa IA</b><div class="ayuda" style="margin:0">La IA inventa subtítulos y edición distintos para cada video según su tema y emoción.</div></div></label>
@@ -544,6 +625,7 @@ function editarCanal(c, nuevo = !c) {
     <label>Fuente de imágenes (estilos Real e IA)</label><div class="opciones">${op('visual', 0, [['auto', 'Automático', 'La IA elige'], ['stock', 'Stock real', 'Videos y fotos Pexels'], ['ia', 'Imágenes IA', 'Necesita cupo de imágenes en Gemini'], ['mixto', 'Mixto', 'Alterna']])}</div>
     <label>Efectos de sonido (de tu banco de sonidos)</label><div class="opciones">${op('sfx_tono', 0, [['', 'Automático', 'Según el tema del canal'], ['serio', 'Serios', 'Whoosh, booms, risers, suspenso'], ['chiste', 'Con memes', 'También vine boom, bonk, fahhh…']])}</div>
     <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'Tu Drive o música libre real'], ['libre', 'Música libre', 'Pistas reales CC BY'], ['generada', 'Generada', 'La del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
+    </section><section data-t="r">
     <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.youtube ? `<div class="fila">${c.youtube.foto ? `<img src="${esc(c.youtube.foto)}" style="width:32px;height:32px;border-radius:50%">` : ''}<b>${esc(c.youtube.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}
       <button class="btn mini" id="f-yt">${c.youtube ? 'Reconectar' : '▶ Conectar YouTube'}</button></div>`}
@@ -554,6 +636,11 @@ function editarCanal(c, nuevo = !c) {
     <label>TikTok</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.tiktok ? `<div class="fila"><b>${esc(c.tiktok.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-tt">${c.tiktok ? 'Reconectar' : '📲 Conectar TikTok'}</button></div>`}
       <label class="interruptor"><input type="checkbox" id="f-ttauto" ${c.tt_auto ? 'checked' : ''}><span></span><div><b>Enviar cada video a TikTok</b><div class="ayuda" style="margin:0">Llega a tu bandeja de TikTok como borrador: tocas la notificación, revisas y publicas.</div></div></label></div>
+    <label>Instagram y Facebook Reels</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
+      `<div class="fila" style="justify-content:space-between">${c.meta ? `<div class="fila"><b>📘 ${esc(c.meta.pagina || '')}</b>${c.meta.instagram ? `<b>📸 @${esc(c.meta.instagram)}</b>` : ''}<span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-meta">${c.meta ? 'Reconectar' : '📸 Conectar Instagram y Facebook'}</button></div>
+      ${c.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(c.meta_error)}</div>` : ''}`}
+      <label class="interruptor"><input type="checkbox" id="f-metaauto" ${c.meta_auto ? 'checked' : ''}><span></span><div><b>Publicar cada short también como Reel</b><div class="ayuda" style="margin:0">En Instagram y en la página de Facebook conectadas, apenas el video sale (necesita la app de Meta, Ajustes → paso 9).</div></div></label></div>
+    </section><section data-t="p">
     <label>🎞 Videos largos (~10 min) + shorts que llevan a ellos</label><div class="tarjeta" style="padding:12px">
       <div class="dos"><div><label style="margin-top:0">Largos por semana</label><select id="f-lsem">${[0, 1, 2, 3].map(n => `<option value="${n}" ${(+c.largos_semana || 0) === n ? 'selected' : ''}>${n === 0 ? 'Ninguno' : n}</option>`).join('')}</select></div>
       <div><label style="margin-top:0">Duración: <b id="v-lmin">${c.largo_minutos || 10}</b> min</label><input type="range" id="f-lmin" min="5" max="15" value="${c.largo_minutos || 10}" style="width:100%"></div></div>
@@ -561,10 +648,6 @@ function editarCanal(c, nuevo = !c) {
       <div class="dos"><div><label>Hora del largo</label><input type="text" id="f-lhora" value="${esc(c.largo_hora || '17:00')}"></div>
       <div><label>Shorts que salen de cada largo</label><select id="f-lsh">${[3, 4, 5].map(n => `<option ${(+c.shorts_por_largo || 4) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>
       <div class="ayuda">Los shorts sacados del largo salen uno por día después del largo, a las ${esc(c.hora_derivados || '15:00')}, con el enlace al video completo en la descripción.</div></div>
-    <label>Cierre / llamado a la acción (opcional)</label><input type="text" id="f-cta" value="${esc(c.cta || '')}" placeholder="Ej: Sígueme para la parte 2">
-    <label>Carpeta de repertorio en Drive (opcional, si este canal usa una distinta)</label><input type="url" id="f-rep" value="${esc(c.repertorio || '')}" placeholder="https://drive.google.com/drive/folders/…">
-    <label>Notas para la IA (tono, cosas a evitar, referencias)</label><textarea id="f-notas">${esc(c.notas || '')}</textarea>
-    <label class="interruptor"><input type="checkbox" id="f-bucle" ${c.bucle !== false ? 'checked' : ''}><span></span><div><b>Final en bucle</b><div class="ayuda" style="margin:0">La última frase empalma con la primera: la gente lo ve dos veces sin darse cuenta (YouTube premia eso).</div></div></label>
     <label>Versiones en otros idiomas</label><div class="tarjeta" style="padding:12px">${(() => {
       const otros = CANALES.filter(x => x.id !== c.id && x.idioma !== ($('#f-idioma', capa)?.value || c.idioma));
       return otros.length ? `<div class="ayuda" style="margin:0 0 8px">Cada video de este canal sale también, adaptado y con las mismas tomas, en:</div>` + otros.map(x => `<label class="interruptor" style="margin-top:6px"><input type="checkbox" class="f-clon" value="${x.id}" ${(c.clones || []).includes(x.id) ? 'checked' : ''}><span></span><div><b>${esc(x.nombre)}</b> <span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span></div></label>`).join('')
@@ -572,10 +655,19 @@ function editarCanal(c, nuevo = !c) {
     })()}</div>
     <label class="interruptor"><input type="checkbox" id="f-auto" ${c.auto ? 'checked' : ''}><span></span><div><b>Producción automática diaria</b><div class="ayuda" style="margin:0">Todos los días a las 7:37 a. m. hace los videos solo, con las mejores ideas.</div></div></label>
     <div id="caja-pordia" class="${c.auto ? '' : 'oculto'}"><label>Videos por día</label><select id="f-pordia" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${+c.por_dia === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    </section><section data-t="i">
+    <label>🧲 Canales de referencia (YouTube o TikTok, uno por línea)</label><textarea id="f-refs" placeholder="https://www.youtube.com/@canal&#10;https://www.tiktok.com/@usuario">${esc((c.referencias || []).join('\n'))}</textarea>
+    <div class="ayuda">Este canal va a imitar su formato, temas y títulos (con contenido propio). Al guardar se estudian solos; lo aprendido lo ves en 🧠 Aprender.</div>
+    <label>Cierre / llamado a la acción (opcional)</label><input type="text" id="f-cta" value="${esc(c.cta || '')}" placeholder="Ej: Sígueme para la parte 2">
+    <label>Carpeta de repertorio en Drive (opcional, si este canal usa una distinta)</label><input type="url" id="f-rep" value="${esc(c.repertorio || '')}" placeholder="https://drive.google.com/drive/folders/…">
+    <label>Notas para la IA (tono, cosas a evitar, referencias)</label><textarea id="f-notas">${esc(c.notas || '')}</textarea>
+    <label class="interruptor"><input type="checkbox" id="f-bucle" ${c.bucle !== false ? 'checked' : ''}><span></span><div><b>Final en bucle</b><div class="ayuda" style="margin:0">La última frase empalma con la primera: la gente lo ve dos veces sin darse cuenta (YouTube premia eso).</div></div></label>
+    </section>
     <div class="fila" style="margin-top:22px;justify-content:space-between"><div>${existe ? `<button class="btn peligro" id="borrar">Borrar canal</button>` : ''}</div>
       <div class="fila"><button class="btn" id="cancelar">Cancelar</button><button class="btn pri" id="guardar">Guardar canal</button></div></div>
   </div><div class="lado"><div class="sub" style="margin:0 0 8px">Vista previa</div><div id="prev"></div><p class="ayuda" id="prev-txt"></p></div></div></div>`;
   document.body.appendChild(capa);
+  pestanas(capa, 'editor', 'b');
   const cerrar = () => { pv.destruir(); capa.remove(); };
   $('#cerrar', capa).onclick = $('#cancelar', capa).onclick = cerrar;
   const voces = () => { const l = PL.voces[$('#f-idioma', capa).value] || []; $('#f-voz', capa).innerHTML = l.map(([v, n]) => `<option value="${v}" ${c.voz === v ? 'selected' : ''}>${n}</option>`).join(''); };
@@ -598,6 +690,7 @@ function editarCanal(c, nuevo = !c) {
     await lanzar({ accion: 'productos', canal: c.id, idea: '', cantidad: '1' });
     toast('🛍 Leyendo tu carpeta: fotos, videos e instrucciones (2-5 min). Vuelve a abrir el canal para ver los productos.', 9000);
   });
+  if ($('#f-meta', capa)) $('#f-meta', capa).onclick = e => conCarga(e.currentTarget, async () => conectarMeta(c.id));
   if ($('#f-yt', capa)) $('#f-yt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarYouTube(c.id));
   $$('.opcion[data-pl]', capa).forEach(o => o.onclick = () => {
     c.plantilla[o.dataset.pl] = o.dataset.val; c.plantilla.creativa = false; c.plantilla.usar_guardado = false; $('#f-creativa', capa).checked = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false;
@@ -630,8 +723,13 @@ function editarCanal(c, nuevo = !c) {
       largo_dias: $$('.f-ldia', capa).filter(x => x.checked).map(x => x.value), shorts_por_largo: +$('#f-lsh', capa).value,
       producto_nombre: $('#f-pnom', capa).value.trim(), producto_desc: $('#f-pdesc', capa).value.trim(), producto_url: $('#f-purl', capa).value.trim(),
       producto_imagenes: $('#f-pimg', capa).value.split(',').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)), productos_drive: $('#f-pdrive', capa).value.trim() });
+    const refsAntes = JSON.stringify(c.referencias || []);
+    c.meta_auto = $('#f-metaauto', capa).checked;
+    c.referencias = [...new Set($('#f-refs', capa).value.split(/[\s,]+/).map(u => u.trim()).filter(u => /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com)\//.test(u)))].slice(0, 5);
+    const estudiarRefs = c.referencias.length && JSON.stringify(c.referencias) !== refsAntes;
     if (!c.id) c.id = c.nombre.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) + '-' + Math.random().toString(36).slice(2, 5);
     const d = await cambiar('data/canales.json', { canales: [] }, d => { const i = d.canales.findIndex(x => x.id === c.id); if (i >= 0) d.canales[i] = c; else d.canales.push(c); return d; }, `${existe ? 'Canal editado' : 'Canal nuevo'}: ${c.nombre}`);
+    if (estudiarRefs) { try { await lanzar({ accion: 'referencia', canal: c.id, idea: '', cantidad: '2' }); toast('🧲 Estudiando tus canales de referencia (3-8 min)', 6000); } catch { } }
     CANALES = d.canales; activo = c.id; LS.set('canal', activo); pintarSelector(); cerrar(); irA(existe ? vistaActual : 'producir');
     toast(existe ? '✔ Canal guardado' : '✔ Canal creado. Ya puedes crear su primer video.');
   });
@@ -737,7 +835,7 @@ async function pintarChequeo() {
 function verAjustes() {
   const m = $('main');
   const enlaceToken = `https://github.com/settings/tokens/new?scopes=repo,workflow&description=${encodeURIComponent('Fábrica de Shorts')}`;
-  m.innerHTML = `<h1>Ajustes</h1><p class="sub">Se guardan en este navegador. Las claves de Gemini y Pexels también se guardan cifradas en GitHub para que el motor trabaje solo.</p>
+  m.innerHTML = `<h1>Ajustes</h1><p class="sub">Se llenan una sola vez. Las claves se guardan cifradas en GitHub para que el motor trabaje solo; los pasos con ✓ ya están listos (tócalos para verlos).</p>
   <div class="tarjeta" style="max-width:720px;margin-bottom:14px"><div class="fila" style="justify-content:space-between"><b>🩺 Estado de las conexiones</b><button class="btn mini pri" id="a-chequeo">Revisar conexiones</button></div><div id="a-estado" class="ayuda" style="margin-top:8px">Cargando…</div></div>
   <div class="tarjeta" style="max-width:720px">
     <div class="paso ${cfg.token ? 'listo' : ''}"><div class="n">1</div><div><b>Conectar GitHub</b><div class="ayuda">Abre <a href="${enlaceToken}" target="_blank" rel="noopener">este enlace</a>, en «Expiration» elige <b>No expiration</b>, baja y toca <b>Generate token</b>. Copia el código (empieza por ghp_) y pégalo aquí.</div>
@@ -773,7 +871,7 @@ function verAjustes() {
       1. Entra a <a href="https://developers.facebook.com/apps/creation/" target="_blank" rel="noopener">developers.facebook.com → Crear app</a>, nómbrala «Fabrica», en casos de uso elige <b>Otro</b> → tipo <b>Empresa</b>.<br>
       2. En la app: <b>Agregar producto → Inicio de sesión con Facebook (Facebook Login)</b> → Configuración → en «URI de redireccionamiento de OAuth válidos» pega <code>${esc(REDIRECT)}</code> → Guardar.<br>
       3. En <b>Configuración de la app → Básica</b>: pega en «URL de la política de privacidad» <code>${esc(REDIRECT)}privacidad.html</code> y en «Términos» <code>${esc(REDIRECT)}terminos.html</code>. Copia el <b>Identificador de la app</b> y la <b>Clave secreta</b> aquí abajo → Guardar.<br>
-      4. Deja la app en modo <b>Desarrollo</b>: así funciona con tus propias cuentas sin revisión de Meta. Luego en la página ✂ Clipper toca <b>Conectar Instagram y Facebook</b> y acepta todos los permisos.</div>
+      4. Deja la app en modo <b>Desarrollo</b>: así funciona con tus propias cuentas sin revisión de Meta. Luego conecta: cada canal en <b>Canales → Editar → 📡 Redes</b> y cada página de imágenes en <b>📘 Facebook</b>. Acepta todos los permisos.</div>
       <input type="text" id="a-metaid" placeholder="Identificador de la app (App ID)" value="${esc(cfg.metaId || '')}" style="margin-top:8px">
       <input type="password" id="a-metasec" placeholder="Clave secreta de la app (App Secret)" value="${esc(cfg.metaSec || '')}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
@@ -781,6 +879,8 @@ function verAjustes() {
   </div>
   <h2>Motor</h2><div class="tarjeta" style="max-width:720px"><p style="margin-top:0">Haz un video de prueba con un guion de ejemplo (no gasta ideas).</p><button class="btn" id="a-demo">🧪 Probar el motor</button>
   <p class="ayuda">Repositorio: <a href="https://github.com/${REPO.o}/${REPO.r}" target="_blank" rel="noopener">${REPO.o}/${REPO.r}</a></p></div>`;
+  // los pasos ya hechos quedan plegados para que la página no sea un muro de texto
+  $$('.paso.listo', m).forEach(x => { x.classList.add('plegado'); const b = $('b', x); b.insertAdjacentHTML('beforeend', ' <span class="chip v">✓ listo · tocar para ver</span>'); b.style.cursor = 'pointer'; b.onclick = () => x.classList.toggle('plegado'); });
   $('#a-demo').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'demo', canal: '', idea: '', cantidad: '1' }); toast('🧪 Prueba en marcha. Mírala en Producir.'); });
   pintarChequeo();
   $('#a-chequeo').onclick = e => conCarga(e.currentTarget, async () => {

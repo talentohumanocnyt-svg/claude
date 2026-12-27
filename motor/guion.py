@@ -31,6 +31,11 @@ def _extra_radar(canal):
     fs = [{"id": f["id"], "nombre": f.get("nombre"), "gancho": (f.get("gancho") or {}).get("tipo")} for f in referentes.cargar(canal["id"])["formulas"] if f.get("activo", True)]
     if fs:
         txt += "\n\nFórmulas virales ya aprendidas de videos en inglés (asigna a cada idea la que mejor encaje en \"formula\"):\n" + json.dumps(fs, ensure_ascii=False)
+    try:
+        from . import referencia
+        txt += referencia.bloque_ideas(canal)
+    except Exception as e:
+        log("Sin bloque de referencias:", str(e)[:100])
     return txt
 
 

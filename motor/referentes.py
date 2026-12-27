@@ -41,10 +41,13 @@ Responde SOLO JSON:
 "adaptacion":"instrucciones concretas para replicarlo en {idioma} sin que sea copia literal"}}"""
 
 
-def _video_parte(url, tmp):
+def _video_parte(url, tmp, dur=0):
     m = YT.search(url)
     if m:
-        return {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={m.group(1)}"}}
+        parte = {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={m.group(1)}"}}
+        if dur and dur > 300:  # video largo: basta con los primeros minutos para ver gancho, ritmo y estilo
+            parte["video_metadata"] = {"start_offset": "0s", "end_offset": "240s"}
+        return parte
     # TikTok / Instagram / otros: se baja liviano y se sube a Gemini
     from .gameplay import subir_a_gemini
     destino = Path(tmp) / f"ref_{uuid.uuid4().hex[:6]}.mp4"
@@ -64,12 +67,12 @@ def aprender(canal, url, meta=None):
     tmp = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica"
     tmp.mkdir(parents=True, exist_ok=True)
     extra = f" («{meta.get('titulo')}», {meta.get('vistas', 0):,} vistas)" if meta and meta.get("titulo") else ""
-    parte = _video_parte(url, tmp)
+    parte = _video_parte(url, tmp, (meta or {}).get("dur", 0))
     f = gemini.generar([parte, {"text": PROMPT.format(extra=extra, idioma=canal.get("idioma", "es"))}], json_mode=True, temperatura=0.3)
     if not f.get("estructura"):
         raise RuntimeError("La IA no pudo sacar la fórmula de ese video")
     f.update(id=uuid.uuid4().hex[:6], url=url, activo=True, fecha=datetime.date.today().isoformat(), usos=0,
-             **({k: meta[k] for k in ("titulo", "vistas", "canal_origen") if meta and meta.get(k)}))
+             **({k: meta[k] for k in ("titulo", "vistas", "canal_origen", "origen") if meta and meta.get(k)}))
     datos["formulas"].append(f)
     guardar_json(ruta(canal["id"]), datos)
     log(f"🧬 Fórmula guardada: {f.get('nombre')} ← {url}")
@@ -202,6 +205,11 @@ def elegir(canal, fid=None):
             return f
     if not fs:
         return None
+    # si el canal tiene canales de referencia, casi siempre se copia una receta de ellos
+    import random
+    de_ref = [f for f in fs if f.get("origen") == "referencia"]
+    if de_ref and canal.get("referencias") and random.random() < 0.75:
+        fs = de_ref
     # la que mejor le ha ido en este canal; si no hay datos, la menos usada
     from .main import leer_json as lj
     vids = lj(DATA / "videos.json", {"videos": []})["videos"]

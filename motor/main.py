@@ -601,6 +601,21 @@ def a_tiktok(canal, video, registro):
         actualizar_video(registro["tag"], {"tiktok": {"error": str(e)[:300]}})
 
 
+def a_meta(canal, video, registro):
+    """Si el canal tiene «publicar también como Reel», lo sube a Instagram y a la página de Facebook conectadas."""
+    if not canal.get("meta_auto") or registro.get("formato") == "largo":
+        return
+    from . import meta
+    if not meta.conectado(canal):
+        return
+    for red, fn in (("instagram", meta.subir_instagram), ("facebook", meta.subir_facebook)):
+        try:
+            actualizar_video(registro["tag"], {red: fn(canal, video, registro)})
+        except Exception as e:
+            log(f"⚠ {red}:", str(e)[:200])
+            actualizar_video(registro["tag"], {red: {"error": str(e)[:300]}})
+
+
 def subir_pendientes(tags, canal_destino=""):
     vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
     todos = {c["id"]: c for c in canales()}
@@ -735,6 +750,8 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
             if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
                 a_youtube(canal, salida, reg)
             a_tiktok(canal, salida, reg)
+            if not demo:
+                a_meta(canal, salida, reg)
             if d is not None:
                 idea["estado"] = "hecho"
                 idea["video"] = reg["tag"]
@@ -767,6 +784,12 @@ def main():
         estilos_demo = orden[1].split(",") if orden and orden[0] == "demo" and len(orden) > 1 else []
         if orden and orden[0] == "chequeo":
             accion = "chequeo"
+        elif orden and orden[0] in ("referencia", "clonar_canal", "facebook", "fb_estudiar", "fb_programar"):
+            accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
+            idea_arg = orden[2] if len(orden) > 2 and not orden[2].startswith("#") else ""
+            cantidad = int(orden[3]) if len(orden) > 3 and orden[3].isdigit() else 2
+            if accion == "clonar_canal":
+                idea_arg, cid = cid, ""
         elif orden and orden[0] in ("clips", "publicar_ya"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             idea_arg = orden[2] if len(orden) > 2 and not orden[2].startswith("#") else ""
@@ -808,6 +831,25 @@ def main():
         from . import chequeo
         chequeo.correr(todos, config())
         git_guardar("🩺 chequeo de conexiones")
+        return
+    if accion == "referencia":  # estudia los canales de referencia del canal
+        from . import referencia
+        c = next((x for x in todos if x["id"] == cid), None)
+        if idea_arg.startswith("http"):  # prueba: estudiar un enlace suelto sin tocar la configuración del canal
+            c = {**(c or {"id": cid or "prueba-ref", "nombre": "prueba", "idioma": "es"}), "referencias": [idea_arg]}
+        if not c:
+            log("Canal no encontrado"); sys.exit(1)
+        n = referencia.aprender_todas(c, n_formulas=max(2, min(cantidad, 5)))
+        git_guardar(f"🧲 referencias de {c['nombre']}")
+        sys.exit(0 if n else 1)
+    if accion == "clonar_canal":  # idea: "url|idioma"
+        from . import referencia
+        url, _, idi = idea_arg.partition("|")
+        try:
+            nuevo = referencia.crear_canal(url.strip(), (idi or "es").strip())
+        except Exception as e:
+            traceback.print_exc(); log("⚠", str(e)[:300]); sys.exit(1)
+        git_guardar(f"🧲 canal nuevo desde referente: {nuevo['nombre']}")
         return
     if accion in ("productos", "referentes", "formula"):
         from . import productos, referentes
@@ -863,9 +905,43 @@ def main():
                 actualizar_video(tag, {"tiktok": {"error": str(e)[:300]}})
             git_guardar(f"📲 TikTok: {reg['titulo']}")
         return
+    if accion in ("facebook", "fb_estudiar", "fb_programar"):
+        from . import facebook
+        pag = next((x for x in facebook.paginas() if x["id"] == cid), None)
+        if not pag:
+            log("Página de Facebook no encontrada:", cid); sys.exit(1)
+        try:
+            if accion == "fb_estudiar":
+                facebook.estudiar(pag)
+                git_guardar(f"📘 estilo de {pag['nombre']}")
+            elif accion == "fb_programar":
+                n = facebook.programar(pag, [x for x in idea_arg.split(",") if x] or None)
+                git_guardar(f"📘 {n} posts programados en {pag['nombre']}")
+            else:
+                facebook.metricas(pag)
+                hechos = facebook.generar(pag, cantidad if os.environ.get("EVENTO") == "push" else (int(idea_arg) if idea_arg.isdigit() else None))
+                git_guardar(f"📘 {len(hechos)} posts para {pag['nombre']}")
+        except Exception as e:
+            traceback.print_exc(); log("⚠", str(e)[:300])
+            git_guardar(f"⚠ Facebook {pag['nombre']}")
+            sys.exit(1)
+        return
     if accion == "meta_conectar":
         from . import meta
         p = json.loads(idea_arg)
+        if cid.startswith("fbp-"):  # una página de Facebook de imágenes (no un canal de videos)
+            from . import facebook
+            try:
+                info = meta.conectar({"id": cid}, p["code"], p["redirect"], p.get("pagina", ""))
+                facebook._guardar_pagina(cid[4:], {"meta": info, "meta_error": None})
+                git_guardar("📘 Página de Facebook conectada")
+                log("📘 Conectada:", info)
+            except Exception as e:
+                log("⚠", str(e)[:300])
+                facebook._guardar_pagina(cid[4:], {"meta_error": str(e)[:200]})
+                git_guardar("⚠ Facebook no conectó")
+                sys.exit(1)
+            return
         try:
             info = meta.conectar({"id": cid}, p["code"], p["redirect"], p.get("pagina", ""))
         except Exception as e:
@@ -966,6 +1042,12 @@ def main():
                 try:
                     if c.get("productos_drive"):
                         productos.sincronizar(c)
+                    ult_r = (estado.get("referencias") or {}).get(c["id"], "2000-01-01")
+                    if c.get("referencias") and (datetime.date.today() - datetime.date.fromisoformat(ult_r)).days >= 7:
+                        from . import referencia
+                        referencia.aprender_todas(c, n_formulas=2)
+                        estado.setdefault("referencias", {})[c["id"]] = hoy_txt
+                        guardar_json(DATA / "estado.json", estado)
                     ult = (estado.get("referentes") or {}).get(c["id"], "2000-01-01")
                     if c.get("buscar_formulas", True) and (datetime.date.today() - datetime.date.fromisoformat(ult)).days >= 7:
                         referentes.buscar_y_aprender(c, n=2)
@@ -974,6 +1056,15 @@ def main():
                 except Exception as e:
                     log("Aprendizaje de", c["nombre"], "falló:", str(e)[:200])
             git_guardar("🧬 aprendizaje del día")
+        try:  # páginas de Facebook de imágenes: sus posts del día, una vez al día
+            from . import facebook
+            if facebook.paginas():
+                n_fb = facebook.diario(estado)
+                guardar_json(DATA / "estado.json", estado)
+                if n_fb:
+                    git_guardar(f"📘 {n_fb} posts de Facebook")
+        except Exception as e:
+            log("⚠ Facebook:", str(e)[:200])
         hechos_cal = calendario.ejecutar(todos, dias=2)
         con_plan = calendario.canales_con_plan_proximo(todos)
         hechos_hoy = {v.get("canal") for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if str(v.get("fecha", "")).startswith(hoy_txt)}
