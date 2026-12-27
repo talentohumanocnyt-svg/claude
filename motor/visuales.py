@@ -159,7 +159,7 @@ def _cloudflare(prompt, destino, semilla, estilo=""):
     texto = (estilo + prompt).strip()[:1800] + (", horizontal 16:9" if HORIZONTAL else ", vertical 9:16 portrait composition") + ", no text, no watermark"
     try:
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/run/@cf/black-forest-labs/flux-1-schnell",
-                          headers={"Authorization": f"Bearer {token}"}, json={"prompt": texto, "steps": 6, "seed": semilla % 100000}, timeout=120)
+                          headers={"Authorization": f"Bearer {token}"}, json={"prompt": texto, "steps": 6}, timeout=120)
         if r.status_code in (401, 403, 429):
             log("Cloudflare IA:", r.status_code, r.text[:150])
             if r.status_code != 429:

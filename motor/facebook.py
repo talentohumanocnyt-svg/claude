@@ -170,7 +170,7 @@ def _cf(prompt, destino, semilla):
     try:
         r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{cuenta}/ai/run/@cf/black-forest-labs/flux-1-schnell",
                           headers={"Authorization": f"Bearer {token}"}, timeout=120,
-                          json={"prompt": prompt[:1800] + ", no text, no letters, no watermark", "steps": 6, "seed": semilla % 100000})
+                          json={"prompt": prompt[:1800] + f", no text, no letters, no watermark, variation {semilla % 997}", "steps": 6})
         if r.status_code != 200:
             log("Cloudflare:", r.status_code, r.text[:120])
             return None
@@ -187,7 +187,7 @@ def _cf(prompt, destino, semilla):
 def _fondo(post, receta, modo, destino, semilla):
     from . import visuales
     estilo = ((receta.get("diseno") or {}).get("estilo_imagen") or "").strip()
-    usar_ia = modo == "ia" or (modo == "mixto" and semilla % 2 == 0)
+    usar_ia = modo == "ia" or (modo == "mixto" and semilla % 3 != 0)  # la IA dibuja justo lo que dice el texto; Pexels a veces no pega
     orden = ["ia", "foto"] if usar_ia else ["foto", "ia"]
     for o in orden:
         if o == "ia" and _cf(f"{post.get('imagen', '')}. {estilo}", destino, semilla):
