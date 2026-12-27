@@ -377,6 +377,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             if t_d < total - 1:
                 datos.append((t_d, min(2.4, escenas_t[i][1] + 0.6), dt))
                 eventos.append((t_d, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
+    if estilo == "devo" and anim:  # las tarjetas del estilo ya muestran los datos: sin recuadros amarillos encima
+        datos = []
     ed["datos"] = datos
     # videos largos: tarjeta de capítulo (documental) con subida + golpe al entrar
     ed["capitulos_txt"] = []

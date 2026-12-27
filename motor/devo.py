@@ -24,9 +24,10 @@ Para CADA escena elige UN gráfico que refuerce lo que se dice (o "nada" en ~20 
 - pasos: {{"numero":2,"total":5,"titulo":"nombre del paso"}}
 - emoji: {{"emoji":"uno de: {emojis}","texto":"2-4 palabras"}}
 NUNCA inventes cifras que la narración no dice. Textos en el idioma del video, cortos y potentes.
+Si la escena dura más de 5 s, añade "extra": un segundo gráfico (mismo formato) que aparece a la mitad, para que la pantalla cambie cada 2-4 s.
 Además "reaccion": un emoji de la lista para la mascota cuando la escena sorprende (o "" casi siempre).
 Escenas: {escenas}
-Responde SOLO JSON: {{"escenas":[{{"tipo":"...","texto":"(para titulo)","datos":{{...}},"reaccion":""}}]}} con EXACTAMENTE {n} escenas."""
+Responde SOLO JSON: {{"escenas":[{{"tipo":"...","texto":"(para titulo)","datos":{{...}},"reaccion":"","extra":{{"tipo":"...","texto":"","datos":{{}}}}}}]}} con EXACTAMENTE {n} escenas (el "extra" es opcional)."""
 
 EMOJIS = ["Exploding head", "Thinking face", "Fire", "Rocket", "Money bag", "Chart increasing", "Chart decreasing", "Eyes", "Check mark button",
           "Cross mark button", "Trophy", "Light bulb", "Warning", "Hundred points", "Party popper", "Bar chart", "Face with open eyes and hand over mouth"]
@@ -150,7 +151,7 @@ def _cuadro(g, est, t, emoji_img):
     """Dibuja el gráfico `g` en el instante t (s desde que aparece). Devuelve una imagen RGBA del tamaño del video."""
     lienzo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     tipo, dt = g.get("tipo"), g.get("datos") or {}
-    cx, cy = W / 2, (H * 0.42 if HORIZONTAL else H * 0.36)
+    cx, cy = W / 2, (H * 0.42 if HORIZONTAL else H * 0.50)  # en vertical, entre el subtítulo de arriba y las palabras de golpe
     ancho_max = W * (0.62 if HORIZONTAL else 0.86)
     if tipo == "titulo":
         capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -315,6 +316,24 @@ def _fondo(carpeta, total, busquedas):
     return salida, False
 
 
+def _normalizar(x):
+    """La IA a veces anida el gráfico ({"grafico": {...}}) o pone los datos sueltos: lo dejo en {tipo, texto, datos, reaccion, extra}."""
+    if not isinstance(x, dict):
+        return {"tipo": "nada"}
+    for k in ("grafico", "graphic", "grafica_escena"):
+        if isinstance(x.get(k), dict):
+            x = {**x[k], "reaccion": x.get("reaccion", x[k].get("reaccion", "")), **({"extra": x["extra"]} if x.get("extra") else {})}
+    tipo = str(x.get("tipo") or x.get("type") or "").lower().strip()
+    tipo = {"title": "titulo", "título": "titulo", "counter": "contador", "chart": "grafica", "gráfica": "grafica", "list": "lista",
+            "comparación": "comparacion", "steps": "pasos", "paso": "pasos"}.get(tipo, tipo)
+    datos = x.get("datos") if isinstance(x.get("datos"), dict) else {k: v for k, v in x.items() if k not in ("tipo", "type", "texto", "reaccion", "extra")}
+    out = {"tipo": tipo if tipo in TIPOS else ("titulo" if x.get("texto") else "nada"), "texto": x.get("texto") or datos.get("texto") or datos.get("titulo") or "",
+           "datos": datos, "reaccion": x.get("reaccion") or ""}
+    if isinstance(x.get("extra"), dict):
+        out["extra"] = _normalizar(x["extra"])
+    return out
+
+
 def generar(g, escenas_t, carpeta, canal):
     carpeta = Path(carpeta)
     ref = leer_json(DATA / "estilos" / f"{canal.get('estilo_ref', 'crecimiento-yt')}.json", {}).get("receta") or {}
@@ -326,7 +345,11 @@ def generar(g, escenas_t, carpeta, canal):
                                             emojis=", ".join(EMOJIS), escenas=json.dumps(escenas, ensure_ascii=False), n=len(escenas)), json_mode=True, temperatura=0.5)
     except Exception as e:
         log("Sin gráficos de la IA:", str(e)[:150])
-    gs = (spec.get("escenas") if isinstance(spec, dict) else None) or []
+    gs = (spec.get("escenas") if isinstance(spec, dict) else spec if isinstance(spec, list) else None) or []
+    gs = [_normalizar(x) for x in gs]
+    log("🎨 Gráficos: " + ", ".join(x.get("tipo", "?") for x in gs))
+    if gs and all(x.get("tipo") == "nada" for x in gs):
+        gs = []
     while len(gs) < len(escenas):
         gs.append({"tipo": "titulo", "texto": " ".join(escenas[len(gs)]["texto"].split()[:5])} if len(gs) % 3 == 0 else {"tipo": "nada"})
     total = sum(d for _, d in escenas_t)
@@ -339,19 +362,25 @@ def generar(g, escenas_t, carpeta, canal):
         mascota.save(carpeta / "devo_mascota.png")
     clips = []
     for i, (ini, d) in enumerate(escenas_t):
-        gi = gs[i] if isinstance(gs[i], dict) else {"tipo": "nada"}
-        tipo = gi.get("tipo") if gi.get("tipo") in TIPOS else "nada"
-        gi["tipo"] = tipo
-        dur_anim = {"contador": 1.0, "grafica": 1.1, "lista": 1.4, "comparacion": 0.8}.get(tipo, 0.45)
-        dur_anim = min(dur_anim, max(0.2, d - 0.1))
-        emo = _emoji(gi.get("datos", {}).get("emoji") or "Fire") if tipo == "emoji" else None
+        gi = gs[i] if i < len(gs) and isinstance(gs[i], dict) else {"tipo": "nada"}
+        partes = [(gi, 0.0, d)]
+        if gi.get("extra") and gi["extra"].get("tipo") != "nada" and d > 4.5:  # segundo gráfico a la mitad
+            partes = [(gi, 0.0, d / 2), (gi["extra"], d / 2, d)]
         dir_s = carpeta / f"devo_{i:03d}"
         dir_s.mkdir(exist_ok=True)
-        n = max(1, int(dur_anim * FPS))
-        if tipo != "nada":
+        capas = []  # (carpeta_seq, n_cuadros, inicio, fin)
+        for k_p, (gp, a, b) in enumerate(partes):
+            tipo = gp.get("tipo") if gp.get("tipo") in TIPOS else "nada"
+            gp["tipo"] = tipo
+            if tipo == "nada":
+                continue
+            dur_anim = min({"contador": 1.0, "grafica": 1.1, "lista": 1.4, "comparacion": 0.8}.get(tipo, 0.45), max(0.2, b - a - 0.1))
+            emo = _emoji((gp.get("datos") or {}).get("emoji") or "Fire") if tipo == "emoji" else None
+            n = max(1, int(dur_anim * FPS))
             for f in range(n):
-                _cuadro(gi, est, f / FPS, emo).save(dir_s / f"s{f:03d}.png", compress_level=1)
-            _cuadro(gi, est, 5.0, emo).save(dir_s / "final.png", compress_level=1)
+                _cuadro(gp, est, f / FPS, emo).save(dir_s / f"p{k_p}_s{f:03d}.png", compress_level=1)
+            _cuadro(gp, est, 5.0, emo).save(dir_s / f"p{k_p}_final.png", compress_level=1)
+            capas.append((k_p, n, a, b))
         reac = _emoji(gi.get("reaccion")) if gi.get("reaccion") else None
         if reac:
             r = int(110 * ESC)
@@ -360,19 +389,22 @@ def generar(g, escenas_t, carpeta, canal):
         cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{ini:.3f}", "-t", f"{d + 0.05:.3f}", "-i", str(fondo)]
         filtros = [f"[0:v]scale=w='iw*(1+0.06*exp(-t*5))':h=-2:eval=frame,crop={W}:{H}{',eq=brightness=-0.10:saturation=0.9' if real else ''},setsar=1[b0]"]
         ult, k = "b0", 1
-        if tipo != "nada":
-            cmd += ["-framerate", str(FPS), "-i", str(dir_s / "s%03d.png"), "-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(dir_s / "final.png")]
-            filtros += [f"[{ult}][{k}:v]overlay=0:0:eof_action=pass[b1]", f"[b1][{k + 1}:v]overlay=0:0:enable='gte(t,{n / FPS:.3f})'[b2]"]
-            ult, k = "b2", k + 2
+        for k_p, n, a, b in capas:
+            cmd += ["-itsoffset", f"{a:.3f}", "-framerate", str(FPS), "-i", str(dir_s / f"p{k_p}_s%03d.png"),
+                    "-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(dir_s / f"p{k_p}_final.png")]
+            fin = d + 1 if b >= d else b
+            filtros += [f"[{ult}][{k}:v]overlay=0:0:eof_action=pass[g{k_p}a]",
+                        f"[g{k_p}a][{k + 1}:v]overlay=0:0:enable='between(t,{a + n / FPS:.3f},{fin:.3f})'[g{k_p}b]"]
+            ult, k = f"g{k_p}b", k + 2
         if mascota:
             cmd += ["-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(carpeta / "devo_mascota.png")]
             mx = int(40 * ESC)
-            my = f"H-h-{int((40 if HORIZONTAL else 330) * ESC)}+{int(10 * ESC)}*sin(2*PI*1.2*t)"
+            my = f"H-h-{int((40 if HORIZONTAL else 210) * ESC)}+{int(10 * ESC)}*sin(2*PI*1.2*t)"
             filtros.append(f"[{ult}][{k}:v]overlay=x={mx}:y='{my}'[b3]")
             ult, k = "b3", k + 1
             if reac:
                 cmd += ["-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(dir_s / "reac.png")]
-                filtros.append(f"[{ult}][{k}:v]overlay=x={int(170 * ESC)}:y='H-h-{int((180 if HORIZONTAL else 470) * ESC)}':enable='gte(t,0.15)'[b4]")
+                filtros.append(f"[{ult}][{k}:v]overlay=x={int(170 * ESC)}:y='H-h-{int((180 if HORIZONTAL else 350) * ESC)}':enable='gte(t,0.15)'[b4]")
                 ult, k = "b4", k + 1
         filtros.append(f"[{ult}]format=yuv420p[v]")
         cmd += ["-filter_complex", ";".join(filtros), "-map", "[v]", "-t", f"{d + 0.05:.3f}", "-r", str(FPS),
