@@ -54,11 +54,31 @@ Responde SOLO JSON:
 "hechos":["15-30 hechos verificables: fechas, nombres, lugares, cifras, citas documentadas"],
 "pregunta_central":"","respuesta_final":"",
 "capitulos":[{{"titulo":"título corto del capítulo","minutos":1.5,"objetivo":"qué cuenta y qué descubre el espectador","hechos":["los hechos que usa"],"cierre":"el mini suspenso con que termina"}}]}}"""
+    tut = canal.get("estilo_visual") == "devo" or canal.get("formato_largo") == "tutorial"
+    if tut:  # canales de consejos/tutoriales: no es un caso, es un método con pasos
+        p1 = f"""Eres productor de videos de YouTube de alta retención que enseñan algo útil (estilo canales de crecimiento y negocios con millones de vistas).
+{G._canal_txt(canal)}
+TEMA: {json.dumps(idea, ensure_ascii=False)}
+Investiga con búsqueda (datos reales y actuales) y arma la ESCALETA de un video de {minutos} minutos en {IDIOMAS.get(idioma)}.
+Estructura obligatoria (los minutos deben sumar {minutos}):
+1. GANCHO (0:00-0:40): el resultado o la verdad incómoda + la promesa de qué va a saber al final.
+2. POR QUÉ IMPORTA: el error que comete casi todo el mundo, con un dato real.
+3-7. PASOS o SECRETOS numerados, cada uno con: qué hacer, por qué funciona, un ejemplo real y el error típico.
+8. CIERRE: resumen en 3 frases, reto concreto para hoy y una pregunta para comentar.
+Responde SOLO JSON:
+{{"titulo":"40-70 caracteres, palabra clave al inicio, curiosidad sin mentir","texto_miniatura":"2 a 4 palabras GIGANTES",
+"texto_gancho":"máx 5 palabras","musica":"energia|lofi|epica|tension",
+"descripcion":"línea 1 con palabra clave + gancho; 2-3 frases; pregunta para comentar","hashtags":["3 a 5"],"etiquetas":["10 a 15"],"comentario_fijado":"pregunta",
+"hechos":["15-30 datos verificables: cifras, ejemplos de creadores o casos reales, fuentes"],
+"pregunta_central":"","respuesta_final":"",
+"capitulos":[{{"titulo":"título corto (ej. Paso 2: ...)","minutos":1.5,"objetivo":"qué aprende el espectador","hechos":["los datos que usa"],"cierre":"el mini gancho hacia el siguiente paso"}}]}}"""
     try:
         esc = gemini.generar(p1, json_mode=True, temperatura=0.6, buscar=True)
     except Exception as e:
         log("Investigación con búsqueda falló, sigo sin búsqueda:", str(e)[:120])
         esc = gemini.generar(p1, json_mode=True, temperatura=0.6)
+    if isinstance(esc, list):  # a veces la IA devuelve la lista sola
+        esc = next((x for x in esc if isinstance(x, dict) and x.get("capitulos")), {"capitulos": esc})
     caps_plan = [c for c in esc.get("capitulos", []) if isinstance(c, dict)][:10]
     if len(caps_plan) < 4:
         raise RuntimeError("La escaleta del documental vino incompleta")
@@ -70,13 +90,13 @@ Responde SOLO JSON:
     escenas, caps, previo = [], [], ""
     for n, c in enumerate(caps_plan):
         cupo = int(palabras * float(c.get("minutos") or 1) / suma)
-        p2 = f"""Escribe el CAPÍTULO {n + 1} de {len(caps_plan)} de este documental, narrado en {IDIOMAS.get(idioma)}.
+        p2 = f"""Escribe el CAPÍTULO {n + 1} de {len(caps_plan)} de este {"video explicativo" if tut else "documental"}, narrado en {IDIOMAS.get(idioma)}.
 {G._canal_txt(canal)}
 ESCALETA COMPLETA (para que todo tenga hilo): {json.dumps([{"titulo": x["titulo"], "objetivo": x.get("objetivo")} for x in caps_plan], ensure_ascii=False)}
 HECHOS DEL CASO (usa solo estos o los igual de seguros; si algo es incierto, dilo): {json.dumps(esc.get("hechos", []), ensure_ascii=False)}
 ESTE CAPÍTULO: {json.dumps(c, ensure_ascii=False)}
 {"VIENE DE (continúa exactamente desde aquí, sin repetir): " + previo if previo else "Es el inicio: arranca directo con la escena más inquietante, sin saludar."}
-Largo: {cupo} palabras (±10 %). Narración de documental: frases claras, ritmo, imágenes concretas, nada de relleno ni repetir lo ya dicho.
+Largo: {cupo} palabras (±10 %). {"Narración directa de creador que enseña (tú a tú, ejemplos concretos)" if tut else "Narración de documental"}: frases claras, ritmo, imágenes concretas, nada de relleno ni repetir lo ya dicho.
 {"Termina con este suspenso: " + str(c.get("cierre")) if n < len(caps_plan) - 1 else "Cierra con la respuesta final y una pregunta para comentar."}
 {"A mitad de este capítulo, una sola invitación natural a suscribirse." if n == len(caps_plan) * 2 // 3 else ""}
 Divide en escenas de 1-3 frases. En cada escena, "tomas": una imagen nueva cada ~5 segundos que muestre LITERALMENTE lo que se dice,
@@ -88,6 +108,7 @@ Responde SOLO JSON: {{"escenas":[{ESCENA_JSON}]}}"""
         except Exception as e:
             log(f"Capítulo {n + 1} falló, reintento:", str(e)[:120])
             r = gemini.generar(p2, json_mode=True, temperatura=0.7)
+        r = r if isinstance(r, dict) else {"escenas": r if isinstance(r, list) else []}
         ec = [e for e in r.get("escenas", []) if isinstance(e, dict) and e.get("texto")]
         if not ec:
             continue
@@ -97,6 +118,7 @@ Responde SOLO JSON: {{"escenas":[{ESCENA_JSON}]}}"""
                 r2 = gemini.generar(f"""Este capítulo tiene {hechas} palabras y necesita {cupo}. AMPLÍALO con más detalle real del caso
 (contexto, datos, testimonios documentados, descripciones concretas), sin repetir ni rellenar. Misma forma JSON, devuélvelo COMPLETO.
 {json.dumps({"escenas": ec}, ensure_ascii=False)}""", json_mode=True, temperatura=0.7)
+                r2 = r2 if isinstance(r2, dict) else {"escenas": r2 if isinstance(r2, list) else []}
                 ec2 = [e for e in r2.get("escenas", []) if isinstance(e, dict) and e.get("texto")]
                 if sum(len(e["texto"].split()) for e in ec2) > hechas:
                     ec = ec2
