@@ -253,6 +253,17 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             traceback.print_exc()
             log("⚠ La animación falló; uso imágenes reales:", str(e)[:200])
             anim = None
+    if estilo == "devo" and not vis_base:  # gameplay libre de derechos + tarjetas animadas + mascota
+        try:
+            from . import devo
+            anim = devo.generar(g, escenas_t, carpeta, canal)
+            ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False)
+            if not HORIZONTAL:
+                sub["pos"] = 0.70
+        except Exception as e:
+            traceback.print_exc()
+            log("⚠ El estilo gameplay+gráficos falló; uso imágenes reales:", str(e)[:200])
+            anim = None
     plan, por_frase = [], {}
     max_largo = 5.5 if HORIZONTAL else 2.6  # en shorts la imagen cambia cada ~2 s (como los virales)
     for i, esc in enumerate(g["escenas"]):

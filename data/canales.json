@@ -160,6 +160,34 @@
         "foto": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/1f6365fda9becaf37c37cea67a021eed~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=6d7c18ba&x-expires=1798495200&x-signature=VHYueGZFuttL8CsM45eVzyT7%2Fl8%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my2",
         "conectado": "2026-12-26"
       }
+    },
+    {
+      "id": "crece-en-youtube",
+      "nombre": "Crece en YouTube",
+      "tema": "cómo crecer en YouTube: algoritmo, shorts, miniaturas, ganchos, retención, nichos rentables y estrategias de creadores que explotaron",
+      "idioma": "es",
+      "publico": "creadores que empiezan y quieren crecer rápido",
+      "estilo_visual": "devo",
+      "estilo_ref": "crecimiento-yt",
+      "mascota": "Robot",
+      "estrategia": "viral",
+      "visual": "auto",
+      "plantilla": {
+        "subtitulos": "pro",
+        "edicion": "dinamica"
+      },
+      "duracion": 45,
+      "velocidad": "+10%",
+      "musica": "auto",
+      "largo_minutos": 10,
+      "auto": false,
+      "por_dia": 1,
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "referencias": [
+        "https://www.youtube.com/@DevoDoesYoutube"
+      ],
+      "notas": "Tono directo y cercano, como un amigo que ya creció en YouTube. Consejos accionables con ejemplos y datos reales (nunca inventados). Frases cortas, ritmo rápido."
     }
   ]
 }

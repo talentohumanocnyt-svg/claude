@@ -231,7 +231,7 @@ def hacer_largo(canal, idea, hueco=None):
         try:
             vis = [res["vis"][min(int(e.get("origen", 0)), len(res["vis"]) - 1)] or [x for v in res["vis"] for x in v] for e in s["escenas"]]
             idea_s = {"id": f"{idea.get('id', 'largo')}-s{n + 1}", "titulo": s.get("titulo")}
-            salida, mini, info_p, info = M.producir(canal, idea_s, g_base=s, vis_base=vis)
+            salida, mini, info_p, info = M.producir(canal, idea_s, g_base=s, vis_base=None if canal.get("estilo_visual") == "devo" else vis)
             info["formato"], info["largo"] = "derivado", reg["tag"]
             r2 = M.publicar(canal, salida, mini, info_p, info)
             M.a_tiktok(canal, salida, r2)
