@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261227-235057",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "An unexpected friendship begins on the rooftops",
+      "fecha": "2026-12-27T23:50:57.652695Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-235057/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-235057/miniatura.jpg",
+      "descripcion": "Sintel finds an injured dragon chick and gains its trust. Sintel © Blender Foundation | durian.blender.org | CC BY 3.0\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "#Dragon",
+        "#Sintel",
+        "#Blender",
+        "#CuteDragon",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 39.0,
+      "idea": "clip-jzw8zsv-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "emoción",
+      "gancho": "Rescuing a wounded baby dragon",
+      "tramo": [
+        180.0,
+        219.0
+      ],
+      "por_que": "El momento de ternura y la interacción con la pequeña criatura generan gran empatía y retención emocional en el público."
+    },
+    {
       "tag": "clips-virales-es1-20261227-235003",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
