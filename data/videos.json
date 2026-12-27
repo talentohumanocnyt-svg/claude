@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261227-022243",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Ali Siddiq on spending thousands for dog surgery",
+      "fecha": "2026-12-27T02:22:43.856698Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-022243/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-022243/miniatura.jpg",
+      "descripcion": "Nobody tells a story like @alisiddiq. His hilarious full special THE DOG is out now! Tour dates are live — link in bio. What would you do if your dog needed a $2,500 surgery?\n\n@alisiddiq",
+      "hashtags": [
+        "#AliSiddiq",
+        "#StandUpComedy",
+        "#Storytelling",
+        "#TheDogSpecial"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 49.0,
+      "idea": "clip-b4hbfo0-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "b4hbfo0",
+      "tipo_momento": "humor",
+      "gancho": "Spending $2,500 on a dog's gallbladder?",
+      "tramo": [
+        131.0,
+        180.0
+      ],
+      "por_que": "Incredible comedy storytelling with an instant hook, escalation, and an unforgettable punchline about dog vet bills."
+    },
+    {
       "tag": "clips-virales-es1-20261226-210536",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
