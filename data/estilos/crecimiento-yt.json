@@ -1,0 +1,432 @@
+{
+  "nombre": "crecimiento-yt",
+  "fecha": "2026-12-27",
+  "urls": [
+    "https://www.youtube.com/watch?v=OdBjD4Da2Is",
+    "https://www.youtube.com/watch?v=_laioiIuvtw",
+    "https://www.youtube.com/watch?v=sLgHqZSe2o0",
+    "https://www.youtube.com/watch?v=z2gHDert-Lg",
+    "https://www.youtube.com/watch?v=bn46IZeRHb0",
+    "https://www.youtube.com/watch?v=R9BNOSurmM0"
+  ],
+  "receta": {
+    "nombre": "Tech-Tutorial Dinámico de Alta Retención",
+    "resumen": "Estilo tutorial enfocado en el aprendizaje acelerado mediante una edición rítmica, limpia y visualmente saturada. Combina tomas en cámara con capturas de pantalla, overlays de interfaz y subtítulos cinéticos para maximizar el tiempo de visualización.",
+    "ritmo_s": 2.5,
+    "zoom": "golpes",
+    "texto": {
+      "fuente": "Montserrat Black",
+      "color": "#FFFFFF",
+      "acento": "#FFE600",
+      "caja": "#000000",
+      "posicion": "abajo",
+      "animacion": "pop",
+      "palabras_por_bloque": 3
+    },
+    "graficos": [
+      "captura_estudio",
+      "flecha",
+      "comparacion",
+      "lista",
+      "contador",
+      "linea_tiempo"
+    ],
+    "transiciones": [
+      "whoosh",
+      "zoom",
+      "flash",
+      "corte"
+    ],
+    "sfx_por_minuto": 16,
+    "musica": "Lo-fi activo o synth-pop instrumental de ritmo medio (80-95 BPM) mantenido a volumen bajo durante las explicaciones.",
+    "gancho": "Secuencia de 5 a 10 segundos con cortes ultra rápidos (1s), mostrando el resultado final antes/después o planteando una pregunta directa respaldada por un efecto de sonido de impacto.",
+    "estructura_largo": "1. Gancho visual con promesa clara (0-15s). 2. Introducción rápida con títulos en pantalla y llamado a la acción sutil (15-45s). 3. Desarrollo estructurado en 3 a 5 pasos o trucos numerados usando capturas de pantalla y gráficos intermedios (45s-8min). 4. Demostración práctica o prueba social (8-10min). 5. Cierre dinámico sin rodeos (10-12min).",
+    "reels": "Formato vertical 9:16 con reencuadre centrado en la acción, subtítulos dinámicos de 1 a 2 palabras en el centro de la pantalla, zoom punch-in cada 2 segundos y transiciones whoosh continuas.",
+    "mascota": "Avatar estilo cutout (recorte de papel 2D) con 3 a 4 expresiones fijas (sorpresa, explicación, duda) superpuesto sobre la cabeza del creador o en una esquina, animado mediante rebotes de escala al hablar.",
+    "efectos_que_faltan": [
+      "Overlays de textura de rejilla oscura (grid background)",
+      "Plantillas de papel rasgado en formato PNG transparente",
+      "Paquete de efectos de sonido UI (clicks de ratón, pops de burbuja, whooshes de viento y papel arrugado)",
+      "Iconos 3D flotantes de software y métricas de YouTube en fondo transparente"
+    ]
+  },
+  "videos": [
+    {
+      "tipo": "largo",
+      "formato": "Voz en off sobre gameplay continuo en 1ª persona (Minecraft) enriquecido con overlays UI y datos de YouTube Studio.",
+      "ritmo": {
+        "segundos_por_plano": 3,
+        "cortes_por_minuto": 20,
+        "descripcion": "Dinámico y constante. Intercala overlays visuales cada 2-4 segundos sincronizados con el audio."
+      },
+      "texto_en_pantalla": {
+        "cuando": "Subtítulos en todo el video.",
+        "estilo": "Fuente sans-serif en negrita (similar a Montserrat/Inter ExtraBold), texto blanco con borde negro, zona inferior central.",
+        "animacion": "Aparición instantánea por frase.",
+        "ejemplos": [
+          "I went from zero subscribers",
+          "to hitting 100 subscribers",
+          "all within my first month."
+        ]
+      },
+      "zooms_y_movimiento": "Movimiento suave de cámara en el juego y pop-in leve al mostrar capturas o gráficos.",
+      "transiciones": [
+        "Corte simple",
+        "Pop-in / Fade de overlays visuales"
+      ],
+      "graficos": [
+        "Capturas de YouTube Studio",
+        "Flechas indicadoras rojas",
+        "Comentarios destacados de usuarios",
+        "Miniaturas de videos"
+      ],
+      "personaje_o_mascota": "Avatar de Minecraft en primera persona interactuando con el entorno.",
+      "color_y_look": "Gameplay con shaders coloridos y vívidos en contraste con elementos visuales de interfaz en modo oscuro.",
+      "sonido": {
+        "musica": "Música lo-fi ambiental y suave.",
+        "efectos": [
+          "Pop sutil en apariciones gráficas"
+        ],
+        "densidad": "Baja (1 a 2 efectos por minuto)."
+      },
+      "gancho_inicio": "Muestra del canal pasando de 0 a 100 suscriptores en el primer mes.",
+      "retencion": [
+        "Narrativa personal estructurada",
+        "Prueba social con comentarios reales",
+        "Variedad visual constante sobre el fondo"
+      ],
+      "lo_mas_replicable": [
+        "Gameplay en segundo plano como B-roll",
+        "Subtítulos automáticos centrados abajo",
+        "Superposición de ventanas UI al centro",
+        "Uso de flechas rojas en pantalla",
+        "Pista lo-fi a volumen bajo"
+      ],
+      "dificil_de_replicar": [
+        "Guion narrativo personal y locución orgánica."
+      ],
+      "url": "https://www.youtube.com/watch?v=OdBjD4Da2Is"
+    },
+    {
+      "tipo": "largo",
+      "formato": "Talking head con mezcla de B-roll en exteriores, skits con avatar recortado, capturas de pantalla de software y gameplay.",
+      "ritmo": {
+        "segundos_por_plano": 2.1,
+        "cortes_por_minuto": 28,
+        "descripcion": "Dinámico y rápido; cambia de plano o añade elementos gráficos constantemente para mantener la atención."
+      },
+      "texto_en_pantalla": {
+        "cuando": "Para enfatizar palabras clave, títulos de pasos y conceptos principales.",
+        "estilo": "Tipografía gruesa sans-serif (estilo Montserrat ExtraBold/Bebas), amarillo y blanco, sombras 3D y trazos oscuros, posición central o en tercio inferior.",
+        "animacion": "Pop de escala, rebote ligero y aparición con efectos de sonido.",
+        "ejemplos": [
+          "Story Telling / CHALLENGES",
+          "STEP 1 PLANNING",
+          "WHY ARE YOU MAKING THIS VIDEO?",
+          "WHAT / WHY / HOW"
+        ]
+      },
+      "zooms_y_movimiento": "Punch-ins rápidos en momentos humorísticos o de énfasis cada 3-5 segundos; suaves zoom-in en grabaciones de pantalla.",
+      "transiciones": [
+        "Glitch visual",
+        "Whip pan / barrido",
+        "Flash blanco",
+        "Corte directo",
+        "Efecto de papel roto/arrugado"
+      ],
+      "graficos": [
+        "Avatar con cabeza recortada sobre cuerpo grabado",
+        "Botones 3D interactivos (START, interfaz de YouTube)",
+        "Iconos Flotantes (Trofeo PlayStation, bloque Minecraft, logos de OBS/Premiere)",
+        "Pizarra interactiva animada",
+        "Flechas e indicadores de verificación (ticks y cruces)"
+      ],
+      "personaje_o_mascota": "Avatar recortado tipo 'recorte de papel' con expresiones faciales exageradas que sustituye la cabeza del presentador en escenas de animación/clase.",
+      "color_y_look": "Tonos cálidos y naturales en tomas reales; alto contraste y colores saturados en superposiciones gráficas y capturas de pantalla.",
+      "sonido": {
+        "musica": "Música de fondo alegre y rítmica estilo indie/lo-fi activo que se adapta al tono de la explicación.",
+        "efectos": [
+          "Whoosh",
+          "Pop",
+          "Click de ratón",
+          "Paper tear",
+          "Glitch sound",
+          "Ding"
+        ],
+        "densidad": "Alta, entre 15 y 25 efectos de sonido por minuto coincidiendo con cada aparición gráfica o corte."
+      },
+      "gancho_inicio": "Skit humorístico con avatar de cabeza recortada recordando el YouTube antiguo frente al moderno en los primeros 10 segundos.",
+      "retencion": [
+        "Estructura clara dividida por pasos (Step 1, Step 2, Step 3)",
+        "Metáfora visual en exteriores (camino de tierra vs. carretera pavimentada)",
+        "Preguntas en pantalla para mantener la curiosidad (What, Why, How)"
+      ],
+      "lo_mas_replicable": [
+        "Títulos en pantalla 3D animados con efecto pop",
+        "Efectos de sonido whoosh y pop sincronizados con cortes",
+        "Punch-in zooms en tomas de cara",
+        "Estructura de tutorial basada en pasos numerados",
+        "Superposición de iconos PNG flotantes animando la escala"
+      ],
+      "dificil_de_replicar": [
+        "Skits en exteriores con integración de avatar de papel animado y actuación dramática."
+      ],
+      "url": "https://www.youtube.com/watch?v=_laioiIuvtw"
+    },
+    {
+      "tipo": "largo",
+      "formato": "Facecam intercalado con capturas de pantalla de Premiere Pro, gráficos dinámicos 2D y B-roll.",
+      "ritmo": {
+        "segundos_por_plano": 2.5,
+        "cortes_por_minuto": 24,
+        "descripcion": "Dinámico y variado; alterna cortes rápidos en B-roll con planos más sostenidos en facecam."
+      },
+      "texto_en_pantalla": {
+        "cuando": "Para resaltar palabras clave, datos numéricos y encabezados de secciones.",
+        "estilo": "Montserrat Black o Inter Bold, blanco/amarillo/rojo con sombra o trazo oscuro.",
+        "animacion": "Pop de escala rápido, deslizamiento vertical y revelado directo.",
+        "ejemplos": [
+          "1.) THE HARD TRUTH",
+          "90 seconds / cut",
+          "ATTENTION",
+          "ENTERTAINMENT vs AUTHENTICITY"
+        ]
+      },
+      "zooms_y_movimiento": "Punch-ins rápidos en facecam cada 3-5 s; zooms continuos suaves en capturas de Premiere y gráficos 2D.",
+      "transiciones": [
+        "Whip zoom",
+        "Corte limpio con whoosh",
+        "Slide lateral",
+        "Transición de textura/grid 2D"
+      ],
+      "graficos": [
+        "Timelines animadas de Premiere Pro",
+        "Gráficos de retención de YouTube",
+        "Tarjetas de video y tweets",
+        "Ilustraciones de columnas griegas y balanza de platos",
+        "Siluetas de espectador/audiencia"
+      ],
+      "personaje_o_mascota": "El creador aparece en facecam frente al micrófono, intercalado con siluetas oscuras de audiencia.",
+      "color_y_look": "Fondo oscuro con cuadrícula (grid), alto contraste y luces azules de acento en estudio.",
+      "sonido": {
+        "musica": "Ambient/synth de fondo con cambios de ritmo según el tono narrativo.",
+        "efectos": [
+          "Whoosh",
+          "Pop",
+          "Keyboard click",
+          "Bass drop",
+          "Paper tear"
+        ],
+        "densidad": "15 a 20 efectos por minuto."
+      },
+      "gancho_inicio": "Visualización de timelines complejas con voz en off planteando el reto de mantener a los espectadores.",
+      "retencion": [
+        "Estructura por pilares numerados",
+        "Comparaciones visuales entre MrBeast y Sam Sulek",
+        "Cambios continuos de plano para mantener atención visual"
+      ],
+      "lo_mas_replicable": [
+        "Animación de playhead sobre imágenes de timelines de Premiere",
+        "Textos superpuestos con animación pop",
+        "Efectos SFX whoosh y click en cada transición",
+        "Uso del fondo de cuadrícula oscura para esquemas",
+        "Punch-ins automáticos en tomas a cámara"
+      ],
+      "dificil_de_replicar": "Composición personalizada de gráficos vectoriales animados (balanza de concepto, pilares y maquetación de timelines complejas).",
+      "url": "https://www.youtube.com/watch?v=sLgHqZSe2o0"
+    },
+    {
+      "tipo": "largo",
+      "formato": "Talking head / facecam intercalado con captura de pantalla del software de edición (CapCut UI).",
+      "ritmo": {
+        "segundos_por_plano": 3.5,
+        "cortes_por_minuto": 17,
+        "descripcion": "Dinámico e intencional. Gancho inicial ultra rápido (1-2s por plano) y cuerpo del video ritmado según la interfaz."
+      },
+      "texto_en_pantalla": {
+        "cuando": "Subtítulos dinámicos en palabras clave, títulos de sección y notas aclaratorias.",
+        "estilo": "Fuente Sans-Serif gruesa (tipo Montserrat ExtraBold), letras blancas con sombra/resplandor negro y trazos amarillos o cian.",
+        "animacion": "Pop de escala, entrada por palabras individuales y seguimiento de posición por keyframes.",
+        "ejemplos": [
+          "CON EDICIÓN / SIN EDICIÓN",
+          "EDICIÓN DINÁMICA",
+          "CORTES MAGNÉTICOS",
+          "TEXTOS VIRALES",
+          "J-CUT"
+        ]
+      },
+      "zooms_y_movimiento": "Punch-ins rápidos (zooms al 125%), curvas de animación suaves (ease-in/ease-out) en zooms y zooms continuos a la interfaz cada 3-5 segundos.",
+      "transiciones": [
+        "Whip zoom",
+        "Flash blanco",
+        "Corte limpio directo",
+        "Transición de deslizamiento"
+      ],
+      "graficos": [
+        "Resaltados circulares verdes en la UI",
+        "Flechas indicadoras",
+        "Compara pantalla dividida",
+        "Cajas de texto flotantes tipo cita",
+        "Overlays de pantalla completa con cuadrícula"
+      ],
+      "personaje_o_mascota": "No aplica.",
+      "color_y_look": "Iluminación cálida de sujeto sobre fondo oscuro con luces LED frías (azul/morado). Contraste medio-alto y tema oscuro de la interfaz.",
+      "sonido": {
+        "musica": "Fondo electrónico de ritmo medio/ambiente que sube de volumen en momentos sin voz.",
+        "efectos": [
+          "Whoosh",
+          "Pop",
+          "Click de mouse",
+          "Riser",
+          "Bass drop"
+        ],
+        "densidad": "Aproximadamente 12 a 15 efectos de sonido por minuto."
+      },
+      "gancho_inicio": "Demostración visual comparativa instantánea entre 'Con Edición' y 'Sin Edición' en formato split screen vertical.",
+      "retencion": [
+        "Demostración de resultados antes/después",
+        "Promesa de recursos gratuitos en la descripción",
+        "Títulos en pantalla para estructurar el contenido"
+      ],
+      "lo_mas_replicable": [
+        "Split screen de comparación",
+        "Subtítulos dinámicos resaltados",
+        "Efectos de sonido 'whoosh' en los cortes",
+        "Zoom-in de 6 fotogramas en el inicio de clips",
+        "Títulos de transición de sección"
+      ],
+      "dificil_de_replicar": [
+        "Ajuste manual de curvas de velocidad de keyframes y dibujo personalizado de elementos en pantalla."
+      ],
+      "url": "https://www.youtube.com/watch?v=z2gHDert-Lg"
+    },
+    {
+      "tipo": "largo",
+      "formato": "Facecam en estudio con cortes rápidos a B-roll, motion graphics sobre fondo de rejilla oscura y capturas de pantalla.",
+      "ritmo": {
+        "segundos_por_plano": 1.8,
+        "cortes_por_minuto": 33,
+        "descripcion": "Dinámico y acelerado; cambia de plano cada 1-2 segundos en la intro y se estabiliza a 2-3 segundos en la explicación."
+      },
+      "texto_en_pantalla": {
+        "cuando": "Para resaltar palabras clave, cifras, títulos de secciones y conceptos principales.",
+        "estilo": "Tipografía sans-serif extra bold (estilo Montserrat/Bebas), letras blancas/amarillas con contorno o resplandor en fondo oscuro.",
+        "animacion": "Pop de escala rápido, entrada tipo glitch y seguimiento de texto.",
+        "ejemplos": [
+          "EFÍMERA",
+          "CONSUME",
+          "EDITAR ES UN SÚPER PODER",
+          "3 ELEMENTOS PARA MEJORAR TU EDICIÓN",
+          "1. RITMO DE EDICIÓN"
+        ]
+      },
+      "zooms_y_movimiento": "Punch-ins y punch-outs rápidos en la cámara principal cada 3-5 segundos para mantener atención visual.",
+      "transiciones": [
+        "Flash de luz",
+        "Glitch",
+        "Corte rápido al beat",
+        "Whip transition"
+      ],
+      "graficos": [
+        "Fondo de textura de rejilla o píxeles",
+        "Capturas de páginas web (Motion Array, Google)",
+        "Diagramas explicativos de BPM y líneas de tiempo",
+        "Estadísticas animadas de YouTube (likes/dislikes/vistas)"
+      ],
+      "personaje_o_mascota": "No aplica (presentador humano en cámara).",
+      "color_y_look": "Iluminación cálida de estudio con fondo neutro y plantas; gráficos en contraste amarillo/blanco sobre negro.",
+      "sonido": {
+        "musica": "Pista electrónica/hip-hop de ritmo marcado (alrededor de 77-97 BPM) ajustada al ritmo de los cortes.",
+        "efectos": [
+          "Whoosh",
+          "Glitch sound",
+          "Bass drop / Impacto",
+          "Riser",
+          "Click de teclado"
+        ],
+        "densidad": "Alta (~20 efectos de sonido por minuto en secciones dinámicas)."
+      },
+      "gancho_inicio": "Montaje veloz de 10 segundos sobre la pérdida de atención del usuario, combinando texto cinético, efectos sonoros e imágenes rápidas.",
+      "retencion": [
+        "Estructura numerada (3 elementos)",
+        "Open loop (el tercer elemento se revela solo al final)",
+        "Cambios visuales constantes cada 2 segundos",
+        "Demostraciones visuales prácticas"
+      ],
+      "lo_mas_replicable": [
+        "Cortes al ritmo de los BPM de la música",
+        "Punch-ins automáticos en tomas de hablante",
+        "Aparición de textos en negrita con SFX de impacto/whoosh",
+        "Uso de gráficos de fondo con rejilla oscura para listas",
+        "Subtítulos dinámicos en la zona inferior"
+      ],
+      "dificil_de_replicar": [
+        "Diagramas conceptuales animados a medida (líneas de tiempo y splits de BPM)",
+        "Sincronización fina de cortes con la entonación y pausas naturales del hablante"
+      ],
+      "url": "https://www.youtube.com/watch?v=bn46IZeRHb0"
+    },
+    {
+      "tipo": "largo",
+      "formato": "Facecam en estudio alternado con captura de pantalla del software CapCut y demostraciones visuales B-roll.",
+      "ritmo": {
+        "segundos_por_plano": 2.5,
+        "cortes_por_minuto": 24,
+        "descripcion": "Dinámico y constante. Alterna rápidamente entre la cámara frontal, demostraciones de pantalla y gráficos."
+      },
+      "texto_en_pantalla": {
+        "cuando": "Al inicio para titulares y al presentar cada truco numerado.",
+        "estilo": "Fuentes sans-serif redondeadas y gruesas (tipo Montserrat/Inter), texto blanco sobre parches de papel rasgado o sombras suaves.",
+        "animacion": "Pop de escala, deslizamiento (slide) y animación tipo papel rasgado.",
+        "ejemplos": [
+          "will change the way that you edit forever",
+          "1. Updated CapCut Filters",
+          "2. Gradient Mask"
+        ]
+      },
+      "zooms_y_movimiento": "Punch-in constante en cámara principal al enfatizar ideas. Zooms dinámicos a áreas de interfaz de usuario en capturas de pantalla cada 3 a 5 segundos.",
+      "transiciones": [
+        "Whip zoom",
+        "Corte directo",
+        "Efecto de papel rasgado (Torn paper)",
+        "Flash o fundido rápido"
+      ],
+      "graficos": [
+        "Etiquetas de papel rasgado con texto",
+        "Capturas de canal de YouTube con contadores de suscriptores",
+        "Interfaz gráfica de CapCut resaltada",
+        "Animación de logo 3D con partículas"
+      ],
+      "personaje_o_mascota": "No utiliza avatar; únicamente el presentador real en cámara.",
+      "color_y_look": "Iluminación de estudio con contraste cálido (luces anaranjadas de fondo y luz principal neutra). Interfaz de software en modo oscuro.",
+      "sonido": {
+        "musica": "Fondo musical lo-fi / chillhop de volumen moderado que se mantiene durante las explicaciones.",
+        "efectos": [
+          "Whoosh",
+          "Paper rip",
+          "Click de mouse",
+          "Pop"
+        ],
+        "densidad": "12 efectos de sonido por minuto."
+      },
+      "gancho_inicio": "Secuencia rápida de papel rasgado revelando 15 trucos, seguida de la afirmación de que cambiarán la forma de editar.",
+      "retencion": [
+        "Previsualización del resultado antes-después",
+        "Numeración clara de trucos",
+        "Prueba social mediante métricas del canal",
+        "Llamados a la acción con enlaces"
+      ],
+      "lo_mas_replicable": [
+        "Overlay de papel rasgado con texto centrado",
+        "Comparativas animadas de antes/después en pantalla",
+        "Zooms automáticos hacia controles de la interfaz",
+        "Transiciones de sonido whoosh sincronizadas con cortes",
+        "Cajas de texto en parte inferior/central"
+      ],
+      "dificil_de_replicar": [
+        "Demostración en tiempo real sincronizada perfectamente con la locución natural del presentador."
+      ],
+      "url": "https://www.youtube.com/watch?v=R9BNOSurmM0"
+    }
+  ]
+}
