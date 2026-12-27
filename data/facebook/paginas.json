@@ -1,3 +1,29 @@
 {
-  "paginas": []
+  "paginas": [
+    {
+      "idioma": "es",
+      "por_dia": 30,
+      "imagenes": "mixto",
+      "hora_inicio": "06:00",
+      "hora_fin": "23:00",
+      "publicar": "auto",
+      "auto": true,
+      "referencias": [
+        "https://www.facebook.com/SomosRecetasCaseras/",
+        "https://www.facebook.com/SomosRecetasCaseras/reels/",
+        "https://www.facebook.com/CocinandoRicoOficial/",
+        "https://www.facebook.com/CocinandoRicoOficial/reels/",
+        "https://www.facebook.com/paulinacocina.net/",
+        "https://www.facebook.com/paulinacocina.net/reels/",
+        "https://www.facebook.com/jaujacocinamexicana/",
+        "https://www.facebook.com/kiwilimon/"
+      ],
+      "nombre": "Nutrizevita",
+      "tema": "nutrición y recetas saludables",
+      "ejemplos": "",
+      "marca": "",
+      "nombre_fb": "",
+      "id": "nutrizevita-tlt"
+    }
+  ]
 }
