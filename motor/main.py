@@ -920,6 +920,10 @@ def main():
             else:
                 facebook.metricas(pag)
                 hechos = facebook.generar(pag, cantidad if os.environ.get("EVENTO") == "push" else (int(idea_arg) if idea_arg.isdigit() else None))
+                if len(hechos) >= (pag.get("por_dia") or 30) * 0.8:  # si ya se hizo la tanda del día a mano, la automática no repite hoy
+                    est = leer_json(DATA / "estado.json", {})
+                    est.setdefault("facebook", {})[pag["id"]] = datetime.date.today().isoformat()
+                    guardar_json(DATA / "estado.json", est)
                 git_guardar(f"📘 {len(hechos)} posts para {pag['nombre']}")
         except Exception as e:
             traceback.print_exc(); log("⚠", str(e)[:300])
