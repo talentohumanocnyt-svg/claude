@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261227-210904",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "Por qué tus primeros 100 videos de YouTube no despegan",
+      "fecha": "2026-12-27T21:09:04.921102Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261227-210904/por-que-tus-primeros-100-videos-de-youtu.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261227-210904/miniatura.jpg",
+      "descripcion": "Por qué tus primeros 100 videos no despegan y la razón exacta por la que el algoritmo ignora tu canal al inicio. Descubre cómo la consistencia temática te ayudará a superar las 100 vistas rápidamente. ¿Cuántos videos llevas subidos a tu canal actualmente?\n\nMúsica: \"Interloper\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#creadores",
+        "#algoritmo",
+        "#vistas"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "primeros 100 videos youtube",
+        "algoritmo de youtube 2026",
+        "trucos para conseguir vistas",
+        "por que no tengo vistas en youtube",
+        "retencion de audiencia youtube",
+        "consejos para nuevos creadores",
+        "estrategia de canales pequenos"
+      ],
+      "comentario_fijado": "¿Cuántos videos llevas subidos en tu canal y cuál es tu promedio de vistas?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 30.9,
+      "idea": "libre-c97d00",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "crece-en-youtube-20261227-210007",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
