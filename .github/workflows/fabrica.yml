@@ -27,7 +27,8 @@ permissions:
   actions: write
 
 concurrency:
-  group: fabrica
+  # conectar cuentas y revisar conexiones va por su propio carril: no espera a que termine un video
+  group: ${{ contains(fromJSON('["tiktok_conectar","meta_conectar","chequeo"]'), inputs.accion) && format('fabrica-rapido-{0}', github.run_id) || 'fabrica' }}
   cancel-in-progress: false
 
 jobs:
