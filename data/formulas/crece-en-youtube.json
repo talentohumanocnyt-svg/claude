@@ -1,0 +1,552 @@
+{
+  "formulas": [
+    {
+      "nombre": "Exposición de ganancias con avatar y meme",
+      "idioma_original": "en",
+      "tema_original": "YouTube earnings",
+      "duracion_s": 21,
+      "por_que_funciona": [
+        "Usa un avatar 3D carismático que retiene la atención visual.",
+        "El contraste entre la alta expectativa de CPM y la realidad de $0 genera curiosidad y humor.",
+        "Llamado a la acción directo y emocional al final."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "This is how much I make on YouTube",
+        "plantilla": "This is how much I make on [tema/plataforma]"
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Muestra el avatar y dice cuánto gana",
+          "texto_pantalla": "much",
+          "visual": "Avatar 3D en primer plano con fondo blanco"
+        },
+        {
+          "seg": "2-10",
+          "que_pasa": "Explica la estadística de CPM y nicho",
+          "texto_pantalla": "This is my channel / no more flatlines / Education",
+          "visual": "Capturas de pantalla del canal y artículos sobre CPM"
+        },
+        {
+          "seg": "11-21",
+          "que_pasa": "Revela que gana $0 y pide suscripción",
+          "texto_pantalla": "$0 / please sub",
+          "visual": "Zoom al rostro del avatar con efectos de explosión y memes"
+        }
+      ],
+      "ritmo": "Cambios de plano dinámicos cada 2-4 segundos con zoom in y out en momentos clave",
+      "textos_pantalla": "Subtítulos centrados tipo arcade de Minecraft con palabras clave resaltadas en color",
+      "voz": "Tono casual, rápido, en primera persona, con un toque de humor irónico",
+      "musica_sonidos": "Efectos de sonido estilo meme y explosión al revelar el resultado final",
+      "cierre": "Petición directa de suscripción, like y comentarios",
+      "cta": "Please help me become a partner by subscribing, liking, and commenting",
+      "para_ugc": "Adaptable para mostrar ganancias, estadísticas o resultados fallidos de una herramienta",
+      "adaptacion": "Usa un avatar animado o formato similar para revelar estadísticas reales de ingresos o métricas en tu nicho en español, manteniendo el tono autocrítico y divertido.",
+      "id": "f91026",
+      "url": "https://www.youtube.com/shorts/y6cmPQSl6mk",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "YouTube earnings Exposed",
+      "vistas": 2309,
+      "canal_origen": "Devo",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Reto 30 días creando canal desde cero",
+      "idioma_original": "en",
+      "tema_original": "Crear un canal de YouTube secreto para probar que no es suerte",
+      "duracion_s": 14,
+      "por_que_funciona": [
+        "Genera un reto público y un experimento medible que despierta curiosidad.",
+        "Promete revelar una 'fórmula' secreta frente a la suerte, atrayendo a creadores frustrados.",
+        "Formato ultra rápido y directo al grano, sin rodeos."
+      ],
+      "gancho": {
+        "tipo": "secreto",
+        "texto_original": "This is day one of creating a secret YouTube channel to prove that it's not luck.",
+        "plantilla": "This is day [número] of [acción de reto] to prove that [creencia común falsa]."
+      },
+      "estructura": [
+        {
+          "seg": "0-14",
+          "que_pasa": "Narración rápida de los primeros pasos para crear un canal enfocado en un nicho infantil de Minecraft.",
+          "texto_pantalla": "Subtítulos estilo pixel art flotando palabra por palabra con la voz.",
+          "visual": "Avatar 3D de Minecraft animado y estático sobre fondo blanco, con texto grande estilo píxel arriba."
+        }
+      ],
+      "ritmo": "Rápido, corte constante palabra por palabra o frase corta con aparición de texto dinámico.",
+      "textos_pantalla": "Fuente estilo píxel/videojuego retro, color negro, centrada arriba de la cabeza del avatar, apareciendo al ritmo de la voz.",
+      "voz": "Tono casual, seguro, primera persona, ritmo fluido y sin pausas largas.",
+      "musica_sonidos": "Sin música de fondo destacada, foco absoluto en la voz en off limpia.",
+      "cierre": "CTA directo para seguir el reto con un 'like y subscribe'.",
+      "cta": "If you want to see more like this, like and subscribe.",
+      "para_ugc": "",
+      "adaptacion": "Crea una serie diaria en español documentando un experimento de 30 días (ej: 'Día 1 creando una marca en TikTok desde cero sin seguidores'). Usa un avatar o personaje virtual fijo con subtítulos grandes y llamativos.",
+      "id": "13d2d3",
+      "url": "https://www.youtube.com/shorts/gldMDWyNmMs",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "Day 1 - Creating a secret youtube channel",
+      "vistas": 2102,
+      "canal_origen": "Devo",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Resultado millonario + tutorial paso a paso con herramienta AI",
+      "idioma_original": "en",
+      "tema_original": "Creación de faceless YouTube channels usando AI para automatizar clips virales",
+      "duracion_s": 49,
+      "por_que_funciona": [
+        "Muestra un resultado de vida deseable (penthouse) en los primeros segundos para captar la atención de inmediato.",
+        "Presenta un método rápido y sencillo (1 hora al día) que reduce la fricción mental de los espectadores.",
+        "Hace una demostración práctica en pantalla de la herramienta de IA, lo que genera confianza y valor percibido."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "A faceless YouTube account Got me a penthouse at 24!",
+        "plantilla": "[Resultado increíble] me dio [lujo/dinero] a los [edad/tiempo]!"
+      },
+      "estructura": [
+        {
+          "seg": "0-4",
+          "que_pasa": "El creador se presenta frente a la cámara en su penthouse hablando de su éxito con YouTube.",
+          "texto_pantalla": "A faceless YouTube account Got me a penthouse at 24!",
+          "visual": "Plano medio, cara, fondo con ventanal y caos de lluvia."
+        },
+        {
+          "seg": "4-7",
+          "que_pasa": "Muestra brevemente la vista exterior desde el balcón.",
+          "texto_pantalla": "CHAOS",
+          "visual": "Toma rápida del balcón con clima nublado."
+        },
+        {
+          "seg": "7-13",
+          "que_pasa": "Explica el tiempo invertido y muestra una calculadora con operaciones matemáticas de ganancias.",
+          "texto_pantalla": "250 | 1,750 | 7,000",
+          "visual": "Cara del creador con gráficos de calculadora superpuestos."
+        },
+        {
+          "seg": "13-44",
+          "que_pasa": "Paso a paso en la pantalla de la PC mostrando cómo buscar videos y usar Choppty para recortar.",
+          "texto_pantalla": "YOUTUBE | CHOPPTY",
+          "visual": "Grabación de pantalla del ordenador mostrando la interfaz de YouTube y la IA."
+        },
+        {
+          "seg": "44-49",
+          "que_pasa": "Cierre motivacional en la habitación con resumen de la monetización.",
+          "texto_pantalla": "YouTube pays about $1,000 per million views",
+          "visual": "Plano medio en la cama con cuadros minimalistas al fondo."
+        }
+      ],
+      "ritmo": "Cambio de plano o inserción visual cada 3 a 6 segundos, combinando cámara frontal, grabaciones de pantalla y zoom en elementos clave.",
+      "textos_pantalla": "Subtítulos dinámicos de estilo moderno, resaltando palabras clave con color (amarillo/blanco) y centrados en la parte inferior o media.",
+      "voz": "Tono casual, seguro y directo, velocidad alta pero clara, en primera persona (1ª persona del singular).",
+      "musica_sonidos": "Música de fondo lo-fi o instrumental corporativa de ritmo medio para mantener la atención sin distraer.",
+      "cierre": "Consejo final directo y estimulante sobre las ganancias por millón de visitas.",
+      "cta": "Sólo invita a 'correr la voz' o ejecutar la idea, sin llamada explícita a seguir o dar like.",
+      "para_ugc": "Para adaptar a UGC de una herramienta: mostrar cómo la app resolvió un problema personal en segundos, grabar pantalla demostrando la interfaz y terminar con el beneficio directo.",
+      "adaptacion": "Copia la estructura exacta en español: comienza mostrando un logro o estilo de vida alcanzado gracias a una herramienta digital, enseña la pantalla haciendo el proceso en 3 clics y explica el potencial de ingresos.",
+      "id": "fb6d41",
+      "url": "https://www.tiktok.com/@qloveslarping/video/7715496779957013773",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "Everyone can do this #fy #life #passiveincome #viral ",
+      "vistas": 65900,
+      "canal_origen": "@qloveslarping",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Penthouse tour + tutorial de monetización IA en 3 pasos",
+      "idioma_original": "en",
+      "tema_original": "Cómo vivir en un penthouse a los 24 años usando clips virales automáticos",
+      "duracion_s": 44,
+      "por_que_funciona": [
+        "Gancho aspiracional muy fuerte (penthouse y estilo de vida a los 24 años)",
+        "Contraste entre estilo de vida de ensueño y método súper sencillo y accesible",
+        "Paso a paso en pantalla que genera alta confianza y sensación de 'quiero probarlo ya'"
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "How I afford a Penthouse at 24 years old",
+        "plantilla": "Cómo [logro o estilo de vida de ensueño] a los [edad o tiempo récord] usando [método sencillo]"
+      },
+      "estructura": [
+        {
+          "seg": "0-6",
+          "que_pasa": "Presenta el penthouse, muestra la vista y a su novia sentada trabajando de fondo",
+          "texto_pantalla": "How I afford a Penthouse at 24 years old",
+          "visual": "Plano medio selfie desde la cama con ventanal panorámico de la ciudad"
+        },
+        {
+          "seg": "6-12",
+          "que_pasa": "Explica que su fuente de ingresos es crear canales faceless (sin mostrar la cara)",
+          "texto_pantalla": "",
+          "visual": "Cambio de plano al creador hablando a cámara de pie con la ciudad al fondo"
+        },
+        {
+          "seg": "12-41",
+          "que_pasa": "Tutorial en pantalla de PC mostrando paso a paso cómo usar YouTube y Choppity para generar clips automáticos",
+          "texto_pantalla": "",
+          "visual": "Grabación de pantalla del ordenador mostrando la herramienta y luego resumen de resultados"
+        },
+        {
+          "seg": "41-44",
+          "que_pasa": "Cierre con llamada a la acción y motivación final",
+          "texto_pantalla": "",
+          "visual": "Plano medio selfie despidiéndose"
+        }
+      ],
+      "ritmo": "Cambios de plano dinámicos entre selfi, plano general y screencast cada 3 a 5 segundos",
+      "textos_pantalla": "Subtítulos automáticos blancos grandes estilo dinámico (tipo Alex Hormozi) con palabras clave resaltadas",
+      "voz": "Tono casual, seguro, directo, primera persona, ritmo ágil y motivador",
+      "musica_sonidos": "Música de fondo lo-fi o trap suave estilo lifestyle",
+      "cierre": "Llamada a la acción directa basada en las ganancias estimadas de las visualizaciones",
+      "cta": "Just run it up (hazlo tú también)",
+      "para_ugc": "Muestra la herramienta en uso real en un ordenador con zoom al flujo de trabajo para generar autoridad y prueba social",
+      "adaptacion": "Cambiar el nicho de 'canales faceless' por otra habilidad digital lucrativa (ej. edición de video, automatizaciones, IA) manteniendo la estructura de mostrar primero el estilo de vida y luego el tutorial exacto",
+      "id": "2c8738",
+      "url": "https://www.tiktok.com/@qloveslarping/video/7719655776406605070",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "How I afford a penthouse at 24 #fy #life #penthouse #viral #choppityp...",
+      "vistas": 18200,
+      "canal_origen": "@qloveslarping",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "autoridad + promesa de alto valor sin código",
+      "idioma_original": "en",
+      "tema_original": "Cómo construir y vender agentes de IA sin saber programar",
+      "duracion_s": 240,
+      "por_que_funciona": [
+        "Autoridad instantánea con resultados y prueba social masiva.",
+        "Miedo y urgencia combinados con solución clara y accesible.",
+        "Estructura paso a paso que reduce la fricción mental."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "Three years ago, I taught myself how to build AI agents without any prior experience in AI...",
+        "plantilla": "Hace [tiempo], pasé de [cero/problema grande] a [resultado masivo/éxito] sin [barrera común]."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Introducción personal y resultado destacado",
+          "texto_pantalla": "EXPERIENCE IN AI",
+          "visual": "Plano medio del creador hablando a cámara"
+        },
+        {
+          "seg": "2-36",
+          "que_pasa": "Explicación del problema y urgencia (por qué importa ahora)",
+          "texto_pantalla": "AI is already taking white-collar jobs...",
+          "visual": "Capturas de artículos, gráficos y fotos de stock"
+        },
+        {
+          "seg": "36-112",
+          "que_pasa": "Presentación de los 3 capítulos principales del tutorial",
+          "texto_pantalla": "CHAPTER 1 FOUNDATIONS",
+          "visual": "Animación de pilares con pergaminos y transiciones"
+        },
+        {
+          "seg": "112-360",
+          "que_pasa": "Desarrollo del contenido principal y llamada a la acción final",
+          "texto_pantalla": "LIAM OTTLEY",
+          "visual": "Combinación de grabaciones de pantalla y plano medio"
+        }
+      ],
+      "ritmo": "Cambio de plano cada 3 a 5 segundos con inserción dinámica de B-roll, capturas de pantalla y animaciones 3D.",
+      "textos_pantalla": "Subtítulos dinámicos de estilo Alex Hormozi con palabras clave resaltadas en amarillo brillante sobre fondo oscuro.",
+      "voz": "Tono seguro, directo, cercano y acelerado; uso de primera y segunda persona; alta energía.",
+      "musica_sonidos": "Música de fondo corporativa y motivacional de baja intensidad con efectos de transición futuristas.",
+      "cierre": "Compromiso personal del espectador y llamada a la acción clara para iniciar el entrenamiento.",
+      "cta": "Cierra tus pestañas, toma un cuaderno y haz el compromiso de terminar esta guía.",
+      "para_ugc": "Adaptable mostrando una herramienta o software SaaS en pantalla mientras se explica su uso práctico.",
+      "adaptacion": "Sustituye la temática de IA por otra habilidad de alta demanda (ej. automatización con Make o diseño No-Code), manteniendo la misma estructura de dolor, urgencia y solución paso a paso.",
+      "id": "75058e",
+      "url": "https://www.youtube.com/watch?v=AYQtRqW1xX4",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "How to Build & Sell AI Agents in 2026: Ultimate Beginner’s Guide",
+      "vistas": 364488,
+      "canal_origen": "Liam Ottley",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Análisis de herramienta viral + guía paso a paso + monetización",
+      "idioma_original": "en",
+      "tema_original": "ClawdBot, un asistente de IA de código abierto avanzado",
+      "duracion_s": 240,
+      "por_que_funciona": "Combina la revelación de una tecnología muy reciente y potente (FOMO), una explicación visual muy clara con esquemas y la promesa de monetización antes que la competencia.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "The future of AI assistance is here and it's not from Anthropic, it's not from OpenAI, it's not even from Google.",
+        "plantilla": "El futuro de [nicho] está aquí y no es de [marca famosa 1], ni de [marca 2], sino de [herramienta desconocida/nueva]."
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Presentación del tema principal y negación de las marcas grandes.",
+          "texto_pantalla": "The future of AI assistance is here",
+          "visual": "Plano medio del presentador hablando a cámara con micrófono"
+        },
+        {
+          "seg": "5-30",
+          "que_pasa": "Definición rápida del fenómeno Clawdbot y lo que se cubrirá en el vídeo.",
+          "texto_pantalla": "CLAWDBOT / MOLTBOT",
+          "visual": "Capturas de webs, repositorios de GitHub y vídeos virales de YouTube"
+        },
+        {
+          "seg": "30-53",
+          "que_pasa": "Entrada del invitado experto para validar la información.",
+          "texto_pantalla": "LIAM OTTLEY / MARK KASHEF",
+          "visual": "Pantalla dividida en videollamada entre los dos creadores"
+        },
+        {
+          "seg": "53-312",
+          "que_pasa": "Explicación detallada con diagramas de cómo funciona, riesgos y oportunidades.",
+          "texto_pantalla": "What is Clawdbot? / How it works",
+          "visual": "Esquemas gráficos explicativos en pantalla compartida y reacciones de los presentadores"
+        }
+      ],
+      "ritmo": "Cambio de plano o inserción de recurso gráfico cada 3 a 5 segundos para mantener alta la retención.",
+      "textos_pantalla": "Subtítulos dinámicos de estilo moderno, resaltando palabras clave en amarillo o verde brillante sobre fondo oscuro.",
+      "voz": "Tono entusiasta, cercano y profesional, hablando en segunda persona ('you'), ritmo ágil.",
+      "musica_sonidos": "Efectos de sonido sutiles de transición y música de fondo electrónica de baja intensidad tipo tech/lo-fi.",
+      "cierre": "Invitación a reclamar una guía gratuita en la descripción y llamada a la acción para aprovechar la ventaja de los primeros usuarios.",
+      "cta": "Link in description for the in-depth guide",
+      "para_ugc": "Ideal para mostrar en pantalla el uso práctico de una aplicación o herramienta en el móvil o escritorio mientras se explica su valor.",
+      "adaptacion": "Busca una herramienta o software disruptivo recién lanzado en tu sector, explica su funcionamiento con un esquema visual sencillo y detalla cómo monetizarlo antes que nadie en el mercado hispanohablante.",
+      "id": "b53843",
+      "url": "https://www.youtube.com/watch?v=XC5oeZnMvcg",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "ClawdBot is INSANE. Here’s 3 Ways to Make Money With It",
+      "vistas": 219574,
+      "canal_origen": "Liam Ottley",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Exposición de caso de éxito + fórmula secreta revelada",
+      "idioma_original": "en",
+      "tema_original": "Estrategia de crecimiento rápido en YouTube de un creador viral (Beluga)",
+      "duracion_s": 240,
+      "por_que_funciona": "Combina la curiosidad extrema por un fenómeno actual con una explicación paso a paso de ingeniería inversa, manteniendo la atención mediante cambios visuales constantes, gráficos claros y un ritmo dinámico.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "This has been the craziest YouTube journey of all time. I think we might actually be the fastest channel to hit 4 million subscribers in 3 months with like 50 videos.",
+        "plantilla": "Este ha sido el caso de [tema/creador] más loco de la historia: logró [logro masivo] en solo [tiempo] con apenas [esfuerzo mínimo]."
+      },
+      "estructura": [
+        {
+          "seg": "0-10",
+          "que_pasa": "Presenta el caso asombroso con datos duros y el logro del canal.",
+          "texto_pantalla": "4 million subscribers in 3 months",
+          "visual": "Creador hablando frente a micrófono en set minimalista"
+        },
+        {
+          "seg": "10-38",
+          "que_pasa": "Muestra la gráfica de crecimiento explosivo y plantea el misterio.",
+          "texto_pantalla": "BELUGA'S PLAN...",
+          "visual": "Captura de pantalla de YouTube Analytics con la curva de crecimiento marcada en rojo"
+        },
+        {
+          "seg": "38-118",
+          "que_pasa": "Analiza por qué el canal no debería haber funcionado (miniaturas feas, contenido simple).",
+          "texto_pantalla": "WHY DID HE BLOW UP??",
+          "visual": "Gráficos estilo pizarra blanca dibujados a mano contrastados con capturas de Discord"
+        },
+        {
+          "seg": "118-240",
+          "que_pasa": "Revela la estrategia oculta de 3 pasos y el uso de su canal anterior como catalizador.",
+          "texto_pantalla": "BELUGA'S 3 STEPS",
+          "visual": "Mezcla de esquemas explicativos en pizarra, fragmentos de videos y gráficos dinámicos"
+        }
+      ],
+      "ritmo": "Cambio visual cada 3 a 5 segundos alternando entre el presentador, capturas de pantalla con zoom, gráficos animados estilo pizarra blanca y memes o videos de ejemplo.",
+      "textos_pantalla": "Títulos grandes en fuente estilo manuscrita de color negro sobre fondo blanco, palabras clave resaltadas en verde o rojo, flechas y círculos dibujados a mano para guiar la atención.",
+      "voz": "Tono analítico, conversacional, directo y seguro de sí mismo en primera persona del plural (nosotros/creemos), ritmo ágil sin pausas largas.",
+      "musica_sonidos": "Música de fondo estilo lofi o beat analítico suave de baja intensidad con efectos de sonido sutiles en las transiciones de gráficos.",
+      "cierre": "Llamado a la acción basado en dejar constancia de haber estado desde el principio combinado con agradecimiento a la comunidad.",
+      "cta": "If this channel blows up in the future, you might want to like the video and comment now to prove you were here when it started.",
+      "para_ugc": "Presenta un producto o herramienta poco conocido que logró un hito masivo, mostrando métricas reales de antes y después, y revelando el 'truco' exacto que usó para lograrlo.",
+      "adaptacion": "Elige un creador o marca hispanohablante que haya crecido de forma anómala recientemente. Analiza sus métricas públicas, descifra su estrategia oculta (como reutilizar una audiencia previa o hackear un formato) y explícala con gráficos sencillos y estilo dinámico.",
+      "id": "e0e83b",
+      "url": "https://www.youtube.com/watch?v=c5-3gotpgz8",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "How Beluga Gained 4 Million Subscribers in 3 Months (Genius Strategy)",
+      "vistas": 6930743,
+      "canal_origen": "Paddy Galloway",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Análisis de genio + Método secreto revelado",
+      "idioma_original": "en",
+      "tema_original": "Estrategia de crecimiento de canales de YouTube (MrBeast)",
+      "duracion_s": 240,
+      "por_que_funciona": "Combina prueba social masiva con un misterio a resolver (el secreto del éxito de un gigante), uniendo educación de alto valor y storytelling dinámico.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "At the time I'm recording this video, I have 8,726 subscribers and 1.83 million views...",
+        "plantilla": "Muestro mis métricas iniciales bajas (o el punto de partida) para prometer el secreto de cómo llegar a la cima"
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Muestra métricas antiguas en pantalla y habla a cámara.",
+          "texto_pantalla": "8,726 subscribers | 1,830,631 views",
+          "visual": "Captura de pantalla de YouTube y luego cámara frontal del creador."
+        },
+        {
+          "seg": "3-27",
+          "que_pasa": "Introduce el tema central y la pregunta clave: ¿cómo un creador pasó de cero a dominar YouTube?",
+          "texto_pantalla": "YOUTUBE GENIUS??",
+          "visual": "Transición rápida entre fotos antiguas, gráficos de crecimiento y videos actuales."
+        },
+        {
+          "seg": "27-60",
+          "que_pasa": "Promete revelar los factores clave de éxito en un formato de 'Masterclass'.",
+          "texto_pantalla": "4 FACTORS BEHIND MR BEAST'S SUCCESS",
+          "visual": "Animaciones estilo pizarra blanca combinadas con fragmentos de MrBeast."
+        }
+      ],
+      "ritmo": "Cambios de plano y gráficos animados cada 2 a 4 segundos para mantener la atención visual constante.",
+      "textos_pantalla": "Títulos grandes en negrita, estilo fuente sin serifa, resaltando palabras clave en color blanco o amarillo sobre fondo oscuro.",
+      "voz": "Tono analítico pero accesible, en primera y segunda persona, ritmo dinámico y fluido.",
+      "musica_sonidos": "Música de fondo estilo lo-fi inspiradora con sutiles efectos de sonido en las transiciones.",
+      "cierre": "CTA directo para aplicar la técnica en canales propios y cliffhanger hacia el siguiente factor.",
+      "cta": "Suscríbete y aplica esta fórmula en tus propios videos.",
+      "para_ugc": "Adaptable para UGC mostrando cómo un producto o app transformó métricas reales en poco tiempo.",
+      "adaptacion": "Toma un caso de éxito actual en tu nicho (en español), analiza sus puntos clave desglosados en 3-4 factores y preséntalo como una clase magistral rápida.",
+      "id": "21b6ad",
+      "url": "https://www.youtube.com/watch?v=JJ-ogw8AZ3o",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "Here’s why Mr Beast is a GENIUS - How He Grew his YouTube Channel",
+      "vistas": 6287814,
+      "canal_origen": "Paddy Galloway",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "3 trucos ocultos + autoridad en primer plano",
+      "idioma_original": "en",
+      "tema_original": "Cómo conseguir más vistas en YouTube sin subir videos",
+      "duracion_s": 77,
+      "por_que_funciona": [
+        "Resuelve un dolor universal de los creadores (conseguir vistas sin esfuerzo extra) en el segundo cero.",
+        "Estructura clara de lista numerada (3 puntos) que genera curiosidad progresiva.",
+        "Formato de entrevista/revelación de secretos con dos personajes cercanos que humaniza el contenido."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "Hey Nick, do you have any tips for me on how I can get more views without making any new videos?",
+        "plantilla": "¿Tienes algún consejo para [deseo del nicho] sin [esfuerzo o dolor principal]?"
+      },
+      "estructura": [
+        {
+          "seg": "0-6",
+          "que_pasa": "El entrevistador entra a la habitación y hace la pregunta del millón.",
+          "texto_pantalla": "Get More Views Without Uploading",
+          "visual": "Plano medio en la puerta de la habitación"
+        },
+        {
+          "seg": "6-32",
+          "que_pasa": "Nick da el primer y segundo truco sobre listas de reproducción.",
+          "texto_pantalla": "How To Start And End...",
+          "visual": "Cambio a plano sentado frente al escritorio con monitores y gráficos"
+        },
+        {
+          "seg": "32-77",
+          "que_pasa": "Se revelan el resto de trucos alternando entre las dudas del personaje con capucha y las respuestas de experto.",
+          "texto_pantalla": "",
+          "visual": "Corte de plano entre el escritorio y la puerta"
+        }
+      ],
+      "ritmo": "Cambio de plano y ángulo cada 5-8 segundos para mantener la atención visual alta.",
+      "textos_pantalla": "Subtítulos dinámicos palabra por palabra en la parte inferior con palabras clave resaltadas en color amarillo para lectura rápida.",
+      "voz": "Tono directo, seguro, conversacional, en segunda persona y con alta energía orientada a dar valor.",
+      "musica_sonidos": "Efectos de sonido sutiles en los cambios de escena y música de fondo corporativa ligera.",
+      "cierre": "CTA final invitando a suscribirse al canal del experto.",
+      "cta": "Suscríbete para más detalles.",
+      "para_ugc": "Ideal para mostrar un software o herramienta de automatización, aplicando el secreto o truco usando el producto como solución central.",
+      "adaptacion": "Mantiene el mismo formato de diálogo entre dos personajes (uno que pregunta desde fuera de cámara y otro que responde con autoridad). Adapta el tema a tu nicho (ej: finanzas, fitness, IA) pero mantén la promesa de lograr un gran resultado con mínimo esfuerzo.",
+      "id": "766b99",
+      "url": "https://www.youtube.com/shorts/pnc1m3FnzGM",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "Increase YouTube views without uploading videos",
+      "vistas": 3943,
+      "canal_origen": "Nick Nimmin",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Experto rapidito + iconos flotantes de monetización",
+      "idioma_original": "en",
+      "tema_original": "How YouTubers Become Rich With Small Channels",
+      "duracion_s": 17,
+      "por_que_funciona": [
+        "Uso de iconos animados y pop-ups visuales que refuerzan cada concepto financiero.",
+        "Presentación en busto parlante directa, creíble y dinámica.",
+        "Transición rápida entre ideas sin pausas muertas."
+      ],
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "It's really important to come up with other ways to make money from what it is that you're doing.",
+        "plantilla": "Es clave encontrar otras formas de monetizar lo que haces con [Tema]."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "El orador explica la importancia de diversificar ingresos.",
+          "texto_pantalla": "really",
+          "visual": "cara hablando a cámara"
+        },
+        {
+          "seg": "2-3",
+          "que_pasa": "Intro gráfica corta de la serie de YouTube.",
+          "texto_pantalla": "Quick Tips For YouTubers - Growth Series",
+          "visual": "gráfico de crecimiento"
+        },
+        {
+          "seg": "3-13",
+          "que_pasa": "Lista las vías de ingreso secundarias (UGC, afiliados, crowdfunding, productos).",
+          "texto_pantalla": "UGC, Affiliate Marketing, Crowd Funding, Create Products",
+          "visual": "iconos 3D flotantes y animados"
+        },
+        {
+          "seg": "13-17",
+          "que_pasa": "Conclusión sobre buscar alternativas fuera de los anuncios.",
+          "texto_pantalla": "Find WAYS outside AD REVENUE",
+          "visual": "lluvia de billetes verdes"
+        }
+      ],
+      "ritmo": "Cambios visuales e iconografía cada 2-3 segundos para mantener la atención alta.",
+      "textos_pantalla": "Subtítulos en blanco con palabras clave resaltadas en amarillo, tipografía gruesa y moderna.",
+      "voz": "Tono profesional y cercano, velocidad alta, segunda persona (tú).",
+      "musica_sonidos": "Efectos de sonido de pops e impactos al aparecer iconos.",
+      "cierre": "Conclusión firme orientada a la acción.",
+      "cta": "Encuentra formas fuera de la publicidad.",
+      "para_ugc": "Muestra los productos o plataformas de afiliación con los iconos flotantes encima de la mano o producto.",
+      "adaptacion": "Usa un fondo oscuro, vistiéndote de negro, y explica 4 formas de monetizar tu nicho en español usando iconos flotantes 3D.",
+      "id": "30e666",
+      "url": "https://www.youtube.com/shorts/PDqc5xzS-CE",
+      "activo": true,
+      "fecha": "2026-12-27",
+      "usos": 0,
+      "titulo": "How YouTubers Become Rich With Small Channels",
+      "vistas": 3139,
+      "canal_origen": "Nick Nimmin",
+      "origen": "referencia"
+    }
+  ]
+}
