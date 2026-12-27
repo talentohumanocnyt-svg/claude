@@ -1121,5 +1121,21 @@
       }
     ],
     "lecciones": []
+  },
+  "crece-en-youtube": {
+    "plan": [
+      {
+        "id": "5411caf",
+        "fecha": "2026-12-28",
+        "hora": "17:00",
+        "idea": "20261227-d0b44e",
+        "titulo": "Nicho Sin Rostro de Alto RPM: Gana $7 por cada 1000 Vistas",
+        "estado": "listo",
+        "tag": "crece-en-youtube-20261227-224059",
+        "tipo": "largo"
+      }
+    ],
+    "ciclos": [],
+    "lecciones": []
   }
 }
