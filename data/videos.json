@@ -1,37 +1,39 @@
 {
   "videos": [
     {
-      "tag": "crece-en-youtube-20261227-234027",
-      "canal": "crece-en-youtube",
-      "canal_nombre": "Crece en YouTube",
-      "titulo": "La Estructura de Introducción que Retiene al 80%",
-      "fecha": "2026-12-27T23:40:27.931145Z",
-      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261227-234027/la-estructura-de-introduccion-que-retien.mp4",
-      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261227-234027/miniatura.jpg",
-      "descripcion": "Estructura de introducción para YouTube Shorts que aumenta la retención al 80%. Aprende los tres pasos exactos para enganchar a tu audiencia desde el segundo uno y evitar que deslicen tu video. ¿Cuál es la mayor dificultad que tienes al crear tus ganchos?\n\nMúsica: \"Itty Bitty 8 Bit\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "tag": "clips-virales-es1-20261227-235003",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Survival fight in the frozen mountain peaks",
+      "fecha": "2026-12-27T23:50:03.010526Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-235003/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-235003/miniatura.jpg",
+      "descripcion": "Sintel faces a brutal warrior in the snow. Sintel © Blender Foundation | durian.blender.org | CC BY 3.0\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
       "hashtags": [
-        "#CrecerEnYouTube",
-        "#AlgoritmoYouTube",
-        "#RetencionYouTube",
-        "#YouTubeShorts"
+        "#Sintel",
+        "#Animation",
+        "#ActionMovie",
+        "#Blender3D",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
       ],
-      "etiquetas": [
-        "como hacer introducciones virales",
-        "retencion de audiencia youtube",
-        "ganchos para shorts",
-        "algoritmo de youtube 2026",
-        "como crecer en youtube rapido",
-        "guion para youtube shorts",
-        "hooks para tiktok",
-        "retencion 80 por ciento youtube"
-      ],
-      "comentario_fijado": "¿Cuánto dura actualmente la intro de tus videos? Cuéntamelo abajo y te digo cómo optimizarla.",
-      "estilo": "Creativa IA: Impacto Tecnológico Neón",
-      "duracion": 35.5,
-      "idea": "libre-9c2848",
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 45.0,
+      "idea": "clip-jzw8zsv-1",
       "idioma": "es",
-      "formato": "short",
-      "formula": "13d2d3"
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "pelea",
+      "gancho": "Ambushed in the frozen wasteland",
+      "tramo": [
+        41.0,
+        86.0
+      ],
+      "por_que": "La secuencia de acción rápida en la nieve capta de inmediato la atención del espectador con coreografía fluida y alto impacto visual."
     },
     {
       "tag": "crece-en-youtube-20261227-232704",
