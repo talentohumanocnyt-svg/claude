@@ -11,9 +11,10 @@
       "formula": "",
       "puntaje": 95,
       "id": "20261227-1c5a1b",
-      "estado": "pendiente",
+      "estado": "error",
       "creada": "2026-12-27T20:56:32.104254Z",
-      "fuentes": []
+      "fuentes": [],
+      "error": "Falló el video largo (mira el detalle de la corrida)"
     },
     {
       "titulo": "El error del 70% que arruina tus Shorts",
