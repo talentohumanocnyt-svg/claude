@@ -796,7 +796,7 @@ def main():
             accion = "chequeo"
         elif orden and orden[0] == "estilo_ref":  # estilo_ref <nombre> <url1,url2,...>
             accion, cid, idea_arg, cantidad = "estilo_ref", orden[1] if len(orden) > 1 else "estilo", orden[2] if len(orden) > 2 else "", 1
-        elif orden and orden[0] in ("referencia", "clonar_canal", "facebook", "fb_estudiar", "fb_programar"):
+        elif orden and orden[0] in ("referencia", "clonar_canal", "facebook", "fb_estudiar", "fb_programar", "descubrir_ref"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             idea_arg = orden[2] if len(orden) > 2 and not orden[2].startswith("#") else ""
             cantidad = int(orden[3]) if len(orden) > 3 and orden[3].isdigit() else 2
@@ -854,6 +854,17 @@ def main():
         n = referencia.aprender_todas(c, n_formulas=max(2, min(cantidad, 5)))
         git_guardar(f"🧲 referencias de {c['nombre']}")
         sys.exit(0 if n else 1)
+    if accion == "descubrir_ref":  # canales outlier de otros idiomas para usar como referentes
+        from . import referencia
+        c = next((x for x in todos if x["id"] == cid), None)
+        if not c:
+            log("Canal no encontrado"); sys.exit(1)
+        try:
+            referencia.descubrir(c, idea_arg or "todos")
+        except Exception as e:
+            traceback.print_exc(); log("⚠", str(e)[:300]); sys.exit(1)
+        git_guardar(f"🔍 referentes descubiertos para {c['nombre']}")
+        return
     if accion == "clonar_canal":  # idea: "url|idioma"
         from . import referencia
         url, _, idi = idea_arg.partition("|")

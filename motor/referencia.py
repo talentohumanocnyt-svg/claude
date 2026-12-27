@@ -256,3 +256,67 @@ def crear_canal(url, idioma="es"):
     except Exception as e:
         log("⚠ No pude estudiar el referente:", str(e)[:200])
     return canal
+
+
+# ---------- descubrir canales "outlier" en otros idiomas ----------
+CONSULTAS = """Canal nuestro: «{nombre}» — tema: {tema}. Idioma nuestro: {idioma}.
+Dame búsquedas de YouTube para encontrar canales que estén explotando con este tema en OTROS idiomas (sobre todo inglés, y también {otros}).
+Responde SOLO JSON: {{"busquedas":[{{"q":"búsqueda corta en ese idioma","idioma":"en|pt|de|fr|hi|ko|ja"}}]}} con 6 búsquedas."""
+
+
+def descubrir(canal, formato="todos"):
+    """Busca videos recientes de otros idiomas con muchas más vistas que suscriptores (outliers) y
+    devuelve los canales más replicables. Se guarda en data/referencias/<canal>.json → descubiertos."""
+    h = _token_api()
+    if not h:
+        raise RuntimeError("Necesito al menos un canal de YouTube conectado para buscar")
+    otros = "portugués y alemán" if canal.get("idioma", "es") == "es" else "español y portugués"
+    qs = gemini.generar(CONSULTAS.format(nombre=canal.get("nombre"), tema=canal.get("tema"), idioma=canal.get("idioma", "es"), otros=otros),
+                        json_mode=True, temperatura=0.6).get("busquedas", [])[:6]
+    desde = (datetime.datetime.utcnow() - datetime.timedelta(days=180)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    vids = {}
+    for q in qs:
+        params = {"part": "snippet", "q": q["q"], "type": "video", "order": "viewCount", "maxResults": 25, "publishedAfter": desde,
+                  "relevanceLanguage": q.get("idioma", "en")}
+        if formato == "largo":
+            params["videoDuration"] = "medium"
+        elif formato == "short":
+            params["videoDuration"] = "short"
+        r = requests.get(f"{API}/search", headers=h, params=params, timeout=30).json()
+        if "error" in r:
+            log("Búsqueda falló:", str(r["error"])[:150]); continue
+        for it in r.get("items", []):
+            vids[it["id"]["videoId"]] = {"canal_id": it["snippet"]["channelId"], "canal": it["snippet"]["channelTitle"], "titulo": it["snippet"]["title"], "idioma": q.get("idioma")}
+    if not vids:
+        raise RuntimeError("YouTube no devolvió resultados")
+    ids = list(vids)
+    for i in range(0, len(ids), 50):
+        r = requests.get(f"{API}/videos", headers=h, timeout=30, params={"part": "statistics,contentDetails", "id": ",".join(ids[i:i + 50])}).json()
+        for v in r.get("items", []):
+            vids[v["id"]].update(vistas=int(v["statistics"].get("viewCount", 0)), dur=_iso_seg(v["contentDetails"].get("duration")))
+    cids = list({v["canal_id"] for v in vids.values()})
+    subs = {}
+    for i in range(0, len(cids), 50):
+        r = requests.get(f"{API}/channels", headers=h, timeout=30, params={"part": "statistics,snippet", "id": ",".join(cids[i:i + 50])}).json()
+        for c in r.get("items", []):
+            subs[c["id"]] = {"subs": int(c["statistics"].get("subscriberCount", 0) or 0), "videos": int(c["statistics"].get("videoCount", 0) or 0),
+                             "handle": c["snippet"].get("customUrl", "")}
+    canales = {}
+    for vid, v in vids.items():
+        s = subs.get(v["canal_id"], {})
+        if not v.get("vistas"):
+            continue
+        ratio = v["vistas"] / max(1000, s.get("subs", 0))
+        c = canales.setdefault(v["canal_id"], {"nombre": v["canal"], "idioma": v["idioma"], "subs": s.get("subs", 0), "videos_canal": s.get("videos", 0),
+                                               "url": f"https://www.youtube.com/{s['handle']}" if s.get("handle") else f"https://www.youtube.com/channel/{v['canal_id']}",
+                                               "outlier": 0, "mejor": None})
+        if ratio > c["outlier"]:
+            c.update(outlier=round(ratio, 1), mejor={"titulo": v["titulo"], "vistas": v["vistas"], "dur": v.get("dur", 0), "url": f"https://www.youtube.com/watch?v={vid}"})
+    # replicables: canales pequeños o medianos con un video que explotó (no los gigantes, que viven de su fama)
+    lista = sorted([c for c in canales.values() if c["outlier"] >= 3 and c["subs"] < 2_000_000], key=lambda c: -c["outlier"])[:15]
+    datos = cargar(canal["id"])
+    datos["descubiertos"] = lista
+    datos["descubiertos_fecha"] = datetime.date.today().isoformat()
+    guardar_json(ruta(canal["id"]), datos)
+    log(f"🔍 {len(lista)} canales outlier: " + ", ".join(f"{c['nombre']} ({c['outlier']}x)" for c in lista[:6]))
+    return lista

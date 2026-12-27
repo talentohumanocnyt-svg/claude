@@ -462,6 +462,13 @@ async function pintarReferencias(c) {
     <p class="ayuda" style="margin:4px 0 10px">Pega el enlace de canales de <b>YouTube</b> o perfiles de <b>TikTok</b> que ya la rompen en tu tema (uno por línea). La fábrica lee todos sus videos, ve cuáles explotan, saca su receta (gancho, ritmo, estructura, títulos) y tus videos copian ese <b>formato</b> con contenido propio. No resube sus videos: eso tumba el canal por derechos de autor. Se re-estudian solos cada semana.</p>
     <textarea id="r-urls" placeholder="https://www.youtube.com/@canal\nhttps://www.tiktok.com/@usuario">${esc(refs.join('\n'))}</textarea>
     <div class="fila" style="margin-top:10px"><button class="btn pri" id="r-guardar">🧲 Guardar y estudiar</button>${refs.length ? '<button class="btn" id="r-otra">↻ Volver a estudiar</button>' : ''}</div></div>
+    <div class="tarjeta" style="margin-top:12px"><div class="fila" style="justify-content:space-between"><div><b>🔍 Encontrar canales que la rompen en otros idiomas</b>
+      <div class="ayuda" style="margin:2px 0 0">Busca videos recientes en inglés, portugués y otros idiomas con muchas más vistas que suscriptores («outliers»): fórmulas probadas que nadie ha hecho en español.</div></div>
+      <div class="fila"><select id="r-fmt" style="width:auto"><option value="todos">Shorts y largos</option><option value="short">Solo shorts</option><option value="largo">Solo largos</option></select><button class="btn" id="r-buscar">🔍 Buscar</button></div></div>
+      ${(d.descubiertos || []).length ? `<div class="ayuda" style="margin-top:8px">Encontrados el ${esc(d.descubiertos_fecha || '')}:</div>${d.descubiertos.map((x, i) => `<div class="fila" style="justify-content:space-between;border-top:1px solid var(--linea);padding:8px 0;margin-top:6px">
+        <div style="flex:1;min-width:220px"><b>${esc(x.nombre)}</b> <span class="chip v">${x.outlier}x</span> <span class="chip">${esc((x.idioma || '').toUpperCase())}</span> <span class="ayuda">${fmt(x.subs)} subs</span>
+        ${x.mejor ? `<div class="ayuda" style="margin:2px 0 0">🔥 <a href="${esc(x.mejor.url)}" target="_blank" rel="noopener">${esc(x.mejor.titulo)}</a> · ${fmt(x.mejor.vistas)} vistas</div>` : ''}</div>
+        <div class="fila">${refs.includes(x.url) ? '<span class="chip v">Ya es referente</span>' : `<button class="btn mini pri" data-rusar="${esc(x.url)}">＋ Usar de referente</button>`}<button class="btn mini" data-rclon="${esc(x.url)}">🧲 Canal nuevo así</button></div></div>`).join('')}` : ''}</div>
     ${(d.canales || []).filter(r => refs.includes(r.url)).map(r => {
       const p = r.perfil || {};
       return `<div class="tarjeta" style="margin-top:12px"><div class="fila" style="justify-content:space-between"><div><h3 style="margin:0">${r.plataforma === 'tiktok' ? '📲' : '▶'} ${esc(r.nombre || r.url)}</h3>
@@ -486,6 +493,9 @@ async function pintarReferencias(c) {
     await estudiar(urls);
   });
   if ($('#r-otra')) $('#r-otra').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'referencia', canal: c.id, idea: '', cantidad: '2' }); toast('🧲 Re-estudiando (3-8 min)', 6000); });
+  $('#r-buscar').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'descubrir_ref', canal: c.id, idea: $('#r-fmt').value, cantidad: '1' }); toast('🔍 Buscando canales outlier en otros idiomas (2-4 min). Vuelve aquí para ver la lista.', 8000); });
+  $$('[data-rusar]', el).forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await estudiar([...new Set([...(c.referencias || []), b.dataset.rusar])].slice(0, 5)); }));
+  $$('[data-rclon]', el).forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'clonar_canal', canal: '', idea: `${b.dataset.rclon}|${c.idioma || 'es'}`, cantidad: '1' }); toast('🧲 Armando un canal nuevo con ese formato (3-8 min). Aparece en Canales.', 8000); }));
   $$('[data-rprod]', el).forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: b.dataset.rprod.slice(0, 300), cantidad: '1' }); toast('🚀 Produciendo esa idea'); }));
 }
 
