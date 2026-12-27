@@ -1,0 +1,143 @@
+{
+  "canales": [
+    {
+      "url": "https://www.youtube.com/@DrossRotzank",
+      "nombre": "DrossRotzank",
+      "plataforma": "youtube",
+      "seguidores": 24200000,
+      "perfil": {
+        "nicho": "Horror cósmico, misterios científicos del espacio, true crime bizarro y fenómenos paranormales perturbadores",
+        "formato": "Micro-documental narrado faceless en formato vertical (Shorts), apoyado en metraje de archivo, imágenes espaciales o fotos reales espeluznantes, pausas dramáticas de voz y música ambiental inquietante",
+        "duracion_tipica_s": 75,
+        "temas_ganadores": [
+          "Amenazas astronómicas catastróficas (rayos gamma, choques cósmicos)",
+          "Anomalías espaciales aterradoras (el Gran Atractor, supervacíos)",
+          "Objetos celestes destructivos errantes (agujeros negros fuera de órbita)",
+          "Física teórica con implicaciones apocalípticas (burbuja de vacío, colapso cuántico)",
+          "Casos bizarros de secuestros con redes oscuras de internet (Dark Web / Deep Web)",
+          "Misterios virales contemporáneos o apariciones inexplicables en eventos públicos",
+          "Estafas letales y sicariato digital con estética siniestra",
+          "Casos poltergeist clásicos y documentados con evidencia perturbadora"
+        ],
+        "temas_flojos": [
+          "Casos de abusos institucionales o negligencia médica en asilos/hospitales (demasiado tristes/deprimentes sin factor asombro)",
+          "Experimentos humanos y radiológicos históricos (temas muy trillados o académicos)",
+          "Perfiles psicológicos de criminales comunes o dobles vidas sin componente de misterio inexplicable",
+          "Casos paranormales menores de infestación regional poco impactante visualmente"
+        ],
+        "patron_titulos": "Estructura directa y solemne con sustantivo definitivo: 'El/La [Entidad / Anomalía / Evento científico o criminal] de [Nombre/Lugar]'. Emplea nombres técnicos o entidades cósmicas y añade palabras de alto impacto o cierre concluyente. Plantillas: 'El/La [Anomalía / Fenómeno] de [Nombre propio o Lugar]', 'El [Evento mortal / Incidente] de [Sujeto / Organización]', '[Fenómeno científico aterrador] ([Código técnico / Designación])'.",
+        "tono": "Solemne, lúgubre, envolvente, teatral y ominoso; trata hechos científicos y crímenes con la misma gravedad que una leyenda sobrenatural",
+        "gancho_tipico": "Declaración contundente y fría sobre una amenaza inevitable o un hecho macabro sin rodeos, acompañada de un efecto de sonido grave o silencio súbito",
+        "publico": "Jóvenes y adultos hispanohablantes interesados en horror, ciencia divulgada con tono oscuro, conspiraciones, leyendas urbanas y curiosidades astronómicas aterradoras",
+        "por_que_funciona": "1) Horror cósmico accesible: transforma datos astronómicos y físicos reales en pesadillas existenciales que apelan al miedo a lo desconocido; 2) Cadencia y estilo de narración hipnótico: el manejo de los silencios, la dicción solemne y la atmósfera sonora retienen la atención en videos cortos; 3) Curaduría de casos inusuales: selecciona anomalías con nombres técnicos o crímenes con giros casi ficticios que despiertan curiosidad morbosa inmediata.",
+        "ideas_para_nosotros": [
+          "La estrella hiperveloz S5-HVS1 (un proyectil a millones de km/h)",
+          "La muerte térmica y el efecto de Big Freeze",
+          "El misterio de la señal WOW y la estrella 2MASS 19281982-2640123",
+          "El extraño caso del búnker subacuático de Konsomol",
+          "La anomalía del Mar Báltico y el fallo instrumental",
+          "El destello de rayos X ultra luminoso NGC 300 ULX-1",
+          "El incidente de radiación de Kramatorsk en una pared",
+          "El asteroide huérfano 2020 XL5 y su trayectoria fantasma",
+          "La red fantasma de cabinas telefónicas de Mojave",
+          "El colapso de fase del falso vacío cuántico"
+        ]
+      },
+      "top": [
+        {
+          "url": "https://www.youtube.com/shorts/MNF53s9pnGs",
+          "titulo": "El secuestro de Chloe Ayling y el BDG  #terrorymisterio #relatosbizarros #horror #aterrador",
+          "vistas": 157339,
+          "dur": 104
+        },
+        {
+          "url": "https://www.youtube.com/shorts/vgphyexOXfc",
+          "titulo": "Brote de rayos gamma (GRB 080319B)  #miedo #relatosbizarros #terrorymisterio #datoscurisos #misterio",
+          "vistas": 99475,
+          "dur": 51
+        },
+        {
+          "url": "https://www.youtube.com/shorts/XxL4jJZlbnU",
+          "titulo": "​El agujero negro errante SDSS J0927+2943  #miedo #terrorymisterio #relatosbizarros #datoscurisos",
+          "vistas": 88268,
+          "dur": 37
+        },
+        {
+          "url": "https://www.youtube.com/shorts/E60-AcTLVrY",
+          "titulo": "Raro hallazgo en evento de Zohran Mamdani ~ CREER O REVENTAR  #paranormal #terrorymisterio #dross",
+          "vistas": 87083,
+          "dur": 100
+        },
+        {
+          "url": "https://www.youtube.com/shorts/feEdUfz_ZLQ",
+          "titulo": "El Gran Atractor  #miedo #terrorymisterio  #datoscurisos #aterrador #misterio #horror",
+          "vistas": 79363,
+          "dur": 48
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ToeoYRT68xc",
+          "titulo": "La supervacío de Eridanus  #miedo #relatosbizarros #terrorymisterio #datoscurisos #misterio",
+          "vistas": 73826,
+          "dur": 72
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ls6yFT7LSLw",
+          "titulo": "El engaño mortal de Besa Mafia   #terrorymisterio #horror #relatosbizarros",
+          "vistas": 70591,
+          "dur": 89
+        },
+        {
+          "url": "https://www.youtube.com/shorts/9dDCxt1vurE",
+          "titulo": "El Poltergeist de Mackenzie  #paranormal #terrorymisterio #horror #relatosbizarros",
+          "vistas": 68812,
+          "dur": 76
+        },
+        {
+          "url": "https://www.youtube.com/shorts/IvAcs1Cr8y0",
+          "titulo": "La entidad de Black Monk House  #terrorymisterio #relatosbizarros #horror #paranormal",
+          "vistas": 65664,
+          "dur": 114
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ii1SJdOGWN4",
+          "titulo": "La caminata de Alexey Leonov  #miedo #relatosbizarros #paranormal #datoscurisos #misterio #aterrador",
+          "vistas": 65293,
+          "dur": 43
+        },
+        {
+          "url": "https://www.youtube.com/shorts/D-v9k0arRw0",
+          "titulo": "El Poltergeist de Rosenheim  #paranormal #terrorymisterio #horror #relatosbizarros",
+          "vistas": 63460,
+          "dur": 81
+        },
+        {
+          "url": "https://www.youtube.com/shorts/XJOL8Q0cJSM",
+          "titulo": "La voz del pozo en O'Hare DEFINITIVO",
+          "vistas": 62718,
+          "dur": 73
+        },
+        {
+          "url": "https://www.youtube.com/shorts/PZTy79ZWuts",
+          "titulo": "La burbuja de vacío de Higgs  #miedo #relatosbizarros  #datoscurisos #misterio #aterrador #bizarro",
+          "vistas": 62348,
+          "dur": 42
+        },
+        {
+          "url": "https://www.youtube.com/shorts/81QkzRPveFQ",
+          "titulo": "La red de extorsión sádica 764   #terrorymisterio #horror #aterrador",
+          "vistas": 60416,
+          "dur": 109
+        },
+        {
+          "url": "https://www.youtube.com/shorts/S28Hhj0eGVw",
+          "titulo": "El proyecto de trasplantes de Leo Stanley  #terrorymisterio #relatosbizarros #horror",
+          "vistas": 55450,
+          "dur": 81
+        }
+      ],
+      "total_videos": 50,
+      "actualizado": "2026-12-27",
+      "formulas": 2
+    }
+  ]
+}
