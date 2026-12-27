@@ -15,7 +15,7 @@ const LS = {
   get: k => { try { return localStorage.getItem('fabrica.' + k) || ''; } catch { return ''; } },
   set: (k, v) => { try { localStorage.setItem('fabrica.' + k, v); } catch { } },
 };
-const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec'), sfx: LS.get('sfx'), metaId: LS.get('metaId'), metaSec: LS.get('metaSec') };
+const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec'), sfx: LS.get('sfx'), metaId: LS.get('metaId'), metaSec: LS.get('metaSec'), metaCfg: LS.get('metaCfg') };
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
 
 let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
@@ -869,11 +869,12 @@ function verAjustes() {
       <input type="password" id="a-sfx" placeholder="Clave de sonidos" value="${esc(cfg.sfx || '')}" style="margin-top:8px"></div></div>
     <div class="paso ${cfg.metaId ? 'listo' : ''}"><div class="n">9</div><div><b>Instagram y Facebook Reels (gratis, ~15 min)</b><div class="ayuda">Para publicar Reels solo. Necesitas una <b>página de Facebook</b> y tu Instagram en modo <b>profesional</b> (Creador) vinculado a esa página (en Instagram: Configuración → Tipo de cuenta → Cambiar a profesional; luego Centro de cuentas → vincula la página).<br>
       1. Entra a <a href="https://developers.facebook.com/apps/creation/" target="_blank" rel="noopener">developers.facebook.com → Crear app</a>, nómbrala «Fabrica», en casos de uso elige <b>Otro</b> → tipo <b>Empresa</b>.<br>
-      2. En la app: <b>Agregar producto → Inicio de sesión con Facebook (Facebook Login)</b> → Configuración → en «URI de redireccionamiento de OAuth válidos» pega <code>${esc(REDIRECT)}</code> → Guardar.<br>
+      2. En la app: <b>Agregar producto → Inicio de sesión con Facebook para empresas</b> → <b>Configuración</b> → en «URI de redireccionamiento de OAuth válidos» pega <code>${esc(REDIRECT)}</code> → Guardar. Luego en <b>Configuraciones → Crear configuración</b>: nombre «Fabrica», tipo <b>Token de acceso de usuario</b>, marca los permisos <code>pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, business_management</code> → Crear, y copia el <b>ID de configuración</b> aquí abajo.<br>
       3. En <b>Configuración de la app → Básica</b>: pega en «URL de la política de privacidad» <code>${esc(REDIRECT)}privacidad.html</code> y en «Términos» <code>${esc(REDIRECT)}terminos.html</code>. Copia el <b>Identificador de la app</b> y la <b>Clave secreta</b> aquí abajo → Guardar.<br>
       4. Deja la app en modo <b>Desarrollo</b>: así funciona con tus propias cuentas sin revisión de Meta. Luego conecta: cada canal en <b>Canales → Editar → 📡 Redes</b> y cada página de imágenes en <b>📘 Facebook</b>. Acepta todos los permisos.</div>
       <input type="text" id="a-metaid" placeholder="Identificador de la app (App ID)" value="${esc(cfg.metaId || '')}" style="margin-top:8px">
-      <input type="password" id="a-metasec" placeholder="Clave secreta de la app (App Secret)" value="${esc(cfg.metaSec || '')}" style="margin-top:8px"></div></div>
+      <input type="password" id="a-metasec" placeholder="Clave secreta de la app (App Secret)" value="${esc(cfg.metaSec || '')}" style="margin-top:8px">
+      <input type="text" id="a-metacfg" placeholder="ID de configuración (Inicio de sesión con Facebook para empresas → Configuraciones)" value="${esc(cfg.metaCfg || '')}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
     <div id="a-res" style="margin-top:14px"></div>
   </div>
@@ -891,7 +892,8 @@ function verAjustes() {
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
     cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim(); cfg.metaId = $('#a-metaid').value.trim(); cfg.metaSec = $('#a-metasec').value.trim();
-    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec', 'sfx', 'metaId', 'metaSec'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
+    cfg.metaCfg = $('#a-metacfg').value.trim();
+    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec', 'sfx', 'metaId', 'metaSec', 'metaCfg'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
     let repoOk = false;
     try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
     if (cfg.gemini) { try { const ms = await modelos(); ok(true, `Gemini funciona (${ms[0]})`); } catch (er) { ok(false, 'Gemini: ' + er.message); } }

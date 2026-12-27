@@ -4,7 +4,7 @@ const META_PERMISOS = 'pages_show_list,pages_read_engagement,pages_manage_posts,
 
 function conectarMeta(cid) {
   if (!cfg.metaId) { irA('ajustes'); throw new Error('Primero pon el App ID y el App Secret de Meta en Ajustes (paso 9)'); }
-  const p = new URLSearchParams({ client_id: cfg.metaId, redirect_uri: REDIRECT, state: 'mt:' + cid, scope: META_PERMISOS, response_type: 'code' });
+  const p = new URLSearchParams({ client_id: cfg.metaId, redirect_uri: REDIRECT, state: 'mt:' + cid, response_type: 'code', ...(cfg.metaCfg ? { config_id: cfg.metaCfg, override_default_response_type: 'true' } : { scope: META_PERMISOS }) });
   location.href = 'https://www.facebook.com/v25.0/dialog/oauth?' + p;
 }
 
