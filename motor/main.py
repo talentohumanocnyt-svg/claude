@@ -222,8 +222,24 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     velocidad = canal.get("velocidad", "+8%")
     pausa = 0.14
     pistas, palabras, escenas_t, t = [], [], [], 0.0
+    ref_natural = None
+    if canal.get("voz_motor") == "natural":
+        try:
+            ref_natural = voz.referencia_natural(canal, idioma, voz_id, velocidad, carpeta)
+            log("🎙 Voz natural (Chatterbox) activada")
+        except Exception as e:
+            log("⚠ Sin voz natural, uso la normal:", str(e)[:200])
     for i, esc in enumerate(g["escenas"]):
-        audio, pals = voz.sintetizar(esc["texto"], idioma, voz_id, velocidad, carpeta, i)
+        audio = None
+        if ref_natural:
+            try:
+                audio, pals = voz.sintetizar_natural(esc["texto"], idioma, voz_id, velocidad, carpeta, i, ref_natural)
+            except Exception as e:
+                traceback.print_exc()
+                log("⚠ La voz natural falló; sigo con la normal:", str(e)[:200])
+                ref_natural, audio = None, None
+        if audio is None:
+            audio, pals = voz.sintetizar(esc["texto"], idioma, voz_id, velocidad, carpeta, i)
         enf = {_norm(w) for frase in esc.get("enfasis", []) for w in str(frase).split()}
         for p in pals:
             palabras.append({"w": p["w"], "s": t + p["s"], "e": t + p["e"], "escena": i, "enfasis": _norm(p["w"]) in enf})
@@ -258,8 +274,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             from . import devo
             anim = devo.generar(g, escenas_t, carpeta, canal)
             ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False)
+            sub.update(modo="clave", golpes=False, subrayado=False)  # solo palabras clave: el resto lo cuentan los gráficos y el personaje
             if not HORIZONTAL:
-                sub["pos"] = 0.70
+                sub["pos"] = 0.555
         except Exception as e:
             traceback.print_exc()
             log("⚠ El estilo gameplay+gráficos falló; uso imágenes reales:", str(e)[:200])
@@ -822,7 +839,7 @@ def main():
         elif orden and orden[0] in ("calendario", "metricas", "radar", "analizar", "largo", "productos", "referentes", "formula", "producir") and os.environ.get("GEMINI_API_KEY"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             dias_cal = int(orden[2]) if len(orden) > 2 and orden[2].isdigit() else 0
-            if accion in ("formula", "producir") and len(orden) > 2 and not orden[2].isdigit():
+            if accion in ("formula", "producir", "largo") and len(orden) > 2 and not orden[2].isdigit():
                 resto = orden[2:]
                 idea_arg = " ".join(resto[:next((k for k, x in enumerate(resto) if x.startswith("#")), len(resto))])
         else:

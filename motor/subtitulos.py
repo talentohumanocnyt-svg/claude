@@ -194,6 +194,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 partes.append(rf"{{\c{res}}}{w}{{\c{col}}}" if enf(p) else w)
             texto = " ".join(partes).replace(r" \N ", r"\N")
             ev.append((1, g[0]["s"] - 0.04, _fin_grupo(grupos, gi), "Sub", rf"{{{_pos(e, x, y)}}}{texto}"))
+    elif modo == "clave":
+        # solo palabras clave (énfasis, cifras o palabras largas), una a la vez y saltando: el resto lo cuentan los gráficos
+        ult, xx = -9.0, (W // 2 if HORIZONTAL else 540)
+        for i, p in enumerate(palabras):
+            w = _limpia(p["w"])
+            if not w or not (enf(p) or any(ch.isdigit() for ch in w) or (len(w) >= 8 and i % 3 == 0)):
+                continue
+            if p["s"] - ult < 1.3:
+                continue
+            fin = min(p["s"] + 0.95, palabras[i + 1]["e"] + 0.5 if i + 1 < len(palabras) else p["e"] + 0.6)
+            t_css = ajustar(txt(p["w"]), fuente, int(tam * 1.3), MAXW)
+            rot = -4 if (i % 2) else 3
+            ev.append((1, p["s"] - 0.03, fin, "Sub", rf"{{\pos({xx},{y})\fs{fs_ass(fuente, t_css)}\c{res}\frz{rot}\fscx60\fscy60\t(0,90,\fscx115\fscy115)\t(90,170,\fscx100\fscy100)\fad(0,120)}}{txt(p['w'])}"))
+            ult = p["s"]
     else:  # karaoke y maquina
         grupos = _grupos(palabras, int(e.get("palabras", 3)), 20,
                          lambda t: ancho(txt(t), fuente, tam) / (MAXW - 90 if tam >= 95 else 1560))

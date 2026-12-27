@@ -1,0 +1,145 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden;background:transparent}canvas{display:block}</style></head>
+<body>
+<script type="module">
+// Personaje propio del canal (de bloques, con audífonos y hoodie), con poses que cambian según lo que se dice.
+// Cada pose es un bucle de 1 s; render.js en modo png saca los cuadros con fondo transparente.
+import * as THREE from './three.module.min.js';
+let S, R, ESC, CAM, P = {}, CARA, CTX, POSES = [];
+const TAU = Math.PI * 2;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+function toon(color, extra = {}) {
+  const g = new Uint8Array([90, 170, 255]); const gm = new THREE.DataTexture(g, 3, 1, THREE.RedFormat); gm.needsUpdate = true;
+  gm.minFilter = gm.magFilter = THREE.NearestFilter;
+  return new THREE.MeshToonMaterial({ color, gradientMap: gm, ...extra });
+}
+const NEGRO = new THREE.MeshBasicMaterial({ color: '#15131c', side: THREE.BackSide });
+function cubo(w, h, d, mat, padre, x = 0, y = 0, z = 0, borde = 0.045) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); padre.add(m);
+  if (borde) { const o = new THREE.Mesh(new THREE.BoxGeometry(w + borde * 2, h + borde * 2, d + borde * 2), NEGRO); m.add(o); }
+  return m;
+}
+function grupo(padre, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.position.set(x, y, z); padre.add(g); return g; }
+
+// ---------- cara dibujada (expresión + boca) ----------
+function cara(expr, boca, parpadeo, mx, my) {
+  const g = CTX, W = 256; g.clearRect(0, 0, W, W);
+  g.fillStyle = '#f2c29b'; g.fillRect(0, 0, W, W);
+  g.fillStyle = 'rgba(255,120,120,.35)'; g.beginPath(); g.ellipse(52, 170, 22, 13, 0, 0, TAU); g.ellipse(204, 170, 22, 13, 0, 0, TAU); g.fill();
+  const ojo = (cx, lado) => {
+    const cy = 118;
+    if (expr === 'feliz') { g.strokeStyle = '#1b1722'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy + 10, 22, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); return; }
+    const rx = expr === 'sorpresa' ? 30 : 25, ry = (expr === 'sorpresa' ? 36 : 31) * (1 - parpadeo * 0.92);
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#1b1722'; g.lineWidth = 6; g.beginPath(); g.ellipse(cx, cy, rx, Math.max(2, ry), 0, 0, TAU); g.fill(); g.stroke();
+    if (parpadeo > 0.7) return;
+    const pr = expr === 'sorpresa' ? 11 : 15;
+    g.fillStyle = '#2a1d3a'; g.beginPath(); g.ellipse(cx + mx * 9, cy + my * 10, pr, pr * 1.15 * (1 - parpadeo), 0, 0, TAU); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx + mx * 9 + 5, cy + my * 10 - 7, 5, 0, TAU); g.fill();
+  };
+  ojo(84, -1); ojo(172, 1);
+  // cejas
+  g.strokeStyle = '#3a2618'; g.lineWidth = 12; g.lineCap = 'round';
+  const ceja = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  if (expr === 'sorpresa') { ceja(58, 64, 104, 58); ceja(152, 58, 198, 64); }
+  else if (expr === 'serio') { ceja(60, 72, 106, 86); ceja(150, 86, 196, 72); }
+  else if (expr === 'piensa') { ceja(60, 80, 106, 80); ceja(150, 66, 196, 58); }
+  else if (expr === 'feliz') { ceja(60, 74, 104, 68); ceja(152, 68, 196, 74); }
+  else { ceja(60, 78, 106, 74); ceja(150, 74, 196, 78); }
+  // boca
+  const bx = 128 + (expr === 'piensa' ? 14 : 0), by = 196;
+  g.fillStyle = '#5a1f2b'; g.strokeStyle = '#1b1722'; g.lineWidth = 6;
+  if (expr === 'sorpresa') { g.beginPath(); g.ellipse(bx, by, 16, 20 + boca * 6, 0, 0, TAU); g.fill(); g.stroke(); return; }
+  if (expr === 'serio' && boca < 0.2) { g.beginPath(); g.moveTo(bx - 26, by + 6); g.quadraticCurveTo(bx, by - 6, bx + 26, by + 6); g.stroke(); return; }
+  if (expr === 'piensa' && boca < 0.2) { g.beginPath(); g.moveTo(bx - 18, by); g.lineTo(bx + 16, by - 4); g.stroke(); return; }
+  if (boca < 0.12) { g.beginPath(); g.moveTo(bx - 30, by - 4); g.quadraticCurveTo(bx, by + 16, bx + 30, by - 4); g.stroke(); return; }
+  const ancho = expr === 'feliz' ? 40 : 30, alto = 8 + boca * 26;
+  g.beginPath(); g.moveTo(bx - ancho, by - 6); g.quadraticCurveTo(bx, by - 2, bx + ancho, by - 6); g.quadraticCurveTo(bx + ancho * 0.8, by + alto, bx, by + alto + 4); g.quadraticCurveTo(bx - ancho * 0.8, by + alto, bx - ancho, by - 6);
+  g.fill(); g.stroke();
+  g.fillStyle = '#ffffff'; g.fillRect(bx - ancho * 0.6, by - 4, ancho * 1.2, 7);
+  if (boca > 0.5) { g.fillStyle = '#e0607a'; g.beginPath(); g.ellipse(bx, by + alto - 2, ancho * 0.4, 7, 0, 0, TAU); g.fill(); }
+}
+
+function armar() {
+  const piel = toon('#f2c29b'), hoodie = toon('#7b3cff'), hoodie2 = toon('#5a24d6'), pelo = toon('#2b1a12'), negro = toon('#26232e'), cian = toon('#2ee6ff', { emissive: '#0a5a66' }), blanco = toon('#ffffff');
+  const raiz = grupo(ESC, 0, -1.55, 0); P.raiz = raiz;
+  const torso = grupo(raiz, 0, 0, 0); P.torso = torso;
+  cubo(1.5, 1.7, 0.85, hoodie, torso, 0, 0.85, 0);
+  cubo(0.62, 0.62, 0.05, blanco, torso, 0, 1.0, 0.45, 0.02); // logo del pecho
+  const lg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.42, 0.06), hoodie); lg.position.set(-0.1, 1.0, 0.47); torso.add(lg);
+  const lg2 = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.06), hoodie); lg2.position.set(0.08, 1.12, 0.47); lg2.rotation.z = 0.7; torso.add(lg2);
+  const lg3 = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.06), hoodie); lg3.position.set(0.08, 0.88, 0.47); lg3.rotation.z = -0.7; torso.add(lg3);
+  cubo(1.56, 0.3, 0.9, hoodie2, torso, 0, 1.62, 0, 0.03); // capucha doblada
+  // cabeza
+  const cuello = grupo(torso, 0, 1.72, 0); P.cuello = cuello;
+  const cab = grupo(cuello, 0, 0.62, 0); P.cab = cab;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; CTX = cv.getContext('2d');
+  CARA = new THREE.CanvasTexture(cv); CARA.colorSpace = THREE.SRGBColorSpace;
+  const matCara = new THREE.MeshToonMaterial({ map: CARA, gradientMap: piel.gradientMap });
+  const cabeza = cubo(1.25, 1.25, 1.25, [piel, piel, piel, piel, matCara, piel], cab, 0, 0, 0, 0.05);
+  // pelo: bloque arriba + flequillo + atrás
+  cubo(1.35, 0.36, 1.35, pelo, cab, 0, 0.66, 0, 0.04);
+  cubo(1.35, 0.32, 0.22, pelo, cab, 0, 0.42, 0.58, 0.03);
+  cubo(0.4, 0.3, 0.24, pelo, cab, -0.38, 0.28, 0.6, 0.03);
+  cubo(1.35, 0.9, 0.24, pelo, cab, 0, 0.2, -0.6, 0.03);
+  cubo(0.3, 0.3, 0.3, pelo, cab, 0.25, 0.92, 0.1, 0.03);
+  // audífonos
+  cubo(0.14, 0.2, 1.0, negro, cab, -0.7, 0.62, 0, 0.03); cubo(0.14, 0.2, 1.0, negro, cab, 0.7, 0.62, 0, 0.03);
+  cubo(1.54, 0.18, 0.2, negro, cab, 0, 0.92, 0, 0.03);
+  cubo(0.24, 0.5, 0.5, negro, cab, -0.72, 0.05, 0, 0.04); cubo(0.06, 0.32, 0.32, cian, cab, -0.86, 0.05, 0, 0);
+  cubo(0.24, 0.5, 0.5, negro, cab, 0.72, 0.05, 0, 0.04); cubo(0.06, 0.32, 0.32, cian, cab, 0.86, 0.05, 0, 0);
+  // brazos: hombro -> brazo -> codo -> antebrazo -> mano
+  for (const [lado, sx] of [['d', 1], ['i', -1]]) {
+    const hombro = grupo(torso, sx * 0.98, 1.45, 0); P['h' + lado] = hombro;
+    cubo(0.5, 0.9, 0.5, hoodie, hombro, 0, -0.38, 0);
+    const codo = grupo(hombro, 0, -0.82, 0); P['c' + lado] = codo;
+    cubo(0.48, 0.66, 0.48, hoodie2, codo, 0, -0.3, 0);
+    const mano = grupo(codo, 0, -0.72, 0); P['m' + lado] = mano;
+    cubo(0.46, 0.4, 0.46, piel, mano, 0, -0.06, 0);
+    const dedo = cubo(0.13, 0.36, 0.13, piel, mano, sx * 0.1, -0.38, 0.12, 0.03); dedo.visible = false; P['dedo' + lado] = dedo;
+  }
+}
+
+// ---------- poses (ángulos en radianes; todo en bucle de 1 s) ----------
+const POSE = {
+  hablando: (t) => ({ expr: 'normal', talk: 1, hd: [-0.7 + 0.28 * Math.sin(TAU * t), 0, 0.25], cd: [-1.3 + 0.2 * Math.sin(TAU * t + 1), 0, 0], hi: [-0.25, 0, -0.12], ci: [-0.5, 0, 0], cab: [0.06 * Math.sin(TAU * 2 * t), 0.12 * Math.sin(TAU * t), 0], torso: [0, 0.18, 0], bob: 0.03 }),
+  explicando: (t) => ({ expr: 'normal', talk: 1, hd: [-0.9, 0, 0.35 + 0.12 * Math.sin(TAU * t)], cd: [-1.1, 0, 0], hi: [-0.9, 0, -0.35 - 0.12 * Math.sin(TAU * t + 2)], ci: [-1.1, 0, 0], cab: [0.05 * Math.sin(TAU * 2 * t), 0, 0.05 * Math.sin(TAU * t)], torso: [0, 0, 0], bob: 0.03 }),
+  senalando: (t) => ({ expr: 'normal', talk: 1, dedo: 'd', mira: [0.8, -0.6], hd: [-0.5, 0, 2.15 + 0.06 * Math.sin(TAU * t)], cd: [-0.25, 0, 0], md: [0, 0, 0], hi: [-0.2, 0, -0.15], ci: [-0.4, 0, 0], cab: [-0.15, 0.3, -0.05], torso: [0, 0.2, 0], bob: 0.02 }),
+  pensando: (t) => ({ expr: 'piensa', talk: 0.35, mira: [0.7, -0.9], hd: [-0.95, 0, -0.55], cd: [-2.55, 0, 0], md: [0.4, 0, 0], hi: [-0.75, 0, -0.55], ci: [-1.55, 0, 0.0], cab: [-0.15, 0.2, 0.18 + 0.04 * Math.sin(TAU * t)], torso: [0, 0.12, 0], bob: 0.015 }),
+  sorprendido: (t) => ({ expr: 'sorpresa', talk: 0.25, hd: [-0.6, 0, 1.9], cd: [-1.2 - 0.1 * Math.sin(TAU * 2 * t), 0, 0], hi: [-0.6, 0, -1.9], ci: [-1.2 - 0.1 * Math.sin(TAU * 2 * t), 0, 0], cab: [-0.18, 0.05 * Math.sin(TAU * 3 * t), 0], torso: [-0.08, 0, 0], bob: 0.05, temblor: 0.02 }),
+  celebrando: (t) => ({ expr: 'feliz', talk: 0.6, hd: [-0.3, 0, 2.6 + 0.25 * Math.sin(TAU * 2 * t)], cd: [-0.6 - 0.4 * Math.max(0, Math.sin(TAU * 2 * t)), 0, 0], hi: [-0.3, 0, -2.6 - 0.25 * Math.sin(TAU * 2 * t)], ci: [-0.6 - 0.4 * Math.max(0, Math.sin(TAU * 2 * t)), 0, 0], cab: [-0.1, 0.15 * Math.sin(TAU * t), 0], torso: [0, 0.1 * Math.sin(TAU * t), 0], bob: 0.12, salto: true }),
+  negando: (t) => ({ expr: 'serio', talk: 0.5, dedo: 'd', hd: [-1.3, 0, 0.15], cd: [-1.5, 0, 0.25 * Math.sin(TAU * 2 * t)], md: [0, 0, 0], hi: [-0.6, 0, -0.5], ci: [-1.9, 0, 0], cab: [0, 0.3 * Math.sin(TAU * 2 * t), 0], torso: [0, 0, 0], bob: 0.015 }),
+};
+const NOMBRES = Object.keys(POSE);
+
+// boca: patrón que suena a habla (en bucle de 1 s)
+const HABLA = [0, 0.6, 0.9, 0.4, 0.1, 0.7, 1, 0.5, 0.2, 0, 0.5, 0.8, 0.3, 0.6, 0.9, 0.4, 0.1, 0, 0.6, 1, 0.7, 0.3, 0.5, 0.8, 0.4, 0.1, 0.6, 0.9, 0.3, 0];
+
+window.cargar = async s => {
+  S = s; const w = innerWidth, h = innerHeight;
+  POSES = (s.escenas || []).map(e => e.pose && POSE[e.pose] ? e.pose : NOMBRES[POSES.length % NOMBRES.length]);
+  R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.setSize(w, h); R.setPixelRatio(1); R.setClearColor(0x000000, 0);
+  R.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(R.domElement);
+  ESC = new THREE.Scene();
+  CAM = new THREE.PerspectiveCamera(30, w / h, 0.1, 100); CAM.position.set(1.9, 1.2, 10.4); CAM.lookAt(0.35, 0.75, 0);
+  ESC.add(new THREE.HemisphereLight('#ffffff', '#6a5a90', 1.4));
+  const l = new THREE.DirectionalLight('#ffffff', 1.6); l.position.set(3, 5, 6); ESC.add(l);
+  armar();
+};
+
+window.frame = (i, t) => {
+  const nombre = POSES[i] || 'hablando', p = POSE[nombre](t % 1), f = Math.round((t % 1) * 30) % 30;
+  const ap = (g, v) => g && v && g.rotation.set(v[0], v[1], v[2]);
+  ap(P.hd, p.hd); ap(P.cd, p.cd); ap(P.hi, p.hi); ap(P.ci, p.ci); ap(P.md, p.md || [0, 0, 0]); ap(P.mi, p.mi || [0, 0, 0]); ap(P.cab, p.cab); ap(P.torso, p.torso);
+  P.dedod.visible = p.dedo === 'd'; P.dedoi.visible = p.dedo === 'i';
+  const bob = p.salto ? Math.abs(Math.sin(TAU * t)) * p.bob : Math.sin(TAU * 2 * t) * p.bob;
+  P.raiz.position.y = -1.55 + bob; P.raiz.position.x = p.temblor ? Math.sin(TAU * 7 * t) * p.temblor : 0;
+  const blink = (f >= 21 && f <= 23 && i % 2 === 0) ? [0.5, 1, 0.5][f - 21] : 0;
+  const boca = HABLA[f] * p.talk;
+  const m = p.mira || [Math.sin(TAU * t) * 0.15, 0];
+  cara(p.expr, boca, blink, m[0], m[1]); CARA.needsUpdate = true;
+  R.render(ESC, CAM);
+};
+</script>
+</body></html>

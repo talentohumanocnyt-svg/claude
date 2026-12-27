@@ -621,7 +621,7 @@ function editarCanal(c, nuevo = !c) {
   c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto'; c.sfx_tono ??= '';
   const existe = !!(c.id && CANALES.find(x => x.id === c.id));
   const capa = document.createElement('div'); capa.className = 'capa-modal';
-  const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${c[nombre] === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
+  const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${(c[nombre] ?? '') === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
   capa.innerHTML = `<div class="modal" style="border-top:5px solid ${existe ? colorCanal(c.id) : 'var(--linea)'}"><div class="modal-cab"><div><h1 style="font-size:24px">${existe ? `${marcaCanal(c, 16)} ${esc(c.nombre)}` : 'Nuevo canal'}</h1>${existe ? '<div class="ayuda" style="margin:2px 0 0">Todo lo que cambies o conectes aquí es solo para este canal.</div>' : ''}</div><button class="btn mini" id="cerrar">✕</button></div>
   <div class="editor"><div>
     <div class="pestanas" data-grupo="editor"><button data-t="b">📝 Básico</button><button data-t="e">🎨 Estilo</button><button data-t="r">📡 Redes</button><button data-t="p">🗓 Publicación</button><button data-t="i">🧠 IA y referentes</button></div>
@@ -631,6 +631,9 @@ function editarCanal(c, nuevo = !c) {
     <label>Tema / nicho (sé específico)</label><input type="text" id="f-tema" value="${esc(c.tema || '')}" placeholder="Ej: misterios reales de la historia antigua">
     <div class="dos"><div><label>Público</label><input type="text" id="f-publico" value="${esc(c.publico || '')}" placeholder="Ej: hombres 18-34 que aman los datos curiosos"></div>
     <div><label>Voz</label><select id="f-voz"></select></div></div>
+    <label>Motor de voz</label><div class="opciones">${op('voz_motor', 0, [['', '🔊 Normal', 'Rápida y estable (la de siempre)'], ['natural', '🎙 Voz natural', 'Suena humana, tipo ElevenLabs, gratis (Chatterbox). Tarda más en hacer cada video']])}</div>
+    <div class="ayuda">Con «Voz natural» se imita el timbre de la voz elegida arriba. Si quieres una voz propia del canal, pega aquí el enlace (Drive público) de un audio de unos 15 s hablando claro, sin música, tuyo o de alguien que te dio permiso:</div>
+    <input type="text" id="f-vozref" value="${esc(c.voz_ref || '')}" placeholder="Enlace del audio de referencia (opcional)">
     <label>Estrategia de ideas</label><div class="opciones">${op('estrategia', 0, [['replicar', '📈 Replicar lo viral', 'Toma lo que ya funciona en otros idiomas y lo adapta'], ['creativa', '✨ Creativa', 'Ángulos nuevos que nadie está haciendo']])}</div>
     </section><section data-t="e">
     <label>Plantilla de subtítulos</label><div class="opciones">${Object.entries(PL.subtitulos).map(([k, v]) => `<div class="opcion ${c.plantilla.subtitulos === k && !c.plantilla.creativa ? 'sel' : ''}" data-pl="subtitulos" data-val="${k}"><b>${v.nombre}</b></div>`).join('')}</div>
@@ -745,7 +748,7 @@ function editarCanal(c, nuevo = !c) {
   $('#guardar', capa).onclick = e => conCarga(e.currentTarget, async () => {
     c.nombre = $('#f-nombre', capa).value.trim(); c.tema = $('#f-tema', capa).value.trim();
     if (!c.nombre || !c.tema) throw new Error('Ponle nombre y tema al canal');
-    Object.assign(c, { idioma: $('#f-idioma', capa).value, voz: $('#f-voz', capa).value, publico: $('#f-publico', capa).value.trim(), duracion: +$('#f-dur', capa).value,
+    Object.assign(c, { idioma: $('#f-idioma', capa).value, voz: $('#f-voz', capa).value, voz_ref: $('#f-vozref', capa).value.trim(), voz_motor: c.voz_motor || '', publico: $('#f-publico', capa).value.trim(), duracion: +$('#f-dur', capa).value,
       velocidad: $('#v-vel', capa).textContent, cta: $('#f-cta', capa).value.trim(), repertorio: $('#f-rep', capa).value.trim(), notas: $('#f-notas', capa).value.trim(),
       auto: $('#f-auto', capa).checked, por_dia: +$('#f-pordia', capa).value, bucle: $('#f-bucle', capa).checked,
       clones: $$('.f-clon', capa).filter(x => x.checked).map(x => x.value), yt_hora: $('#f-hora', capa).value || '18:00', yt_horas: $('#f-horas', capa).value.trim(),

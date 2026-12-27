@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;overflow:hidden;background:#7ec8ff;font-family:'Archivo Black',Arial Black,sans-serif}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+#mira{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%)}
+#mira:before,#mira:after{content:'';position:absolute;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+#mira:before{left:10px;top:0;width:3px;height:22px}#mira:after{top:10px;left:0;height:3px;width:22px}
+#barra{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);display:flex;gap:3px;padding:4px;background:rgba(0,0,0,.45);border:3px solid rgba(0,0,0,.6);border-radius:4px}
+#barra div{width:46px;height:46px;background:rgba(120,120,130,.55) center/70% no-repeat;border:3px solid rgba(255,255,255,.18);image-rendering:pixelated}
+#barra div.sel{border-color:#fff;box-shadow:0 0 0 2px #000}
+#monedas{position:absolute;left:3%;top:3%;color:#ffe14d;font-size:28px;text-shadow:3px 3px 0 #3a2a00,-1px -1px 0 #3a2a00}
+#vida{position:absolute;left:50%;bottom:calc(2.2% + 64px);transform:translateX(-50%);display:flex;gap:4px}
+#vida i{width:18px;height:16px;background:#e33;clip-path:polygon(50% 100%,0 40%,0 15%,25% 0,50% 15%,75% 0,100% 15%,100% 40%);box-shadow:inset -3px -3px 0 rgba(0,0,0,.3)}
+#tiempo{position:absolute;right:3%;top:3%;color:#fff;font-size:24px;text-shadow:3px 3px 0 #000}
+</style></head>
+<body>
+<div id="hud"><div id="mira"></div><div id="monedas">⬤ 0</div><div id="tiempo">00:00</div><div id="vida"></div><div id="barra"></div></div>
+<script type="module">
+// Gameplay propio y libre de derechos: parkour de bloques en primera persona sobre un río de lava.
+// Todo es función del tiempo (determinista): window.frame(i, t) dibuja el cuadro t de la escena i.
+import * as THREE from './three.module.min.js';
+let S, R, ESC, CAM, BRAZO, OFF = [], SEG = [], MONEDAS = [], LAVA, NUBES = [], BANDERAS = [];
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const smooth = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const rnd = n => () => (n = (n * 16807) % 2147483647) / 2147483647;
+
+// ---------- texturas pixel-art 16x16 hechas a mano (nada copiado) ----------
+function tex(fn, r) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 16; const g = cv.getContext('2d');
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = fn(x, y, r()); g.fillRect(x, y, 1, 1); }
+  const t = new THREE.CanvasTexture(cv); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapNearestFilter; t.colorSpace = THREE.SRGBColorSpace;
+  t.userData = { url: cv.toDataURL() }; return t;
+}
+const hsl = (h, s, l) => `hsl(${h},${s}%,${l}%)`;
+function texturas(r) {
+  const T = {};
+  T.pasto = tex((x, y, q) => hsl(100 + q * 14, 52 + q * 10, 38 + q * 14), r);
+  T.lado = tex((x, y, q) => y < 3 + (q > 0.6 ? 1 : 0) ? hsl(100 + q * 14, 50, 36 + q * 12) : hsl(28 + q * 8, 38 + q * 10, 30 + q * 12), r);
+  T.tierra = tex((x, y, q) => hsl(28 + q * 8, 38 + q * 10, 30 + q * 12), r);
+  T.piedra = tex((x, y, q) => hsl(220, 6, 42 + q * 18 - ((x * 7 + y * 3) % 11 === 0 ? 10 : 0)), r);
+  T.tablas = tex((x, y, q) => (y % 4 === 3) ? hsl(30, 45, 26) : hsl(32 + q * 5, 50, 44 + q * 10 - ((x + (y >> 2) * 5) % 8 === 0 ? 10 : 0)), r);
+  T.oro = tex((x, y, q) => (x === 0 || y === 0) ? hsl(48, 100, 80) : (x === 15 || y === 15) ? hsl(40, 90, 36) : hsl(46 + q * 6, 95, 52 + q * 12), r);
+  T.hielo = tex((x, y, q) => (x + y) % 9 === 0 ? hsl(195, 90, 92) : hsl(198 + q * 6, 70, 72 + q * 12), r);
+  T.neon = tex((x, y, q) => (x === 0 || y === 0 || x === 15 || y === 15) ? hsl(300, 100, 70) : hsl(270 + q * 20, 70, 22 + q * 10), r);
+  T.cian = tex((x, y, q) => (x === 0 || y === 0 || x === 15 || y === 15) ? hsl(180, 100, 65) : hsl(200 + q * 10, 60, 20 + q * 10), r);
+  T.tronco = tex((x, y, q) => hsl(26 + q * 6, 40, 22 + q * 10 + (x % 4 === 0 ? -6 : 0)), r);
+  T.hojas = tex((x, y, q) => q > 0.82 ? hsl(110, 40, 18) : hsl(105 + q * 20, 55, 26 + q * 16), r);
+  T.ladrillo = tex((x, y, q) => (y % 4 === 3 || (x + (y >> 2) % 2 * 4) % 8 === 0) ? hsl(30, 10, 70) : hsl(6 + q * 6, 55, 38 + q * 10), r);
+  T.lava = tex((x, y, q) => hsl(18 + q * 22, 100, 45 + q * 18), r); T.lava.wrapS = T.lava.wrapT = THREE.RepeatWrapping; T.lava.repeat.set(200, 200);
+  return T;
+}
+
+// ---------- recorrido ----------
+function construir(T, r, total) {
+  const M = (t, e) => new THREE.MeshLambertMaterial({ map: t, ...(e ? { emissive: e, emissiveMap: t } : {}) });
+  const tipos = [
+    { arriba: M(T.pasto), lado: M(T.lado), abajo: M(T.tierra), relleno: M(T.tierra), peso: 5 },
+    { arriba: M(T.piedra), lado: M(T.piedra), abajo: M(T.piedra), relleno: M(T.piedra), peso: 3 },
+    { arriba: M(T.tablas), lado: M(T.tablas), abajo: M(T.tablas), relleno: null, peso: 2 },
+    { arriba: M(T.hielo), lado: M(T.hielo), abajo: M(T.hielo), relleno: null, peso: 1.5 },
+    { arriba: M(T.oro), lado: M(T.oro), abajo: M(T.oro), relleno: null, peso: 0.8 },
+    { arriba: M(T.neon, '#ffffff'), lado: M(T.neon, '#ffffff'), abajo: M(T.neon, '#ffffff'), relleno: null, peso: 1.2 },
+    { arriba: M(T.cian, '#ffffff'), lado: M(T.cian, '#ffffff'), abajo: M(T.cian, '#ffffff'), relleno: null, peso: 1.2 },
+    { arriba: M(T.ladrillo), lado: M(T.ladrillo), abajo: M(T.ladrillo), relleno: M(T.ladrillo), peso: 1.5 },
+  ];
+  const elegir = () => { let s = tipos.reduce((a, b) => a + b.peso, 0) * r(); for (const t of tipos) if ((s -= t.peso) <= 0) return t; return tipos[0]; };
+  const bloques = new Map(); // material -> [matrices]
+  const poner = (mat, x, y, z) => { if (!bloques.has(mat)) bloques.set(mat, []); bloques.get(mat).push([x, y, z]); };
+  const caja = new THREE.BoxGeometry(1, 1, 1);
+  // plataformas
+  const plats = []; let x = 0, z = 0, y = 0, ang = 0, tiempo = 0; const VEL = 5.2;
+  plats.push({ x0: -2, x1: 2, z0: -3, z1: 3, y, tipo: tipos[0] });
+  while (tiempo < total + 12) {
+    ang += (r() - 0.5) * 1.1; ang = cl(ang, -1.0, 1.0);
+    const forma = r(); let w, l;
+    if (forma < 0.18) { w = l = 1; } else if (forma < 0.32) { w = 1; l = 4 + Math.floor(r() * 4); } else { w = 3 + Math.floor(r() * 4); l = 3 + Math.floor(r() * 5); }
+    const ult = plats[plats.length - 1], hueco = 2 + Math.floor(r() * 2.6);
+    const cx = (ult.x0 + ult.x1) / 2, cz = (ult.z0 + ult.z1) / 2, rad = Math.max(ult.x1 - ult.x0, ult.z1 - ult.z0) / 2;
+    const d = rad + hueco + Math.max(w, l) / 2;
+    const nx = Math.round(cx + Math.sin(ang) * d), nz = Math.round(cz + Math.cos(ang) * d);
+    const dy = r() < 0.25 ? 1 : r() < 0.35 ? -1 : 0; y = cl(y + dy, -3, 4);
+    const rot = Math.abs(Math.sin(ang)) > 0.6; const ww = rot ? l : w, ll = rot ? w : l;
+    plats.push({ x0: nx - Math.floor(ww / 2), x1: nx - Math.floor(ww / 2) + ww - 1, z0: nz - Math.floor(ll / 2), z1: nz - Math.floor(ll / 2) + ll - 1, y, tipo: elegir() });
+    tiempo += (d + 2) / VEL;
+  }
+  for (const [k, p] of plats.entries()) {
+    const capas = p.tipo.relleno ? 1 + Math.floor(r() * 3) : 0;
+    for (let bx = p.x0; bx <= p.x1; bx++) for (let bz = p.z0; bz <= p.z1; bz++) {
+      poner(p.tipo, bx, p.y, bz);
+      for (let c = 1; c <= capas; c++) if (r() > c * 0.25) poner({ arriba: p.tipo.relleno, lado: p.tipo.relleno, abajo: p.tipo.relleno }, bx, p.y - c, bz);
+    }
+    // árboles y decoración fuera del camino en plataformas grandes
+    if ((p.x1 - p.x0) >= 4 && (p.z1 - p.z0) >= 4 && p.tipo === tipos[0] && r() < 0.6) {
+      const tx = r() < 0.5 ? p.x0 : p.x1, tz = r() < 0.5 ? p.z0 : p.z1, alto = 3 + Math.floor(r() * 2);
+      for (let h = 1; h <= alto; h++) poner({ arriba: M(T.tronco), lado: M(T.tronco), abajo: M(T.tronco), clave: 'tronco' }, tx, p.y + h, tz);
+      for (let ax = -2; ax <= 2; ax++) for (let az = -2; az <= 2; az++) for (let ay = 0; ay < 2; ay++) if (Math.abs(ax) + Math.abs(az) < 4 - ay && r() > 0.1) poner({ arriba: M(T.hojas), lado: M(T.hojas), abajo: M(T.hojas), clave: 'hojas' }, tx + ax, p.y + alto + ay, tz + az);
+    }
+    if (k % 9 === 8) BANDERAS.push({ x: p.x0, y: p.y, z: p.z0 });
+  }
+  // agrupar materiales repetidos (los de relleno/tronco/hojas se crean muchas veces)
+  const porClave = new Map();
+  for (const [m, lista] of bloques) {
+    const clave = m.clave || (m.arriba.map?.uuid + m.lado.map?.uuid);
+    if (!porClave.has(clave)) porClave.set(clave, { m, lista: [] });
+    porClave.get(clave).lista.push(...lista);
+  }
+  const mt = new THREE.Matrix4();
+  for (const { m, lista } of porClave.values()) {
+    const im = new THREE.InstancedMesh(caja, [m.lado, m.lado, m.arriba, m.abajo, m.lado, m.lado], lista.length);
+    lista.forEach(([a, b, c], i) => { mt.makeTranslation(a, b, c); im.setMatrixAt(i, mt); });
+    ESC.add(im);
+  }
+  return { plats, VEL };
+}
+
+// camino: correr por cada plataforma y saltar a la siguiente
+function camino(plats, VEL) {
+  let t = 0; const ojo = 1.62 + 0.5;
+  const centro = p => [(p.x0 + p.x1) / 2, (p.z0 + p.z1) / 2];
+  const borde = (p, a, b) => { // punto donde el segmento a->b sale del rectángulo p (con medio bloque de margen)
+    let u = 1; const dx = b[0] - a[0], dz = b[1] - a[1];
+    for (const [lo, hi, o, dd] of [[p.x0 - 0.45, p.x1 + 0.45, a[0], dx], [p.z0 - 0.45, p.z1 + 0.45, a[1], dz]]) {
+      if (Math.abs(dd) < 1e-6) continue; const uu = Math.max((lo - o) / dd, (hi - o) / dd); u = Math.min(u, uu);
+    }
+    return [a[0] + dx * u, a[1] + dz * u];
+  };
+  let pos = centro(plats[0]);
+  for (let k = 0; k < plats.length - 1; k++) {
+    const p = plats[k], q = plats[k + 1], cq = centro(q);
+    const sal = borde(p, pos, cq), lleg = borde(q, cq, sal);
+    const dRun = Math.hypot(sal[0] - pos[0], sal[1] - pos[1]);
+    if (dRun > 0.05) { SEG.push({ t0: t, t1: t + dRun / VEL, a: pos, b: sal, y0: p.y + ojo, y1: p.y + ojo, salto: 0 }); t += dRun / VEL; }
+    const dJ = Math.hypot(lleg[0] - sal[0], lleg[1] - sal[1]), dur = Math.max(0.42, dJ / (VEL * 1.1));
+    SEG.push({ t0: t, t1: t + dur, a: sal, b: lleg, y0: p.y + ojo, y1: q.y + ojo, salto: 1.1 + Math.max(0, q.y - p.y) * 0.8 });
+    t += dur; pos = lleg;
+    if (q.x1 - q.x0 === 0 && q.z1 - q.z0 === 0) { SEG.push({ t0: t, t1: t + 0.12, a: pos, b: pos, y0: q.y + ojo, y1: q.y + ojo, salto: 0 }); t += 0.12; }
+  }
+}
+let segI = 0;
+function en(t) {
+  while (segI > 0 && SEG[segI].t0 > t) segI--;
+  while (segI < SEG.length - 1 && SEG[segI].t1 < t) segI++;
+  const s = SEG[segI], u = cl((t - s.t0) / Math.max(1e-4, s.t1 - s.t0));
+  return { x: lerp(s.a[0], s.b[0], u), z: lerp(s.a[1], s.b[1], u), y: lerp(s.y0, s.y1, s.salto ? smooth(u) : u) + s.salto * 4 * u * (1 - u), salto: s.salto ? Math.sin(Math.PI * u) : 0, aire: !!s.salto, u };
+}
+
+function brazo() {
+  const g = new THREE.Group();
+  const piel = new THREE.MeshLambertMaterial({ color: '#e0a77a' }), manga = new THREE.MeshLambertMaterial({ color: '#ff7a1a' });
+  const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.5), manga); m1.position.z = 0.18; g.add(m1);
+  const m2 = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.36), piel); m2.position.z = -0.24; g.add(m2);
+  g.renderOrder = 10; g.traverse(o => { if (o.material) { o.material.depthTest = false; o.renderOrder = 10; } });
+  return g;
+}
+
+window.cargar = async s => {
+  S = s; const w = innerWidth, h = innerHeight, r = rnd(s.semilla || 7);
+  let acc = 0; for (const e of s.escenas) { OFF.push(acc); acc += e.dur; }
+  R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(w, h); R.setPixelRatio(1);
+  R.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(R.domElement);
+  ESC = new THREE.Scene();
+  // cielo degradado
+  const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256; const g = cv.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#3d8bff'); gr.addColorStop(0.55, '#8fd0ff'); gr.addColorStop(0.75, '#ffd9a8'); gr.addColorStop(1, '#ff9a55');
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256); const cielo = new THREE.CanvasTexture(cv); cielo.colorSpace = THREE.SRGBColorSpace; ESC.background = cielo;
+  ESC.fog = new THREE.Fog('#ffc58f', 22, 70);
+  CAM = new THREE.PerspectiveCamera(h > w ? 88 : 78, w / h, 0.05, 200); ESC.add(CAM);
+  ESC.add(new THREE.HemisphereLight('#dff1ff', '#ff8a3d', 1.15));
+  const sol = new THREE.DirectionalLight('#fff2dc', 1.5); sol.position.set(30, 60, 20); ESC.add(sol);
+  const T = texturas(r);
+  const { plats, VEL } = construir(T, r, acc);
+  camino(plats, VEL);
+  // lava
+  LAVA = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshBasicMaterial({ map: T.lava }));
+  LAVA.rotation.x = -Math.PI / 2; LAVA.position.y = -14; ESC.add(LAVA);
+  // monedas sobre el camino
+  const geoM = new THREE.CylinderGeometry(0.32, 0.32, 0.08, 20); geoM.rotateX(Math.PI / 2);
+  const matM = new THREE.MeshLambertMaterial({ color: '#ffd23a', emissive: '#8a5a00' });
+  for (let k = 3; k < SEG.length; k += 2) {
+    const sg = SEG[k]; if (sg.salto) continue; const tm = (sg.t0 + sg.t1) / 2, p = en(tm);
+    const m = new THREE.Mesh(geoM, matM); m.position.set(p.x, p.y - 0.95, p.z); m.scale.setScalar(0.8); ESC.add(m); MONEDAS.push({ m, t: tm });
+  }
+  // banderas de control
+  for (const b of BANDERAS) {
+    const palo = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3, 0.12), new THREE.MeshLambertMaterial({ color: '#eeeeee' })); palo.position.set(b.x, b.y + 2, b.z); ESC.add(palo);
+    const tela = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.7, 1.1), new THREE.MeshLambertMaterial({ color: '#ff3b5c', emissive: '#550010' })); tela.position.set(b.x, b.y + 3.1, b.z + 0.6); ESC.add(tela);
+  }
+  // nubes de bloques
+  const mn = new THREE.MeshBasicMaterial({ color: '#ffffff', fog: false, transparent: true, opacity: 0.92 });
+  for (let k = 0; k < 40; k++) {
+    const n = new THREE.Group(); const p = SEG[Math.floor(r() * SEG.length)].a;
+    for (let j = 0; j < 4 + r() * 5; j++) { const b = new THREE.Mesh(new THREE.BoxGeometry(4 + r() * 6, 1.4, 3 + r() * 5), mn); b.position.set(j * 3 - 6, r(), (r() - 0.5) * 4); n.add(b); }
+    n.position.set(p[0] + (r() - 0.5) * 120, 22 + r() * 12, p[1] + (r() - 0.5) * 120); ESC.add(n); NUBES.push(n);
+  }
+  BRAZO = brazo(); BRAZO.scale.setScalar(0.5); CAM.add(BRAZO);
+  // barra de objetos
+  const barra = document.getElementById('barra'); const iconos = [T.pasto, T.piedra, T.tablas, T.oro, T.hielo, T.neon, T.ladrillo, T.cian, T.hojas];
+  iconos.forEach((t, i) => { const d = document.createElement('div'); d.style.backgroundImage = `url(${t.userData.url})`; if (i === 0) d.className = 'sel'; barra.appendChild(d); });
+  document.getElementById('vida').innerHTML = '<i></i>'.repeat(10);
+  if (s.hud === false) document.getElementById('hud').style.display = 'none';
+  const k = Math.min(w, h) / 720; document.getElementById('hud').style.zoom = String(h > w ? 1.05 : 0.8);
+};
+
+window.frame = (i, t) => {
+  const T = OFF[i] + t, p = en(T), dt = 0.12;
+  // mirar hacia adelante en el camino (suavizado)
+  let lx = 0, lz = 0, ly = 0, nn = 0;
+  for (let k = 1; k <= 6; k++) { const q = en(T + k * dt * 1.4); lx += q.x; lz += q.z; ly += q.y; nn++; }
+  en(T); lx /= nn; lz /= nn; ly /= nn;
+  const paso = Math.sin(T * 11) * (p.aire ? 0 : 1);
+  CAM.position.set(p.x, p.y + Math.abs(paso) * 0.06, p.z);
+  CAM.lookAt(lx, lerp(ly - 0.55, ly - 0.2, p.salto), lz);
+  CAM.rotation.z += Math.sin(T * 5.5) * 0.012 * (p.aire ? 0 : 1);
+  CAM.fov = (innerHeight > innerWidth ? 88 : 78) + p.salto * 6; CAM.updateProjectionMatrix();
+  // brazo: se balancea al correr y sube al saltar
+  const hh = 0.62 * Math.tan(CAM.fov * Math.PI / 360), hw = hh * CAM.aspect;
+  BRAZO.position.set(hw * 0.78 + paso * 0.03, -hh * 0.78 + Math.abs(paso) * 0.025 + p.salto * 0.08, -0.62);
+  BRAZO.rotation.set(-0.2 - p.salto * 0.5 + paso * 0.15, -0.35, 0.1);
+  for (const m of MONEDAS) { m.m.visible = T < m.t - 0.05; m.m.rotation.y = T * 3; m.m.position.y += Math.sin(T * 3 + m.t) * 0.002; }
+  const n = MONEDAS.filter(m => T >= m.t - 0.05).length;
+  document.getElementById('monedas').textContent = '⬤ ' + n;
+  const ss = Math.floor(T); document.getElementById('tiempo').textContent = String(Math.floor(ss / 60)).padStart(2, '0') + ':' + String(ss % 60).padStart(2, '0');
+  const sel = Math.floor(T / 7) % 9; [...document.getElementById('barra').children].forEach((d, k) => d.className = k === sel ? 'sel' : '');
+  LAVA.material.map.offset.set(T * 0.6, T * 0.25);
+  NUBES.forEach((c, k) => c.position.x += 0.01 * (1 + k % 3));
+  R.render(ESC, CAM);
+};
+</script>
+</body></html>

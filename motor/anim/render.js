@@ -6,10 +6,10 @@ const fs = require('fs');
 const path = require('path');
 
 (async () => {
-  const [pagina, specPath, salida, W, H, FPS, ESC] = process.argv.slice(2);
+  const [pagina, specPath, salida, W, H, FPS, ESC, MODO] = process.argv.slice(2);  // MODO=png: cuadros PNG transparentes (personaje)
   const w = +W, h = +H, fps = +FPS, esc = +(ESC || 1);
   const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
   const p = await b.newPage({ viewport: { width: Math.round(w / esc), height: Math.round(h / esc) }, deviceScaleFactor: esc });
   p.on('pageerror', e => console.error('ERROR página:', e.message));
   // servidor local (los módulos JS no cargan desde file://)
@@ -22,6 +22,14 @@ const path = require('path');
   await p.evaluate(async s => { await window.cargar(s); }, spec);
   for (let i = 0; i < spec.escenas.length; i++) {
     const dur = spec.escenas[i].dur, n = Math.max(1, Math.round(dur * fps));
+    if (MODO === 'png') {  // cuadros con transparencia en salida/pose_i/f_000.png
+      const dir = path.join(salida, `pose_${i}`); fs.mkdirSync(dir, { recursive: true });
+      for (let f = 0; f < n; f++) {
+        await p.evaluate(([i, t]) => window.frame(i, t), [i, f / fps]);
+        await p.screenshot({ type: 'png', omitBackground: true, path: path.join(dir, `f_${String(f).padStart(3, '0')}.png`) });
+      }
+      console.log(`pose ${i + 1}/${spec.escenas.length} (${n} cuadros)`); continue;
+    }
     const out = path.join(salida, `anim_${String(i).padStart(3, '0')}.mp4`);
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-vf', `scale=${w}:${h},format=yuv420p`,
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });

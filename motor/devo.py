@@ -10,7 +10,9 @@ from .util import log, W, H, FPS, FUENTES, HORIZONTAL, DATA, leer_json
 ESC = (W / 1920) * 1.3 if HORIZONTAL else W / 1080  # escala de dibujo (en 16:9 las tarjetas van más grandes)
 ARCH = {"Anton": "Anton-Regular.ttf", "Archivo Black": "ArchivoBlack-Regular.ttf", "Montserrat Black": "ArchivoBlack-Regular.ttf", "Bebas Neue": "BebasNeue-Regular.ttf",
         "Poppins ExtraBold": "Poppins-ExtraBold.ttf", "Luckiest Guy": "LuckiestGuy-Regular.ttf"}
-TIPOS = ("titulo", "contador", "grafica", "lista", "comparacion", "pasos", "emoji", "nada")
+TIPOS = ("titulo", "contador", "grafica", "lista", "comparacion", "pasos", "emoji", "imagen", "nada")
+POSES = ("hablando", "explicando", "senalando", "pensando", "sorprendido", "celebrando", "negando")
+RECURSOS = "https://github.com/talentohumanocnyt-svg/claude/releases/download/recursos"
 FONDOS = ["video game gameplay screen", "first person parkour", "racing video game", "neon tunnel loop", "satisfying kinetic", "abstract technology loop"]
 
 PROMPT = """Eres motion designer de un canal de YouTube de alta retención (voz en off sobre gameplay, con tarjetas animadas encima).
@@ -23,11 +25,13 @@ Para CADA escena elige UN gráfico que refuerce lo que se dice (o "nada" en ~20 
 - comparacion: {{"mal":"lo que NO hacer","bien":"lo que sí"}}
 - pasos: {{"numero":2,"total":5,"titulo":"nombre del paso"}}
 - emoji: {{"emoji":"uno de: {emojis}","texto":"2-4 palabras"}}
+- imagen: una foto real de lo que se nombra (un celular, una persona editando, dinero, una miniatura…): {{"busqueda":"2-4 palabras EN INGLÉS para buscar la foto","texto":"etiqueta de 1-3 palabras o vacío"}}. Úsala en ~1 de cada 4 escenas.
 NUNCA inventes cifras que la narración no dice. Textos en el idioma del video, cortos y potentes.
 Si la escena dura más de 5 s, añade "extra": un segundo gráfico (mismo formato) que aparece a la mitad, para que la pantalla cambie cada 2-4 s.
-Además "reaccion": un emoji de la lista para la mascota cuando la escena sorprende (o "" casi siempre).
+Además "reaccion": un emoji de la lista para el personaje cuando la escena sorprende (o "" casi siempre).
+Y "pose": lo que hace el personaje del canal mientras se dice esa frase: hablando | explicando | senalando (señala el gráfico) | pensando (pregunta, duda) | sorprendido (dato fuerte) | celebrando (logro, resultado bueno) | negando (error, lo que NO hay que hacer). Varía: no repitas la misma más de 2 veces seguidas.
 Escenas: {escenas}
-Responde SOLO JSON: {{"escenas":[{{"tipo":"...","texto":"(para titulo)","datos":{{...}},"reaccion":"","extra":{{"tipo":"...","texto":"","datos":{{}}}}}}]}} con EXACTAMENTE {n} escenas (el "extra" es opcional)."""
+Responde SOLO JSON: {{"escenas":[{{"tipo":"...","texto":"(para titulo)","datos":{{...}},"reaccion":"","pose":"hablando","extra":{{"tipo":"...","texto":"","datos":{{}}}}}}]}} con EXACTAMENTE {n} escenas (el "extra" es opcional)."""
 
 EMOJIS = ["Exploding head", "Thinking face", "Fire", "Rocket", "Money bag", "Chart increasing", "Chart decreasing", "Eyes", "Check mark button",
           "Cross mark button", "Trophy", "Light bulb", "Warning", "Hundred points", "Party popper", "Bar chart", "Face with open eyes and hand over mouth"]
@@ -151,8 +155,18 @@ def _cuadro(g, est, t, emoji_img):
     """Dibuja el gráfico `g` en el instante t (s desde que aparece). Devuelve una imagen RGBA del tamaño del video."""
     lienzo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     tipo, dt = g.get("tipo"), g.get("datos") or {}
-    cx, cy = W / 2, (H * 0.42 if HORIZONTAL else H * 0.46)  # en vertical, entre el subtítulo de arriba y las palabras de golpe
+    cx, cy = (W * 0.40, H * 0.42) if HORIZONTAL else (W / 2, H * 0.38)  # en vertical deja abajo sitio para la palabra clave y el personaje
     ancho_max = W * (0.62 if HORIZONTAL else 0.86)
+    if tipo == "imagen":
+        card = g.get("_card")
+        if card is None:
+            return lienzo
+        _pegar(lienzo, card, cx, cy, t)
+        if dt.get("texto") and t > 0.25:
+            capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            _texto_resaltado(ImageDraw.Draw(capa), (cx, cy + card.height / 2 + 40 * ESC), "*" + str(dt["texto"]).strip("*") + "*", _f(est.fuente, 70 * ESC), est, ancho_max)
+            lienzo.alpha_composite(_sombra(capa))
+        return lienzo
     if tipo == "titulo":
         capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         _texto_resaltado(ImageDraw.Draw(capa), (cx, cy), str(g.get("texto") or ""), _f(est.fuente, 96 * ESC), est, ancho_max)
@@ -177,9 +191,11 @@ def _cuadro(g, est, t, emoji_img):
         v = desde + (meta - desde) * _ease(t / 0.9)
         d.text((40 * ESC, 34 * ESC), str(dt.get("etiqueta") or "")[:28], font=_cabe(str(dt.get("etiqueta") or "")[:28], "Poppins ExtraBold", 40 * ESC, tw - 80 * ESC), fill=(190, 196, 210, 255))
         cifra = f"{dt.get('prefijo', '')}{_num(v)}"
+        suf = str(dt.get("sufijo") or "").strip()[:20]
+        if 0 < len(suf) <= 3:  # «%», «K», «M»: van pegados al número
+            cifra, suf = cifra + suf, ""
         fc = _f(est.fuente, 120 * ESC)
         d.text((40 * ESC, 88 * ESC), cifra, font=fc, fill=est.color)
-        suf = str(dt.get("sufijo") or "").strip()[:20]
         if suf:
             d.text((44 * ESC, 222 * ESC), suf, font=_cabe(suf, "Poppins ExtraBold", 44 * ESC, tw - 80 * ESC), fill=(230, 232, 240, 255))
         if dt.get("subida") and t > 0.6:
@@ -228,14 +244,14 @@ def _cuadro(g, est, t, emoji_img):
             d.text((120 * ESC, y + 8 * ESC), it, font=_cabe(it, "Poppins ExtraBold", 46 * ESC, tw - 160 * ESC), fill=est.color)
         return _pegar(lienzo, card, cx, cy, t)
     if tipo == "comparacion":
-        tw, th = 600 * ESC, 300 * ESC
+        tw, th = (600 * ESC, 300 * ESC) if HORIZONTAL else (860 * ESC, 330 * ESC)
         for k, (txt, col, signo) in enumerate([(dt.get("mal", ""), est.rojo, False), (dt.get("bien", ""), est.verde, True)]):
             if t < k * 0.35:
                 continue
             card = _tarjeta(tw, th, est, borde=_rgb(col, 230))
             d = ImageDraw.Draw(card)
             _check(d, 34 * ESC, 30 * ESC, 60 * ESC, col, signo)
-            _texto_resaltado(d, (tw / 2, th * 0.62), str(txt)[:60], _f("Poppins ExtraBold", 44 * ESC), est, tw - 60 * ESC)
+            _texto_resaltado(d, (tw / 2, th * 0.62), str(txt)[:60], _f("Poppins ExtraBold", (44 if HORIZONTAL else 58) * ESC), est, tw - 60 * ESC)
             if HORIZONTAL:
                 _pegar(lienzo, card, cx + (k - 0.5) * (tw + 50 * ESC), cy, t - k * 0.35)
             else:
@@ -279,9 +295,69 @@ def _emoji(nombre):
         return None
 
 
+def _bajar(url, destino):
+    import requests
+    try:
+        with requests.get(url, stream=True, timeout=120) as r:
+            if r.status_code != 200:
+                return None
+            with open(destino, "wb") as f:
+                for b in r.iter_content(1 << 20):
+                    f.write(b)
+        return destino if Path(destino).stat().st_size > 50_000 else None
+    except Exception as e:
+        log("No bajó", url, str(e)[:120])
+        return None
+
+
+def _render(pagina, spec, carpeta, w, h, escala="1", modo=""):
+    from .animacion import _asegurar_navegador, AQUI
+    _asegurar_navegador()
+    ruta = Path(carpeta) / f"spec_{Path(pagina).stem}.json"
+    ruta.write_text(json.dumps(spec), encoding="utf-8")
+    args = ["node", str(AQUI / "render.js"), str(AQUI / pagina), str(ruta), str(carpeta), str(w), str(h), str(FPS), escala] + ([modo] if modo else [])
+    r = subprocess.run(args, cwd=AQUI, capture_output=True, text=True, timeout=3600)
+    if r.returncode != 0:
+        raise RuntimeError(f"{pagina} no se renderizó: " + (r.stderr or r.stdout)[-400:])
+
+
+def _gameplay(carpeta):
+    """Gameplay propio (parkour de bloques en primera persona, hecho por código: cero derechos de autor).
+    Se renderiza una vez y queda guardado en el release «recursos»; aquí solo se baja."""
+    orient = "h" if HORIZONTAL else "v"
+    destino = Path(carpeta) / f"parkour_{orient}.mp4"
+    if _bajar(f"{RECURSOS}/parkour_{orient}.mp4", destino):
+        return destino
+    log("🎮 Renderizando el gameplay propio (no estaba guardado)…")
+    sub = Path(carpeta) / "parkour"
+    sub.mkdir(exist_ok=True)
+    _render("parkour.html", {"escenas": [{"dur": 120}], "semilla": 7 if orient == "v" else 11}, sub, W, H, "1.5")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(sub / "anim_000.mp4"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(destino)], check=True)
+    if os.environ.get("GITHUB_ACTIONS"):  # lo guardo para las próximas corridas
+        repo = os.environ.get("GITHUB_REPOSITORY", "talentohumanocnyt-svg/claude")
+        if subprocess.run(["gh", "release", "view", "recursos", "--repo", repo], capture_output=True).returncode != 0:
+            subprocess.run(["gh", "release", "create", "recursos", "--repo", repo, "--title", "Recursos de la fábrica", "--prerelease",
+                            "--notes", "Recursos propios (gameplay hecho por código, sin derechos de terceros)."], capture_output=True)
+        r = subprocess.run(["gh", "release", "upload", "recursos", str(destino), "--clobber", "--repo", repo], capture_output=True, text=True)
+        log("🎮 Gameplay guardado para las próximas veces" if r.returncode == 0 else f"⚠ No guardé el gameplay: {r.stderr[-200:]}")
+    return destino
+
+
 def _fondo(carpeta, total, busquedas):
-    """Una pista larga de gameplay/loops libres de derechos (Pexels), oscurecida un poco; si no hay, rejilla animada."""
+    """La pista de fondo: el gameplay propio en bucle (empieza en un punto al azar); si falla, loops de Pexels; si no, rejilla."""
     salida = carpeta / "devo_fondo.mp4"
+    try:
+        gp = _gameplay(carpeta)
+        from .util import duracion
+        largo = duracion(str(gp))
+        ini = random.uniform(0, max(0.0, largo - 20))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-ss", f"{ini:.2f}", "-i", str(gp), "-t", f"{total + 2:.2f}", "-an",
+                        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(salida)], check=True, capture_output=True)
+        return salida, True
+    except Exception as e:
+        log("⚠ Sin gameplay propio:", str(e)[:200])
     clips, acum = [], 0.0
     for k, q in enumerate(busquedas * 2):
         if acum >= min(total, 240) and len(clips) >= 3:
@@ -316,19 +392,70 @@ def _fondo(carpeta, total, busquedas):
     return salida, False
 
 
+def _personaje(carpeta):
+    """Renderiza el personaje del canal en todas sus poses (bucles de 1 s con fondo transparente). Devuelve {pose: carpeta}."""
+    sub = Path(carpeta) / "personaje"
+    sub.mkdir(exist_ok=True)
+    _render("personaje.html", {"escenas": [{"dur": 1, "pose": p} for p in POSES]}, sub, 820, 840, "1", "png")
+    out = {p: sub / f"pose_{k}" for k, p in enumerate(POSES) if (sub / f"pose_{k}" / "f_000.png").exists()}
+    if len(out) < 3:
+        raise RuntimeError("faltan poses")
+    # recorto el espacio vacío (la misma caja para todas las poses, para que no salte de tamaño)
+    caja = None
+    for d in out.values():
+        for f in sorted(d.glob("f_*.png"))[::5]:
+            b = Image.open(f).getchannel("A").getbbox()
+            if b:
+                caja = b if caja is None else (min(caja[0], b[0]), min(caja[1], b[1]), max(caja[2], b[2]), max(caja[3], b[3]))
+    if caja:
+        caja = (max(0, caja[0] - 6), max(0, caja[1] - 6), min(820, caja[2] + 6), min(840, caja[3] + 6))
+        for d in out.values():
+            for f in d.glob("f_*.png"):
+                Image.open(f).crop(caja).save(f, compress_level=1)
+    return out
+
+
+def _pose_auto(g, previas):
+    """Si la IA no eligió pose, una que pegue con el gráfico (y sin repetir 3 veces seguidas)."""
+    p = g.get("pose") if g.get("pose") in POSES else {
+        "comparacion": "negando", "titulo": "senalando", "lista": "explicando", "pasos": "explicando", "contador": "sorprendido",
+        "grafica": "celebrando" if (g.get("datos") or {}).get("tendencia") in ("sube", "explota") else "pensando",
+        "emoji": "sorprendido", "imagen": "senalando"}.get(g.get("tipo"), "hablando")
+    if len(previas) >= 2 and previas[-1] == previas[-2] == p:
+        p = "explicando" if p != "explicando" else "hablando"
+    return p
+
+
+def _marco(ruta):
+    """Foto en tarjeta: recorte 4:3, esquinas redondeadas, borde blanco y un poco girada."""
+    img = Image.open(ruta).convert("RGB")
+    ancho = int((W * 0.46) if HORIZONTAL else W * 0.74)
+    alto = int(ancho * 0.75)
+    r = max(ancho / img.width, alto / img.height)
+    img = img.resize((int(img.width * r) + 1, int(img.height * r) + 1), Image.LANCZOS)
+    img = img.crop(((img.width - ancho) // 2, (img.height - alto) // 2, (img.width - ancho) // 2 + ancho, (img.height - alto) // 2 + alto))
+    b = int(14 * ESC)
+    card = Image.new("RGBA", (ancho + 2 * b, alto + 2 * b), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle([0, 0, card.width - 1, card.height - 1], radius=int(30 * ESC), fill=(255, 255, 255, 255))
+    masc = Image.new("L", (ancho, alto), 0)
+    ImageDraw.Draw(masc).rounded_rectangle([0, 0, ancho - 1, alto - 1], radius=int(20 * ESC), fill=255)
+    card.paste(img, (b, b), masc)
+    return card.rotate(random.choice([-3, -2, 2, 3]), expand=True, resample=Image.BICUBIC)
+
+
 def _normalizar(x):
     """La IA a veces anida el gráfico ({"grafico": {...}}) o pone los datos sueltos: lo dejo en {tipo, texto, datos, reaccion, extra}."""
     if not isinstance(x, dict):
         return {"tipo": "nada"}
     for k in ("grafico", "graphic", "grafica_escena"):
         if isinstance(x.get(k), dict):
-            x = {**x[k], "reaccion": x.get("reaccion", x[k].get("reaccion", "")), **({"extra": x["extra"]} if x.get("extra") else {})}
+            x = {**x[k], "reaccion": x.get("reaccion", x[k].get("reaccion", "")), "pose": x.get("pose") or x[k].get("pose", ""), **({"extra": x["extra"]} if x.get("extra") else {})}
     tipo = str(x.get("tipo") or x.get("type") or "").lower().strip()
     tipo = {"title": "titulo", "título": "titulo", "counter": "contador", "chart": "grafica", "gráfica": "grafica", "list": "lista",
-            "comparación": "comparacion", "steps": "pasos", "paso": "pasos"}.get(tipo, tipo)
-    datos = x.get("datos") if isinstance(x.get("datos"), dict) else {k: v for k, v in x.items() if k not in ("tipo", "type", "texto", "reaccion", "extra")}
+            "comparación": "comparacion", "steps": "pasos", "paso": "pasos", "image": "imagen", "foto": "imagen", "photo": "imagen"}.get(tipo, tipo)
+    datos = x.get("datos") if isinstance(x.get("datos"), dict) else {k: v for k, v in x.items() if k not in ("tipo", "type", "texto", "reaccion", "extra", "pose")}
     out = {"tipo": tipo if tipo in TIPOS else ("titulo" if x.get("texto") else "nada"), "texto": x.get("texto") or datos.get("texto") or datos.get("titulo") or "",
-           "datos": datos, "reaccion": x.get("reaccion") or ""}
+           "datos": datos, "reaccion": x.get("reaccion") or "", "pose": str(x.get("pose") or "").lower().replace("ñ", "n").strip()}
     if isinstance(x.get("extra"), dict):
         out["extra"] = _normalizar(x["extra"])
     return out
@@ -354,12 +481,28 @@ def generar(g, escenas_t, carpeta, canal):
         gs.append({"tipo": "titulo", "texto": " ".join(escenas[len(gs)]["texto"].split()[:5])} if len(gs) % 3 == 0 else {"tipo": "nada"})
     total = sum(d for _, d in escenas_t)
     fondo, real = _fondo(carpeta, total, canal.get("fondo_busquedas") or FONDOS)
-    log(f"🎮 Fondo {'de gameplay/loops de Pexels' if real else 'de rejilla'} · {len(escenas)} escenas con gráficos")
-    mascota = _emoji(canal.get("mascota") or "Robot")
-    if mascota:
-        lado = int(190 * ESC)
-        mascota = mascota.resize((lado, lado), Image.LANCZOS)
-        mascota.save(carpeta / "devo_mascota.png")
+    log(f"🎮 Fondo {'de gameplay' if real else 'de rejilla'} · {len(escenas)} escenas con gráficos")
+    poses, mascota = {}, None
+    try:
+        poses = _personaje(carpeta)
+        log(f"🧍 Personaje listo ({len(poses)} poses)")
+    except Exception as e:
+        log("⚠ El personaje no salió; uso la mascota emoji:", str(e)[:200])
+        mascota = _emoji(canal.get("mascota") or "Robot")
+        if mascota:
+            lado = int(190 * ESC)
+            mascota.resize((lado, lado), Image.LANCZOS).save(carpeta / "devo_mascota.png")
+    # tamaño y lugar del personaje: abajo a la izquierda en vertical (la cara libre de la interfaz de Shorts), abajo a la derecha en horizontal
+    asp = 840 / 820
+    if poses:
+        with Image.open(next(iter(poses.values())) / "f_000.png") as im0:
+            asp = im0.height / im0.width
+    if HORIZONTAL:
+        pj_h = int(H * 0.50); pj_w = int(pj_h / asp); pj_x, pj_y = W - pj_w - int(W * 0.005), H - pj_h + int(H * 0.03)
+    else:
+        pj_w = int(W * 0.64); pj_h = int(pj_w * asp); pj_x, pj_y = -int(W * 0.05), int(H * 0.605)
+    pj_w, pj_h = pj_w // 2 * 2, pj_h // 2 * 2
+    previas = []
     clips = []
     for i, (ini, d) in enumerate(escenas_t):
         gi = gs[i] if i < len(gs) and isinstance(gs[i], dict) else {"tipo": "nada"}
@@ -371,6 +514,17 @@ def generar(g, escenas_t, carpeta, canal):
         capas = []  # (carpeta_seq, n_cuadros, inicio, fin)
         for k_p, (gp, a, b) in enumerate(partes):
             tipo = gp.get("tipo") if gp.get("tipo") in TIPOS else "nada"
+            if tipo == "imagen":
+                q = str((gp.get("datos") or {}).get("busqueda") or gp.get("texto") or "").strip()
+                foto = visuales.pexels_foto(q, dir_s / f"foto_{k_p}.jpg") if q else None
+                if foto:
+                    try:
+                        gp["_card"] = _marco(foto["ruta"])
+                    except Exception as e:
+                        log("Foto inservible:", str(e)[:100])
+                if gp.get("_card") is None:
+                    tipo = "titulo" if (gp.get("datos") or {}).get("texto") else "nada"
+                    gp["texto"] = (gp.get("datos") or {}).get("texto", "")
             gp["tipo"] = tipo
             if tipo == "nada":
                 continue
@@ -387,7 +541,7 @@ def generar(g, escenas_t, carpeta, canal):
             reac.resize((r, r), Image.LANCZOS).save(dir_s / "reac.png")
         out = carpeta / f"anim_{i:03d}.mp4"
         cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{ini:.3f}", "-t", f"{d + 0.05:.3f}", "-i", str(fondo)]
-        filtros = [f"[0:v]scale=w='iw*(1+0.06*exp(-t*5))':h=-2:eval=frame,crop={W}:{H}{',eq=brightness=-0.10:saturation=0.9' if real else ''},setsar=1[b0]"]
+        filtros = [f"[0:v]scale=w='iw*(1+0.06*exp(-t*5))':h=-2:eval=frame,crop={W}:{H}{',eq=brightness=-0.05:saturation=0.95' if real else ''},setsar=1[b0]"]
         ult, k = "b0", 1
         for k_p, n, a, b in capas:
             cmd += ["-itsoffset", f"{a:.3f}", "-framerate", str(FPS), "-i", str(dir_s / f"p{k_p}_s%03d.png"),
@@ -396,7 +550,23 @@ def generar(g, escenas_t, carpeta, canal):
             filtros += [f"[{ult}][{k}:v]overlay=0:0:eof_action=pass[g{k_p}a]",
                         f"[g{k_p}a][{k + 1}:v]overlay=0:0:enable='between(t,{a + n / FPS:.3f},{fin:.3f})'[g{k_p}b]"]
             ult, k = f"g{k_p}b", k + 2
-        if mascota:
+        if poses:
+            # una pose por mitad de escena si hay segundo gráfico; cada cambio de pose entra con un saltito
+            tramos = [(gp, a, b) for gp, a, b in partes]
+            for k_t, (gp, a, b) in enumerate(tramos):
+                pose = _pose_auto(gp if gp.get("pose") or k_t else gi, previas)
+                previas.append(pose)
+                cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 0.05:.3f}", "-i", str(poses.get(pose) or next(iter(poses.values()))) + "/f_%03d.png"]
+                fin = d + 1 if b >= d else b
+                filtros.append(f"[{k}:v]scale={pj_w}:{pj_h}[pj{k_t}]")
+                filtros.append(f"[{ult}][pj{k_t}]overlay=x={pj_x}:y='{pj_y}+{int(40 * ESC)}*exp(-(t-{a:.3f})*14)':enable='between(t,{a:.3f},{fin:.3f})'[pp{k_t}]")
+                ult, k = f"pp{k_t}", k + 1
+            if reac:
+                cmd += ["-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(dir_s / "reac.png")]
+                rx = pj_x + int(pj_w * (0.02 if HORIZONTAL else 0.72))
+                filtros.append(f"[{ult}][{k}:v]overlay=x={rx}:y={pj_y + int(pj_h * 0.08)}:enable='gte(t,0.15)'[b4]")
+                ult, k = "b4", k + 1
+        elif mascota:
             cmd += ["-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(carpeta / "devo_mascota.png")]
             mx = int(40 * ESC)
             my = f"H-h-{int((40 if HORIZONTAL else 210) * ESC)}+{int(10 * ESC)}*sin(2*PI*1.2*t)"

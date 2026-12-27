@@ -1,4 +1,5 @@
-"""Voz: edge-tts (gratis, con tiempos por palabra). Respaldo: Piper (offline)."""
+"""Voz: edge-tts (gratis, con tiempos por palabra). Voz natural: Chatterbox (codigo abierto, licencia MIT) con el timbre
+de una voz de referencia. Respaldo: Piper (offline)."""
 import asyncio, re, subprocess, sys, os
 from pathlib import Path
 import numpy as np
@@ -94,6 +95,80 @@ def _piper(texto, idioma, wav, carpeta):
             v.synthesize_wav(texto, wf)
         else:
             v.synthesize(texto, wf)
+
+
+_CB = {}
+
+
+def _chatterbox(texto, idioma, ref, salida):
+    """Chatterbox Multilingual en CPU. La primera vez instala la libreria y baja el modelo (unos minutos)."""
+    if "modelo" not in _CB:
+        try:
+            import chatterbox  # noqa
+        except ImportError:
+            log("🎙 Instalando la voz natural (solo la primera vez en esta corrida)…")
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--extra-index-url", "https://download.pytorch.org/whl/cpu", "chatterbox-tts"], check=True)
+        import torch
+        torch.set_num_threads(max(1, os.cpu_count() or 2))
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        _CB["modelo"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    import torch, wave
+    m = _CB["modelo"]
+    with torch.inference_mode():
+        wav = m.generate(texto, language_id=(idioma or "es")[:2], audio_prompt_path=str(ref), exaggeration=0.55, cfg_weight=0.45)
+    a = wav.squeeze().cpu().numpy().astype(np.float32)
+    pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
+    with wave.open(str(salida), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(m.sr)
+        wf.writeframes(pcm.tobytes())
+
+
+FRASE_REF = {"es": "Hola, ¿qué tal? Hoy te voy a contar algo que casi nadie sabe, y te va a cambiar la forma de ver esto. Quédate hasta el final, porque lo mejor viene al último.",
+             "en": "Hey, what's up? Today I'm going to tell you something almost nobody knows, and it's going to change how you see this. Stay until the end."}
+
+
+def referencia_natural(canal, idioma, voz, velocidad, carpeta):
+    """El timbre que imita la voz natural: el audio que subio el usuario (voz_ref, con permiso de esa persona) o, si no hay, una frase de la voz normal del canal."""
+    carpeta = Path(carpeta)
+    ref = carpeta / "voz_ref.wav"
+    if ref.exists():
+        return ref
+    url = (canal or {}).get("voz_ref")
+    if url:
+        try:
+            from .gameplay import bajar
+            crudo = bajar(url, carpeta / "voz_ref_crudo")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(crudo), "-t", "20", "-ac", "1", "-ar", "24000", str(ref)], check=True)
+            return ref
+        except Exception as e:
+            log("⚠ No pude usar el audio de referencia:", str(e)[:150])
+    mp3 = carpeta / "voz_ref.mp3"
+    asyncio.run(_edge(FRASE_REF.get((idioma or "es")[:2], FRASE_REF["es"]), voz, velocidad, mp3))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "24000", str(ref)], check=True)
+    return ref
+
+
+def sintetizar_natural(texto, idioma, voz, velocidad, carpeta, n, ref):
+    """Voz natural con tiempos por palabra: los tiempos salen de edge-tts (mismo texto) escalados a la duracion real."""
+    carpeta = Path(carpeta)
+    wav = carpeta / f"vozn_{n:02d}.wav"
+    _chatterbox(texto, idioma, ref, wav)
+    audio, _ = _recortar(decodificar(wav))
+    if len(audio) < SR * 0.3:
+        raise RuntimeError("voz natural vacía")
+    pals = None
+    try:
+        mp3 = carpeta / f"voz_{n:02d}.mp3"
+        crudas = asyncio.run(_edge(texto, voz, velocidad, mp3))
+        ref_a, ini = _recortar(decodificar(mp3))
+        k = (len(audio) / SR) / max(0.3, len(ref_a) / SR)
+        if crudas:
+            pals = _alinear(texto, [{"w": p["w"], "s": max(0, p["s"] - ini) * k, "e": max(0, p["e"] - ini) * k} for p in crudas])
+    except Exception:
+        pals = None
+    return audio, pals or _proporcional(texto, len(audio) / SR)
 
 
 def sintetizar(texto, idioma, voz, velocidad, carpeta, n):
