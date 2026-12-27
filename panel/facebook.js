@@ -40,7 +40,8 @@ async function verFacebook() {
       <span class="chip ${pag.auto ? 'v' : ''}">${pag.auto ? 'Automático cada día' : 'Manual'}</span><span class="chip">${pag.publicar === 'auto' ? 'Se programan solos' : 'Los apruebo yo'}</span>
       <span class="chip ${ok ? 'v' : ''}">${ok ? '📘 Conectada: ' + esc(pag.meta.pagina || '') : '📘 Sin conectar'}</span></div>
     ${pag.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(pag.meta_error)}</div>` : ''}
-    <div class="ayuda">${posts.length} posts hechos · ${pub.length} con datos · ${borr.length} esperando aprobación</div></div>
+    <div class="ayuda">${posts.length} posts hechos · ${pub.length} con datos · ${borr.length} esperando aprobación</div>
+    ${(() => { const prox = posts.filter(p => p.estado === 'programado' && p.fb?.publica && new Date(p.fb.publica) > new Date()).sort((a, b) => new Date(a.fb.publica) - new Date(b.fb.publica)); return prox.length ? `<div style="margin-top:6px">⏰ Próximo post: <b>${esc(fbHora(prox[0].fb.publica))}</b> · ${prox.length} en cola hasta ${esc(fbHora(prox[prox.length - 1].fb.publica))}</div>` : ''; })()}</div>
     <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
       <div class="fila"><select id="fb-n" style="width:auto">${[5, 10, 20, 30].map(n => `<option ${n === Math.min(30, +pag.por_dia || 30) ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="btn pri" id="fb-hacer" style="flex:1">🖼 Hacer posts ahora</button></div>
       ${ok ? `<button class="btn ${borr.length ? 'pri' : ''}" id="fb-prog" ${borr.length ? '' : 'disabled'}>📤 Aprobar y programar ${borr.length || ''} borradores</button>` : `<button class="btn pri" id="fb-con">📘 Conectar mi página</button>`}
@@ -50,6 +51,9 @@ async function verFacebook() {
     <p style="margin:10px 0 6px">${esc(rec.resumen)}</p>
     <div class="chips">${(rec.tipos || []).map(t => `<span class="chip" title="${esc(t.como || '')}">${esc(t.tipo)} · ${t.peso || '?'}</span>`).join('')}</div>
     <div class="ayuda">Diseño: ${(dis.plantillas || []).join(', ')} · ${esc(dis.fuente || '')} <span class="muestra" style="background:${esc(dis.color_texto || '#fff')}"></span> <span class="muestra" style="background:${esc(dis.color_fondo || '#111')}"></span> <span class="muestra" style="background:${esc(dis.color_acento || '#ff0')}"></span> · Tono: ${esc(rec.tono || '')}</div></details>` : ''}
+  ${Object.keys(datos.horas || {}).length ? `<div class="tarjeta" style="margin-top:12px"><b>🕒 Horas que más rinden</b> <span class="ayuda">— la fábrica pone más posts en estas horas</span>
+    <div class="chips">${Object.entries(datos.horas).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([h, w]) => `<span class="chip ${w > 1.15 ? 'v' : ''}">${String(h).padStart(2, '0')}:00 · ${w > 1 ? '+' : ''}${Math.round((w - 1) * 100)}%</span>`).join('')}</div></div>`
+    : `<div class="ayuda" style="margin-top:10px">🕒 Por ahora reparte los posts parejo en el día. Cuando haya unos 20 publicados con reacciones, aprende a qué horas responde tu público y pone más posts ahí.</div>`}
   ${rank.length ? `<div class="tarjeta" style="margin-top:12px"><b>📈 Lo que mejor funciona en tu página</b>${rank.map(([t, v, n]) => `<div class="ayuda">• <b>${esc(t)}</b>: ${Math.round(v)} interacciones promedio (${n} posts)</div>`).join('')}</div>` : ''}
   <div class="fila" style="justify-content:space-between;margin:22px 0 10px"><h2 style="margin:0">Posts</h2>
     <select id="fb-f" style="width:auto"><option value="">Todos</option><option value="borrador">Borradores</option><option value="programado">Programados</option><option value="publicado">Publicados</option><option value="error">Con error</option></select></div>

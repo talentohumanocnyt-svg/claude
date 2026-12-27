@@ -354,8 +354,45 @@ def _horas(pag, n):
     if (b - a).total_seconds() < 3 * 3600:
         a = (ahora + datetime.timedelta(days=1)).replace(hour=ini[0], minute=ini[1], second=0, microsecond=0)
         b = (ahora + datetime.timedelta(days=1)).replace(hour=fin[0], minute=fin[1], second=0, microsecond=0)
-    paso = (b - a) / max(1, n)
-    return [a + paso * k + datetime.timedelta(minutes=random.randint(0, max(1, int(paso.total_seconds() / 60 / 3)))) for k in range(n)]
+    pesos = pesos_horas(pag)
+    if not pesos:  # sin datos todavía: parejo durante el día
+        paso = (b - a) / max(1, n)
+        return [a + paso * k + datetime.timedelta(minutes=random.randint(0, max(1, int(paso.total_seconds() / 60 / 3)))) for k in range(n)]
+    # con datos: más posts en las horas que más interacción dan, sin dejar ninguna hora vacía (sigue probando)
+    minutos = int((b - a).total_seconds() // 60)
+    acum, total = [], 0.0
+    for m in range(minutos):
+        total += pesos.get((a + datetime.timedelta(minutes=m)).hour, 1.0)
+        acum.append(total)
+    horas, j = [], 0
+    for k in range(n):
+        meta_k = total * (k + 0.5) / n
+        while j < minutos - 1 and acum[j] < meta_k:
+            j += 1
+        horas.append(a + datetime.timedelta(minutes=j))
+    # dos posts nunca a menos de 8 minutos
+    for k in range(1, len(horas)):
+        if (horas[k] - horas[k - 1]).total_seconds() < 480:
+            horas[k] = horas[k - 1] + datetime.timedelta(minutes=8)
+    return horas
+
+
+def pesos_horas(pag, minimo=20):
+    """Cuánto rinde cada hora del día (1 = normal). Sale de las interacciones reales de la página."""
+    d = cargar(pag["id"])
+    por_hora, todos = {}, []
+    for p in d["posts"]:
+        fb, st = p.get("fb") or {}, p.get("stats")
+        if not st or not fb.get("publica"):
+            continue
+        v = st.get("reacciones", 0) + 2 * st.get("comentarios", 0) + 3 * st.get("compartidos", 0)
+        por_hora.setdefault(datetime.datetime.fromisoformat(fb["publica"]).hour, []).append(v)
+        todos.append(v)
+    if len(todos) < minimo:
+        return {}
+    media = max(0.5, sum(todos) / len(todos))
+    # con pocos datos en una hora, se acerca a 1 (no se confía en 1-2 posts)
+    return {h: max(0.35, min(2.5, 1 + (sum(v) / len(v) / media - 1) * len(v) / (len(v) + 3))) for h, v in por_hora.items()}
 
 
 def programar(pag, ids=None):
@@ -419,6 +456,9 @@ def metricas(pag):
         except Exception as e:
             log("Sin datos de", fb.get("id"), str(e)[:80])
     guardar_json(ruta(pag["id"]), d)
+    if n:  # horas que más rinden, para mostrarlas en el panel
+        d["horas"] = {str(h): round(w, 2) for h, w in sorted(pesos_horas(pag).items())}
+        guardar_json(ruta(pag["id"]), d)
     return n
 
 
