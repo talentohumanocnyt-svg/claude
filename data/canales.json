@@ -37,57 +37,6 @@
       "yt_horas": "11:00, 20:00"
     },
     {
-      "id": "atajo-ia-es1",
-      "nombre": "Atajo IA",
-      "idioma": "es",
-      "voz": "es-MX-JorgeNeural",
-      "velocidad": "+10%",
-      "tema": "herramientas de inteligencia artificial gratis y útiles, trucos de ChatGPT, Gemini y otras IA, noticias de IA explicadas fácil y cómo ahorrar tiempo o ganar dinero con IA",
-      "publico": "personas de 18 a 40 años que quieren aprovechar la IA en su trabajo, estudios o negocio",
-      "estrategia": "replicar",
-      "estilo_visual": "animado3d",
-      "visual": "auto",
-      "plantilla": {
-        "subtitulos": "pro",
-        "edicion": "dinamica"
-      },
-      "duracion": 40,
-      "bucle": true,
-      "musica": "auto",
-      "cta": "",
-      "notas": "Nada de humo: herramientas reales, gratis o con plan gratis, con un ejemplo concreto de uso. Nombra la herramienta en los primeros 3 segundos.",
-      "auto": false,
-      "por_dia": 1,
-      "yt_horas": "12:00, 19:00",
-      "yt_hora": "12:00",
-      "yt_publicar": "manual",
-      "yt_visibilidad": "public",
-      "largos_semana": 1,
-      "largo_dias": [
-        "sab"
-      ],
-      "largo_hora": "17:00",
-      "largo_minutos": 11,
-      "shorts_por_largo": 4,
-      "clones": [],
-      "sfx_tono": "",
-      "repertorio": "",
-      "tt_auto": false,
-      "producto_nombre": "",
-      "producto_desc": "",
-      "producto_url": "",
-      "producto_imagenes": [],
-      "productos_drive": "",
-      "meta_auto": false,
-      "referencias": [],
-      "yt_slot": 3,
-      "youtube": {
-        "id": "UCCz4qgmxFUGN3Lx_8-M9ZZw",
-        "nombre": "StrikeHD",
-        "foto": "https://yt3.ggpht.com/q6b8_ouROJ5YmyGg6M9n-Uu06e8OGd9mUKfP0DFRV_TOThLIuv_sa72SMN3nvyLr1wvBtfx2zw=s88-c-k-c0x00ffffff-no-rj"
-      }
-    },
-    {
       "id": "ki-abkurzung-de1",
       "nombre": "KI Abkürzung",
       "idioma": "de",
