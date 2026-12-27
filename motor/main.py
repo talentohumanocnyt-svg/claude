@@ -794,6 +794,8 @@ def main():
         estilos_demo = orden[1].split(",") if orden and orden[0] == "demo" and len(orden) > 1 else []
         if orden and orden[0] == "chequeo":
             accion = "chequeo"
+        elif orden and orden[0] == "estilo_ref":  # estilo_ref <nombre> <url1,url2,...>
+            accion, cid, idea_arg, cantidad = "estilo_ref", orden[1] if len(orden) > 1 else "estilo", orden[2] if len(orden) > 2 else "", 1
         elif orden and orden[0] in ("referencia", "clonar_canal", "facebook", "fb_estudiar", "fb_programar"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             idea_arg = orden[2] if len(orden) > 2 and not orden[2].startswith("#") else ""
@@ -914,6 +916,14 @@ def main():
             except Exception as e:
                 actualizar_video(tag, {"tiktok": {"error": str(e)[:300]}})
             git_guardar(f"📲 TikTok: {reg['titulo']}")
+        return
+    if accion == "estilo_ref":  # aprende un estilo de edición de videos de referencia
+        from . import estilo_ref
+        try:
+            estilo_ref.analizar([u for u in re.split(r"[,\s]+", idea_arg) if u.startswith("http")], cid or "estilo")
+        except Exception as e:
+            traceback.print_exc(); log("⚠", str(e)[:300]); sys.exit(1)
+        git_guardar(f"🎞 estilo de edición: {cid}")
         return
     if accion in ("facebook", "fb_estudiar", "fb_programar"):
         from . import facebook
