@@ -1,37 +1,37 @@
 {
   "posts": [],
   "receta": {
-    "resumen": "Triunfan combinando imágenes de comida hiperapetitosas y contrastadas con textos cortos de alto impacto que resuelven una necesidad inmediata o despiertan nostalgia/debate. Su alcance masivo se debe a que fuerzan la interacción (comentar un emoji, elegir entre dos opciones o pedir la receta completa) para activar el algoritmo de distribución orgánica de Facebook.",
+    "resumen": "Estas páginas triunfan porque combinan fotos apetitosas de comida con textos cortos de alto impacto, solucionando comidas diarias mediante recetas fáciles y formatos altamente interactivos. Su estrategia se basa en generar antojo visual, hacer preguntas simples que disparan los comentarios y aportar valor rápido para que el contenido se comparta masivamente.",
     "tipos": [
       {
-        "tipo": "Pregunta / Debate visual",
-        "como": "Imagen dividida en 2 o 4 cuadrantes con letras grandes (A vs B). Invita a elegir su favorito o descartar uno.",
+        "tipo": "Pregunta al público",
+        "como": "Fotografía llamativa de dos opciones o un ingrediente clave con una pregunta directa en texto grande para incentivar comentarios.",
         "peso": 10,
-        "ejemplo_texto": "¿Cuál de estas 3 cenas ligeras eliges para hoy? A) Ensalada tibia B) Omelette de espinaca C) Crema de calabacín"
+        "ejemplo_texto": "¿Aguacate en el desayuno: SÍ o NO? ¡Comenta tu respuesta!"
       },
       {
-        "tipo": "Lista de beneficios / Infografía",
-        "como": "Foto limpia del alimento central rodeado de 3 o 4 viñetas directas sobre beneficios prácticos sin tecnicismos.",
+        "tipo": "Receta rápida en lista",
+        "como": "Foto del platillo final en alta resolución con una lista limpia de 3 a 4 ingredientes principales o pasos express.",
         "peso": 9,
-        "ejemplo_texto": "TOMA AGUA CON LIMÓN Y CHÍA EN AYUNAS: 1. Desinflama abdomen 2. Mejora digestión 3. Aporta energía natural"
+        "ejemplo_texto": "CENA LIGERA EN 10 MIN: 2 huevos, espinacas, champiñones y queso fresco"
       },
       {
-        "tipo": "Receta exprés en tarjeta",
-        "como": "Primer plano del platillo terminado con titular grande arriba en franja de color y 3 pasos clave superpuestos.",
+        "tipo": "Dato curioso o Mito",
+        "como": "Afirmación nutricional contundente sobre una franja de color contrastante que desmitifica un alimento.",
         "peso": 8,
-        "ejemplo_texto": "PANQUETAS DE AVENA SIN HARINA NI AZÚCAR: Listas en 5 minutos en sartén. ¡Guarda la receta!"
+        "ejemplo_texto": "MITO: Cenar fruta engorda. REALIDAD: Lo que importa es el balance de todo tu día."
       },
       {
-        "tipo": "Sustitución saludable (Antes vs Después)",
-        "como": "Comparativa directa: alimento ultraprocesado común tachado en rojo versus alternativa saludable aprobada en verde.",
+        "tipo": "Reemplazo saludable (Antes/Después)",
+        "como": "Comparativa visual limpia entre un producto ultraprocesado común y su alternativa nutritiva hecha en casa.",
         "peso": 8,
-        "ejemplo_texto": "CAMBIA ESTO POR ESTO: Galletas comerciales vs Barritas caseras de avena y plátano"
+        "ejemplo_texto": "CAMBIA ESTO POR ESTO: Mayonesa comercial vs. Aderezo cremoso de yogur griego y ajo"
       },
       {
-        "tipo": "Meme o humor identificable",
-        "como": "Captura estilo tweet o imagen de situación cotidiana cómica sobre los retos de comer sano.",
+        "tipo": "Meme o Frase situacional",
+        "como": "Humor cotidiano sobre el estilo de vida saludable o la cocina, con el que la audiencia se identifica al instante.",
         "peso": 7,
-        "ejemplo_texto": "Mi mente: 'Hoy toca ensalada fresca'. El pan dulce de la panadería a las 6:00 PM: 'Hola perdida'."
+        "ejemplo_texto": "Yo diciendo que solo comeré una porción pequeña // Mi plato lleno de guacamole casero"
       }
     ],
     "diseno": {
@@ -39,33 +39,34 @@
         "franja",
         "dato",
         "sobre",
-        "meme",
-        "frase"
+        "frase",
+        "meme"
       ],
       "color_texto": "#FFFFFF",
-      "color_fondo": "#1B4332",
-      "color_acento": "#F59E0B",
+      "color_fondo": "#1E4620",
+      "color_acento": "#FFC107",
       "fuente": "Poppins ExtraBold",
       "mayusculas": true,
-      "estilo_imagen": "Macro appetizing shot of fresh healthy colorful meal, bright natural morning sunlight, clean wooden or marble kitchen surface, steam rising, vibrant natural colors, professional food photography, shallow depth of field, 8k"
+      "estilo_imagen": "High quality professional food photography, vibrant close-up shot of a delicious healthy dish, natural warm lighting, appetizing presentation, soft blurred background"
     },
-    "tono": "Cálido, familiar, motivacional y resolutivo; habla de tú y evita lenguaje clínico complejo.",
-    "largo_texto": "De 6 a 14 palabras en la imagen para lectura instantánea durante el scroll móvil.",
-    "pie": "Gancho con pregunta directa, resumen rápido del beneficio y llamado a la acción claro invitando a comentar un emoji o la palabra 'YO' para recibir la receta completa.",
+    "tono": "Cercano, motivador, práctico y alegre.",
+    "largo_texto": "6 a 12 palabras",
+    "pie": "Inicia con una pregunta o frase empática, ofrece un consejo práctico breve en 2-3 líneas, añade un llamado a la acción claro (comentar, guardar o compartir) y cierra con 3 a 5 emojis temáticos.",
     "hashtags": [
-      "#NutricionSaludable",
-      "#RecetasFaciles",
+      "#Nutrizevita",
+      "#RecetasSaludables",
       "#ComidaSana",
       "#VidaSaludable",
-      "#CocinaCasera",
-      "#DesayunoSaludable"
+      "#NutricionPractica",
+      "#CocinaFacil",
+      "#HabitosSaludables"
     ],
     "evitar": [
-      "Promesas médicas milagrosas o falsas curas que violan políticas de Meta",
-      "Párrafos densos de texto superpuestos que tapan la comida",
-      "Colocar enlaces externos dentro del cuerpo del post en lugar del primer comentario",
-      "Fotos opacas, oscuras, artificiales o de baja resolución",
-      "Clickbait exagerado que decepcione al usuario al leer la descripción"
+      "Usar imágenes de baja calidad, oscuras o desenfocadas",
+      "Promesas de salud milagrosas o información médica engañosa",
+      "Saturar la imagen con párrafos largos de texto",
+      "Titulares clickbait que no cumplan lo prometido",
+      "Resubir contenido de otros creadores sin personalización ni marca propia"
     ],
     "fecha": "2026-12-27",
     "con_ejemplos": 0
