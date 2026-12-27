@@ -442,10 +442,13 @@ def metricas(pag):
         if (ahora - datetime.datetime.fromisoformat(fb["publica"])).days > 10 and p.get("stats"):
             continue
         try:
-            r = requests.get(f"{meta.G}/{fb['id']}", timeout=30, params={"access_token": datos["token"],
-                             "fields": "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0),shares,permalink_url"}).json()
-            if "error" in r:
-                continue
+            base = "reactions.summary(total_count).limit(0),comments.summary(total_count).limit(0)"
+            r = requests.get(f"{meta.G}/{fb['id']}", timeout=30, params={"access_token": datos["token"], "fields": base + ",shares,permalink_url"}).json()
+            if "error" in r:  # programados como foto: el id es de la foto (sin «shares»); se pide lo que la foto sí tiene
+                r = requests.get(f"{meta.G}/{fb['id']}", timeout=30, params={"access_token": datos["token"], "fields": base + ",link"}).json()
+                if "error" in r:
+                    continue
+                r["permalink_url"] = r.get("link")
             p["estado"] = "publicado"
             p["stats"] = {"reacciones": (r.get("reactions") or {}).get("summary", {}).get("total_count", 0),
                           "comentarios": (r.get("comments") or {}).get("summary", {}).get("total_count", 0),
