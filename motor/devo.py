@@ -151,7 +151,7 @@ def _cuadro(g, est, t, emoji_img):
     """Dibuja el gráfico `g` en el instante t (s desde que aparece). Devuelve una imagen RGBA del tamaño del video."""
     lienzo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     tipo, dt = g.get("tipo"), g.get("datos") or {}
-    cx, cy = W / 2, (H * 0.42 if HORIZONTAL else H * 0.50)  # en vertical, entre el subtítulo de arriba y las palabras de golpe
+    cx, cy = W / 2, (H * 0.42 if HORIZONTAL else H * 0.46)  # en vertical, entre el subtítulo de arriba y las palabras de golpe
     ancho_max = W * (0.62 if HORIZONTAL else 0.86)
     if tipo == "titulo":
         capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
