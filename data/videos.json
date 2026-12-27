@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261227-022408",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Ali Siddiq proves why dogs aren't as smart as you think",
+      "fecha": "2026-12-27T02:24:08.178571Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-022408/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-022408/miniatura.jpg",
+      "descripcion": "Ali Siddiq's storytelling needs to be studied! Watch @alisiddiq's full special THE DOG out right now. Tour dates in bio. Do you agree that cats are smarter than dogs?\n\n@alisiddiq",
+      "hashtags": [
+        "#AliSiddiq",
+        "#DogLovers",
+        "#StandUpComedy",
+        "#ComedyTok"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 46.0,
+      "idea": "clip-b4hbfo0-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "b4hbfo0",
+      "tipo_momento": "humor",
+      "gancho": "Try the 7-day dog challenge",
+      "tramo": [
+        433.0,
+        479.0
+      ],
+      "por_que": "Extremely relatable and funny observation with high engagement potential for dog vs cat lovers."
+    },
+    {
       "tag": "clips-virales-es1-20261227-022243",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
