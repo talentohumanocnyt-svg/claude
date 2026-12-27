@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261227-093038",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "El aterrador sonido Slow Down captado en el Océano Antártico",
+      "fecha": "2026-12-27T09:30:38.461447Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261227-093038/el-aterrador-sonido-slow-down-captado-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261227-093038/miniatura.jpg",
+      "descripcion": "El sonido Slow Down captado en el Océano Antártico por la NOAA sigue sin explicación definitiva. En 1997 micrófonos submarinos registraron una señal acústica colosal cayendo al abismo. ¿Crees que fue simplemente un iceberg o una criatura desconocida?",
+      "hashtags": [
+        "#misteriosreales",
+        "#sonidosdelmar",
+        "#noaa"
+      ],
+      "etiquetas": [
+        "sonido slow down",
+        "misterio submarino noaa",
+        "anomalias acusticas noaa",
+        "sonido julia fondo marino",
+        "misterios del oceano antartico",
+        "sonidos extranos del mar",
+        "grabaciones noaa misterio",
+        "criaturas del abismo marino",
+        "casos reales misterio"
+      ],
+      "comentario_fijado": "¿Crees en la versión del iceberg o en algo vivo oculto en la Antártida?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 40.7,
+      "idea": "20261227-59c9b7",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085"
+    },
+    {
       "tag": "clips-virales-es1-20261227-022455",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",

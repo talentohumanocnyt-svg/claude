@@ -567,10 +567,11 @@
         "id": "7gcdj7b",
         "fecha": "2026-12-29",
         "hora": "20:00",
-        "idea": null,
-        "titulo": "",
-        "estado": "planeado",
-        "error": null
+        "idea": "20261227-59c9b7",
+        "titulo": "El aterrador sonido Slow Down captado en el Océano Antártico",
+        "estado": "listo",
+        "error": null,
+        "tag": "el-archivo-de-gust-yl1-20261227-093038"
       },
       {
         "id": "mkfk0ba",
