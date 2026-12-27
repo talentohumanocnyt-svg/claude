@@ -1,0 +1,7 @@
+{
+  "paginas": [
+    {"id": "prueba-fb", "nombre": "Prueba Datos", "tema": "datos curiosos de animales y del cuerpo humano", "idioma": "es", "por_dia": 3,
+     "referencias": ["https://www.facebook.com/boredpanda", "https://www.facebook.com/ScienceAlert"], "imagenes": "mixto",
+     "hora_inicio": "06:00", "hora_fin": "23:00", "publicar": "manual", "auto": false, "marca": "@PruebaDatos"}
+  ]
+}
