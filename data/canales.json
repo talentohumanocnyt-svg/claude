@@ -108,7 +108,7 @@
       "yt_publicar": "manual",
       "auto": false,
       "por_dia": 3,
-      "clip_auto": false,
+      "clip_auto": true,
       "bucle": false,
       "yt_slot": 2,
       "youtube": {
