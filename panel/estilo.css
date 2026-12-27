@@ -199,7 +199,8 @@ input[type=range]{accent-color:var(--acento)}
 .pestanas button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;color:var(--suave);cursor:pointer;font-size:14px;margin-bottom:-1px}
 .pestanas button.activo{color:var(--texto);border-bottom-color:var(--acento)}
 .pestanas button:hover{color:var(--texto)}
-.modal .pestanas{position:sticky;top:0;background:var(--panel);z-index:2;padding-top:4px}
+.modal .pestanas{position:sticky;top:-30px;background:var(--panel);z-index:3;padding-top:34px;margin-top:-20px;box-shadow:0 10px 12px -10px rgba(0,0,0,.6)}
+.editor .lado{top:70px}
 /* cajas plegables */
 details.plegable>summary{cursor:pointer;list-style:none}
 details.plegable>summary::-webkit-details-marker{display:none}
@@ -213,3 +214,6 @@ details.plegable[open]>summary:before{content:"▾ "}
 .post .cuerpo{padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
 .post .cuerpo p{margin:0;color:var(--suave);max-height:5.5em;overflow:hidden}
 .muestra{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid var(--linea);vertical-align:middle}
+
+.chip.r{color:var(--rojo);border-color:rgba(255,77,94,.45)}
+.punto-canal{display:inline-block;border-radius:50%;vertical-align:middle;margin-right:4px;box-shadow:0 0 0 2px rgba(0,0,0,.35)}

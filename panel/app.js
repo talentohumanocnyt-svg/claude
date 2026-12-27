@@ -86,7 +86,7 @@ function conectarYouTube(cid) {
 }
 function conectarTikTok(cid) {
   if (!cfg.ttKey) { irA('ajustes'); throw new Error('Primero pon el Client Key de TikTok en Ajustes'); }
-  const p = new URLSearchParams({ client_key: cfg.ttKey, scope: 'user.info.basic,video.upload', response_type: 'code', redirect_uri: REDIRECT, state: 'tt:' + cid });
+  const p = new URLSearchParams({ client_key: cfg.ttKey, scope: 'user.info.basic,video.upload', response_type: 'code', redirect_uri: REDIRECT, state: 'tt:' + cid, disable_auto_auth: '1' });
   location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p;
 }
 async function terminarOAuth() {
@@ -229,8 +229,26 @@ async function cargarTodo() {
   if (!CANALES.find(c => c.id === activo) && CANALES[0]) activo = CANALES[0].id;
   pintarSelector();
 }
+// cada canal con su color, para no confundirlos en ninguna pantalla
+function colorCanal(id) { let h = 0; for (const ch of String(id || '')) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 75% 58%)`; }
+function marcaCanal(c, tam = 12) { return c ? `<span class="punto-canal" style="width:${tam}px;height:${tam}px;background:${colorCanal(c.id)}"></span>` : ''; }
+// la misma cuenta de YouTube/TikTok/Facebook conectada en otro canal
+function cuentaRepetida(c, red) {
+  const clave = x => red === 'youtube' ? x.youtube?.id : red === 'tiktok' ? x.tiktok?.nombre : x.meta?.pagina;
+  const v = clave(c); if (!v) return null;
+  return CANALES.find(x => x.id !== c.id && clave(x) === v) || null;
+}
+function avisoRepetida(c, red) {
+  const otro = cuentaRepetida(c, red); if (!otro) return '';
+  const como = red === 'tiktok' ? 'En la app o web de TikTok cambia a la otra cuenta (o cierra sesión) y toca «Reconectar». En el sandbox, esa cuenta debe estar en «Target users».'
+    : red === 'youtube' ? 'Toca «Reconectar» y, cuando Google pregunte, elige el otro canal o cuenta de marca.' : 'En Facebook entra con quien administra la otra página, o escribe su nombre exacto en el canal.';
+  return `<div class="aviso" style="margin:10px 0 0">⚠ Esta misma cuenta ya está conectada en ${marcaCanal(otro)} <b>${esc(otro.nombre)}</b>: los dos canales publicarían en el mismo lugar. ${como}</div>`;
+}
+
 function pintarSelector() {
   const s = $('#selcanal');
+  const ca = CANALES.find(x => x.id === activo);
+  s.style.borderLeft = ca ? `6px solid ${colorCanal(ca.id)}` : '';
   s.innerHTML = CANALES.length ? CANALES.map(c => `<option value="${c.id}" ${c.id === activo ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('') : '<option>Sin canales</option>';
   s.disabled = !CANALES.length;
 }
@@ -328,7 +346,7 @@ function verProducir() {
   });
   $('#crear-largo').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea')?.value.trim() || ''; await lanzar({ accion: 'largo', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); toast(`🎞 Haciendo un video largo de ${c.largo_minutos || 10} min y ${c.shorts_por_largo || 4} shorts que llevan a él (tarda 40-90 min).`, 9000); });
   $('#crear-idea').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea').value.trim(); if (!t) throw new Error('Escribe la idea'); await lanzar({ accion: 'producir', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); $('#txt-idea').value = ''; toast('🚀 Produciendo tu idea'); });
-  $('#otros').innerHTML = CANALES.filter(x => x.id !== c.id).map(x => `<div class="tarjeta"><h3>${esc(x.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span><span class="chip v">${esc(nombreSub(x))}</span></div>
+  $('#otros').innerHTML = CANALES.filter(x => x.id !== c.id).map(x => `<div class="tarjeta" style="border-top:4px solid ${colorCanal(x.id)}"><h3>${marcaCanal(x)} ${esc(x.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span><span class="chip v">${esc(nombreSub(x))}</span></div>
     <div class="fila"><button class="btn mini pri" data-crear="${x.id}">🎬 Crear video</button><button class="btn mini" data-activar="${x.id}">Abrir</button></div></div>`).join('') || '<div class="sub">Solo tienes este canal. Crea más en la pestaña Canales.</div>';
   $$('[data-crear]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: b.dataset.crear, idea: '', cantidad: '1' }); toast('🚀 En producción'); }));
   $$('[data-activar]').forEach(b => b.onclick = () => { activo = b.dataset.activar; LS.set('canal', activo); pintarSelector(); irA('producir'); });
@@ -558,8 +576,9 @@ function verCanales() {
     <div class="fila"><input type="url" id="cl-url" placeholder="https://www.youtube.com/@canal  o  https://www.tiktok.com/@usuario" style="flex:1;min-width:240px">
     <select id="cl-idi" style="width:auto">${Object.entries(PL.idiomas).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="btn pri" id="cl-ir">Crear canal</button></div></div>
   <div class="grid" id="lista"></div><div id="nichos"></div>`;
-  $('#lista').innerHTML = CANALES.map(c => `<div class="tarjeta ${c.id === activo ? 'resalta' : ''}"><h3>${esc(c.nombre)}</h3><div class="sub" style="margin:0">${esc(c.tema)}</div>
-    <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}${(c.referencias || []).length ? `<span class="chip a">🧲 ${c.referencias.length} referente${c.referencias.length > 1 ? 's' : ''}</span>` : ''}${c.youtube ? '<span class="chip v">▶</span>' : ''}${c.tiktok ? '<span class="chip v">📲</span>' : ''}${c.meta ? '<span class="chip v">📸</span>' : ''}</div>
+  $('#lista').innerHTML = CANALES.map(c => `<div class="tarjeta ${c.id === activo ? 'resalta' : ''}" style="border-top:4px solid ${colorCanal(c.id)}"><h3>${marcaCanal(c)} ${esc(c.nombre)}${c.id === activo ? ' <span class="chip v" style="font-size:11px">activo</span>' : ''}</h3><div class="sub" style="margin:0">${esc(c.tema)}</div>
+    <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}${(c.referencias || []).length ? `<span class="chip a">🧲 ${c.referencias.length} referente${c.referencias.length > 1 ? 's' : ''}</span>` : ''}</div>
+    <div class="chips" style="margin-top:0">${c.youtube ? `<span class="chip ${cuentaRepetida(c, 'youtube') ? 'r' : 'v'}">▶ ${esc(c.youtube.nombre || 'YouTube')}</span>` : '<span class="chip">▶ sin YouTube</span>'}${c.tiktok ? `<span class="chip ${cuentaRepetida(c, 'tiktok') ? 'r' : 'v'}">📲 @${esc(c.tiktok.nombre || '')}</span>` : ''}${c.meta ? `<span class="chip ${cuentaRepetida(c, 'meta') ? 'r' : 'v'}">📘 ${esc(c.meta.pagina || '')}</span>` : ''}${['youtube', 'tiktok', 'meta'].some(r => cuentaRepetida(c, r)) ? '<span class="chip r">⚠ cuenta repetida</span>' : ''}</div>
     <div class="fila"><button class="btn mini" data-ed="${c.id}">Editar</button><button class="btn mini" data-act="${c.id}">Usar este</button></div></div>`).join('') || '<div class="sub">Aún no tienes canales.</div>';
   $('#nuevo').onclick = () => editarCanal(null);
   $$('[data-ed]').forEach(b => b.onclick = () => editarCanal(CANALES.find(c => c.id === b.dataset.ed)));
@@ -603,7 +622,7 @@ function editarCanal(c, nuevo = !c) {
   const existe = !!(c.id && CANALES.find(x => x.id === c.id));
   const capa = document.createElement('div'); capa.className = 'capa-modal';
   const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${c[nombre] === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
-  capa.innerHTML = `<div class="modal"><div class="modal-cab"><h1 style="font-size:24px">${existe ? 'Editar canal' : 'Nuevo canal'}</h1><button class="btn mini" id="cerrar">✕</button></div>
+  capa.innerHTML = `<div class="modal" style="border-top:5px solid ${existe ? colorCanal(c.id) : 'var(--linea)'}"><div class="modal-cab"><div><h1 style="font-size:24px">${existe ? `${marcaCanal(c, 16)} ${esc(c.nombre)}` : 'Nuevo canal'}</h1>${existe ? '<div class="ayuda" style="margin:2px 0 0">Todo lo que cambies o conectes aquí es solo para este canal.</div>' : ''}</div><button class="btn mini" id="cerrar">✕</button></div>
   <div class="editor"><div>
     <div class="pestanas" data-grupo="editor"><button data-t="b">📝 Básico</button><button data-t="e">🎨 Estilo</button><button data-t="r">📡 Redes</button><button data-t="p">🗓 Publicación</button><button data-t="i">🧠 IA y referentes</button></div>
     <section data-t="b">
@@ -638,17 +657,18 @@ function editarCanal(c, nuevo = !c) {
     </section><section data-t="r">
     <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.youtube ? `<div class="fila">${c.youtube.foto ? `<img src="${esc(c.youtube.foto)}" style="width:32px;height:32px;border-radius:50%">` : ''}<b>${esc(c.youtube.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}
-      <button class="btn mini" id="f-yt">${c.youtube ? 'Reconectar' : '▶ Conectar YouTube'}</button></div>`}
+      <button class="btn mini" id="f-yt">${c.youtube ? 'Reconectar' : '▶ Conectar YouTube'}</button></div>${avisoRepetida(c, 'youtube')}`}
       <label style="margin-top:12px">Cuándo publicar</label><div class="opciones">${op('yt_publicar', 0, [['manual', 'Con mi visto bueno', 'Reviso y toco «Subir»'], ['auto', 'Automático', 'Sube apenas sale el video']])}</div>
       <label>Visibilidad</label><div class="opciones">${op('yt_visibilidad', 0, [['public', 'Público', 'Sale de una'], ['programado', 'Programado', 'A la hora que elijas'], ['unlisted', 'Oculto', 'Solo con enlace'], ['private', 'Privado', 'Solo tú']])}</div>
       <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div>
       <label>Horas para el calendario (separadas por coma)</label><input type="text" id="f-horas" value="${esc(c.yt_horas || c.yt_hora || '18:00')}" placeholder="12:00, 18:00, 21:00"><div class="ayuda">Si publicas varios al día, el calendario usa estas horas en orden.</div></div>
     <label>TikTok</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
-      `<div class="fila" style="justify-content:space-between">${c.tiktok ? `<div class="fila"><b>${esc(c.tiktok.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-tt">${c.tiktok ? 'Reconectar' : '📲 Conectar TikTok'}</button></div>`}
+      `<div class="fila" style="justify-content:space-between">${c.tiktok ? `<div class="fila"><b>${esc(c.tiktok.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-tt">${c.tiktok ? 'Reconectar' : '📲 Conectar TikTok'}</button></div>${avisoRepetida(c, 'tiktok')}
+      <div class="ayuda" style="margin:8px 0 0">Antes de conectar, abre TikTok en este navegador con la cuenta de ESTE canal: TikTok usa la que tenga la sesión abierta.</div>`}
       <label class="interruptor"><input type="checkbox" id="f-ttauto" ${c.tt_auto ? 'checked' : ''}><span></span><div><b>Enviar cada video a TikTok</b><div class="ayuda" style="margin:0">Llega a tu bandeja de TikTok como borrador: tocas la notificación, revisas y publicas.</div></div></label></div>
     <label>Instagram y Facebook Reels</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
       `<div class="fila" style="justify-content:space-between">${c.meta ? `<div class="fila"><b>📘 ${esc(c.meta.pagina || '')}</b>${c.meta.instagram ? `<b>📸 @${esc(c.meta.instagram)}</b>` : ''}<span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-meta">${c.meta ? 'Reconectar' : '📸 Conectar Instagram y Facebook'}</button></div>
-      ${c.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(c.meta_error)}</div>` : ''}`}
+      ${c.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(c.meta_error)}</div>` : ''}${avisoRepetida(c, 'meta')}`}
       <label class="interruptor"><input type="checkbox" id="f-metaauto" ${c.meta_auto ? 'checked' : ''}><span></span><div><b>Publicar cada short también como Reel</b><div class="ayuda" style="margin:0">En Instagram y en la página de Facebook conectadas, apenas el video sale (necesita la app de Meta, Ajustes → paso 9).</div></div></label></div>
     </section><section data-t="p">
     <label>🎞 Videos largos (~10 min) + shorts que llevan a ellos</label><div class="tarjeta" style="padding:12px">
