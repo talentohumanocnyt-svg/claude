@@ -107,7 +107,7 @@ def _chatterbox(texto, idioma, ref, salida):
             import chatterbox  # noqa
         except ImportError:
             log("🎙 Instalando la voz natural (solo la primera vez en esta corrida)…")
-            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--extra-index-url", "https://download.pytorch.org/whl/cpu", "chatterbox-tts"], check=True)
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--extra-index-url", "https://download.pytorch.org/whl/cpu", "chatterbox-tts", "setuptools<81"], check=True)
         import torch
         torch.set_num_threads(max(1, os.cpu_count() or 2))
         from chatterbox.mtl_tts import ChatterboxMultilingualTTS
