@@ -149,9 +149,33 @@
       "yt_visibilidad": "public",
       "referencias": [
         "https://www.youtube.com/@DevoDoesYoutube",
-        "https://www.tiktok.com/@qloveslarping"
+        "https://www.tiktok.com/@qloveslarping",
+        "https://www.youtube.com/@LiamOttley",
+        "https://www.youtube.com/@paddygalloway8780",
+        "https://www.youtube.com/@NickNimmin"
       ],
-      "notas": "Tono directo y cercano, como un amigo que ya creció en YouTube. Consejos accionables con ejemplos y datos reales (nunca inventados). Frases cortas, ritmo rápido."
+      "notas": "Tono directo y cercano, como un amigo que ya creció en YouTube. Consejos accionables con ejemplos y datos reales (nunca inventados). Frases cortas, ritmo rápido.",
+      "sfx_tono": "",
+      "voz": "es-CO-GonzaloNeural",
+      "cta": "",
+      "repertorio": "",
+      "bucle": true,
+      "clones": [],
+      "yt_hora": "18:00",
+      "yt_horas": "18:00",
+      "largos_semana": 0,
+      "tt_auto": false,
+      "largo_hora": "17:00",
+      "largo_dias": [
+        "sab"
+      ],
+      "shorts_por_largo": 4,
+      "producto_nombre": "",
+      "producto_desc": "",
+      "producto_url": "",
+      "producto_imagenes": [],
+      "productos_drive": "",
+      "meta_auto": false
     }
   ]
 }
