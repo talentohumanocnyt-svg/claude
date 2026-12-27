@@ -454,7 +454,10 @@ def _normalizar(x):
     tipo = {"title": "titulo", "título": "titulo", "counter": "contador", "chart": "grafica", "gráfica": "grafica", "list": "lista",
             "comparación": "comparacion", "steps": "pasos", "paso": "pasos", "image": "imagen", "foto": "imagen", "photo": "imagen"}.get(tipo, tipo)
     datos = x.get("datos") if isinstance(x.get("datos"), dict) else {k: v for k, v in x.items() if k not in ("tipo", "type", "texto", "reaccion", "extra", "pose")}
-    out = {"tipo": tipo if tipo in TIPOS else ("titulo" if x.get("texto") else "nada"), "texto": x.get("texto") or datos.get("texto") or datos.get("titulo") or "",
+    texto = str(x.get("texto") or datos.get("texto") or datos.get("titulo") or "")
+    if len(texto.split()) > 7:  # un título es un golpe, no la frase entera
+        texto = " ".join(texto.split()[:6])
+    out = {"tipo": tipo if tipo in TIPOS else ("titulo" if x.get("texto") else "nada"), "texto": texto,
            "datos": datos, "reaccion": x.get("reaccion") or "", "pose": str(x.get("pose") or "").lower().replace("ñ", "n").strip()}
     if isinstance(x.get("extra"), dict):
         out["extra"] = _normalizar(x["extra"])
@@ -506,9 +509,11 @@ def generar(g, escenas_t, carpeta, canal):
     clips = []
     for i, (ini, d) in enumerate(escenas_t):
         gi = gs[i] if i < len(gs) and isinstance(gs[i], dict) else {"tipo": "nada"}
-        partes = [(gi, 0.0, d)]
-        if gi.get("extra") and gi["extra"].get("tipo") != "nada" and d > 4.5:  # segundo gráfico a la mitad
-            partes = [(gi, 0.0, d / 2), (gi["extra"], d / 2, d)]
+        a0 = min(2.4, d * 0.5) if i == 0 else 0.0  # en la primera escena el gráfico espera a que se vaya el gancho
+        partes = [(gi, a0, d)]
+        if gi.get("extra") and gi["extra"].get("tipo") != "nada" and d - a0 > 4.5:  # segundo gráfico a la mitad
+            m = a0 + (d - a0) / 2
+            partes = [(gi, a0, m), (gi["extra"], m, d)]
         dir_s = carpeta / f"devo_{i:03d}"
         dir_s.mkdir(exist_ok=True)
         capas = []  # (carpeta_seq, n_cuadros, inicio, fin)
@@ -552,7 +557,7 @@ def generar(g, escenas_t, carpeta, canal):
             ult, k = f"g{k_p}b", k + 2
         if poses:
             # una pose por mitad de escena si hay segundo gráfico; cada cambio de pose entra con un saltito
-            tramos = [(gp, a, b) for gp, a, b in partes]
+            tramos = [(gp, 0.0 if k_t == 0 else a, b) for k_t, (gp, a, b) in enumerate(partes)]  # el personaje está desde el inicio
             for k_t, (gp, a, b) in enumerate(tramos):
                 pose = _pose_auto(gp if gp.get("pose") or k_t else gi, previas)
                 previas.append(pose)
