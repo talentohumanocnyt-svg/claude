@@ -55,6 +55,29 @@
       "min_seg": 20,
       "max_seg": 60,
       "activa": true
+    },
+    {
+      "id": "jzw8zsv",
+      "nombre": "Crecimiento — Sintel (película abierta CC-BY, sin pago)",
+      "enlace": "https://studio.blender.org/films/sintel/",
+      "fuentes": [
+        "https://www.youtube.com/watch?v=eRsGyueVLvQ"
+      ],
+      "brief": "Contenido para HACER CRECER la cuenta (no se envía a Content Rewards). Estilo página de clips de películas. Película abierta Sintel (Blender Foundation), licencia CC BY 3.0: en el texto de cada publicación poner el crédito \"Sintel © Blender Foundation | durian.blender.org | CC BY 3.0\". Clips de 15 a 45 s, vertical 9:16, subtítulos legibles, gancho fuerte en los primeros 2 s, audio original sin música agregada. Momentos de acción, emoción y dragón; no revelar el final. Títulos que no mientan sobre la escena.",
+      "hashtags": [
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "mencion": "",
+      "logo": "",
+      "idioma": "en",
+      "cpm": {},
+      "tope": {},
+      "min_seg": 15,
+      "max_seg": 45,
+      "activa": true
     }
   ],
   "usados": {
@@ -106,16 +129,16 @@
     ],
     "https://drive.google.com/file/d/18FtCT5W510GI6I_Ftlt6RIhqvGyge_fW/view?usp=sharing#fuente.mp4": [
       [
-        131.0,
-        180.0
+        131,
+        180
       ],
       [
-        433.0,
-        479.0
+        433,
+        479
       ],
       [
-        810.0,
-        835.0
+        810,
+        835
       ]
     ]
   }
