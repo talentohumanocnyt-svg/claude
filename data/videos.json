@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261227-022455",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "The real answer to what a boy without a dog is",
+      "fecha": "2026-12-27T02:24:55.902043Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-022455/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261227-022455/miniatura.jpg",
+      "descripcion": "Nobody delivers a line quite like @alisiddiq! His brand new special THE DOG is out now. Check link in bio for upcoming tour dates. What was your parents' response when you asked for a pet?\n\n@alisiddiq",
+      "hashtags": [
+        "#AliSiddiq",
+        "#TheDog",
+        "#ComedyGold",
+        "#StandUp"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 25.0,
+      "idea": "clip-b4hbfo0-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "b4hbfo0",
+      "tipo_momento": "humor",
+      "gancho": "What is a boy without a dog?",
+      "tramo": [
+        810.0,
+        835.0
+      ],
+      "por_que": "Short, punchy, meme-worthy joke with flawless comedic timing that works perfectly as a short clip."
+    },
+    {
       "tag": "clips-virales-es1-20261227-022408",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
