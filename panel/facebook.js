@@ -3,7 +3,7 @@ const FB_RUTA = 'data/facebook/paginas.json';
 
 function conectarPaginaFB(pid) {
   if (!cfg.metaId) { irA('ajustes'); throw new Error('Primero pon el App ID y el App Secret de Meta en Ajustes (paso 9)'); }
-  const p = new URLSearchParams({ client_id: cfg.metaId, redirect_uri: REDIRECT, state: 'fb:' + pid, response_type: 'code', ...(cfg.metaCfg ? { config_id: cfg.metaCfg, override_default_response_type: 'true' } : { scope: META_PERMISOS }) });
+  const p = new URLSearchParams({ client_id: cfg.metaId, redirect_uri: REDIRECT, state: 'fb:' + pid, response_type: 'code', ...(cfg.metaCfg ? { config_id: cfg.metaCfg, override_default_response_type: 'true' } : { scope: 'pages_show_list,pages_read_engagement,pages_manage_posts' }) });
   location.href = 'https://www.facebook.com/v25.0/dialog/oauth?' + p;
 }
 

@@ -55,7 +55,10 @@ def conectar(canal, code, redirect, pagina=""):
     d = _ok(requests.get(f"{G}/oauth/access_token", timeout=30, params={"client_id": app, "client_secret": sec, "redirect_uri": redirect, "code": code}), "el inicio de sesión")
     largo = _ok(requests.get(f"{G}/oauth/access_token", timeout=30, params={"grant_type": "fb_exchange_token", "client_id": app, "client_secret": sec,
                                                                           "fb_exchange_token": d["access_token"]}), "el permiso largo")["access_token"]
-    paginas = _ok(requests.get(f"{G}/me/accounts", timeout=30, params={"access_token": largo, "fields": "id,name,access_token,instagram_business_account{id,username}"}), "la lista de páginas").get("data", [])
+    try:
+        paginas = _ok(requests.get(f"{G}/me/accounts", timeout=30, params={"access_token": largo, "fields": "id,name,access_token,instagram_business_account{id,username}"}), "la lista de páginas").get("data", [])
+    except RuntimeError:  # la app solo tiene permisos de página (sin Instagram): se pide la lista sin ese campo
+        paginas = _ok(requests.get(f"{G}/me/accounts", timeout=30, params={"access_token": largo, "fields": "id,name,access_token"}), "la lista de páginas").get("data", [])
     if not paginas:
         raise RuntimeError("Tu usuario de Facebook no administra ninguna página. Crea una página y vincula tu Instagram profesional a ella.")
     p = next((x for x in paginas if pagina and (x["id"] == pagina or x["name"].lower() == pagina.lower())), None) \
