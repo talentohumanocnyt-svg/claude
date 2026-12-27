@@ -23,7 +23,16 @@
       "ejemplos": "",
       "marca": "",
       "nombre_fb": "Nutrizevita",
-      "id": "nutrizevita-tlt"
+      "id": "nutrizevita-tlt",
+      "meta": {
+        "pagina": "Nutrizevita",
+        "instagram": "",
+        "conectado": "2026-12-27",
+        "otras_paginas": [
+          "Historia Bestia"
+        ]
+      },
+      "meta_error": null
     }
   ]
 }
