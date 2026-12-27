@@ -41,6 +41,48 @@
       "abajo": "",
       "pie": "¡Tienen prácticamente ocho mentes secundarias! 🐙 Esto les permite saborear, tocar y resolver problemas sencillos sin esperar órdenes directas del cerebro central. Si pudieras controlar algo con la mente, ¿qué sería? #MundoAnimal #CienciaDivetida #DatosCuriosos",
       "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-prueba-fb-202612/261227-f75629.jpg"
+    },
+    {
+      "id": "261227-456409",
+      "fecha": "2026-12-27T09:41-05:00",
+      "estado": "borrador",
+      "credito": "Pexels",
+      "tipo": "Dato curioso impactante",
+      "plantilla": "dato",
+      "titulo": "¿SABÍAS QUE…?",
+      "texto": "La córnea humana es el único tejido vivo sin vasos sanguíneos; respira oxígeno directamente del aire.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¡Tus ojos respiran sin necesidad de pulmones! 👁️ La córnea absorbe el oxígeno disuelto directamente de la atmósfera para mantenerse perfectamente transparente. Sin esta adaptación evolutiva única, nuestra visión sería completamente opaca y borrosa. ¿Conocías este fascinante detalle de tu cuerpo? 👇 #CuerpoHumano #DatosCuriosos #CienciaDivertida",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-prueba-fb-202612/261227-456409.jpg"
+    },
+    {
+      "id": "261227-c7e80b",
+      "fecha": "2026-12-27T09:41-05:00",
+      "estado": "borrador",
+      "credito": "IA",
+      "tipo": "Comparativa visual",
+      "plantilla": "franja",
+      "titulo": "ESCALA COLOSAL",
+      "texto": "La lengua de una ballena azul pesa exactamente lo mismo que un elefante adulto completamente desarrollado.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "El animal más grande del planeta rompe todas las escalas conocidas. 🐋 La lengua de una ballena azul puede alcanzar hasta cuatro toneladas de peso. De hecho, en su boca cabría un grupo entero de personas sin problemas de espacio. ¿Te imaginas flotar al lado de un gigante así? 🌊 #MundoAnimal #DatosCuriosos #SabiasQue",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-prueba-fb-202612/261227-c7e80b.jpg"
+    },
+    {
+      "id": "261227-d4fb9d",
+      "fecha": "2026-12-27T09:41-05:00",
+      "estado": "borrador",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "sobre",
+      "titulo": "¿EL ANIMAL INMORTAL?",
+      "texto": "¿Sabías que el ajolote puede regenerar sus extremidades, espina dorsal, corazón e incluso partes del cerebro?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "La naturaleza tiene maestros insuperables de la regeneración celular. 🦎 Este pequeño anfibio puede reconstruir órganos y tejidos complejos enteros en semanas sin dejar ninguna cicatriz. Los científicos continúan investigando su ADN para aplicar estos principios en la medicina humana moderna. Si pudieras tener el poder de regenerar una parte de tu cuerpo, ¿cuál elegirías? 🧬 #MundoAnimal #CienciaDivertida #SabiasQue",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-prueba-fb-202612/261227-d4fb9d.jpg"
     }
   ],
   "receta": {
