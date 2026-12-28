@@ -105,8 +105,8 @@
         "subtitulos": "pro",
         "edicion": "dinamica"
       },
-      "yt_publicar": "auto",
-      "auto": true,
+      "yt_publicar": "manual",
+      "auto": false,
       "por_dia": 3,
       "clip_auto": false,
       "bucle": false,
@@ -135,7 +135,7 @@
       "repertorio": "",
       "notas": "",
       "clones": [],
-      "yt_horas": "12:00,18:00,21:00",
+      "yt_horas": "18:00",
       "largos_semana": 0,
       "tt_auto": true,
       "largo_minutos": 10,
@@ -150,8 +150,7 @@
       "producto_imagenes": [],
       "productos_drive": "",
       "meta_auto": false,
-      "referencias": [],
-      "auto_mejora": true
+      "referencias": []
     },
     {
       "id": "crece-en-youtube",
