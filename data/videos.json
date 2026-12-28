@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261228-013006",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "This Foldable Factory Home Can Be Built In Hours",
+      "fecha": "2026-12-28T01:30:06.487602Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261228-013006/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261228-013006/miniatura.jpg",
+      "descripcion": "Discover how Boxabl builds and assembles a modular home in a matter of hours for under $50,000. What do you think of this modern housing solution? @boxabl\n\n@boxabl",
+      "hashtags": [
+        "#Boxabl",
+        "#Casita",
+        "#ModularHome",
+        "#TinyHome",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 19.8,
+      "idea": "clip-lwvh2lk-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Build a home in hours?",
+      "tramo": [
+        29.8,
+        49.6
+      ],
+      "por_que": "Empieza con un gancho visual fuerte de la casa plegándose en segundos, muestra el interior completo y da datos sorprendentes de precio y velocidad."
+    },
+    {
       "tag": "clips-virales-es1-20261228-012836",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
