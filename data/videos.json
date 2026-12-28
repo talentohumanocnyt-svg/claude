@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261228-014217",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Boxabl Unveils Next-Gen Two-Story House!",
+      "fecha": "2026-12-28T01:42:17.629784Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261228-014217/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261228-014217/miniatura.jpg",
+      "descripcion": "With over 160,000 people on the waitlist, Boxabl introduces their new two-story prototype! Is Boxabl the future of home building?\n\n@boxabl",
+      "hashtags": [
+        "#boxabl",
+        "#architecture",
+        "#foldablehouse",
+        "#futurehousing",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 22.8,
+      "idea": "clip-lwvh2lk-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "The Future Of Foldable Houses Is Here!",
+      "tramo": [
+        20.0,
+        42.8
+      ],
+      "por_que": "Resalta la alta demanda (160k en lista de espera) y el nuevo prototipo de dos pisos de Boxabl, mostrando el producto en su totalidad."
+    },
+    {
       "tag": "clips-virales-es1-20261228-014132",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
