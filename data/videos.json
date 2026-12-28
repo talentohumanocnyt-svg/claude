@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261228-014132",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Inside Boxabl's House Delivery To SpaceX!",
+      "fecha": "2026-12-28T01:41:32.129823Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261228-014132/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261228-014132/miniatura.jpg",
+      "descripcion": "Watch Boxabl ship a full Casita prototype on a truck right to SpaceX in Boca Chica! What do you think of foldable factory homes?\n\n@boxabl",
+      "hashtags": [
+        "#boxabl",
+        "#spacex",
+        "#starbase",
+        "#modularhome",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 27.0,
+      "idea": "clip-lwvh2lk-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Delivering A House To SpaceX Starbase!",
+      "tramo": [
+        8.0,
+        35.0
+      ],
+      "por_que": "Muestra el despliegue e instalación de la Casita Boxabl en SpaceX, conectando la marca con tecnología espacial y logística futurista."
+    },
+    {
       "tag": "clips-virales-es1-20261228-014037",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
