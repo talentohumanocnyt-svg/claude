@@ -194,7 +194,7 @@ def _cuadro(g, est, t, emoji_img):
         suf = str(dt.get("sufijo") or "").strip()[:20]
         if 0 < len(suf) <= 3:  # «%», «K», «M»: van pegados al número
             cifra, suf = cifra + suf, ""
-        fc = _f(est.fuente, 120 * ESC)
+        fc = _cabe(cifra, est.fuente, 120 * ESC, tw - 80 * ESC, 0.4)
         d.text((40 * ESC, 88 * ESC), cifra, font=fc, fill=est.color)
         if suf:
             d.text((44 * ESC, 222 * ESC), suf, font=_cabe(suf, "Poppins ExtraBold", 44 * ESC, tw - 80 * ESC), fill=(230, 232, 240, 255))
@@ -244,7 +244,7 @@ def _cuadro(g, est, t, emoji_img):
             d.text((120 * ESC, y + 8 * ESC), it, font=_cabe(it, "Poppins ExtraBold", 46 * ESC, tw - 160 * ESC), fill=est.color)
         return _pegar(lienzo, card, cx, cy, t)
     if tipo == "comparacion":
-        tw, th = (600 * ESC, 300 * ESC) if HORIZONTAL else (860 * ESC, 330 * ESC)
+        tw, th = (480 * ESC, 280 * ESC) if HORIZONTAL else (860 * ESC, 330 * ESC)
         for k, (txt, col, signo) in enumerate([(dt.get("mal", ""), est.rojo, False), (dt.get("bien", ""), est.verde, True)]):
             if t < k * 0.35:
                 continue
@@ -506,10 +506,12 @@ def generar(g, escenas_t, carpeta, canal):
         pj_w = int(W * 0.64); pj_h = int(pj_w * asp); pj_x, pj_y = -int(W * 0.05), int(H * 0.605)
     pj_w, pj_h = pj_w // 2 * 2, pj_h // 2 * 2
     previas = []
+    caps = {c[1] for c in (g.get("_capitulos") or []) if isinstance(c, (list, tuple)) and len(c) > 1}
     clips = []
     for i, (ini, d) in enumerate(escenas_t):
         gi = gs[i] if i < len(gs) and isinstance(gs[i], dict) else {"tipo": "nada"}
-        a0 = min(2.4, d * 0.5) if i == 0 else 0.0  # en la primera escena el gráfico espera a que se vaya el gancho
+        # el gráfico espera a que se vaya el gancho (primera escena) o la tarjeta de capítulo (videos largos)
+        a0 = min(2.4, d * 0.5) if i == 0 else (min(2.8, d * 0.6) if i in caps else 0.0)
         partes = [(gi, a0, d)]
         if gi.get("extra") and gi["extra"].get("tipo") != "nada" and d - a0 > 4.5:  # segundo gráfico a la mitad
             m = a0 + (d - a0) / 2
