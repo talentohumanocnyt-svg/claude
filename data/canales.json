@@ -175,7 +175,7 @@
       "largo_minutos": 10,
       "auto": false,
       "por_dia": 1,
-      "yt_publicar": "manual",
+      "yt_publicar": "auto",
       "yt_visibilidad": "public",
       "referencias": [
         "https://www.youtube.com/@DevoDoesYoutube",
@@ -217,7 +217,8 @@
         "foto": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/7456dd668524980ff231ad4e34efd1ee~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=1cf32a0f&x-expires=1798581600&x-signature=AO6S%2FzebYp7R9eI4sQtuYm%2BfR48%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my",
         "conectado": "2026-12-27"
       },
-      "voz_motor": "natural"
+      "voz_motor": "natural",
+      "auto_mejora": true
     }
   ]
 }
