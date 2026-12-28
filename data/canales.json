@@ -106,7 +106,7 @@
         "edicion": "dinamica"
       },
       "yt_publicar": "auto",
-      "auto": false,
+      "auto": true,
       "por_dia": 3,
       "clip_auto": false,
       "bucle": false,
