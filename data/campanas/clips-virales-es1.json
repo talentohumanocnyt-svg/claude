@@ -78,6 +78,38 @@
       "min_seg": 15,
       "max_seg": 45,
       "activa": true
+    },
+    {
+      "id": "lwvh2lk",
+      "nombre": "Boxabl — Casita (Clip Farm)",
+      "enlace": "https://contentrewards.com/c/campaigns/188c3e39-7850-4896-94df-e7a5be0cfec3",
+      "fuentes": [
+        "https://youtu.be/JbS_VhA0rRo",
+        "https://youtu.be/8JMrfSFQdpo"
+      ],
+      "brief": "Brief Boxabl (Clip Farm): Solo material aprobado (Casita Tour oficial de Boxabl y tour de Enes Yilmazer). Cada clip debe MOSTRAR LA CASA COMPLETA (la Casita de Boxabl, casa plegable hecha en fábrica) y dejar claro que es BOXABL (dicho, en pantalla o en el texto), no solo un detalle suelto ni cebo. Gancho fuerte en los 2 primeros segundos, sin intros ni logos al inicio. Subtítulos grandes y legibles; 'BOXABL' bien escrito siempre. Editado (cortes, gancho, subtítulos), nada de clip crudo. Tono positivo: nunca burlarse de Boxabl, la casa ni las personas. PROHIBIDO: imagen de Kanye West, mencionar acciones/stock o ticker de Boxabl, temas políticos o polémicos, marcas de agua de otras marcas, música agregada. Texto/caption: debe hablar de Boxabl (Casita, casa plegable, fábrica) y llevar la etiqueta @boxabl. Vertical 9:16, 20-60 s. Audiencia objetivo EE. UU./UK/CA/AUS (inglés).",
+      "hashtags": [
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "mencion": "@boxabl",
+      "logo": "",
+      "idioma": "en",
+      "cpm": {
+        "youtube": 1,
+        "tiktok": 1,
+        "instagram": 1
+      },
+      "tope": {
+        "youtube": 500,
+        "tiktok": 500,
+        "instagram": 500
+      },
+      "min_seg": 20,
+      "max_seg": 59,
+      "activa": true
     }
   ],
   "usados": {
@@ -143,16 +175,16 @@
     ],
     "https://archive.org/download/Sintel/sintel-2048-stereo.mp4#fuente.mp4": [
       [
-        41.0,
-        86.0
+        41,
+        86
       ],
       [
-        180.0,
-        219.0
+        180,
+        219
       ],
       [
-        313.0,
-        347.0
+        313,
+        347
       ]
     ]
   }
