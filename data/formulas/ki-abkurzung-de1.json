@@ -1,0 +1,148 @@
+{
+  "formulas": [
+    {
+      "nombre": "Sketchup de trampa mutua con IA (Alumno vs Profesor)",
+      "idioma_original": "hi",
+      "tema_original": "Un alumno usa ChatGPT para hacer la tarea imposible, pero descubre que la profesora también lo usó para crearla",
+      "duracion_s": 94,
+      "por_que_funciona": "Juega con una situación altamente identificable y actual (el uso de IA en la educación). Crea una doble inversión cómica de poder (el alumno atrapado que a su vez descubre el secreto del profesor) y concluye con una alianza cómplice que satisface al espectador.",
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "Yaar jo kal madam ne questions diye the, uske answers kisi ko mile? (Amigos, ¿alguien encontró las respuestas a las preguntas que dejó la profe ayer?)",
+        "plantilla": "¿Alguien fue capaz de resolver [tarea o problema imposible dejado por autoridad]?"
+      },
+      "estructura": [
+        {
+          "seg": "0-7",
+          "que_pasa": "Los alumnos caminan hablando de que la tarea era imposible de resolver.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Plano medio en movimiento de alumnos en patio escolar caminando."
+        },
+        {
+          "seg": "7-11",
+          "que_pasa": "El protagonista se separa del grupo con sonrisa de complicidad y satisfacción.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Plano medio del protagonista celebrando disimuladamente."
+        },
+        {
+          "seg": "11-26",
+          "que_pasa": "En clase, la profesora pide la tarea. Solo el protagonista la entrega resuelta.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Plano de la profesora en el escritorio y contraplano de los alumnos en pupitres."
+        },
+        {
+          "seg": "26-36",
+          "que_pasa": "Una compañera acusa al protagonista de haber usado ChatGPT; la profesora se altera.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Intercambio de miradas y acusación en el aula."
+        },
+        {
+          "seg": "37-43",
+          "que_pasa": "Flashback cómico en blanco y negro: el alumno dictándole las preguntas a ChatGPT.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Toma en escala de grises en su habitación usando el móvil."
+        },
+        {
+          "seg": "43-53",
+          "que_pasa": "La profesora se lo lleva al despacho del director; en el pasillo él le susurra su sospecha.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Caminando por el pasillo del colegio."
+        },
+        {
+          "seg": "54-63",
+          "que_pasa": "Segundo flashback cómico: la profesora en su cama pidiéndole a ChatGPT un examen difícil.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Flashback en escala de grises de la profesora usando el móvil."
+        },
+        {
+          "seg": "64-121",
+          "que_pasa": "Ambos se detienen en el pasillo, negocian un pacto de silencio y sellan con un apretón de manos.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Plano entero en el pasillo escolar; apretón de manos."
+        },
+        {
+          "seg": "122-134",
+          "que_pasa": "Vuelven al aula, la profesora lo felicita y todos aplauden mientras él se pavonea.",
+          "texto_pantalla": "ChatGPT Scam in School 😂",
+          "visual": "Regreso al aula, aplausos de los compañeros y celebración triunfal."
+        }
+      ],
+      "ritmo": "Cambios de plano dinámicos cada 3-5 segundos, alternando entre planos generales de situación y planos medios de diálogo con cortes rápidos para flashbacks.",
+      "textos_pantalla": "Título fijo superior durante todo el video ('ChatGPT Scam in School 😂') en caja roja/blanca estilo meme/clickbait.",
+      "voz": "Doblaje actuado, enérgico, expresivo y con inflexiones cómicas exageradas de comedia escolar.",
+      "musica_sonidos": "Efectos de sonido cómicos de remate ('punchlines'), zumbidos para transiciones a flashbacks y música de comedia de fondo.",
+      "cierre": "Resolución cómica irónica donde la autoridad encubre al infractor para salvarse ella misma, terminando en celebración absurda.",
+      "cta": "No incluye CTA verbal directa, apela a la viralidad del humor y la identificación estudiantil.",
+      "para_ugc": "Adaptable para promocionar apps de estudio, herramientas de IA o servicios de tutoría mostrando cómo resuelven problemas reales de estudiantes.",
+      "adaptacion": "En alemán (de), recrear un sketch escolar o universitario: un estudiante aprueba un ensayo perfecto generado por IA, el profesor lo confronta para sancionarlo, pero el estudiante demuestra que la consigna fue copiada palabra por palabra de un prompt de ChatGPT. Ambos hacen un pacto de caballeros frente a la clase ('Ehrenwort').",
+      "id": "9afed4",
+      "url": "https://www.youtube.com/shorts/LQl6lH4n6cA",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "ChatGPT Scam in School 😂 #shorts #ytshorts #teratrigun",
+      "vistas": 13669995,
+      "canal_origen": "Tera Trigun"
+    },
+    {
+      "nombre": "Chat ficticio escalonado con remate visual absurdo",
+      "idioma_original": "Inglés",
+      "tema_original": "Respuestas absurdas de ChatGPT tras tragar AirPods",
+      "duracion_s": 48,
+      "por_que_funciona": "Humor absurdo en crescendo, contraste de voces cómicas y remate con meme visual inesperado.",
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Asking ChatGPT after swallowing AirPods 😭 / HELP!! i just swallowed my left airpod",
+        "plantilla": "Preguntando a [IA/App] tras [situación absurda o exagerada]"
+      },
+      "estructura": [
+        {
+          "seg": "00:00-00:10",
+          "que_pasa": "El usuario dice haber tragado un AirPod izquierdo. ChatGPT responde alarmado.",
+          "texto_pantalla": "HELP!! i just swallowed my left airpod / Stay calm, DO NOT PANIC!",
+          "visual": "Interfaz estilo mensajería sobre fondo negro con título superior."
+        },
+        {
+          "seg": "00:11-00:19",
+          "que_pasa": "El usuario afirma haber tragado el derecho para equilibrar. ChatGPT reacciona con pánico.",
+          "texto_pantalla": "i swallowed the right one so its balanced / WHY DID YOU DO THAT?!",
+          "visual": "Aparición progresiva de texto de chat."
+        },
+        {
+          "seg": "00:20-00:31",
+          "que_pasa": "El usuario dice haber comido la funda de carga. ChatGPT pide no conectar Bluetooth.",
+          "texto_pantalla": "I also ate the charging case... / YOU ATE THE WHOLE CASE?! 💀",
+          "visual": "Chat animado con voz de pánico creciente."
+        },
+        {
+          "seg": "00:32-00:46",
+          "que_pasa": "El usuario cambia de tema pidiendo una receta de hamburguesa masiva.",
+          "texto_pantalla": "give me 3 steps to make a huge burger 🍔✌️ / Let's make a MASSIVE BURGER!",
+          "visual": "Chat animado con cambio de tono de voz a épico."
+        },
+        {
+          "seg": "00:47-00:48",
+          "que_pasa": "Remate visual repentino con meme en blanco y negro.",
+          "texto_pantalla": "@StreakRants",
+          "visual": "Meme de reacción exagerada en pantalla completa."
+        }
+      ],
+      "ritmo": "Aparición de texto sincronizada con audio cada 2-3 segundos, acelerando hasta el remate final.",
+      "textos_pantalla": "Burbujas de chat azul/blanco, título superior fijo y texto animado sincronizado.",
+      "voz": "Voz de ardilla (aguda) para el usuario y voz robótica/dramática distorsionada para la IA.",
+      "musica_sonidos": "Efectos de sonido de impacto (boom), voces sintetizadas y tono de tensión.",
+      "cierre": "Corte repentino a meme visual de reacción exagerada.",
+      "cta": "",
+      "para_ugc": "Adaptable a promociones de apps usando diálogos cómicos simulados sobre problemas exagerados.",
+      "adaptacion": "Crear una conversación ficticia que escale en 3 pasos absurdos y termine con un giro de tema fuera de contexto y un meme visual.",
+      "id": "3b2f15",
+      "url": "https://www.youtube.com/shorts/aGLM4I-QxW8",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "Asking ChatGPT during a panic💀#memes #funny #conversation #chatgpt #comedy #humor #dankmemes #shorts",
+      "vistas": 5167344,
+      "canal_origen": "StreakRants"
+    }
+  ]
+}

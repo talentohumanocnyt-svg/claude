@@ -547,6 +547,667 @@
       "vistas": 3139,
       "canal_origen": "Nick Nimmin",
       "origen": "referencia"
+    },
+    {
+      "nombre": "Reto extremo de demostración",
+      "idioma_original": "Inglés",
+      "tema_original": "Creación de canal secreto de Minecraft para alcanzar 1M de suscriptores y probar que el éxito no es suerte.",
+      "duracion_s": 23,
+      "por_que_funciona": "Plantea una premisa audaz y controvertida (demostrar que el éxito es metódico), genera curiosidad por el resultado del experimento y usa un nicho popular.",
+      "gancho": {
+        "tipo": "reto",
+        "texto_original": "So I created a secret youtube channel to prove it's not luck.",
+        "plantilla": "Creé un [cuenta/proyecto secreto] para demostrar que [mito o creencia] es falso."
+      },
+      "estructura": [
+        {
+          "seg": "0-6",
+          "que_pasa": "Presentación de la premisa y el objetivo cuantitativo (1M en un año).",
+          "texto_pantalla": "created a secret youtube channel to prove it's not luck...",
+          "visual": "Avatar animado de Minecraft sobre fondo blanco."
+        },
+        {
+          "seg": "6-14",
+          "que_pasa": "Explicación de la estrategia (aprovechar el nicho de contenido infantil de Minecraft).",
+          "texto_pantalla": "focusing on... Minecraft kids content.",
+          "visual": "Mismo avatar de Minecraft en pose fija."
+        },
+        {
+          "seg": "14-23",
+          "que_pasa": "Anuncio de la continuidad del reto y revelación del nombre de la cuenta.",
+          "texto_pantalla": "this challenge will keep going... The account name is Yvonn Games.",
+          "visual": "Mismo avatar de Minecraft en pose fija."
+        }
+      ],
+      "ritmo": "Visualmente estático; el dinamismo lo aportan los subtítulos palabra por palabra.",
+      "textos_pantalla": "Estilo pixel/Minecraft, blanco con sombra negra, aparece al ritmo de la voz.",
+      "voz": "Sintética/TTS, tono neutro y directo, velocidad moderada.",
+      "musica_sonidos": "Sin música ni efectos de sonido.",
+      "cierre": "Revelación del nombre de la cuenta y despedida rápida.",
+      "cta": "Mención indirecta a seguir la cuenta mencionada.",
+      "para_ugc": "Adaptar proponiendo probar un producto durante 30 días para demostrar un resultado prometido.",
+      "adaptacion": "Plantear un experimento de 30 a 90 días sobre un tema de tu nicho (ej. fitness, finanzas) explicando el método y la meta final para generar expectativa.",
+      "id": "73c24a",
+      "url": "https://www.youtube.com/shorts/hS7ApCeEwis",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "I created a secret youtube channel to prove its not luck...",
+      "vistas": 862,
+      "canal_origen": "Devo",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Flex de estilo de vida + Desglose de ingresos + Tutorial paso a paso de herramienta",
+      "idioma_original": "en",
+      "tema_original": "Cómo ganar dinero con canales automatizados de YouTube usando una herramienta de IA (Choppity)",
+      "duracion_s": 44,
+      "por_que_funciona": "Combina una afirmación provocadora y aspiracional (ganar más que los padres con 1h al día mostrando un ático de lujo) con credibilidad matemática rápida y un tutorial accionable que reduce la fricción técnica al mínimo.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "How I make my dad's salary working 1hr a day from home / I run a faceless YouTube account and I probably make more than your parents.",
+        "plantilla": "Cómo gano [resultado económico/sueldo de X] trabajando solo [tiempo ridículo, ej. 1 hora] al día desde casa."
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Gancho verbal polémico y aspiracional mirando a cámara, con vistas a rascacielos de fondo.",
+          "texto_pantalla": "How I make my dads salary Working 1hr a day from home",
+          "visual": "Plano selfie del creador con su setup de fondo y vistas panorámicas de la ciudad."
+        },
+        {
+          "seg": "3-6",
+          "que_pasa": "Muestra prueba visual de estatus/éxito (tour rápido por el ático).",
+          "texto_pantalla": "How I make my dads salary Working 1hr a day from home",
+          "visual": "POV caminando y mostrando el apartamento de lujo en un piso 29."
+        },
+        {
+          "seg": "6-14",
+          "que_pasa": "Vuelve a cámara y desglosa los números diarios, semanales y mensuales con animaciones en pantalla.",
+          "texto_pantalla": "Capturas de calculadora sumando ganancias (250, 1.750, 7.000)",
+          "visual": "El creador señalando las tarjetas de cifras que aparecen flotando en pantalla."
+        },
+        {
+          "seg": "14-23",
+          "que_pasa": "Pasa a la pantalla del ordenador: encuentra un creador famoso y copia un enlace.",
+          "texto_pantalla": "",
+          "visual": "Grabación de pantalla/monitor mostrando YouTube (canal Kai Cenat) y copiando URL."
+        },
+        {
+          "seg": "23-34",
+          "que_pasa": "Introduce la herramienta de IA y configura los parámetros en 3 clics rápidos.",
+          "texto_pantalla": "",
+          "visual": "Grabación al monitor mostrando la web de la app, pegando el link, eligiendo duración, formato 9:16 y estilo de subtítulos."
+        },
+        {
+          "seg": "34-40",
+          "que_pasa": "Muestra los clips ya generados listos para subir y el setup de trabajo.",
+          "texto_pantalla": "",
+          "visual": "Plano general del escritorio con los clips listos en pantalla y móvil al lado."
+        },
+        {
+          "seg": "40-44",
+          "que_pasa": "Conclusión motivacional y cálculo de monetización.",
+          "texto_pantalla": "",
+          "visual": "Creador hablando de nuevo a cámara frente a cuadros modernos en su casa."
+        }
+      ],
+      "ritmo": "Cortes rápidos cada 2-3 segundos en la introducción; en el tutorial muestra la pantalla con movimientos directos y fluidos sin pausas.",
+      "textos_pantalla": "Texto principal fijo en la parte superior durante los primeros segundos; luego pop-ups tipo calculadora gráfica para cuantificar ingresos.",
+      "voz": "Tono casual, seguro, relajado pero con energía de éxito fácil ('no big deal'), en primera persona.",
+      "musica_sonidos": "Voz clara en primer plano, sin música invasiva, enfoque orgánico y conversacional.",
+      "cierre": "Llamada a la acción motivacional directa ('run it up') basada en el potencial de monetización por vistas.",
+      "cta": "Explica cuánto paga la plataforma y anima a ponerse a generar contenido.",
+      "para_ugc": "Ideal para promocionar herramientas SaaS, apps de IA o cursos: 'Cómo genero X con este software en 3 clics'.",
+      "adaptacion": "En español: 1) 'Cómo gano 2.000€/mes con una cuenta sin mostrar la cara dedicando 30 min al día'. 2) Mostrar un entorno atractivo o portátil. 3) Desglose numérico rápido (50€ al día = 1.500€ al mes). 4) Grabación de pantalla con una herramienta alternativa de IA (ej. OpusClip, CapCut, etc.) explicando el proceso en 3 pasos: pegar link, elegir formato vertical, descargar y publicar.",
+      "id": "25278e",
+      "url": "https://www.tiktok.com/@qloveslarping/video/7714043450840091935",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "Idk why everyone dosent do this #fy #life #sidehustle #choppitypartner ",
+      "vistas": 258100,
+      "canal_origen": "@qloveslarping",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Resultado aspiracional + tutorial express con IA",
+      "idioma_original": "Inglés",
+      "tema_original": "Cómo ganar $10k al mes haciendo clips de streamers populares con la IA Choppity",
+      "duracion_s": 41,
+      "por_que_funciona": "1. Muestra prueba de éxito inmediata (departamento de lujo en piso 29) para generar autoridad y deseo. 2. Simplifica un proceso complejo a 3 pasos sencillos usando IA en pantalla. 3. Promesa económica concreta y justificable al final ($500 por millón de vistas).",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "I'm gonna show y'all the laziest way to make $10,000 a month... That's how I was able to afford this high-rise apartment on the 29th floor.",
+        "plantilla": "Te voy a enseñar la forma más fácil de ganar [CANTIDAD] al mes. Así es como pude pagar [LOGRO/ESTILO DE VIDA]."
+      },
+      "estructura": [
+        {
+          "seg": "0-6",
+          "que_pasa": "El creador plantea la promesa económica y muestra la vista panorámica de su departamento para validar la ganancia.",
+          "texto_pantalla": "Laziest way to make $10k A month",
+          "visual": "Plano medio del creador hablando a cámara, seguido de panorámica rápida desde el balcón del rascacielos."
+        },
+        {
+          "seg": "6-13",
+          "que_pasa": "Paso 1: Buscar un streamer o creador popular en YouTube y copiar el enlace del video.",
+          "texto_pantalla": "YOUTUBE / STREAMER / CENAT",
+          "visual": "Grabación de pantalla mostrando el canal de YouTube de Kai Cenat y la acción de copiar el link."
+        },
+        {
+          "seg": "13-27",
+          "que_pasa": "Paso 2: Pegar el enlace en la herramienta Choppity y seleccionar duración, formato vertical y subtítulos.",
+          "texto_pantalla": "CHOPPITY / CLIPS / PORTRAIT",
+          "visual": "Grabación de pantalla navegando e interactuando con la interfaz de la plataforma Choppity."
+        },
+        {
+          "seg": "27-33",
+          "que_pasa": "Paso 3: Mostrar el resultado final con múltiples clips listos para descargar.",
+          "texto_pantalla": "10-15 CLIPS",
+          "visual": "Grabación de pantalla mostrando el panel con los clips generados automáticamente."
+        },
+        {
+          "seg": "34-41",
+          "que_pasa": "Estrategia de publicación y llamado a la acción final para monetizar en TikTok y YouTube.",
+          "texto_pantalla": "CONNECT / YOUTUBE / TIKTOK / $500",
+          "visual": "Plano medio del creador frente a su setup de trabajo con la ciudad de fondo."
+        }
+      ],
+      "ritmo": "Cambios de plano dinámicos cada 1 a 3 segundos, alternando cara a cámara y capturas de pantalla para mantener la atención visual.",
+      "textos_pantalla": "Subtítulos dinámicos al centro en color blanco con fondo oscuro o palabras clave resaltadas en amarillo para mejorar la retención.",
+      "voz": "Tono casual, seguro y fluido, en 1ª persona, a velocidad constante sin pausas muertas.",
+      "musica_sonidos": "Música hip-hop/lo-fi de fondo a volumen moderado para mantener una vibra moderna y relajada.",
+      "cierre": "Cierre aspiracional con una recomendación directa de monetización ('just run it up').",
+      "cta": "Conecta la herramienta a tus redes y empieza a subir contenido a YouTube Shorts y TikTok.",
+      "para_ugc": "Ideal para promocionar herramientas SaaS, aplicaciones de IA o servicios digitales mostrando primero la propuesta de valor/resultado y luego la facilidad de uso del software.",
+      "adaptacion": "Para replicar en español: Elige un modelo de negocio con IA (ej. creación de guiones para e-commerce o diseños con Canva/Midjourney). Abre mostrando un beneficio visual atractivo (ej. 'Cómo hago $2,000 extra diseñando logos en 5 min'). Muestra la pantalla haciendo 3 clics rápidos en la herramienta y concluye diciendo dónde vender el servicio.",
+      "id": "0b9c11",
+      "url": "https://www.tiktok.com/@qloveslarping/video/7721957574483987743",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "No excuses not to make money #fy #sidehustle #choppitypartner ",
+      "vistas": 113600,
+      "canal_origen": "@qloveslarping",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Oportunidad Trending + Desglose Visual de Negocio",
+      "idioma_original": "en",
+      "tema_original": "Creación de negocios SaaS facilitada por IA y OpenClaw",
+      "duracion_s": 240,
+      "por_que_funciona": "Aprovecha la tendencia de la IA (OpenClaw), simplifica un concepto complejo (SaaS) y contrasta barreras tradicionales con la oportunidad actual usando recursos visuales dinámicos.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "If you've ever wanted to start a software business... it just got a whole lot easier.",
+        "plantilla": "Si alguna vez quisiste [objetivo ambicioso de negocio], [nueva herramienta/tendencia] acaba de hacerlo 10 veces más fácil."
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Promesa inicial de que iniciar un negocio de software ahora es mucho más fácil.",
+          "texto_pantalla": "IT JUST GOT A WHOLE LOT EASIER",
+          "visual": "Hablante a cámara alternado con demo rápida de UI en pantalla."
+        },
+        {
+          "seg": "5-35",
+          "que_pasa": "Explicación del modelo SaaS tradicional, sus altos márgenes pero elevadas barreras históricas.",
+          "texto_pantalla": "SaaS / WHAT IT COST TO BUILD A SAAS",
+          "visual": "Animaciones 2D vectoriales sobre dinero, costos, diseñadores y meses de trabajo."
+        },
+        {
+          "seg": "35-65",
+          "que_pasa": "Presentación de autoridad del creador en el sector de la IA.",
+          "texto_pantalla": "LIAM OTTLEY / MORNINGSIDE CONSULTING TEAM",
+          "visual": "B-roll de presentaciones públicas, reuniones de trabajo y logotipos de clientes."
+        },
+        {
+          "seg": "65-124",
+          "que_pasa": "Introducción a la tendencia actual (OpenClaw) y mapa visual de categorías de negocio.",
+          "texto_pantalla": "OPENCLAW / 5 SaaS IDEAS BASED AROUND OPEN CLAW",
+          "visual": "Mezcla de captura de YouTube, gráficos de categorías y memes populares."
+        },
+        {
+          "seg": "124-240",
+          "que_pasa": "Inicio del Capítulo 1: Desglose del gráfico de pastel del desarrollo SaaS vs. la función central.",
+          "texto_pantalla": "WHAT IS THIS Opportunity? / TO CREATE YOUR OWN SAAS",
+          "visual": "Tarjeta de capítulo en pantalla negra, seguida de gráfico circular animado y articulado por voz."
+        }
+      ],
+      "ritmo": "Cambios de plano cada 2 a 3 segundos. Alterna constantemente cara a cámara, gráficos ilustrativos, capturas de pantalla y clips de cultura popular.",
+      "textos_pantalla": "Títulos grandes en fuente sans-serif en negrita (blanco, amarillo, negro). Subtítulos dinámicos palabra por palabra centrados en la parte inferior.",
+      "voz": "Primera persona, tono profesional, directo, entusiasta y con buen ritmo de locución.",
+      "musica_sonidos": "Fondo lo-fi / tech suave con efectos de sonido (whoosh, pop, clics) sincronizados con las apariciones gráficas.",
+      "cierre": "Transición de capítulo invitando a ver el desglose detallado de la oportunidad.",
+      "cta": "Permanecer hasta el final para entender a quién le conviene esta oportunidad y a quién no.",
+      "para_ugc": "Funciona para vender software no-code, plataformas de automatización o cursos mostrando la complejidad del método antiguo vs. la simplicidad del nuevo.",
+      "adaptacion": "Elige una herramienta o tendencia actual de tu nicho en español. Explica primero por qué antes era difícil y costoso aprovecharla, introduce la novedad con gráficos animados y desglosa paso a paso cómo comercializarla hoy sin conocimientos técnicos.",
+      "id": "aec895",
+      "url": "https://www.youtube.com/watch?v=KAufsCas_F4",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "The Easiest Software Business to Start in 2026",
+      "vistas": 149211,
+      "canal_origen": "Liam Ottley",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Demostración de alto impacto + Estructura de 4 pilares",
+      "idioma_original": "en",
+      "tema_original": "Creación de agencia creativa de IA con 2 herramientas",
+      "duracion_s": 131,
+      "por_que_funciona": "Muestra un resultado visual impactante de entrada, promete reducir costos drásticamente y entrega un mapa estructurado de 4 pasos.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "What you're watching right now was made by one person in one day using two tools.",
+        "plantilla": "Lo que estás viendo ahora fue hecho por [número] persona en [tiempo] usando [número] herramientas."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Muestra imágenes/videos cinemáticos de alta calidad generados por IA.",
+          "texto_pantalla": "",
+          "visual": "Montaje de alta estética visual con estética futurista."
+        },
+        {
+          "seg": "2-12",
+          "que_pasa": "El creador aparece en cámara explicando la propuesta de valor y mostramos vista previa del contenido.",
+          "texto_pantalla": "LATER IN THIS VIDEO / Brand Identity / Product Photography",
+          "visual": "Plano medio del creador alternado con capturas del producto final."
+        },
+        {
+          "seg": "12-52",
+          "que_pasa": "Compara el costo de un equipo tradicional vs. trabajar solo con IA, presentando el concepto 'Solo Creative'.",
+          "texto_pantalla": "Entire Creative Team $15,000-$30,000 P/M / Solo Creative",
+          "visual": "Creador a cámara con superposición de gráficos de texto y logos."
+        },
+        {
+          "seg": "52-121",
+          "que_pasa": "Desglosa la pila de 4 herramientas y el temario numérico del video.",
+          "texto_pantalla": "1 HIGGSFIELD 2 CLAUDE 3 NOTION 4 APIFY",
+          "visual": "Gráficos de lista en pantalla dividida mientras el creador explica cada elemento."
+        },
+        {
+          "seg": "121-131",
+          "que_pasa": "Inicia la demostración práctica en pantalla compartida.",
+          "texto_pantalla": "Liam Ottley",
+          "visual": "Captura de pantalla de la plataforma con avatar del creador en la esquina."
+        }
+      ],
+      "ritmo": "Cambios de toma o superposición gráfica cada 1 a 3 segundos para mantener la atención visual constante.",
+      "textos_pantalla": "Tipografía limpia sans-serif, cuadros flotantes oscuros con texto blanco/verde para destacar números clave y marcas.",
+      "voz": "Primera persona, tono profesional, seguro, pausado y explicativo.",
+      "musica_sonidos": "Música electrónica suave/ambiental de fondo con efectos de sonido sutiles al aparecer gráficos.",
+      "cierre": "Transición directa a la pantalla de la herramienta para comenzar el tutorial.",
+      "cta": "Descarga los recursos y plantilla uniéndote a la comunidad gratuita en la descripción.",
+      "para_ugc": "Ideal para promocionar software B2B o herramientas de productividad mostrando el 'antes/después' de costos y tiempo.",
+      "adaptacion": "Crea un video en español mostrando el resultado final de un flujo de trabajo (ej. automatización de ventas o diseño gráfico), compara el costo tradicional vs. tu método y desglosa tus 4 herramientas en pantalla antes del tutorial.",
+      "id": "f0d5ae",
+      "url": "https://www.youtube.com/watch?v=3BatQW63C8g",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "Start a $10,000/mo Solo AI Creative Agency (Higgsfield + Claude)",
+      "vistas": 148046,
+      "canal_origen": "Liam Ottley",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Análisis de fórmula viral + caso de estudio visual",
+      "idioma_original": "en",
+      "tema_original": "Estrategia y edición detrás del éxito del video de Squid Game de MrBeast",
+      "duracion_s": 241,
+      "por_que_funciona": "Engancha de inmediato mostrando resultados astronómicos. Analiza técnicas de retención mediante edición rápida y alterna tensión con momentos de respiro.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "This might actually be the greatest YouTube video of all time. The MrBeast Squid Game has completely blown up...",
+        "plantilla": "Este podría ser el [contenido/producto] más [adjetivo] de la historia. [Caso de estudio] logró [resultado masivo] usando este secreto..."
+      },
+      "estructura": [
+        {
+          "seg": "0-16",
+          "que_pasa": "Muestra el conteo de vistas del video de MrBeast y afirma su éxito histórico.",
+          "texto_pantalla": "$456,000 / #1 ON TRENDING / 100,078,000 views",
+          "visual": "Montaje rápido de capturas de pantallas de YouTube y métricas de vistas."
+        },
+        {
+          "seg": "17-43",
+          "que_pasa": "Presenta el concepto: la fórmula de 3 pasos de MrBeast e introduce el Paso 1.",
+          "texto_pantalla": "A YOUTUBE MASTERCLASS... / MR BEAST'S 3 STEP FORMULA / STEP 1: HARDWIRING THE VIEWER",
+          "visual": "Animación gráfica en fondo blanco con locutor/avatar virtual."
+        },
+        {
+          "seg": "44-105",
+          "que_pasa": "Compara la velocidad de inicio de MrBeast (16s) frente a otros creadores (4m 40s).",
+          "texto_pantalla": "FIRST 30 SECONDS... / 16 SECONDS TO FIRST GAME... / CASUAL VIEWERS / DON'T WASTE TIME",
+          "visual": "Clips del video original intercalados con gráficos animados de audiencia."
+        },
+        {
+          "seg": "106-135",
+          "que_pasa": "Explica el concepto 'Mostrar, no contar' usando el dispositivo de eliminación como ejemplo.",
+          "texto_pantalla": "SHOW DON'T TELL STORYTELLING / ACTION, THEN CONTEXT",
+          "visual": "Zoom en pantalla al momento donde explota la mancha de sangre falsa."
+        },
+        {
+          "seg": "136-177",
+          "que_pasa": "Demuestra el ritmo de edición (30 cortes en 30 segundos) e introduce el ritmo variable.",
+          "texto_pantalla": "EDITING PACE / 30 SECONDS, 30 CUTS / THIS PACE CAN'T BE MAINTAINED / 'BREATHER' MOMENTS",
+          "visual": "Graficación de ondas de tensión y respiro sobre clips del video."
+        },
+        {
+          "seg": "178-241",
+          "que_pasa": "Analiza 'El momento dorado' (la escena del puente de cristal) y cómo escala la tensión.",
+          "texto_pantalla": "THE GOLDEN MOMENT / STARTS SLOW, TENSION BUILDS / CUTS GET FASTER / PRESSURE SOUNDBITES",
+          "visual": "Desglose visual con temporizador en pantalla de la escena climática."
+        }
+      ],
+      "ritmo": "Corte de plano o elemento gráfico cada 1 a 2 segundos. Cambios constantes entre animación y clips reales.",
+      "textos_pantalla": "Texto en mayúsculas estilo cómic/sans-serif, negro y verde menta sobre fondo blanco pulcro.",
+      "voz": "Voz narrativa en 1ª persona, clara, directa y a ritmo acelerado sin pausas muertas.",
+      "musica_sonidos": "Música de fondo sutil que aumenta en momentos clave; efectos de sonido 'pop' en gráficos.",
+      "cierre": "Muestra el clímax analizado dejando en suspenso la resolución para mantener retención.",
+      "cta": "",
+      "para_ugc": "Sirve para desglosar por qué un producto se volvió viral mostrando pruebas visuales de su uso inmediato antes de dar explicaciones.",
+      "adaptacion": "Crea un video en español analizando la estrategia de marketing o producción de un caso de éxito local. Usa fondo blanco animado, capturas de pantalla con métricas y clips cortos del caso analizado.",
+      "id": "a89336",
+      "url": "https://www.youtube.com/watch?v=o8ZbGnwXjj4",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "How MrBeast's Squid Game Broke YouTube (Genius Strategy)",
+      "vistas": 3909573,
+      "canal_origen": "Paddy Galloway",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Análisis de genio + secretos de algoritmo",
+      "idioma_original": "en",
+      "tema_original": "Estrategia de YouTube de Mark Rober",
+      "duracion_s": 240,
+      "por_que_funciona": [
+        "Usa un creador muy famoso (Mark Rober) como gancho de autoridad y curiosidad.",
+        "Revela métricas y datos duros de ingresos y visualizaciones que generan asombro.",
+        "Estructura paso a paso accionable que promete enseñar a los espectadores a crecer."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "Mark Rober has quickly become one of my favorite YouTubers...",
+        "plantilla": "[Creador famoso] se ha convertido en [logro increíble] gracias a [estrategia secreta que te voy a contar]"
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Introducción del tema y del creador analizado con datos de sus vistas.",
+          "texto_pantalla": "MARK ROBER",
+          "visual": "Plano medio caminando en un parque y clips de sus videos más famosos."
+        },
+        {
+          "seg": "5-30",
+          "que_pasa": "Presentación de estadísticas asombrosas sobre sus ingresos y vistas mensuales.",
+          "texto_pantalla": "27 MILLION AVG. VIEWS / $100K ESTIMATED EARNINGS",
+          "visual": "Gráficos animados sobreimpresos y tomas del presentador analizando su móvil."
+        },
+        {
+          "seg": "30-60",
+          "que_pasa": "Promesa del video: revelar el secreto para batir el algoritmo.",
+          "texto_pantalla": "MARK ROBER'S YOUTUBE STRATEGY / BEATING THE ALGORITHM",
+          "visual": "Presentador hablando a cámara con pizarra animada y dibujos esquemáticos."
+        },
+        {
+          "seg": "60-180",
+          "que_pasa": "Desglose técnico de las métricas clave (CTR, Watch Time, retención) usando la curva de viralidad.",
+          "texto_pantalla": "WHAT DATA DO YOUTUBE LOOK AT? / CTR / WATCH TIME / RETENTION",
+          "visual": "Gráfica de distribución normal (campana de Gauss) explicando fases de visualización."
+        },
+        {
+          "seg": "180-240",
+          "que_pasa": "Conclusión, resumen de la receta secreta y llamada a la acción.",
+          "texto_pantalla": "HOW TO IMPROVE THESE METRICS?",
+          "visual": "Plano final del presentador con llamada a replicar el método."
+        }
+      ],
+      "ritmo": "Cambio de plano o inserción de gráficos animados cada 2-4 segundos para mantener la atención alta.",
+      "textos_pantalla": "Títulos grandes en mayúsculas, centrado, con palabras clave destacadas en color blanco sobre fondo limpio o pizarra.",
+      "voz": "Tono analítico, seguro, conversacional, usando la primera y segunda persona con energía alta.",
+      "musica_sonidos": "Música de fondo estilo lo-fi/corporativo moderno con efectos de sonido tipo 'pop' o 'whoosh' en las transiciones.",
+      "cierre": "Pregunta de reflexión y transición a cómo aplicar los consejos en canales propios.",
+      "cta": "Suscríbete y aprende el método en los siguientes videos del canal.",
+      "para_ugc": "Para recomendar un producto, se introduce al inicio como la herramienta secreta que usa el creador famoso para lograr esos resultados.",
+      "adaptacion": "Cambia a Mark Rober por el creador más famoso de tu nicho en español, usa sus métricas reales públicas y explica su éxito con la curva de viralidad aplicándola a productos o servicios.",
+      "id": "d5ac0e",
+      "url": "https://www.youtube.com/watch?v=6Wuse0RBRiE",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "How Mark Rober is beating the YouTube Algorithm (Genius Strategy)",
+      "vistas": 2272230,
+      "canal_origen": "Paddy Galloway",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Consejo rápido para creadores + título animado",
+      "idioma_original": "en",
+      "tema_original": "Crecimiento en YouTube",
+      "duracion_s": 16,
+      "por_que_funciona": [
+        "Usa un título impactante al inicio que genera curiosidad inmediata.",
+        "El ritmo dinámico mantiene la atención del espectador hasta el final.",
+        "Da un consejo accionable y claro sin rodeos."
+      ],
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "The play on YouTube is that you want to make sure you're publishing videos for a particular type of viewer",
+        "plantilla": "El secreto de [plataforma] es que debes [acción clave] para [audiencia objetivo]"
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Primer plano del creador hablando y transición rápida a pantalla con título.",
+          "texto_pantalla": "Quick Tips For YouTubers Growth Series",
+          "visual": "Plano medio del creador con micrófono y gráficos animados de fondo"
+        },
+        {
+          "seg": "2-16",
+          "que_pasa": "Explicación del consejo con subtítulos dinámicos palabra por palabra.",
+          "texto_pantalla": "the play / can binge / your content",
+          "visual": "Plano medio con gestos de manos del creador"
+        }
+      ],
+      "ritmo": "Cambio de plano en los primeros 2 segundos y luego subtítulos dinámicos resaltados palabra por palabra.",
+      "textos_pantalla": "Subtítulos grandes centrados, color blanco con palabras clave resaltadas en color.",
+      "voz": "Tono profesional, seguro, directo a la segunda persona, ritmo ágil.",
+      "musica_sonidos": "Música de fondo sutil estilo lo-fi o corporativa moderna.",
+      "cierre": "Conclusión clara sobre definir el público objetivo sin CTA explícito.",
+      "cta": "",
+      "para_ugc": "Mostrar un producto o servicio en el segundo 2 en lugar de la tarjeta de título y explicar su beneficio principal usando la misma estructura.",
+      "adaptacion": "Usa una transición rápida al inicio con un título llamativo sobre tu nicho (ej: 'Trucos para Instagram'), mantén al orador hablando a cámara y usa subtítulos automáticos destacados.",
+      "id": "a61427",
+      "url": "https://www.youtube.com/shorts/wPEsA2jeP08",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "This is REQUIRED to grow on YouTube now",
+      "vistas": 2784,
+      "canal_origen": "Nick Nimmin",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Consejos rápidos de crecimiento con experto en cámara",
+      "idioma_original": "en",
+      "tema_original": "crecimiento en YouTube para creadores solitarios",
+      "duracion_s": 24,
+      "por_que_funciona": [
+        "Identifica un dolor común de los creadores principiantes (la soledad y falta de apoyo)",
+        "Ofrece una solución accionable y directa en pocos segundos",
+        "Usa gráficos dinámicos y subtítulos grandes resaltados para mantener alta la retención"
+      ],
+      "gancho": {
+        "tipo": "error común",
+        "texto_original": "If your content creator that is solo right now and you don't have any content creator friends...",
+        "plantilla": "Si eres [tu nicho] y estás [problema común], haz esto..."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Intro gráfica con título de la serie y estadísticas de fondo",
+          "texto_original": "Quick Tips For YouTubers Growth Series",
+          "visual": "Animación de logotipo y barras de crecimiento"
+        },
+        {
+          "seg": "2-10",
+          "que_pasa": "El experto habla directamente a cámara dando el consejo de buscar amigos en redes",
+          "texto_original": "Hop on the internet, hop on Reddit, hop on Discord, hop on Facebook...",
+          "visual": "Plano medio de hombre con gafas hablando con gestos de manos, subtítulos con palabras clave resaltadas en amarillo/blanco"
+        },
+        {
+          "seg": "10-24",
+          "que_pasa": "Explica los beneficios de tener comunidad y motiva a hacer amigos para no rendirse",
+          "texto_original": "Try to make some friends because it makes the journey a lot easier... Go make some, hang in there. You got this.",
+          "visual": "Plano continuo del creador hablando motivando a la audiencia"
+        }
+      ],
+      "ritmo": "Cambio de planos o gráficos en la intro (0-2s) y plano fijo conversacional con énfasis visual mediante subtítulos dinámicos cada 1-2 segundos.",
+      "textos_pantalla": "Subtítulos grandes en el centro inferior, con palabras clave resaltadas en amarillo brillante sobre fondo negro/blanco según la escena.",
+      "voz": "Tono cercano, conversacional, experto y empático, dirigido en 2ª persona, ritmo fluido y enérgico.",
+      "musica_sonidos": "Música de fondo ligera de estilo motivacional/lo-fi.",
+      "cierre": "CTA motivacional y de apoyo al creador",
+      "cta": "Go make some friends and hang in there, you got this.",
+      "para_ugc": "Para recomendar una herramienta o comunidad de creadores, se puede insertar el producto a partir del segundo 10 como la solución para conectar con otros.",
+      "adaptacion": "Graba con un plano medio frente a la cámara hablando de un problema típico de tu nicho en español, usa subtítulos dinámicos grandes con palabras clave resaltadas y mantén el video por debajo de los 30 segundos.",
+      "id": "824383",
+      "url": "https://www.youtube.com/shorts/M5DTqA3ysdo",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "This makes YouTube A LOT easier",
+      "vistas": 2584,
+      "canal_origen": "Nick Nimmin",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "Historia emotiva de crecimiento y cosecha en animación",
+      "idioma_original": "en",
+      "tema_original": "Cosechar tamarindo de Manila desde cero hasta venderlo en el mercado",
+      "duracion_s": 150,
+      "por_que_funciona": [
+        "Uso de animación estilo Ghibli altamente estética y nostálgica que genera conexión emocional inmediata.",
+        "Proceso paso a paso (del fruto a la semilla, germinación, plantación, crecimiento, cosecha y venta) que satisface el ciclo completo de recompensa.",
+        "Ritmo pausado pero constante que permite apreciar el paso del tiempo y el esfuerzo en pareja."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "Un loro trae un fruto exótico directamente a la casa de una mujer en el campo.",
+        "plantilla": "Un [animal/personaje] trae un [objeto/fruta] mágico o especial a la puerta de [protagonista]."
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Un loro deja caer racimos de tamarindo de Manila frente a la casa de una mujer.",
+          "texto_pantalla": "",
+          "visual": "Plano general a medio de la casa rural y el loro en el árbol."
+        },
+        {
+          "seg": "3-20",
+          "que_pasa": "La mujer abre el fruto, lo prueba, se lo comparte a su esposo y limpian las semillas para plantarlas.",
+          "texto_pantalla": "",
+          "visual": "Primeros planos de manos abriendo la fruta y preparando las semillas."
+        },
+        {
+          "seg": "20-48",
+          "que_pasa": "Preparan la tierra, siembran en macetas, riegan diariamente y ven crecer los brotes hasta convertirse en pequeños árboles.",
+          "texto_pantalla": "",
+          "visual": "Secuencia rápida de agricultura casera y lapso de tiempo animado."
+        },
+        {
+          "seg": "48-103",
+          "que_pasa": "Trasplantan los árboles al campo abierto, crecen con la lluvia y el sol, florecen y vuelven a dar frutos maduros años después.",
+          "texto_pantalla": "",
+          "visual": "Tomas aéreas y de los árboles madurando a lo largo de las estaciones."
+        },
+        {
+          "seg": "103-150",
+          "que_pasa": "Cosechan los frutos en familia, los clasifican, los transportan en carreta al mercado local y los venden con éxito.",
+          "texto_pantalla": "",
+          "visual": "Plano secuencia de la venta en el mercado y disfrute final bajo el árbol."
+        }
+      ],
+      "ritmo": "Cambio de toma cada 2 a 5 segundos, alternando entre planos generales del campo y primeros planos de acciones detalladas (sembrar, pelar, regar).",
+      "textos_pantalla": "Sin textos de títulos flotantes en pantalla, solo la marca de agua del creador en la esquina.",
+      "voz": "Sin voz en off; la narrativa se cuenta exclusivamente mediante efectos de sonido realistas y música ambiental.",
+      "musica_sonidos": "Música instrumental nostálgica y relajante con sonidos de la naturaleza (pájaros, lluvia, viento).",
+      "cierre": "Bucle narrativo suave que regresa a la escena inicial donde disfrutan del fruto bajo el árbol.",
+      "cta": "",
+      "para_ugc": "Para adaptar a producto: mostrar el ciclo de cómo se usó una herramienta o ingrediente desde el origen hasta el resultado final.",
+      "adaptacion": "Replicar con otra fruta u huelga tradicional de la región (ej. café, cacao, aguacate) manteniendo la estética de animación acogedora y el flujo cronológico de la siembra a la venta.",
+      "id": "07623e",
+      "url": "https://www.youtube.com/shorts/_rPQK5sw9gM",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "The Forgotten Fruit of Our Childhood – Manila Tamarind 🌿 #shorts",
+      "vistas": 113438836,
+      "canal_origen": "Little Village Tales"
+    },
+    {
+      "nombre": "Experimento casero paso a paso",
+      "idioma_original": "en",
+      "tema_original": "Turning egg into crystal geode",
+      "duracion_s": 62,
+      "por_que_funciona": "Genera curiosidad inmediata mostrando el resultado ideal al inicio, explica de forma visual un proceso científico complejo y muestra resultados progresivos que enganchan hasta el final.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "If you crack an egg and soak the shell, it turns into a crystal geode",
+        "plantilla": "Si haces [acción sorprendente], se convierte en [resultado increíble]"
+      },
+      "estructura": [
+        {
+          "seg": "0-4",
+          "que_pasa": "Muestra el resultado final brillante de un huevo geoda de cristal.",
+          "texto_pantalla": "if you crack an egg and soak the shell, it turns into a crystal geode",
+          "visual": "Primer plano de mano sosteniendo geode púrpura brillante."
+        },
+        {
+          "seg": "4-15",
+          "que_pasa": "Muestra el método fallido de sumergir en agua simple y no ver resultados.",
+          "texto_pantalla": "If i crack an egg and dipped it in water... But soak it in plain water, and nothing happens",
+          "visual": "Manos rompiendo huevo en bol y luego en agua transparente."
+        },
+        {
+          "seg": "16-35",
+          "que_pasa": "Explica el truco científico correcto usando pegamento y alumbre en caliente.",
+          "texto_pantalla": "So you paint the inside with glue and dust it with alum",
+          "visual": "Animaciones 3D y manos aplicando pegamento y polvo."
+        },
+        {
+          "seg": "36-51",
+          "que_pasa": "Proceso de inmersión en la solución colorida de alumbre y espera nocturna.",
+          "texto_pantalla": "They will get into a hot water... let it set overnight",
+          "visual": "Vaso con líquido púrpura humeante y huevo sumergido."
+        },
+        {
+          "seg": "52-62",
+          "que_pasa": "Revelación del resultado final de los cristales tras 24 horas de proceso.",
+          "texto_pantalla": "These are the crystals after 24 hours. 24 hours of soaking gave me the best results Thanks Dave",
+          "visual": "Muestra de la cáscara llena de cristales morados perfectos."
+        }
+      ],
+      "ritmo": "Cambio rápido de plano cada 2 a 4 segundos, alternando entre animación 3D explicativa y acción real con manos.",
+      "textos_pantalla": "Subtítulos automáticos centrados, dinámicos, resaltando palabras clave con color blanco sobre fondo translúcido.",
+      "voz": "Tono narrativo amigable, dinámico y didáctico en segunda persona, ritmo ágil y claro.",
+      "musica_sonidos": "Música de fondo misteriosa y curiosa con efectos de sonido mágicos en las transiciones de cristales.",
+      "cierre": "Agradecimiento final al creador y muestra del resultado final optimizado.",
+      "cta": "Thanks Dave",
+      "para_ugc": "Adaptar el producto como un kit de experimentos caseros o ingrediente secreto de cocina.",
+      "adaptacion": "Mantén la misma estructura de experimento fallido versus exitoso, usando un tema de ciencia casera o manualidades en español con un tono fresco.",
+      "id": "417c5b",
+      "url": "https://www.youtube.com/shorts/D4UwMMWToeM",
+      "activo": true,
+      "fecha": "2026-12-28",
+      "usos": 0,
+      "titulo": "Turning egg into crystal geode @thanks-dave   #experiment #shorts",
+      "vistas": 22997440,
+      "canal_origen": "Renova Cook"
     }
   ]
 }

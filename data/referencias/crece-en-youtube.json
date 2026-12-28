@@ -4,76 +4,68 @@
       "url": "https://www.youtube.com/@DevoDoesYoutube",
       "nombre": "Devo",
       "plataforma": "youtube",
-      "seguidores": 5460,
+      "seguidores": 5640,
       "perfil": {
-        "nicho": "Desarrollo y monetización de canales de YouTube, experimentación en directo y creación de contenido sobre cómo crecer en la plataforma.",
-        "formato": "Narrado faceless con ritmo vertiginoso, estilo de diario de experimentos (devlog) apoyado en grabaciones de pantalla de analíticas y recursos visuales rápidos.",
+        "nicho": "Crecimiento en YouTube, monetización transparente y retos de automatización de canales (YouTube Automation/Faceless).",
+        "formato": "Shorts ultracortos (15-25 segundos) con narrativa de reto personal ('Día 1'), voz en off dinámica, capturas de métricas/ingresos en pantalla y estilo documental rápido (POV).",
         "duracion_tipica_s": 20,
         "temas_ganadores": [
-          "Transparencia en ingresos reales de YouTube",
-          "Retos de empezar un canal desde cero en secreto",
-          "Pruebas empíricas de que el éxito en YouTube no es suerte",
-          "Estrategias ocultas del algoritmo de YouTube",
-          "Evolución paso a paso de un canal nuevo",
-          "Desglose de métricas y CTR de videos virales",
-          "Cómo hackear los primeros 100 suscriptores",
-          "Monetización rápida para canales pequeños"
+          "Revelación de ingresos reales de YouTube / monetización",
+          "Retos de crear canales secretos desde cero (Día 1, Día 30)",
+          "Demostraciones de que el éxito en YouTube es sistema y no suerte",
+          "Experimentos de automatización de YouTube con IA",
+          "Estrategias secretas detrás de canales virales",
+          "Análisis de algoritmos y retención en Shorts",
+          "Casos de estudio de canales faceless que generan ingresos pasivos",
+          "Experimentos de 30 días creando contenido masivo"
         ],
         "temas_flojos": [
-          "Tutoriales teóricos sin pruebas prácticas",
-          "Consejos genéricos de edición de video",
-          "Vlogs personales sin datos analíticos",
-          "Opiniones sobre el estado de la plataforma sin experimentos",
-          "Reseñas de equipos de grabación",
-          "Hojas de ruta muy largas y complejas",
-          "Estrategias de SEO tradicional en YouTube",
-          "Motivación vacía para creadores"
+          "Consejos teóricos genéricos de edición o equipo técnico",
+          "Vlogs personales sin un reto o experimento claro",
+          "Tutoriales largos paso a paso de configuración",
+          "Opiniones sobre cambios en la plataforma sin mostrar datos ni pruebas"
         ],
-        "patron_titulos": "Títulos directos, orientados a la curiosidad extrema, revelación de datos prohibidos o desafíos cronológicos de corta duración. Ejemplos de plantilla: '[Dato o revelación fuerte] + [Tema prohibido]' o '[Hito del reto] - [Acción realizada]'",
-        "tono": "Pragmático, transparente, desafiante, acelerado y enfocado en la evidencia empírica.",
-        "gancho_tipico": "Muestra un número impactante de dinero o analíticas en los primeros 2 segundos acompañado de una afirmación contundente.",
-        "publico": "Aspiring creators, YouTubers pequeños y medianos obsesionados con entender el algoritmo y monetizar rápido.",
-        "por_que_funciona": [
-          "Usa la transparencia radical y las cifras reales como imán de curiosidad.",
-          "Su formato ultracorto (shorts de 15-24 segundos) maximiza la retención y repetición.",
-          "El concepto de 'experimento secreto' genera una narrativa adictiva estilo reality show."
-        ],
+        "patron_titulos": "Combina ganchos de curiosidad sobre dinero/secretos con formatos de diario de reto. Ejemplo 1: '[Tema tabú/Ingresos] Expuestos'. Ejemplo 2: 'Día [X] - Creando un canal secreto de [Nicho]'. Ejemplo 3: 'Creé un [objeto/canal] secreto para demostrar [creencia]...'.",
+        "tono": "Provocador, transparente, analítico, enfocado en experimentos y directo al grano.",
+        "gancho_tipico": "Muestra una métrica/gráfica de ingresos impactante o lanza un reto en los primeros 2 segundos ('Creé un canal secreto para probar que...').",
+        "publico": "Futuros creadores de contenido, emprendedores digitales, apasionados del marketing de afiliados y personas interesadas en ingresos pasivos con automatización.",
+        "por_que_funciona": "Explotación del morbo y la curiosidad sobre el dinero real que pagan las plataformas. El formato tipo serie ('Día 1') incentiva al espectador a seguir el canal para ver el resultado. La duración extremadamente corta (15-24s) garantiza un porcentaje de retención superior al 100%, impulsándolo en el algoritmo de Shorts.",
         "ideas_para_nosotros": [
-          "Revelé cuánto paga un canal de 1,000 suscriptores en España",
-          "Día 1 creando un canal de Shorts en secreto",
-          "Creé un canal anónimo para demostrar si el algoritmo odia a los nuevos",
-          "Ganancias reales de mi primer mes en YouTube sin mostrar la cara",
-          "Día 7 del reto: ¿Funciona realmente publicar a las 3 PM?",
-          "Moneticé este canal nuevo en tiempo récord y así lo hice",
-          "Desmontando el mito de las miniaturas: experimento de 24 horas",
-          "Creé un canal solo con inteligencia artificial para probar el sistema",
-          "El secreto de retención que usan los canales de 1M de subs",
-          "Día 1 - Reviviendo un canal muerto de YouTube"
+          "Día 1 - Creando un canal de YouTube con IA para ver si gano ingresos en 30 días",
+          "Revelando las ganancias REALES de un Shorts con 1 millón de visitas en español",
+          "Creé una cuenta anónima de TikTok para probar que hacerse viral no es suerte...",
+          "Día 7 - ¿Mi canal secreto sin mostrar la cara ya genera dinero?",
+          "Exponiendo los ingresos de un canal de automatización con 10k suscriptores",
+          "Intenté copiar la estrategia del youtuber más grande de mi nicho por 7 días",
+          "Día 1 - Creando un negocio digital desde cero solo usando herramientas gratis",
+          "La verdad sobre los canales Faceless en español: ¿Aún funcionan?",
+          "Probé la estrategia 'secreta' de retención en Shorts y esto pasó con mis vistas",
+          "Día 15 - ¿Cuánto dinero da un canal de historias de terror en YouTube?"
         ]
       },
       "top": [
         {
           "url": "https://www.youtube.com/shorts/y6cmPQSl6mk",
           "titulo": "YouTube earnings Exposed",
-          "vistas": 2309,
+          "vistas": 2429,
           "dur": 22
         },
         {
           "url": "https://www.youtube.com/shorts/gldMDWyNmMs",
           "titulo": "Day 1 - Creating a secret youtube channel",
-          "vistas": 2102,
+          "vistas": 2185,
           "dur": 15
         },
         {
           "url": "https://www.youtube.com/shorts/hS7ApCeEwis",
           "titulo": "I created a secret youtube channel to prove its not luck...",
-          "vistas": 767,
+          "vistas": 862,
           "dur": 24
         }
       ],
       "total_videos": 7,
-      "actualizado": "2026-12-27",
-      "formulas": 2
+      "actualizado": "2026-12-28",
+      "formulas": 3
     },
     {
       "url": "https://www.tiktok.com/@qloveslarping",
@@ -81,110 +73,138 @@
       "plataforma": "tiktok",
       "seguidores": 0,
       "perfil": {
-        "nicho": "Side hustles, ingresos pasivos y monetización de redes sociales mediante herramientas de automatización e Inteligencia Artificial (especialmente Choppity).",
-        "formato": "Videos cortos (faceless o con pantalla dividida), combinando gameplay de fondo (como GTA) o estilo vlog de lujo falso ('larping'), con herramientas de edición automatizada y demostraciones en pantalla.",
-        "duracion_tipica_s": 45,
+        "nicho": "Side hustles digitales, ingresos pasivos con IA y monetización faceless para jóvenes (Gen Z)",
+        "formato": "POV con flex aspiracional de fondo (estilo de vida/apartamento) que transiciona a tutorial rápido en pantalla mostrando cómo automatizar tareas con herramientas de IA en el móvil o PC",
+        "duracion_tipica_s": 44,
         "temas_ganadores": [
-          "Ingresos pasivos accesibles para todo el mundo",
-          "Estilo de vida aspiracional a corta edad (penthouse a los 24)",
-          "Métodos de monetización automatizada con IA y YouTube",
-          "Hacks de reposteos masivos para ganar dinero",
-          "Gastar o ganar dinero con videojuegos (GTA VI + IA)",
-          "Estrategias de contenido 'side hustle' para 2026",
-          "Monetización rápida en plataformas de video",
-          "Exhibición de métodos 'secretos' o 'no parcheados'"
+          "Flex de estilo de vida joven ('cómo pago X a mis 20s')",
+          "Métodos calificados como 'para vagos' (lazy methods) para generar ingresos",
+          "Generación de ingresos usando exclusivamente el móvil",
+          "Creación y monetización de canales faceless en YouTube/TikTok",
+          "Reemplazo del trabajo tradicional 9 a 5 con proyectos secundarios",
+          "Cómo conseguir los primeros 10.000€ online sin experiencia",
+          "Automatización de contenidos con herramientas de IA poco conocidas",
+          "Incredulidad ante oportunidades obvias ('no entiendo por qué nadie hace esto')"
         ],
         "temas_flojos": [
-          "Videos de respuesta a comentarios específicos de usuarios poco conocidos",
-          "Casos de estudio demasiado nicho sobre YouTube",
-          "Estrategias abstractas sin herramientas prácticas de IA de fondo",
-          "Contenido de duración ultra-corta (menos de 15 segundos) sin propuesta de valor clara",
-          "Promociones de marcas enfocadas en B2B",
-          "Tutoriales técnicos complejos sin gancho aspiracional",
-          "Reflexiones personales sobre el emprendimiento",
-          "Vlogs diarios sin la temática de dinero o lujo de por medio"
+          "Mencionar directamente el nombre del software o sponsor en el título",
+          "Títulos genéricos sin curiosidad ni urgencia (ej: 'Espero que esto ayude')",
+          "Hype forzado de gaming/GTA combinado con volverse millonario",
+          "Vídeos demasiado breves (menos de 30s) que no aportan pasos accionables"
         ],
-        "patron_titulos": "Promesas de riqueza rápida, aspiracional o métodos secretos combinados con llamadas a la acción en formato de afirmación o misterio. Ejemplos: 'How I afford a [BIEN DE LUJO] at [EDAD]', 'This is the easiest way to make $ in [AÑO]', '[MÉTODO O JUEGO] + [HERRAMIENTA DE IA] method unpatched😹'",
-        "tono": "Cínico, aspiracional, seguro de sí mismo, con un toque de humor irónico ('larping') y mentalidad 'hustler'.",
-        "gancho_tipico": "Una declaración fuerte o choque visual en los primeros 3 segundos, mostrando riqueza de forma casual o revelando un 'secreto' que nadie más está haciendo.",
-        "publico": "Jóvenes de 16 a 28 años interesados en el dinero fácil, criptomonedas, side hustles, automatización de contenido y estilo de vida lujoso rápido.",
-        "por_que_funciona": [
-          "Combina el deseo universal de dinero rápido con la fascinación por el estilo de vida aspiracional (penthouse, GTA).",
-          "Utiliza la ironía del 'larping' (fingir ser millonario) lo que genera curiosidad, engagement y debate en los comentarios.",
-          "Aprovecha tendencias de herramientas de IA en auge y videojuegos populares como gancho visual de fondo."
-        ],
+        "patron_titulos": "Combina incredulidad, cero barreras de entrada y alta recompensa económica. Plantillas: 'No entiendo por qué todo el mundo no hace [acción simple]', 'Cómo pago [lujo/vivienda] con solo [edad]', 'La forma más fácil para vagos de ganar [cifra] al mes', 'Cero excusas para no ganar [dinero/beneficio] en [año]'.",
+        "tono": "Aspiracional, retador, informal y condescendiente de forma calculada (hace sentir que si no lo haces es por pereza)",
+        "gancho_tipico": "Empieza con incredulidad directa a cámara o en texto ('De verdad sigo sin entender cómo la gente sigue perdiendo el tiempo en...') mostrando un resultado visual impactante en los primeros 2 segundos.",
+        "publico": "Jóvenes de 16 a 26 años interesados en emprender, crear contenido, ganar dinero desde casa y escapar de la rutina de un trabajo tradicional.",
+        "por_que_funciona": "1. Provoca FOMO intenso insinuando que hay un 'secreto obvio' que todos están aprovechando excepto tú. 2. Elimina la fricción técnica al mostrar que la IA hace el 90% del trabajo duro. 3. Valida el método mediante la estética aspiracional de juventud y libertad financiera.",
         "ideas_para_nosotros": [
-          "Cómo alquilé un Lambo a los 21 usando solo clips de TikTok",
-          "El truco de IA que usan los canales faceless para ganar 5k al mes",
-          "De cero a monetizado en TikTok en 7 días con este método oculto",
-          "Por qué el 99% de los side hustles fallan y este de 2026 sí funciona",
-          "Cómo ganar dinero mientras duermes editando videos con una sola orden",
-          "El método prohibido de automatización que YouTube no quiere que sepas",
-          "Cómo vivir en un rascacielos subiendo videos de 30 segundos",
-          "Minecraft + IA: el combo absurdo que está generando miles de dólares",
-          "La verdad sobre los ingresos pasivos que nadie te cuenta a los 20",
-          "Cómo hackear el algoritmo de monetización usando herramientas de IA gratuitas"
+          "No entiendo cómo la gente sigue trabajando horas extras cuando puedes hacer esto con el móvil",
+          "Cómo mantengo mi estudio en el centro a los 22 sin tener un jefe",
+          "El método para vagos definitivo para generar 3.000€ al mes con audiolibros y clips",
+          "3 side hustles que parecen ilegales de lo fáciles que son en 2026",
+          "Deja de perder el tiempo en TikTok y haz que la app te pague las facturas con esto",
+          "Cómo crear una cuenta automatizada en redes que facture mientras estás en clase",
+          "Si tienes un teléfono y 30 minutos al día, no tienes excusa para no ganar dinero",
+          "El truco de monetización rápida que las agencias de marketing no quieren que descubras",
+          "Mi rutina diaria de 45 minutos para gestionar 3 canales sin mostrar mi cara",
+          "Cómo conseguí mis primeros 5.000€ online sin gastar un solo euro en herramientas de pago"
         ]
       },
       "top": [
         {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7714043450840091935",
+          "titulo": "Idk why everyone dosent do this #fy #life #sidehustle #choppitypartner ",
+          "vistas": 258100,
+          "dur": 43
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7721957574483987743",
+          "titulo": "No excuses not to make money #fy #sidehustle #choppitypartner ",
+          "vistas": 113600,
+          "dur": 41
+        },
+        {
           "url": "https://www.tiktok.com/@qloveslarping/video/7715496779957013773",
           "titulo": "Everyone can do this #fy #life #passiveincome #viral ",
-          "vistas": 65900,
+          "vistas": 66500,
           "dur": 48
         },
         {
           "url": "https://www.tiktok.com/@qloveslarping/video/7719655776406605070",
           "titulo": "How I afford a penthouse at 24 #fy #life #penthouse #viral #choppityp...",
-          "vistas": 18200,
+          "vistas": 18700,
           "dur": 45
         },
         {
           "url": "https://www.tiktok.com/@qloveslarping/video/7713684716162927902",
           "titulo": "This is the easiest way to make $ in 2026 #fy #life #sidehustle #chop...",
-          "vistas": 17900,
+          "vistas": 18300,
           "dur": 55
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7720774792319667486",
+          "titulo": "Replying to @️ Anybody can do this #fy #life #viral #passiveincome #c...",
+          "vistas": 12500,
+          "dur": 41
         },
         {
           "url": "https://www.tiktok.com/@qloveslarping/video/7720027857308618015",
           "titulo": "What I do for a living to afford a penthouse #fy #life #penthouse #ch...",
-          "vistas": 9659,
+          "vistas": 9722,
           "dur": 41
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7723026208530713886",
+          "titulo": "How to make your first $10k #fy #life #sidehustle #choppitypartner  ",
+          "vistas": 8684,
+          "dur": 43
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7721412839822396686",
+          "titulo": "Idk why everyone dosent just do this #fy #life #sidehustle #choppityp...",
+          "vistas": 7388,
+          "dur": 42
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7721506181360962847",
+          "titulo": "Lazy way to make $10k month #fy #life #sidehustle #choppitypartner ",
+          "vistas": 6537,
+          "dur": 43
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7714023717084351775",
+          "titulo": "Replying to @Chef_Cuevas yes u can make 💰 using your phone #fy #life ...",
+          "vistas": 6506,
+          "dur": 48
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7714014830209895710",
+          "titulo": "Don’t work a 9-5 do THIS instead! #fy #life #sidehustle #choppitypart...",
+          "vistas": 5026,
+          "dur": 48
+        },
+        {
+          "url": "https://www.tiktok.com/@qloveslarping/video/7714826740731743519",
+          "titulo": "Replying to @Goblinenda how u can make more than your mommy! #fy #lif...",
+          "vistas": 2286,
+          "dur": 49
         },
         {
           "url": "https://www.tiktok.com/@qloveslarping/video/7715182894930595086",
           "titulo": "Replying to @Side Hus Girlie the more u post the more u make! #fy #si...",
-          "vistas": 2260,
+          "vistas": 2278,
           "dur": 24
         },
         {
           "url": "https://www.tiktok.com/@qloveslarping/video/7713298908172045582",
           "titulo": "GTA6 + ChoppityAi method unpatched😹 #fy #life #viral ",
-          "vistas": 1980,
+          "vistas": 1990,
           "dur": 11
-        },
-        {
-          "url": "https://www.tiktok.com/@qloveslarping/video/7723091909224172831",
-          "titulo": "Replying to @talha fastest way to get monetized on YouTube #fy #sideh...",
-          "vistas": 1285,
-          "dur": 42
-        },
-        {
-          "url": "https://www.tiktok.com/@qloveslarping/video/7720649643520036126",
-          "titulo": "Everyone should be doing this #fy #life #viral #choppitypartner ",
-          "vistas": 1036,
-          "dur": 46
-        },
-        {
-          "url": "https://www.tiktok.com/@qloveslarping/video/7713270222240746783",
-          "titulo": "GTAVl + Choppity is gonna make me A MILLIONAIRE #sidehustle #gta #cho...",
-          "vistas": 898,
-          "dur": 30
         }
       ],
-      "total_videos": 9,
-      "actualizado": "2026-12-27",
-      "formulas": 2
+      "total_videos": 25,
+      "actualizado": "2026-12-28",
+      "formulas": 4
     },
     {
       "url": "https://www.youtube.com/@LiamOttley",
@@ -192,106 +212,106 @@
       "plataforma": "youtube",
       "seguidores": 880000,
       "perfil": {
-        "nicho": "Inteligencia artificial aplicada a la automatización de negocios y creación de agencias unipersonales (solopreneurs y PYMES).",
-        "formato": "Video explicativo en profundidad con grabaciones de pantalla (screencasts), demostraciones técnicas paso a paso, herramientas de IA en acción y estructura narrativa basada en casos de estudio de transformación.",
-        "duracion_tipica_s": 1200,
+        "nicho": "Automatización de negocios para PyMEs, creación y comercialización de Agentes de IA, agencias unipersonales (solopreneurs) y modelos de negocio de software sin código.",
+        "formato": "Explicación directa a cámara combinada con tutoriales prácticos en pantalla (screencasts), guías paso a paso sin código, desglose de stacks tecnológicos específicos y estudios de caso reales de transformación empresarial.",
+        "duracion_tipica_s": 1350,
         "temas_ganadores": [
-          "Creación y venta de agentes de IA y software sin código",
-          "Automatización de flujos de trabajo completos usando Claude Code",
-          "Casos de estudio de reestructuración de empresas tradicionales con IA en pocos días",
-          "Modelos de negocio rentables para agencias unipersonales de IA",
-          "Guías definitivas para principiantes sobre herramientas disruptivas del momento",
-          "Monetización de tecnologías específicas emergentes (ej. ClawdBot, Higgsfield)",
-          "Predicciones y planes de acción personales ante la llegada de la AGI",
-          "Sistemas operativos basados en IA para la productividad empresarial"
+          "Creación y comercialización de Agentes de IA sin saber programar",
+          "Guías completas estilo 'Ultimate Beginner’s Guide' de larga duración",
+          "Modelos de negocio unipersonales (1-Person Business) orientados a altos ingresos ($10k-$20k/mes)",
+          "Reconstrucción/transformación con IA de empresas tradicionales en pocos días (ej. firmas de contabilidad, agencias de viaje)",
+          "Combinación de herramientas específicas (stacks de IA como Claude + Higgsfield)",
+          "Oportunidades de negocio proyectadas a futuro cercano (ej. 'en 2026')",
+          "Automatización integral de operaciones y flujos de trabajo personales/empresariales",
+          "Análisis de monetización práctica usando nuevas herramientas y modelos emergentes de IA"
         ],
         "temas_flojos": [
-          "Sesiones de preguntas y respuestas en directo u 'office hours'",
-          "Casos de nichos muy específicos y tradicionales (ej. sourcing de productos)",
-          "Reflexiones abstractas o filosóficas sin demostración práctica",
-          "Tutoriales de ecosistemas corporativos amplios y poco accionables (ej. OpenAI Business Ecosystem)"
+          "Sesiones largas de preguntas y respuestas en vivo (Q&A / Office Hours)",
+          "Lecciones teóricas o reflexiones abstractas sobre IA sin aplicación práctica inmediata",
+          "Títulos crípticos, dramáticos o sin una propuesta de valor o resultado claro",
+          "Entrevistas sobre industrias muy específicas y de bajo interés masivo (ej. sourcing/compras internacionales)"
         ],
-        "patron_titulos": "Combinación de beneficio directo a corto plazo, nombres de herramientas en tendencia, plazos temporales agresivos o marcos de 'guía definitiva'. Ejemplos: 'How to Build & Sell [Herramienta/Servicio] in [Año]: Ultimate Beginner’s Guide', 'I Rebuilt This [Tamaño/Tipo de Empresa] With AI (in [X] Days)', 'How to Make $[Monto]/Month with [Herramienta]'.",
-        "tono": "Pragmático, orientado al valor, visionario pero extremadamente táctico, directo y enfocado en la ejecución rápida.",
-        "gancho_tipico": "Empieza mostrando directamente el resultado final obtenido (el software funcionando, la empresa reconstruida o los ingresos generados) en los primeros 5 segundos, seguido de la promesa de enseñar el paso a paso exacto.",
-        "publico": "Emprendedores, freelancers, desarrolladores sin código y dueños de pequeñas empresas interesados en escalar sus ingresos y automatizar operaciones mediante la inteligencia artificial.",
+        "patron_titulos": "Combina cifras de ingresos monetarios ($10,000/mo), límites de tiempo reales (en 18 minutos, en 4 días), promesas 'no code' y referencias a herramientas concretas o marcos temporales futuros. Plantillas: 'Cómo construir y vender [Solución de IA] en [Año]: Guía Definitiva', 'Reconstruí este negocio de [Sector] con IA (en [X] días)', 'Crea una Agencia de [Nicho] de $[Monto]/mes (Herramienta A + Herramienta B)', 'El negocio de software más fácil de empezar en [Año]'.",
+        "tono": "Pragmático, emprendedor, directo al grano y altamente orientada a resultados financieros y eficiencia operativa.",
+        "gancho_tipico": "Demostración visual impactante del resultado final o una declaración directa sobre cuánto dinero/tiempo ahorra la herramienta, seguido de la promesa explícita de lo que el espectador construirá al terminar el video.",
+        "publico": "Emprendedores, freelancers, consultores y dueños de pequeñas empresas que buscan monetizar la Inteligencia Artificial o automatizar procesos sin necesidad de escribir código.",
         "por_que_funciona": [
-          "Resuelve un dolor económico real (cómo ganar dinero o ahorrar tiempo con IA) mediante la aplicación práctica y no solo la teoría.",
-          "Utiliza la prueba social y la autoridad a través de casos de estudio reales y demostraciones en vivo ('building in public').",
-          "Se alinea perfectamente con las herramientas de máxima tendencia actual (Claude, Agentes de IA, automatizaciones complejas) capturando la alta demanda de búsqueda."
+          "Traduce conceptos de IA compleja a productos y servicios monetizables de forma sencilla y directa.",
+          "Utiliza estudios de caso tangibles ('reconstruí este negocio en 4 días') que aportan prueba social e inspiración inmediata.",
+          "Entrega valor masivo en tutoriales paso a paso donde el espectador puede replicar exacto lo que ve en pantalla."
         ],
         "ideas_para_nosotros": [
-          "Cómo crear y vender tu primera agencia de automatización con IA en español (Guía 2026)",
-          "Reconstruí una agencia de marketing hispana entera usando ChatGPT y Claude en 72 horas",
-          "El software más fácil de lanzar como solopreneur en LATAM usando IA sin código",
-          "Cómo automatizar el 80% de tu negocio digital en español con Claude Code",
-          "Cualquiera puede hacerlo: Tu primer agente de voz con IA en 20 minutos (Sin programar)",
-          "Fin a los editores tradicionales: Cómo edito mis videos 10x más rápido con IA",
-          "Mi plan exacto para facturar $10,000/mes operando una agencia unipersonal desde casa",
-          "Automatiza tu vida y tu trabajo: El sistema operativo definitivo con IA para creadores",
-          "Claude Managed Agents: Cómo crear fuentes de ingresos pasivos automáticas hoy",
-          "Todos los modelos de negocio de IA explicados para empezar sin inversión en España y LATAM"
+          "Cómo Crear y Vender Agentes de IA en 2026: Guía Definitiva para Principiantes",
+          "Monta una Agencia de Automatización con IA de $5,000/mes (Sin Saber Programar)",
+          "Reconstruí esta Clínica Dental con IA (en Solo 3 Días)",
+          "De Cero a Tu Primer Agente de Voz para Ventas en 15 Minutos (No Code)",
+          "El Negocio de IA Más Fácil de Empezar Este Año (Paso a Paso)",
+          "Claude + Make: Cómo Automatizar el 80% de una PyME en 24 Horas",
+          "Cómo Ganar $10,000/Mes Creando Sitios Web Inteligentes con IA",
+          "Reconstruí un Despacho de Abogados con IA (Resultado Impresionante)",
+          "3 Formas Reales de Hacer Dinero con Agentes Autónomos de IA",
+          "Dame 20 Minutos y Te Enseño a Crear Tu Propio Empleado Digital con IA"
         ]
       },
       "top": [
         {
           "url": "https://www.youtube.com/watch?v=AYQtRqW1xX4",
           "titulo": "How to Build & Sell AI Agents in 2026: Ultimate Beginner’s Guide",
-          "vistas": 364488,
+          "vistas": 364622,
           "dur": 11104
         },
         {
           "url": "https://www.youtube.com/watch?v=XC5oeZnMvcg",
           "titulo": "ClawdBot is INSANE. Here’s 3 Ways to Make Money With It",
-          "vistas": 219574,
+          "vistas": 219576,
           "dur": 2209
         },
         {
           "url": "https://www.youtube.com/watch?v=oB7gia1kC_g",
           "titulo": "From Zero to Your First AI Voice Agent in 18 Minutes (No Coding)",
-          "vistas": 199889,
+          "vistas": 199978,
           "dur": 1080
         },
         {
           "url": "https://www.youtube.com/watch?v=KAufsCas_F4",
           "titulo": "The Easiest Software Business to Start in 2026",
-          "vistas": 149198,
+          "vistas": 149211,
           "dur": 1339
         },
         {
           "url": "https://www.youtube.com/watch?v=3BatQW63C8g",
           "titulo": "Start a $10,000/mo Solo AI Creative Agency (Higgsfield + Claude)",
-          "vistas": 147987,
+          "vistas": 148046,
           "dur": 1363
         },
         {
           "url": "https://www.youtube.com/watch?v=T2v2pf_uypE",
           "titulo": "The End Is Near for Claude Code AI Operating Systems...",
-          "vistas": 131228,
+          "vistas": 131234,
           "dur": 1386
         },
         {
           "url": "https://www.youtube.com/watch?v=2bsfQThGXxc",
           "titulo": "How to Automate Your Life & Work w/ Claude Code: Ultimate Beginner’s Guide",
-          "vistas": 120731,
+          "vistas": 120770,
           "dur": 2506
         },
         {
           "url": "https://www.youtube.com/watch?v=IXDYEF22CG8",
           "titulo": "I Rebuilt This 46-Person Accounting Firm With AI (in 4 Days)",
-          "vistas": 107378,
+          "vistas": 107407,
           "dur": 1061
         },
         {
           "url": "https://www.youtube.com/watch?v=teKrzyyaEgU",
           "titulo": "goodbye.",
-          "vistas": 97452,
+          "vistas": 98177,
           "dur": 413
         },
         {
           "url": "https://www.youtube.com/watch?v=Tt-hpp87pd0",
           "titulo": "Did Claude Just Replace Video Editors? (Remotion Breakdown)",
-          "vistas": 89912,
+          "vistas": 89913,
           "dur": 1537
         },
         {
@@ -303,31 +323,31 @@
         {
           "url": "https://www.youtube.com/watch?v=DXcVT07bQ6g",
           "titulo": "What Is an AI Operating System? (And Why Every Business Will Need One)",
-          "vistas": 68843,
+          "vistas": 68852,
           "dur": 1534
         },
         {
           "url": "https://www.youtube.com/watch?v=NlGIl5-gpHM",
           "titulo": "How to Make $20,000/Month with Claude Code",
-          "vistas": 61722,
+          "vistas": 61728,
           "dur": 621
         },
         {
           "url": "https://www.youtube.com/watch?v=ulJqlCPNGKI",
           "titulo": "Give Me 22 minutes, I'll Give You 10,000 hours of Claude Knowledge",
-          "vistas": 61381,
+          "vistas": 61424,
           "dur": 1361
         },
         {
           "url": "https://www.youtube.com/watch?v=lLrKuF0YDyw",
           "titulo": "I Rebuilt This $1,000,000 Travel Empire with AI (in 4 days)",
-          "vistas": 56655,
+          "vistas": 56680,
           "dur": 2237
         }
       ],
       "total_videos": 50,
-      "actualizado": "2026-12-27",
-      "formulas": 2
+      "actualizado": "2026-12-28",
+      "formulas": 4
     },
     {
       "url": "https://www.youtube.com/@paddygalloway8780",
@@ -335,142 +355,139 @@
       "plataforma": "youtube",
       "seguidores": 534000,
       "perfil": {
-        "nicho": "Estrategia de crecimiento en YouTube, análisis de casos de éxito y breakdowns de creadores de contenido virales",
-        "formato": "Video ensayo narrado (faceless) altamente editado con ritmo dinámico, apoyado en grabaciones de pantalla, tweets, gráficos de estadísticas de Social Blade, clips de los creadores analizados y transiciones rápidas.",
-        "duracion_tipica_s": 620,
+        "nicho": "Análisis de casos de éxito, marketing digital y estrategias de crecimiento de los creadores más virales de YouTube.",
+        "formato": "Video ensayo explicativo y analítico (faceless o semi-faceless) respaldado por clips de apoyo, datos de rendimiento, gráficos en pantalla y desgloses paso a paso de la estrategia.",
+        "duracion_tipica_s": 630,
         "temas_ganadores": [
-          "Análisis de crecimiento rápido de MrBeast",
-          "Estrategias virales de canales masivos (Beluga, Mark Rober)",
-          "Cómo creadores rompen el algoritmo de YouTube con series especiales (Squid Game, $0.01)",
-          "Análisis de imperios de negocios creados por YouTubers (Logan Paul)",
-          "Casos de éxito de creadores de gaming en auge (TommyInnit, Dream)",
-          "Análisis de editores y creadores clásicos (Casey Neistat, Peter McKinnon)",
-          "Estrategias de retención y CTR aplicadas por la élite de YouTube",
-          "Análisis del impacto y la monetización de canales gigantes"
+          "Análisis de estrategias de MrBeast y su modelo de retención",
+          "Crecimientos explosivos y repentinos (ej. Beluga)",
+          "Aprovechamiento de tendencias globales masivas (ej. El juego del calamar)",
+          "Creadores de retos extremos y narrativa continua (ej. Ryan Trahan)",
+          "Estructura de videos virales de ingeniería/ciencia (ej. Mark Rober)",
+          "Fenómenos del gaming y Minecraft (ej. Dream, TommyInnit)",
+          "Construcción de imperios comerciales por YouTubers gigantes (ej. Logan Paul)",
+          "Innovadores del formato de video que cambiaron la plataforma (ej. Casey Neistat)"
         ],
         "temas_flojos": [
-          "Análisis de creadores de finanzas personales o estilo de vida maduro (Graham Stephan, Matt D'Avella)",
-          "Canales tecnológicos tradicionales (MKBHD, Unbox Therapy)",
-          "Creadores de nichos muy específicos de estilo masculino (Alpha M)",
-          "Segundas partes o variaciones de creadores que ya tuvieron un video principal exitoso (como un segundo video de Ryan Trahan)"
+          "Creadores del nicho de tecnología tradicional (MKBHD, Unbox Therapy)",
+          "Canales de finanzas personales o desarrollo personal (Graham Stephan, Matt D'Avella)",
+          "Canales de moda/estilo de vida masculino (Alpha M)",
+          "YouTubers desconocidos sin un fenómeno masivo detrás",
+          "Ángulos puramente financieros/de negocio sin enfocar la parte viral/algoritmo"
         ],
-        "patron_titulos": "Uso intensivo de superlativos, nombres de creadores top mundial, revelación de secretos del algoritmo y fórmulas de éxito cuantitativas exactas (ej: [Creador] + [Hito Gigante] + [Gancho Psicológico/Estrategia]).",
-        "tono": "Analítico, entusiasta, directo, de alta autoridad basada en la experiencia y orientado al valor práctico y al secreto revelado.",
-        "gancho_tipico": "Empieza mostrando directamente la cifra récord o el gráfico de crecimiento meteórico del creador en los primeros 5 segundos, seguido de la promesa de revelar exactamente cómo lo logró paso a paso.",
-        "publico": "Creadores de contenido en YouTube, aspirantes a youtubers, editores de video y entusiastas del marketing digital y las redes sociales.",
-        "por_que_funciona": [
-          "Aprovecha el efecto 'Halo' de los mayores creadores del planeta (MrBeast, Logan Paul, Dream), atrayendo tanto a sus fans como a gente curiosa por saber cómo triunfan.",
-          "Responde a la pregunta universal del creador novato: '¿Cómo puedo crecer rápido en YouTube?', ofreciendo una hoja de ruta supuestamente comprobada.",
-          "Estructura narrativa impecable estilo 'estudio de caso' que mantiene la retención alta mediante la curiosidad constante y los datos visuales."
-        ],
+        "patron_titulos": "Estructurado con la fórmula: 'How/Why [Creador/Evento] + [Hito astronómico o impacto en la plataforma] + ([Frase gancho entre paréntesis])'. Ejemplo: 'Cómo [Creador] consiguió [X] suscriptores en [Tiempo] (Estrategia Genial)' o 'Por qué [Creador] es un GENIO - Cómo creció en YouTube'.",
+        "tono": "Analítico, entusiasta, claro, estructurado y centrado en la optimización y el aprendizaje gráfico.",
+        "gancho_tipico": "Presenta una estadística o gráfico impactante sobre el crecimiento descomunal del creador en los primeros 10 segundos, planteando la pregunta de '¿cómo lo hizo?' antes de prometer desglosar el método en 3 o 4 pasos clave.",
+        "publico": "Creadores de contenido, aspirantes a YouTubers, profesionales del marketing digital, estrategas de redes sociales y fanáticos de la cultura de internet.",
+        "por_que_funciona": "1. Apalancamiento en audiencias existentes (piggybacking) analizando figuras que ya tienen millones de fans buscando sobre ellos. 2. Simplificación visual de datos complejos con gráficos intuitivos y ritmo alto de edición que mantiene la retención. 3. Valor práctico inmediato: los espectadores sienten que están aprendiendo 'fórmulas secretas' aplicables a sus propios canales.",
         "ideas_para_nosotros": [
-          "Cómo Ibai Llanos rompió las reglas tradicionales de la monetización en español",
-          "La fórmula secreta detrás del dominio absoluto de AuronPlay en Twitch y YouTube",
-          "Cómo El Rubius sigue dominando el algoritmo después de más de una década",
-          "Cómo el canal de Clips y Resúmenes destruyó el formato tradicional de entrevistas en España",
-          "Por qué Juan Guarnizo se convirtió en el rey inalcanzable de los eventos en Hispanoamérica",
-          "Cómo el proyecto 'La Velada del Año' se convirtió en el evento de streaming más grande de la historia",
-          "Cómo Komanche hackeó el algoritmo de los servidores de Rust y Minecraft en español",
-          "Por qué los vlogs diarios murieron en español y cómo revivieron con este nuevo formato",
-          "Cómo Spreen pasó de cero a billones de impresiones cambiando radicalmente la edición en hispanoamérica",
-          "El imperio oculto de negocios detrás de los streamers top de la Kings League"
+          "Cómo Ibai Llanos rompió todos los récords de Internet con La Velada del Año (Estrategia Genial)",
+          "Por qué el canal de MrBeast en Español está conquistando Latinoamérica a velocidad récord",
+          "Cómo Spreen se convirtió en el streamer más visto de habla hispana en solo 1 año",
+          "El secreto de IlloJuan para dominar Twitch sin hacer eventos gigantescos",
+          "Cómo ElXokas pasó de 0 a 50.000 espectadores (La estrategia del contenido recortado)",
+          "Por qué los vídeos de retención extrema de YoSoyPlex están dominando YouTube España",
+          "Cómo Jordi Wild construyó el podcast en español más exitoso de la historia",
+          "La estrategia secreta de edición que usó [Creador Hispano] para ganar 5 millones de suscriptores",
+          "Cómo El Rubius reinventó su canal para seguir siendo viral 10 años después",
+          "Por qué los canales de historias animadas en español están ganando millones de vistas"
         ]
       },
       "top": [
         {
           "url": "https://www.youtube.com/watch?v=c5-3gotpgz8",
           "titulo": "How Beluga Gained 4 Million Subscribers in 3 Months (Genius Strategy)",
-          "vistas": 6930743,
+          "vistas": 6931207,
           "dur": 637
         },
         {
           "url": "https://www.youtube.com/watch?v=JJ-ogw8AZ3o",
           "titulo": "Here’s why Mr Beast is a GENIUS - How He Grew his YouTube Channel",
-          "vistas": 6287814,
+          "vistas": 6287831,
           "dur": 619
         },
         {
           "url": "https://www.youtube.com/watch?v=o8ZbGnwXjj4",
           "titulo": "How MrBeast's Squid Game Broke YouTube (Genius Strategy)",
-          "vistas": 3909564,
+          "vistas": 3909573,
           "dur": 551
         },
         {
           "url": "https://www.youtube.com/watch?v=6Wuse0RBRiE",
           "titulo": "How Mark Rober is beating the YouTube Algorithm (Genius Strategy)",
-          "vistas": 2272214,
+          "vistas": 2272230,
           "dur": 638
         },
         {
           "url": "https://www.youtube.com/watch?v=CV0jN0P0Zi8",
           "titulo": "How MR BEAST Built His Business Empire ($1 Billion on YouTube?)",
-          "vistas": 1694370,
+          "vistas": 1694371,
           "dur": 638
         },
         {
           "url": "https://www.youtube.com/watch?v=EYah62QBLCQ",
           "titulo": "How Ryan Trahan’s $0.01 Series Broke YouTube (Forever)",
-          "vistas": 1388629,
+          "vistas": 1388686,
           "dur": 515
         },
         {
           "url": "https://www.youtube.com/watch?v=zk2BSka2Css",
           "titulo": "How TommyInnit Gained 7 Million Subscribers In 1 Year (Genius Strategy)",
-          "vistas": 1372676,
+          "vistas": 1372684,
           "dur": 643
         },
         {
           "url": "https://www.youtube.com/watch?v=WYXEJ7rDSM0",
           "titulo": "How Mark Rober Averages 37 Million Views Per Video (Genius)",
-          "vistas": 1249246,
+          "vistas": 1249258,
           "dur": 618
         },
         {
           "url": "https://www.youtube.com/watch?v=vXLz42Kkd5g",
           "titulo": "How Peter McKinnon gained 1 million subscribers in under 1 year",
-          "vistas": 1177792,
+          "vistas": 1177793,
           "dur": 680
         },
         {
           "url": "https://www.youtube.com/watch?v=TTKsOYa214M",
           "titulo": "How Dream is beating the YouTube Algorithm (Genius Strategy)",
-          "vistas": 897892,
+          "vistas": 897897,
           "dur": 645
         },
         {
           "url": "https://www.youtube.com/watch?v=AgWRi9hQfY0",
           "titulo": "How LOGAN PAUL Built His Business Empire ($3 Million in 3 Days)",
-          "vistas": 893885,
+          "vistas": 893888,
           "dur": 674
         },
         {
           "url": "https://www.youtube.com/watch?v=bFLz_-u2CXM",
           "titulo": "How Casey Neistat changed YouTube forever",
-          "vistas": 759369,
+          "vistas": 759379,
           "dur": 774
         },
         {
           "url": "https://www.youtube.com/watch?v=4uCnPFe1eGU",
           "titulo": "Why Mr Beast will OVERTAKE PewDiePie in YouTube Subscribers",
-          "vistas": 704483,
+          "vistas": 704486,
           "dur": 631
         },
         {
           "url": "https://www.youtube.com/watch?v=vp4o5AzrxcA",
           "titulo": "How Airrack Gained 1 Million Subscribers In 1 Year (Genius YouTube Strategy)",
-          "vistas": 651833,
+          "vistas": 651842,
           "dur": 625
         },
         {
           "url": "https://www.youtube.com/watch?v=L4rXidEr248",
           "titulo": "How MrBeast Made YouTube’s Greatest Video (Genius Strategy)",
-          "vistas": 559625,
+          "vistas": 559676,
           "dur": 566
         }
       ],
       "total_videos": 33,
-      "actualizado": "2026-12-27",
-      "formulas": 2
+      "actualizado": "2026-12-28",
+      "formulas": 4
     },
     {
       "url": "https://www.youtube.com/@NickNimmin",
@@ -478,50 +495,56 @@
       "plataforma": "youtube",
       "seguidores": 932000,
       "perfil": {
-        "nicho": "Creación de contenido educativo sobre cómo crecer en YouTube, conseguir más vistas, suscriptores y monetizar canales.",
-        "formato": "Shorts de YouTube ultracortos orientados al formato vertical con alto ritmo de retención, gráficos en pantalla y enfoque directo al grano sin florituras.",
-        "duracion_tipica_s": 25,
+        "nicho": "Creación de contenido y crecimiento en YouTube para pequeños creadores",
+        "formato": "Videos ultra-cortos de YouTube Shorts (verticales), rápidos, enfocados en consejos directos con gráficos en pantalla y estilo dinámico",
+        "duracion_tipica_s": 30,
         "temas_ganadores": [
-          "Trucos para conseguir visitas sin subir videos nuevos",
-          "Cómo monetizan los canales pequeños",
-          "Requisitos indispensables para crecer en YouTube actualmente",
-          "Herramientas para hacer YouTube mucho más fácil",
-          "Métodos para evaluar si un video es bueno o malo antes de publicarlo",
+          "Cómo aumentar visitas sin subir videos",
+          "Monetización para canales pequeños",
+          "Requisitos indispensables para crecer en YouTube hoy",
+          "Herramientas para hacer YouTube más fácil",
+          "Cómo evaluar si tus videos son buenos o malos",
           "Preguntas clave que los pequeños creadores deben responder",
-          "Actualizaciones importantes de la plataforma que afectan a creadores",
-          "Optimización rápida de la estrategia de contenido"
+          "Actualizaciones importantes de la plataforma",
+          "Estrategias rápidas de optimización de contenido"
         ],
         "temas_flojos": [
-          "Tutoriales excesivamente técnicos o largos sin beneficio inmediato en el título",
-          "Vlogs personales o reflexiones sin una promesa de valor clara para el creador"
+          "Tutoriales técnicos demasiado largos",
+          "Opiniones sin datos accionables",
+          "Consejos genéricos de motivación sin herramientas",
+          "Análisis de canales sin audiencia masiva",
+          "Historial personal del creador",
+          "Teorías especulativas sin confirmación de YouTube",
+          "Vlogs detrás de cámaras",
+          "Comparaciones de equipos caros"
         ],
-        "patron_titulos": "Títulos directos, orientados a la curiosidad o a resolver un dolor urgente del creador, usando afirmaciones fuertes o revelaciones.",
-        "tono": "Autoritario, experto, directo, útil y motivador.",
-        "gancho_tipico": "Empieza directamente con el problema principal o una afirmación contundente en los primeros dos segundos.",
-        "publico": "Pequeños creadores de contenido y YouTubers principiantes o medianos que buscan acelerar su crecimiento.",
+        "patron_titulos": "Frases cortas de alta curiosidad o urgencia, usando mayúsculas para enfatizar el beneficio o la necesidad, ej: 'This is [ACCIÓN] to [BENEFICIO] now', 'How to know if [DUDA COMÚN]'",
+        "tono": "Autoritario pero accesible, directo, experto, urgente y motivador",
+        "gancho_tipico": "Directo al problema en el segundo uno, haciendo una promesa o revelando un dato impactante sobre el crecimiento",
+        "publico": "Pequeños creadores de contenido, Youtubers principiantes y personas que buscan monetizar su canal",
         "por_que_funciona": [
-          "Promete soluciones rápidas a problemas universales de los creadores en menos de 30 segundos.",
-          "Utiliza títulos de alta curiosidad que apelan al deseo de ganar dinero y conseguir visitas fácilmente.",
-          "El formato de corta duración maximiza la retención y el bucle de reproducción en YouTube Shorts."
+          "Resuelve un dolor inmediato y constante de los creadores (conseguir vistas y crecer)",
+          "Formato ultra-corto (Shorts) que maximiza la retención y el bucle de reproducción",
+          "Títulos y ganchos altamente psicológicos que generan curiosidad irresistible"
         ],
         "ideas_para_nosotros": [
-          "Cómo conseguir tus primeros 1,000 suscriptores sin mostrar la cara",
-          "El error en las miniaturas que está matando tu CTR ahora mismo",
-          "Cómo reutilizar tus videos largos para explotar en YouTube Shorts",
-          "La métrica secreta de YouTube que los expertos miran todos los días",
-          "Cómo ganar dinero en YouTube con menos de 500 suscriptores",
-          "Por qué tus videos dejan de recibir visitas de repente y cómo arreglarlo",
-          "La estructura exacta para hacer una introducción que retenga a la audiencia",
-          "Cómo saber si tu canal está shadowbanned en menos de un minuto",
-          "Herramientas de Inteligencia Artificial que te ahorran 5 horas editando videos",
-          "El mejor horario para publicar en YouTube según tu nicho"
+          "Cómo hackear el algoritmo de YouTube Shorts sin mostrar tu cara",
+          "El error de configuración que está matando las vistas de tu canal pequeño",
+          "Cómo ganar tus primeros 1000 suscriptores en tiempo récord con 1 solo video",
+          "La métrica secreta que YouTube mira antes de recomendar tu video",
+          "Por qué tus videos buenos tienen 0 vistas (y cómo solucionarlo)",
+          "Cómo crear miniaturas irresistibles usando inteligencia artificial gratis",
+          "El horario exacto que debes publicar en español para conseguir más clics",
+          "Cómo duplicar tu retención usando esta simple estructura de guion",
+          "Tres herramientas gratuitas que todo Youtuber en español necesita hoy",
+          "Cómo pasar de 0 a monetizar en YouTube sin gastar en equipos"
         ]
       },
       "top": [
         {
           "url": "https://www.youtube.com/shorts/pnc1m3FnzGM",
           "titulo": "Increase YouTube views without uploading videos",
-          "vistas": 3943,
+          "vistas": 3945,
           "dur": 78
         },
         {
@@ -556,8 +579,8 @@
         }
       ],
       "total_videos": 50,
-      "actualizado": "2026-12-27",
-      "formulas": 2
+      "actualizado": "2026-12-28",
+      "formulas": 4
     }
   ]
 }
