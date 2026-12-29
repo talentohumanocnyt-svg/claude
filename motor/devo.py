@@ -547,7 +547,7 @@ def _sonidos(tipo, d, a):
         n = len(str(d.get("consulta") or d.get("texto") or "buscar"))
         ev += [(a + 0.35 + k * 0.07, "pop", 0.12) for k in range(0, n, 3)] + [(a + 0.35 + n * 0.07 + 0.8, "pop", 0.4)]
     elif tipo == "lista":
-        ev += [(a + 0.45 + k * 0.32, "pop", 0.3) for k in range(len(d.get("items") or [])[:5])]
+        ev += [(a + 0.45 + k * 0.32, "pop", 0.3) for k in range(min(5, len(d.get("items") or [])))]
     elif tipo == "comparacion":
         ev += [(a + 0.1, "error", 0.35), (a + 0.55, "ding", 0.3)]
     elif tipo == "contador":
@@ -555,7 +555,7 @@ def _sonidos(tipo, d, a):
     elif tipo == "grafica":
         ev.append((a + 1.4, "riser", 0.28))
     elif tipo == "teclas":
-        ev += [(a + 0.95 + k * 0.18, "pop", 0.38) for k in range(len(d.get("teclas") or [1, 2])[:3])]
+        ev += [(a + 0.95 + k * 0.18, "pop", 0.38) for k in range(min(3, len(d.get("teclas") or [1, 2])))]
     elif tipo == "reloj":
         ev.append((a + 0.1, "giro", 0.35))
     elif tipo == "monitor":

@@ -1,6 +1,6 @@
 edge-tts>=7.0.0
 requests
-numpy
+numpy<2.6
 scipy
 Pillow
 gdown
