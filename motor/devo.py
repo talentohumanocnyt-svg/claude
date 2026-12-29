@@ -443,6 +443,99 @@ def _marco(ruta):
     return card.rotate(random.choice([-3, -2, 2, 3]), expand=True, resample=Image.BICUBIC)
 
 
+PROMPT_MG = """Eres el editor de un canal de alta retención con edición «cargada» (estilo motion design de TikTok: palabras que saltan,
+ventanas de programas en 3D con cursor, buscadores que escriben, checklists, contadores, relojes, teclas). Voz en off sobre gameplay.
+Video: «{titulo}». Para CADA escena elige UN gráfico que muestre lo que se dice (o "nada" en ~10 % de las escenas). Tipos y sus datos:
+- palabra: frase-golpe de 1-4 palabras con *acento* en la clave {{"texto":"más *rápido*"}}
+- ventana: una app/programa con opciones y el cursor elige una {{"titulo":"*Efectos*","app":"nombre corto","items":["3-5 opciones"],"elegido":1}}
+- busqueda: buscador que escribe y muestra resultados {{"titulo":"Fx *Search*","consulta":"lo que se teclea","resultados":["2-3"]}}
+- lista: checklist que se va marcando {{"titulo":"","items":["2-4 puntos cortos"]}}
+- comparacion: {{"mal":"lo que NO","bien":"lo que sí"}}
+- contador: SOLO con un número dicho en la narración {{"valor":340,"prefijo":"","sufijo":"%","etiqueta":"texto corto","subida":"+120%" o ""}}
+- grafica: curva de analytics {{"etiqueta":"Vistas","valor":"1,2 M","tendencia":"sube|baja|explota"}}
+- reloj: cuando se habla de tiempo, rapidez, horas {{"texto":"ahorra *tiempo*"}}
+- teclas: atajos o «un clic» {{"teclas":["Ctrl","Alt","S"],"texto":"*Controles*"}}
+- pasos: {{"numero":2,"total":4,"titulo":"nombre del paso"}}
+- onda: audio, voz, cortes, silencios {{"texto":"Auto*Cut*"}}
+- monitor: una palabra en un monitor retro {{"texto":"1 palabra"}}
+- emoji: {{"emoji":"uno de: {emojis}","texto":"2-4 palabras"}}
+- imagen: foto real de algo concreto {{"busqueda":"2-4 palabras EN INGLÉS","texto":"1-3 palabras"}}
+- cierre: SOLO en la última escena si invita a seguir/suscribirse {{"cta":"Suscríbete"}}
+Varía mucho los tipos (no repitas el mismo dos veces seguidas). NUNCA inventes cifras. Textos cortos en el idioma del video.
+Si la escena dura más de 4 s, añade "extra": un segundo gráfico (mismo formato) que entra a la mitad: la pantalla cambia cada 2-3 s.
+Además "reaccion": un emoji de la lista cuando la escena sorprende (o "" casi siempre), y "pose" del personaje:
+hablando | explicando | senalando | pensando | sorprendido | celebrando | negando (varía).
+Escenas: {escenas}
+Responde SOLO JSON: {{"escenas":[{{"tipo":"...","datos":{{...}},"reaccion":"","pose":"hablando","extra":{{"tipo":"...","datos":{{}}}}}}]}} con EXACTAMENTE {n} escenas."""
+
+TIPOS_MG = ("palabra", "titulo", "ventana", "busqueda", "lista", "comparacion", "contador", "grafica", "reloj", "teclas", "pasos", "onda",
+            "monitor", "emoji", "imagen", "cierre")
+PANELES = ("ventana", "busqueda", "lista", "comparacion", "contador", "grafica", "pasos", "onda", "monitor", "imagen", "cierre", "reloj", "teclas")
+
+
+def _datos_mg(gp, carpeta, tmp, k, canal):
+    """Datos que necesita la página de gráficos (rutas servidas para emojis y fotos)."""
+    d = dict(gp.get("datos") or {})
+    if gp.get("texto") and not d.get("texto"):
+        d["texto"] = gp["texto"]
+    tipo = gp.get("tipo")
+    if tipo == "emoji":
+        from .animacion import resolver_icono
+        web = resolver_icono(d.get("emoji") or "Fire", "3d")
+        if web:
+            d["_img"] = "/motor/anim/" + web
+    if tipo == "imagen":
+        q = str(d.get("busqueda") or d.get("texto") or "").strip()
+        foto = visuales.pexels_foto(q, tmp / f"foto_{k}.jpg") if q else None
+        if not foto:
+            return None
+        d["_img"] = "/motor/anim/_tmp/" + tmp.name + "/" + Path(foto["ruta"]).name
+    if tipo == "cierre":
+        d.setdefault("nombre", "*" + str(canal.get("nombre") or "") + "*")
+        h = (canal.get("youtube") or {}).get("nombre") or canal.get("nombre") or ""
+        d.setdefault("handle", "@" + re.sub(r"\s+", "", str(h)))
+    if tipo == "titulo":
+        d = {"texto": d.get("texto") or gp.get("texto") or ""}
+    return d
+
+
+def _mograf(partes_por_escena, carpeta, canal, est):
+    """Renderiza todos los gráficos (videos con transparencia) en dos procesos a la vez. Devuelve {(i, k): ruta_mov}."""
+    from .animacion import _asegurar_navegador, AQUI
+    _asegurar_navegador()
+    tmp = AQUI / "_tmp" / Path(carpeta).name
+    tmp.mkdir(parents=True, exist_ok=True)
+    escenas, claves = [], []
+    for i, partes in enumerate(partes_por_escena):
+        for k, (gp, a, b) in enumerate(partes):
+            if gp.get("tipo") not in TIPOS_MG or b - a < 0.4:
+                continue
+            d = _datos_mg(gp, carpeta, tmp, f"{i}_{k}", canal)
+            if d is None:
+                continue
+            escenas.append({"tipo": gp["tipo"], "datos": d, "dur": round(b - a, 3)})
+            claves.append((i, k))
+    if not escenas:
+        return {}
+    sub = Path(carpeta) / "mograf"
+    sub.mkdir(exist_ok=True)
+    spec = {"escenas": escenas, "acento": "#ff3d5a", "acento2": est.acento if hasattr(est, "acento") else "#ffd23a"}
+    if isinstance(spec["acento2"], tuple):
+        spec["acento2"] = "#%02x%02x%02x" % spec["acento2"][:3]
+    ruta = sub / "spec.json"
+    ruta.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    n_proc = 2 if len(escenas) > 3 else 1
+    procs = []
+    for p in range(n_proc):
+        env = {**os.environ, "SOLO": ",".join(str(j) for j in range(p, len(escenas), n_proc))}
+        procs.append(subprocess.Popen(["node", str(AQUI / "render.js"), str(AQUI / "mograf.html"), str(ruta), str(sub), str(W), str(H), str(FPS), "1.5", "alpha"],
+                                      cwd=AQUI, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True))
+    for pr in procs:
+        out, err = pr.communicate(timeout=7200)
+        if pr.returncode != 0:
+            raise RuntimeError("gráficos: " + (err or out)[-300:])
+    return {c: sub / f"mg_{j:03d}.mov" for j, c in enumerate(claves) if (sub / f"mg_{j:03d}.mov").exists()}
+
 def _normalizar(x):
     """La IA a veces anida el gráfico ({"grafico": {...}}) o pone los datos sueltos: lo dejo en {tipo, texto, datos, reaccion, extra}."""
     if not isinstance(x, dict):
@@ -454,10 +547,11 @@ def _normalizar(x):
     tipo = {"title": "titulo", "título": "titulo", "counter": "contador", "chart": "grafica", "gráfica": "grafica", "list": "lista",
             "comparación": "comparacion", "steps": "pasos", "paso": "pasos", "image": "imagen", "foto": "imagen", "photo": "imagen"}.get(tipo, tipo)
     datos = x.get("datos") if isinstance(x.get("datos"), dict) else {k: v for k, v in x.items() if k not in ("tipo", "type", "texto", "reaccion", "extra", "pose")}
+    datos = dict(datos)
     texto = str(x.get("texto") or datos.get("texto") or datos.get("titulo") or "")
     if len(texto.split()) > 7:  # un título es un golpe, no la frase entera
         texto = " ".join(texto.split()[:6])
-    out = {"tipo": tipo if tipo in TIPOS else ("titulo" if x.get("texto") else "nada"), "texto": texto,
+    out = {"tipo": tipo if (tipo in TIPOS or tipo in TIPOS_MG) else ("titulo" if x.get("texto") else "nada"), "texto": texto,
            "datos": datos, "reaccion": x.get("reaccion") or "", "pose": str(x.get("pose") or "").lower().replace("ñ", "n").strip()}
     if isinstance(x.get("extra"), dict):
         out["extra"] = _normalizar(x["extra"])
@@ -470,9 +564,14 @@ def generar(g, escenas_t, carpeta, canal):
     est = Estilo(ref)
     escenas = [{"i": i, "texto": e["texto"], "dur": round(escenas_t[i][1], 1)} for i, e in enumerate(g["escenas"])]
     spec = {}
+    cargado = canal.get("graficos", "cargado") != "simple"  # edición cargada (motion design en 3D) o tarjetas simples
     try:
-        spec = gemini.generar(PROMPT.format(titulo=g.get("titulo", ""), estilo=json.dumps({k: ref.get(k) for k in ("resumen", "graficos", "gancho")}, ensure_ascii=False),
-                                            emojis=", ".join(EMOJIS), escenas=json.dumps(escenas, ensure_ascii=False), n=len(escenas)), json_mode=True, temperatura=0.5)
+        if cargado:
+            pr = PROMPT_MG.format(titulo=g.get("titulo", ""), emojis=", ".join(EMOJIS), escenas=json.dumps(escenas, ensure_ascii=False), n=len(escenas))
+        else:
+            pr = PROMPT.format(titulo=g.get("titulo", ""), estilo=json.dumps({k: ref.get(k) for k in ("resumen", "graficos", "gancho")}, ensure_ascii=False),
+                               emojis=", ".join(EMOJIS), escenas=json.dumps(escenas, ensure_ascii=False), n=len(escenas))
+        spec = gemini.generar(pr, json_mode=True, temperatura=0.6)
     except Exception as e:
         log("Sin gráficos de la IA:", str(e)[:150])
     gs = (spec.get("escenas") if isinstance(spec, dict) else spec if isinstance(spec, list) else None) or []
@@ -507,19 +606,39 @@ def generar(g, escenas_t, carpeta, canal):
     pj_w, pj_h = pj_w // 2 * 2, pj_h // 2 * 2
     previas = []
     caps = {c[1] for c in (g.get("_capitulos") or []) if isinstance(c, (list, tuple)) and len(c) > 1}
-    clips = []
+    todas = []
     for i, (ini, d) in enumerate(escenas_t):
         gi = gs[i] if i < len(gs) and isinstance(gs[i], dict) else {"tipo": "nada"}
         # el gráfico espera a que se vaya el gancho (primera escena) o la tarjeta de capítulo (videos largos)
         a0 = min(2.4, d * 0.5) if i == 0 else (min(2.8, d * 0.6) if i in caps else 0.0)
         partes = [(gi, a0, d)]
-        if gi.get("extra") and gi["extra"].get("tipo") != "nada" and d - a0 > 4.5:  # segundo gráfico a la mitad
+        if gi.get("extra") and gi["extra"].get("tipo") != "nada" and d - a0 > (4.0 if cargado else 4.5):  # segundo gráfico a la mitad
             m = a0 + (d - a0) / 2
             partes = [(gi, a0, m), (gi["extra"], m, d)]
+        todas.append((gi, partes))
+    mg = {}
+    if cargado:
+        try:
+            mg = _mograf([p for _, p in todas], carpeta, canal, est)
+            log(f"✨ Edición cargada: {len(mg)} gráficos en movimiento")
+        except Exception as e:
+            log("⚠ Los gráficos en movimiento fallaron; uso las tarjetas simples:", str(e)[:250])
+            mg = {}
+    clips = []
+    for i, (ini, d) in enumerate(escenas_t):
+        gi, partes = todas[i]
         dir_s = carpeta / f"devo_{i:03d}"
         dir_s.mkdir(exist_ok=True)
         capas = []  # (carpeta_seq, n_cuadros, inicio, fin)
+        movs = []  # (ruta, inicio, fin, es_panel)
         for k_p, (gp, a, b) in enumerate(partes):
+            if (i, k_p) in mg:
+                movs.append((mg[(i, k_p)], a, b, gp.get("tipo") in PANELES))
+                continue
+            if cargado and mg:
+                gp = dict(gp, tipo={"palabra": "titulo"}.get(gp.get("tipo"), gp.get("tipo")))
+                if gp["tipo"] == "titulo" and not gp.get("texto"):
+                    gp["texto"] = (gp.get("datos") or {}).get("texto", "")
             tipo = gp.get("tipo") if gp.get("tipo") in TIPOS else "nada"
             if tipo == "imagen":
                 q = str((gp.get("datos") or {}).get("busqueda") or gp.get("texto") or "").strip()
@@ -548,8 +667,13 @@ def generar(g, escenas_t, carpeta, canal):
             reac.resize((r, r), Image.LANCZOS).save(dir_s / "reac.png")
         out = carpeta / f"anim_{i:03d}.mp4"
         cmd = ["ffmpeg", "-y", "-v", "error", "-ss", f"{ini:.3f}", "-t", f"{d + 0.05:.3f}", "-i", str(fondo)]
-        filtros = [f"[0:v]scale=w='iw*(1+0.06*exp(-t*5))':h=-2:eval=frame,crop={W}:{H}{',eq=brightness=-0.05:saturation=0.95' if real else ''},setsar=1[b0]"]
+        blur = "".join(f",boxblur=7:1:enable='between(t,{a + 0.15:.3f},{b - 0.1:.3f})'" for _, a, b, pan in movs if pan)
+        filtros = [f"[0:v]scale=w='iw*(1+0.06*exp(-t*5))':h=-2:eval=frame,crop={W}:{H}{',eq=brightness=-0.05:saturation=0.95' if real else ''}{blur},setsar=1[b0]"]
         ult, k = "b0", 1
+        for j, (ruta, a, b, pan) in enumerate(movs):  # gráficos en movimiento (con transparencia) encima del gameplay
+            cmd += ["-itsoffset", f"{a:.3f}", "-i", str(ruta)]
+            filtros.append(f"[{ult}][{k}:v]overlay=0:0:eof_action=pass[m{j}]")
+            ult, k = f"m{j}", k + 1
         for k_p, n, a, b in capas:
             cmd += ["-itsoffset", f"{a:.3f}", "-framerate", str(FPS), "-i", str(dir_s / f"p{k_p}_s%03d.png"),
                     "-loop", "1", "-t", f"{d + 0.05:.3f}", "-i", str(dir_s / f"p{k_p}_final.png")]

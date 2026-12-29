@@ -1,0 +1,268 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PX;src:url('/assets/fonts/Poppins-ExtraBold.ttf')}
+@font-face{font-family:PS;src:url('/assets/fonts/Poppins-SemiBold.ttf')}
+@font-face{font-family:PIX;src:url('/assets/fonts/VT323-Regular.ttf')}
+:root{--ac:#ff3d5a;--ac2:#ffd23a;--ok:#2ee88a;--mal:#ff4d4d;--vid:rgba(16,16,24,.86)}
+html,body{margin:0;overflow:hidden;background:transparent;font-family:PX,sans-serif;color:#fff}
+#raiz{position:fixed;inset:0}
+.esc{position:absolute;inset:0;display:none;perspective:1100px;perspective-origin:var(--cx) var(--cy)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at var(--cx) var(--cy),rgba(0,0,0,.05) 0,rgba(0,0,0,.55) 75%)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grupo{position:absolute;left:var(--cx);top:var(--cy);width:0;height:0;transform-style:preserve-3d}
+.centro{position:absolute;left:-1500px;top:-1500px;width:3000px;height:3000px;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}
+.vidrio{background:linear-gradient(160deg,rgba(40,40,56,.92),var(--vid));border:2px solid rgba(255,255,255,.14);border-radius:26px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.barra{height:34px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);font:13px PS;color:#aab}
+.barra i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.barra i:nth-child(2){background:#febc2e}.barra i:nth-child(3){background:#28c840}
+.titulo{display:inline-block;font-size:64px;line-height:1;letter-spacing:-1px;white-space:nowrap;text-align:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.titulo span{display:inline-block;transform-origin:50% 80%}
+.acento{background:linear-gradient(180deg,#ff8fa0,var(--ac) 55%,#d4143a);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,90,.55))}
+.item{display:flex;align-items:center;gap:14px;padding:12px 18px;margin:6px 10px;border-radius:14px;font:22px PS;color:#dde}
+.item.on{background:linear-gradient(90deg,rgba(255,61,90,.35),rgba(255,61,90,.08));color:#fff;box-shadow:inset 0 0 0 2px rgba(255,61,90,.6)}
+.ico{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#3a3a52,#22222e);display:grid;place-items:center;font-size:16px}
+.cursor{position:absolute;width:34px;height:34px;z-index:5;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.anillo{position:absolute;width:60px;height:60px;border-radius:50%;border:3px solid #fff;margin:-30px 0 0 -30px;opacity:0}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font:24px PX}
+.check{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#06210f;font:22px PX;flex:none}
+.num{font-size:150px;line-height:.95;letter-spacing:-4px}
+.tecla{width:150px;height:130px;border-radius:24px;background:linear-gradient(180deg,#fff,#e4e4ea);color:#22222c;font:40px PX;display:grid;place-items:center;
+  box-shadow:0 14px 0 #9a9aa8,0 26px 40px rgba(0,0,0,.5);position:relative}
+.tecla.roja{background:linear-gradient(180deg,#ff5a6e,#e0203f);color:#fff;box-shadow:0 14px 0 #8d1024,0 26px 40px rgba(0,0,0,.5)}
+.reloj{width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#e8e8ee 70%,#c9c9d3);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 14px #f6f6f8,inset 0 0 0 16px #cfcfd8;position:relative}
+.reloj b{position:absolute;left:50%;top:50%;transform-origin:50% 100%;border-radius:8px;background:#1d1d24}
+.reloj em{position:absolute;font:28px PS;color:#2a2a33;font-style:normal;transform:translate(-50%,-50%)}
+.onda{display:flex;align-items:center;gap:6px;height:160px}
+.onda i{display:block;width:10px;border-radius:6px;background:#fff}
+.crt{width:520px;height:430px;border-radius:36px;background:linear-gradient(180deg,#e9e3d3,#cfc6b0);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 -10px 0 #b8ae96;display:grid;place-items:center}
+.crt .pant{width:430px;height:320px;border-radius:30px;background:radial-gradient(ellipse,#1b1b24,#07070b);box-shadow:inset 0 0 40px rgba(0,0,0,.9);display:grid;place-items:center;overflow:hidden;position:relative}
+.crt .pant:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px)}
+.foto{border:12px solid #fff;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55);display:block}
+</style></head>
+<body><div id="raiz"></div>
+<script>
+// Gráficos en movimiento estilo «edición cargada»: palabras cinéticas, ventanas en 3D con cursor, buscador que escribe,
+// checklists, comparaciones, contadores, curvas, reloj, teclas, onda de audio, monitor retro, fotos y cierre.
+// Fondo transparente: se monta encima del gameplay. Todo es función del tiempo (window.frame(i, t)).
+let S, ESC = [], VERT = true;
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => cl((t - a) / Math.max(1e-4, b - a));
+const oExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const oBack = x => { const c = 1.9; x = cl(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ioS = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const h = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) e.style.cssText = css; return e; };
+const limpio = s => String(s ?? '').replace(/[<>]/g, '');
+const CURSOR = '<svg viewBox="0 0 24 24"><path d="M3 2l17 9.5-7.4 1.6L9 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const ICONOS = ['✦', '◐', '▣', '✚', '◆', '❖', '▲', '●'];
+
+// título cinético: «palabras *acento*», letras que saltan con giro
+function titulo(texto, tam) {
+  const e = h('div', 'titulo'); if (tam) e.style.fontSize = tam + 'px';
+  const letras = []; let k = 0;
+  limpio(texto).split(/(\*[^*]+\*)/).forEach(parte => {
+    if (!parte) return;
+    const ac = parte.startsWith('*'); const txt = ac ? parte.slice(1, -1) : parte;
+    for (const ch of txt) { const s = h('span', ac ? 'acento' : '', ch === ' ' ? '&nbsp;' : ch); e.appendChild(s); letras.push({ s, k: k++ }); }
+  });
+  e._anim = (t, d0 = 0) => letras.forEach(({ s, k }) => {
+    const p = oBack(lin(t, d0 + k * 0.028, d0 + k * 0.028 + 0.38)), r = (hash(k) - .5) * 16;
+    s.style.opacity = cl(p * 1.6);
+    s.style.transform = `translateY(${(1 - p) * 60 + Math.sin(t * 2.2 + k * .6) * 3}px) rotate(${r * (1 - p) * 2 + r * .25}deg) scale(${.4 + .6 * p})`;
+  });
+  return e;
+}
+function ajustar(e, max) { // encoge el título si no cabe
+  document.body.appendChild(e); const w = e.getBoundingClientRect().width, fs = parseFloat(getComputedStyle(e).fontSize); e.remove();
+  if (w > max) e.style.fontSize = (fs * max / w) + 'px';
+  return e;
+}
+function cursorEl() { const c = h('div', 'cursor', CURSOR); const a = h('div', 'anillo'); return [c, a]; }
+function moverCursor(c, a, t, desde, hasta, t0, t1) { // desliza y hace clic al final
+  const p = ioS(lin(t, t0, t1)); const x = desde[0] + (hasta[0] - desde[0]) * p, y = desde[1] + (hasta[1] - desde[1]) * p;
+  const clic = lin(t, t1, t1 + .35);
+  c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.opacity = cl(lin(t, t0 - .2, t0) * 1.2) * (1 - lin(t, t1 + 1.2, t1 + 1.5));
+  c.style.transform = `scale(${clic > 0 && clic < .4 ? .82 : 1})`;
+  a.style.left = (x + 4) + 'px'; a.style.top = (y + 4) + 'px'; a.style.opacity = clic > 0 && clic < 1 ? (1 - clic) : 0; a.style.transform = `scale(${.3 + clic * 1.4})`;
+  return clic > 0;
+}
+
+const TIPOS = {
+  palabra(d, g) { const t = ajustar(titulo(d.texto || '¡Mira!', VERT ? 118 : 120), VERT ? 620 : 900); g.appendChild(t); return tt => t._anim(tt); },
+  ventana(d, g) {
+    const items = (d.items || ['Opción 1', 'Opción 2', 'Opción 3', 'Opción 4']).slice(0, 6).map(limpio), sel = cl(+d.elegido || 1, 0, items.length - 1);
+    const tit = ajustar(titulo(d.titulo || '', 84), VERT ? 600 : 700);
+    const v = h('div', 'vidrio', '', 'width:560px;position:relative;overflow:visible');
+    v.appendChild(h('div', 'barra', `<i></i><i></i><i></i><span style="margin-left:10px">${limpio(d.app || 'Proyecto')}</span>`));
+    const cuerpo = h('div', '', '', 'display:flex;padding:10px 0 14px'); const lado = h('div', '', '', 'width:120px;border-right:1px solid rgba(255,255,255,.07);padding:12px');
+    for (let k = 0; k < 6; k++) lado.appendChild(h('div', '', '', `height:12px;margin:12px 4px;border-radius:6px;background:rgba(255,255,255,${k ? .08 : .2});width:${60 + hash(k) * 30}%`));
+    const lista = h('div', '', '', 'flex:1'); const filas = items.map((txt, k) => { const f = h('div', 'item', `<span class="ico">${ICONOS[k % 8]}</span>${txt}`); lista.appendChild(f); return f; });
+    cuerpo.append(lado, lista); v.appendChild(cuerpo);
+    const [c, a] = cursorEl(); v.append(c, a); const col = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:34px'); col.append(tit, v); g.appendChild(col);
+    return tt => {
+      tit._anim(tt); filas.forEach((f, k) => { const p = oExpo(lin(tt, .25 + k * .07, .65 + k * .07)); f.style.opacity = p; f.style.transform = `translateX(${(1 - p) * 40}px)`; });
+      const y = 34 + 10 + 14 + sel * 59 + 18; const cl_ = moverCursor(c, a, tt, [600, 380], [360, y], .7, 1.25); filas.forEach((f, k) => f.classList.toggle('on', cl_ && k === sel));
+    };
+  },
+  busqueda(d, g) {
+    const q = limpio(d.consulta || d.texto || 'buscar'), res = (d.resultados || [q, q + ' pro']).slice(0, 4).map(limpio);
+    const tit = ajustar(titulo(d.titulo || '', 96), VERT ? 600 : 760);
+    const caja = h('div', 'vidrio', '', 'width:540px;border-radius:28px;position:relative');
+    const barra = h('div', '', '', 'display:flex;align-items:center;gap:12px;padding:18px 22px;font:28px PS');
+    barra.innerHTML = `<span style="color:var(--ac);font-size:30px">⌕</span><span class="q"></span><span class="car" style="width:3px;height:30px;background:#fff"></span><span style="margin-left:auto;color:#889">✕</span>`;
+    const lista = h('div', '', '', 'border-top:1px solid rgba(255,255,255,.08);padding:6px 0 10px'); const filas = res.map((r, k) => { const f = h('div', 'item', `<span style="color:#889">☆</span>${r}<span style="margin-left:auto;font:15px PS;color:#99a">${k ? 'Preset' : 'Efecto'}</span>`); lista.appendChild(f); return f; });
+    caja.append(barra, lista); const [c, a] = cursorEl(); caja.append(c, a); const col = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:34px'); col.append(tit, caja); g.appendChild(col);
+    const qq = barra.querySelector('.q'), car = barra.querySelector('.car');
+    return tt => {
+      tit._anim(tt); const n = Math.floor(cl((tt - .35) / .07, 0, q.length)); qq.textContent = q.slice(0, n); car.style.opacity = Math.floor(tt * 3) % 2 ? 1 : .2;
+      const tr = .35 + q.length * .07; lista.style.opacity = oExpo(lin(tt, tr, tr + .3)); lista.style.maxHeight = (oExpo(lin(tt, tr, tr + .4)) * 320) + 'px'; lista.style.overflow = 'hidden';
+      const cl_ = moverCursor(c, a, tt, [560, 330], [420, 108], tr + .3, tr + .8); filas.forEach((f, k) => f.classList.toggle('on', cl_ ? k === 0 : k === 0 && tt > tr + .2));
+    };
+  },
+  lista(d, g) {
+    const items = (d.items || []).slice(0, 5).map(limpio);
+    const v = h('div', 'vidrio', '', 'width:560px;padding:22px 10px 16px');
+    v.appendChild(h('div', '', limpio(d.titulo || ''), 'font:30px PX;padding:0 20px 10px;color:var(--ac2)'));
+    const filas = items.map((txt, k) => { const f = h('div', 'item', `<span class="check">✓</span><span>${txt}</span>`, 'font-size:26px;color:#fff'); v.appendChild(f); return f; });
+    g.appendChild(v);
+    return tt => filas.forEach((f, k) => {
+      const p = oBack(lin(tt, .2 + k * .32, .55 + k * .32)), c = f.querySelector('.check');
+      f.style.opacity = cl(p * 1.5); f.style.transform = `translateX(${(1 - p) * -50}px)`; c.style.transform = `scale(${oBack(lin(tt, .4 + k * .32, .7 + k * .32))})`;
+    });
+  },
+  comparacion(d, g) {
+    const mk = (txt, ok) => { const v = h('div', 'vidrio', '', `width:${VERT ? 520 : 420}px;padding:26px 24px 30px;position:relative;border-color:${ok ? 'rgba(46,232,138,.7)' : 'rgba(255,77,77,.7)'}`);
+      v.innerHTML = `<div class="check" style="background:${ok ? 'var(--ok)' : 'var(--mal)'};color:#fff;width:52px;height:52px;font-size:30px">${ok ? '✓' : '✕'}</div><div style="font:${VERT ? 34 : 30}px PX;margin-top:16px;line-height:1.15">${limpio(txt)}</div>`; return v; };
+    const a = mk(d.mal || 'Así no', false), b = mk(d.bien || 'Así sí', true);
+    const caja = h('div', '', '', `display:flex;flex-direction:${VERT ? 'column' : 'row'};gap:34px;transform-style:preserve-3d`); caja.append(a, b); g.appendChild(caja);
+    return tt => {
+      const pa = oBack(lin(tt, .05, .45)), pb = oBack(lin(tt, .45, .85)), sh = lin(tt, .9, 1.3);
+      a.style.opacity = cl(pa * 1.5) * (1 - .45 * sh); a.style.transform = `rotateY(${(1 - pa) * 50 + 8}deg) translateX(${Math.sin(sh * 30) * (1 - sh) * 10}px) scale(${1 - .06 * sh})`;
+      b.style.opacity = cl(pb * 1.5); b.style.transform = `rotateY(${-(1 - pb) * 50 - 8}deg) scale(${1 + .05 * sh})`;
+    };
+  },
+  contador(d, g) {
+    const meta = parseFloat(String(d.valor ?? 0).replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3})/g, '').replace(',', '.')) || 0, txtV = isNaN(meta) || !meta ? limpio(d.valor) : null;
+    const v = h('div', '', '', 'text-align:center');
+    const et = h('div', 'pill vidrio', limpio(d.etiqueta || ''), 'font-size:26px;margin-bottom:16px');
+    let sufijo = limpio(d.sufijo || '').trim(); const pegado = sufijo.length && sufijo.length <= 3 ? sufijo : ''; if (pegado) sufijo = '';
+    const n = h('div', 'num acento', '0'); const suf = h('div', '', sufijo, 'font:40px PX;margin-top:6px');
+    const sub = d.subida ? h('div', 'pill', '▲ ' + limpio(d.subida), 'background:rgba(46,232,138,.18);color:var(--ok);margin-top:14px;font-size:26px') : null;
+    v.append(et, n, suf); if (sub) v.append(sub); g.appendChild(v);
+    const pref = limpio(d.prefijo || ''), dec = String(d.valor).includes('.') && meta % 1 ? 1 : 0;
+    return tt => {
+      const p = oExpo(lin(tt, .15, 1.15)); n.textContent = txtV || pref + (meta * p).toLocaleString('es-CO', { maximumFractionDigits: dec, minimumFractionDigits: dec }) + pegado;
+      if (String(n.textContent).length > 7) n.style.fontSize = (150 * 7 / n.textContent.length) + 'px';
+      n.style.transform = `scale(${.6 + .4 * oBack(lin(tt, 0, .4))})`; et.style.opacity = lin(tt, 0, .2); suf.style.opacity = lin(tt, .5, .8);
+      if (sub) { sub.style.opacity = lin(tt, 1.0, 1.2); sub.style.transform = `scale(${oBack(lin(tt, 1, 1.35))})`; }
+    };
+  },
+  grafica(d, g) {
+    const v = h('div', 'vidrio', '', 'width:580px;height:380px;position:relative;overflow:hidden');
+    const sube = d.tendencia !== 'baja';
+    const pts = []; for (let k = 0; k <= 30; k++) { const x = k / 30; const y = sube ? Math.pow(x, d.tendencia === 'explota' ? 3 : 1.6) * .8 + (hash(k) - .5) * .06 : (1 - Math.pow(x, .7)) * .8 + (hash(k) - .5) * .06; pts.push([30 + x * 520, 330 - y * 250]); }
+    const dd = 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' L');
+    v.innerHTML = `<div style="position:absolute;left:28px;top:22px;font:20px PS;color:#aab">${limpio(d.etiqueta || '')}</div><div class="val" style="position:absolute;left:28px;top:46px;font:52px PX"></div>
+      <svg width="580" height="380" style="position:absolute;inset:0">${[0, 1, 2, 3].map(k => `<line x1="30" x2="550" y1="${130 + k * 66}" y2="${130 + k * 66}" stroke="rgba(255,255,255,.07)"/>`).join('')}
+      <path d="${dd} L550,340 L30,340 Z" fill="url(#gr)" opacity=".0" class="area"/><path d="${dd}" fill="none" stroke="${sube ? 'var(--ok)' : 'var(--mal)'}" stroke-width="6" stroke-linecap="round" class="linea"/>
+      <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sube ? '#2ee88a' : '#ff4d4d'}" stop-opacity=".35"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>
+      <circle r="10" fill="#fff" class="pto"/></svg>`;
+    g.appendChild(v); const lin_ = v.querySelector('.linea'), area = v.querySelector('.area'), pto = v.querySelector('.pto'), val = v.querySelector('.val'); const L = lin_.getTotalLength();
+    lin_.style.strokeDasharray = L;
+    return tt => { const p = ioS(lin(tt, .25, 1.4)); lin_.style.strokeDashoffset = L * (1 - p); const q = lin_.getPointAtLength(L * p); pto.setAttribute('cx', q.x); pto.setAttribute('cy', q.y); area.style.opacity = p * .9; val.textContent = limpio(d.valor || ''); val.style.opacity = lin(tt, 1.2, 1.5); };
+  },
+  reloj(d, g) {
+    const r = h('div', 'reloj'); for (let k = 1; k <= 12; k++) { const a = k / 12 * Math.PI * 2; r.appendChild(h('em', '', k, `left:${50 + Math.sin(a) * 38}%;top:${50 - Math.cos(a) * 38}%`)); }
+    const hh = h('b', '', '', 'width:12px;height:100px;margin:-100px 0 0 -6px'), mm = h('b', '', '', 'width:9px;height:150px;margin:-150px 0 0 -4.5px'), ss = h('b', '', '', 'width:4px;height:160px;margin:-160px 0 0 -2px;background:var(--ac)');
+    r.append(hh, mm, ss, h('div', '', '', 'position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--ac)'));
+    const t = d.texto ? ajustar(titulo(d.texto, 100), 600) : null; const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:40px'); caja.appendChild(r); if (t) caja.appendChild(t); g.appendChild(caja);
+    return tt => { const giro = tt * 6 + Math.pow(cl(1.6 - tt, 0, 1.6), 2) * 9; mm.style.transform = `rotate(${giro * 360}deg)`; hh.style.transform = `rotate(${giro * 30 + 300}deg)`; ss.style.transform = `rotate(${tt * 720}deg)`; if (t) t._anim(tt, .2); };
+  },
+  teclas(d, g) {
+    const ks = (d.teclas || ['Ctrl', 'C']).slice(0, 3).map(limpio); const anchoT = ks.length > 2 ? 132 : 160; const fila = h('div', '', '', 'display:flex;gap:26px;align-items:center');
+    const els = ks.map((k, i) => { const e = h('div', 'tecla' + (i === ks.length - 1 ? ' roja' : ''), k); e.style.width = anchoT + 'px'; if (k.length > 4) e.style.fontSize = '30px'; fila.appendChild(e); if (i < ks.length - 1) fila.appendChild(h('div', '', '+', 'font:56px PX')); return e; });
+    const t = d.texto ? ajustar(titulo(d.texto, 90), 600) : null; const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:50px'); if (t) caja.appendChild(t); caja.appendChild(fila); g.appendChild(caja);
+    return tt => { if (t) t._anim(tt); els.forEach((e, i) => { const p = oBack(lin(tt, .15 + i * .12, .5 + i * .12)), pr = lin(tt, .9 + i * .18, 1.05 + i * .18) - lin(tt, 1.05 + i * .18, 1.25 + i * .18);
+      e.style.opacity = cl(p * 1.4); e.style.transform = `translateY(${(1 - p) * 120 + pr * 14}px) rotateX(${(1 - p) * 60 + 18}deg)`; e.style.boxShadow = pr > 0 ? '0 4px 0 #777, 0 10px 20px rgba(0,0,0,.5)' : ''; }); };
+  },
+  pasos(d, g) {
+    const pill = h('div', 'pill', `PASO ${limpio(d.numero || 1)}${d.total ? '/' + limpio(d.total) : ''}`, 'background:var(--ac2);color:#141414;font-size:28px;position:absolute;left:24px;top:-26px;z-index:2');
+    const v = h('div', 'vidrio', '', 'width:580px;padding:44px 30px 34px;display:flex;align-items:center;gap:24px;position:relative');
+    const ico = h('div', '', ICONOS[(+d.numero || 1) % 8], 'width:96px;height:96px;flex:none;border-radius:26px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,var(--ac),#7b2cff);box-shadow:0 12px 30px rgba(255,61,90,.4)');
+    const tx = h('div', '', limpio(d.titulo || ''), 'font:40px PX;line-height:1.1'); v.append(pill, ico, tx); g.appendChild(v);
+    return tt => { pill.style.transform = `scale(${oBack(lin(tt, .1, .4))})`; ico.style.transform = `scale(${oBack(lin(tt, .25, .6))}) rotate(${(1 - oBack(lin(tt, .25, .6))) * -40}deg)`; tx.style.opacity = lin(tt, .35, .6); tx.style.transform = `translateX(${(1 - oExpo(lin(tt, .35, .8))) * 40}px)`; };
+  },
+  onda(d, g) {
+    const t = ajustar(titulo(d.texto || 'Auto*Cut*', 110), 600); const v = h('div', 'vidrio', '', 'padding:26px 30px;position:relative;overflow:hidden'); const o = h('div', 'onda');
+    const barras = []; for (let k = 0; k < 34; k++) { const b = h('i'); o.appendChild(b); barras.push(b); } v.appendChild(o);
+    const corte = h('div', '', '', 'position:absolute;top:0;bottom:0;width:4px;background:var(--ac);box-shadow:0 0 18px var(--ac)'); v.appendChild(corte);
+    const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:40px'); caja.append(t, v); g.appendChild(caja);
+    return tt => { t._anim(tt); const x = lin(tt, .5, 1.8);
+      barras.forEach((b, k) => { const silencio = (k % 11 > 7); const quitado = silencio && x > k / 34; const amp = silencio ? .12 : .35 + .65 * Math.abs(Math.sin(k * 1.7 + tt * 6)) * hash(k + 3);
+        b.style.height = (quitado ? 0 : amp * 150) + 'px'; b.style.opacity = quitado ? 0 : 1; b.style.width = quitado ? '0px' : '10px'; b.style.background = silencio ? 'rgba(255,255,255,.3)' : '#fff'; });
+      corte.style.left = (30 + x * 440) + 'px'; corte.style.opacity = x > 0 && x < 1 ? 1 : 0; };
+  },
+  monitor(d, g) {
+    const c = h('div', 'crt'); const p = h('div', 'pant'); const tx = h('div', '', limpio(d.texto || 'HOLA'), 'font:96px PIX;color:var(--ac);text-shadow:0 0 18px var(--ac),0 0 40px rgba(255,61,90,.6)'); p.appendChild(tx); c.appendChild(p); g.appendChild(c);
+    return tt => { const on = lin(tt, .3, .45); p.style.background = on ? '' : '#050507'; tx.style.opacity = on * (.85 + .15 * Math.sin(tt * 40)); tx.style.transform = `scaleY(${on})`; if (tx.scrollWidth > 400) tx.style.fontSize = (96 * 400 / tx.scrollWidth) + 'px'; };
+  },
+  emoji(d, g) {
+    const im = h('img', '', null, 'width:300px;height:300px;display:block;margin:auto'); if (d._img) im.src = d._img; const t = d.texto ? ajustar(titulo(d.texto, 80), 620) : null;
+    const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:20px'); caja.appendChild(im); if (t) caja.appendChild(t); g.appendChild(caja);
+    return tt => { const p = oBack(lin(tt, 0, .45)); im.style.transform = `scale(${p}) rotate(${(1 - p) * -30 + Math.sin(tt * 3) * 5}deg) translateY(${Math.sin(tt * 2.4) * 10}px)`; if (t) t._anim(tt, .25); };
+  },
+  imagen(d, g) {
+    const im = h('img', 'foto', null, `width:${VERT ? 600 : 620}px;height:${VERT ? 440 : 400}px;object-fit:cover`); if (d._img) im.src = d._img;
+    const t = d.texto ? ajustar(titulo('*' + limpio(d.texto).replace(/\*/g, '') + '*', 70), 620) : null; const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:26px'); caja.appendChild(im); if (t) caja.appendChild(t); g.appendChild(caja);
+    return tt => { const p = oExpo(lin(tt, 0, .5)); im.style.transform = `rotate(${(hash(7) - .5) * 8 * p}deg) scale(${1.15 - .15 * p + tt * .015})`; im.style.opacity = p; if (t) t._anim(tt, .3); };
+  },
+  cierre(d, g) {
+    const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:26px');
+    const ico = h('div', '', limpio((String(d.nombre || 'K').replace(/[*\s]/g, '') || 'K')[0].toUpperCase()), 'width:150px;height:150px;border-radius:40px;display:grid;place-items:center;font:90px PX;background:linear-gradient(135deg,var(--ac),#7b2cff);box-shadow:0 20px 50px rgba(255,61,90,.45)');
+    const nom = ajustar(titulo(d.nombre || '', 84), 620); const btn = h('div', 'pill', limpio(d.cta || 'Suscríbete'), 'background:var(--ac);font-size:34px;padding:18px 46px;box-shadow:0 12px 30px rgba(255,61,90,.45);position:relative;overflow:hidden');
+    const brillo = h('div', '', '', 'position:absolute;top:0;bottom:0;width:60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)'); btn.appendChild(brillo);
+    const bus = h('div', 'vidrio', `<span style="color:#99a">⌕</span><span class="q" style="margin-left:12px"></span>`, 'width:420px;padding:16px 24px;border-radius:999px;font:28px PS');
+    caja.append(ico, nom, btn, bus); g.appendChild(caja); const q = bus.querySelector('.q'), handle = limpio(d.handle || '');
+    return tt => { ico.style.transform = `scale(${oBack(lin(tt, 0, .4))}) rotate(${Math.sin(tt * 2) * 4}deg)`; nom._anim(tt, .2); btn.style.transform = `scale(${oBack(lin(tt, .5, .85)) * (1 + .04 * Math.sin(tt * 6))})`;
+      brillo.style.left = ((tt * 1.2 % 1.6) * 420 - 80) + 'px'; bus.style.opacity = lin(tt, .9, 1.1); q.textContent = handle.slice(0, Math.floor(cl((tt - 1.1) / .06, 0, handle.length))); };
+  },
+};
+TIPOS.titulo = (d, g) => TIPOS.palabra({ texto: d.texto || d.titulo }, g);
+
+window.cargar = async s => {
+  S = s; VERT = innerHeight > innerWidth;
+  const raiz = document.getElementById('raiz');
+  const cx = s.cx ?? (VERT ? 50 : 40), cy = s.cy ?? (VERT ? 37 : 43);
+  raiz.style.setProperty('--cx', cx + '%'); raiz.style.setProperty('--cy', cy + '%'); 
+  if (s.acento) document.documentElement.style.setProperty('--ac', s.acento);
+  if (s.acento2) document.documentElement.style.setProperty('--ac2', s.acento2);
+  await document.fonts.load('40px PX'); await document.fonts.load('20px PS'); await document.fonts.load('40px PIX');
+  for (const [i, e] of s.escenas.entries()) {
+    const el = h('div', 'esc'), vig = h('div', 'vig'), fl = h('div', 'flash'), grupo = h('div', 'grupo'), centro = h('div', 'centro');
+    grupo.appendChild(centro); el.append(vig, grupo, fl); raiz.appendChild(el);
+    const fn = (TIPOS[e.tipo] || (() => () => {}))(e.datos || {}, centro);
+    const imgs = [...el.querySelectorAll('img')]; await Promise.all(imgs.map(m => m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; })));
+    const escala = (VERT ? 1.0 : 1.05) * (e.escala || 1);
+    ESC.push({ el, vig, fl, grupo, fn, dur: e.dur, a: e.a || 0, escala, semilla: hash(i + 1), panel: !['palabra', 'titulo', 'emoji'].includes(e.tipo) });
+  }
+};
+
+window.frame = (i, t) => {
+  ESC.forEach((e, k) => e.el.style.display = k === i ? 'block' : 'none');
+  const e = ESC[i]; if (!e) return; const tt = t - e.a, fin = e.dur - e.a;
+  if (tt < 0) { e.el.style.opacity = 0; return; }
+  e.el.style.opacity = 1;
+  // entrada con giro 3D y desenfoque, deriva lenta (la cámara «flota»), salida rápida hacia la cámara
+  const pin = oExpo(lin(tt, 0, .5)), pout = lin(tt, fin - .22, fin), s = e.semilla;
+  const ry = (s - .5) * 22 * (1 - pin) + Math.sin(tt * .7 + s * 6) * 5 + (s - .5) * 8, rx = 28 * (1 - pin) + Math.sin(tt * .55 + s * 3) * 3 + 4;
+  const z = -500 * (1 - pin) + tt * 14 + pout * 420;
+  e.grupo.style.transform = `translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${e.escala})`;
+  e.grupo.style.filter = `blur(${(1 - pin) * 14 + pout * 18}px)`;
+  e.grupo.style.opacity = cl(pin * 1.6) * (1 - pout);
+  e.vig.style.opacity = e.panel ? cl(pin) * (1 - pout) * .9 : 0;
+  e.fl.style.opacity = tt < .1 ? (1 - tt / .1) * .18 : 0;
+  e.fn(tt);
+};
+</script>
+</body></html>

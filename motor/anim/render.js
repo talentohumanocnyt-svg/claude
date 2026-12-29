@@ -20,8 +20,22 @@ const path = require('path');
   await p.goto(`http://127.0.0.1:${srv.address().port}/${path.relative(dir, path.resolve(pagina)).split(path.sep).map(encodeURIComponent).join('/')}`);
   await p.waitForFunction(() => window.cargar, null, { timeout: 30000 });
   await p.evaluate(async s => { await window.cargar(s); }, spec);
+  const solo = process.env.SOLO ? new Set(process.env.SOLO.split(',').map(Number)) : null;  // para repartir escenas entre varios procesos
   for (let i = 0; i < spec.escenas.length; i++) {
+    if (solo && !solo.has(i)) continue;
     const dur = spec.escenas[i].dur, n = Math.max(1, Math.round(dur * fps));
+    if (MODO === 'alpha') {  // video con transparencia (gráficos encima del gameplay)
+      const out = path.join(salida, `mg_${String(i).padStart(3, '0')}.mov`);
+      const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-vf', `scale=${w}:${h}`,
+        '-c:v', 'qtrle', '-pix_fmt', 'argb', '-r', String(fps), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+      for (let f = 0; f < n; f++) {
+        await p.evaluate(([i, t]) => window.frame(i, t), [i, f / fps]);
+        const img = await p.screenshot({ type: 'png', omitBackground: true });
+        if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
+      }
+      ff.stdin.end(); await new Promise(r => ff.on('close', r));
+      console.log(`gráfico ${i + 1}/${spec.escenas.length}`); continue;
+    }
     if (MODO === 'png') {  // cuadros con transparencia en salida/pose_i/f_000.png
       const dir = path.join(salida, `pose_${i}`); fs.mkdirSync(dir, { recursive: true });
       for (let f = 0; f < n; f++) {
