@@ -11,7 +11,7 @@ W, H, FPS = 1080, 1920, 30
 
 IDEAS = """Eres el productor de Reels de la página de Facebook «{nombre}» (tema: {tema}; idioma: {idioma}).
 Haz {n} Reels SIN VOZ al estilo de las páginas de recetas más virales: puro video real (manos cocinando, ingredientes, el plato final)
-con un texto corto encima en cada paso. Cada Reel es UNA receta o UN tip concreto y útil, nada genérico. Prefiere recetas con ingredientes y pasos fáciles de encontrar en videos de stock.
+con un texto corto encima en cada paso. Cada Reel es UNA receta o UN tip concreto y útil, nada genérico. Prefiere recetas con ingredientes comunes y pasos MUY visuales que existan en videos de stock (cortar fruta, batir huevos en un bowl, verter en un molde, sacar del horno, servir en un plato); evita ingredientes raros o marcas.
 Estilo aprendido de las referencias de la página: {receta}
 No repitas estos: {previos}
 Para cada Reel:
@@ -75,7 +75,8 @@ def _no_coinciden(pasos, videos, carpeta):
     if not partes:
         return []
     partes.append({"text": "Son cuadros de videos de stock para un Reel de cocina. ¿Cuáles NO muestran claramente el ingrediente o la acción del paso "
-                           "(por ejemplo, el paso habla de garbanzos y la imagen muestra cebolla)? Responde SOLO JSON {\"no\":[números de imagen]}"})
+                           "(por ejemplo, el paso habla de garbanzos y la imagen muestra cebolla, o no es comida). Una acción o un plato parecido y creíble cuenta como que SÍ coincide. "
+                           "Responde SOLO JSON {\"no\":[números de imagen]}"})
     try:
         r = gemini.generar(partes, json_mode=True, temperatura=0.1)
         return [int(k) for k in (r.get("no") if isinstance(r, dict) else []) or [] if int(k) in idx]
