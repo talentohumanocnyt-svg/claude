@@ -1,6 +1,51 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261229-130917",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "El truco del primer fotograma para miniaturas en YouTube",
+      "fecha": "2026-12-29T13:09:17.795330Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-130917/el-truco-del-primer-fotograma-para-minia.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-130917/miniatura.jpg",
+      "descripcion": "El truco del primer fotograma para multiplicar tu retención en YouTube. Descubre el principio de continuidad visual que usan los grandes creadores para evitar que la audiencia abandone en el segundo cero. ¿Tu miniatura coincide con los primeros 2 segundos de tu video?\n\nMúsica: \"Run Amok\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#crecerenyoutube",
+        "#miniaturasyt",
+        "#retencionyoutube",
+        "#shortsyt"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "retencion de audiencia youtube",
+        "trucos miniaturas youtube",
+        "algoritmo youtube shorts 2026",
+        "clickbait youtube solucion",
+        "editar videos para youtube",
+        "primer fotograma miniatura",
+        "continuidad visual youtube"
+      ],
+      "comentario_fijado": "¿Tus primeros 2 segundos coinciden con tu miniatura o sueles cambiar de toma? Cuéntame abajo.",
+      "estilo": "Creativa IA: Growth Punch Cyber",
+      "duracion": 39.9,
+      "idea": "20261227-946736",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "21b6ad",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7724712308095240200",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-29T13:09:42.679525Z"
+      },
+      "youtube": {
+        "id": "j93dX4SBjWE",
+        "url": "https://youtube.com/shorts/j93dX4SBjWE",
+        "estado": "programado",
+        "publica": "2026-12-31T18:00:00-05:00",
+        "subido": "2026-12-29T13:09:45.802728Z"
+      }
+    },
+    {
       "tag": "crece-en-youtube-20261229-124952",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
@@ -36,7 +81,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724707242968156178",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T12:50:09.879911Z"
+        "enviado": "2026-12-29T12:50:09.879911Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "youtube": {
         "id": "pPYxUZob4a4",
