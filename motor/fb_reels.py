@@ -11,12 +11,12 @@ W, H, FPS = 1080, 1920, 30
 
 IDEAS = """Eres el productor de Reels de la página de Facebook «{nombre}» (tema: {tema}; idioma: {idioma}).
 Haz {n} Reels SIN VOZ al estilo de las páginas de recetas más virales: puro video real (manos cocinando, ingredientes, el plato final)
-con un texto corto encima en cada paso. Cada Reel es UNA receta o UN tip concreto y útil, nada genérico.
+con un texto corto encima en cada paso. Cada Reel es UNA receta o UN tip concreto y útil, nada genérico. Prefiere recetas con ingredientes y pasos fáciles de encontrar en videos de stock.
 Estilo aprendido de las referencias de la página: {receta}
 No repitas estos: {previos}
 Para cada Reel:
 {{"titulo":"gancho de 3-7 palabras (ej: «Avena horneada en 10 minutos»)",
- "pasos":[{{"texto":"paso corto de máx. 8 palabras, con cantidades si es receta","busqueda":"2-4 palabras EN INGLÉS para un video de stock que muestre EXACTAMENTE ese paso (ej: chopping onions, pouring milk oats, baked oatmeal tray)"}}],
+ "pasos":[{{"texto":"paso corto de máx. 8 palabras, con cantidades si es receta","busqueda":"2-4 palabras EN INGLÉS para un video de stock que muestre EXACTAMENTE ese paso (ej: chopping onions, pouring milk oats, baked oatmeal tray)","alternativa":"otra búsqueda en inglés más general para lo mismo"}}],
  "pie":"texto del post: la receta completa con ingredientes y pasos (o el tip explicado), emojis moderados, termina con una pregunta",
  "hashtags":["#3-6 hashtags"]}}
 5 a 7 pasos; el último muestra el plato terminado o el resultado. Responde SOLO JSON: {{"reels":[...]}}"""
@@ -60,6 +60,30 @@ def _clip(fuente, tarjeta, dur, salida, zoom=True):
                     "-filter_complex", "[0:v]" + vf, "-an", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(salida)], check=True, capture_output=True)
 
 
+def _no_coinciden(pasos, videos, carpeta):
+    """Una sola consulta a la IA con un cuadro de cada video: devuelve los pasos cuyo video no muestra lo que dice el texto."""
+    import base64
+    partes, idx = [], []
+    for k, v in sorted(videos.items()):
+        jpg = carpeta / f"cuadro{k}.jpg"
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.5", "-i", str(v["ruta"]), "-frames:v", "1", "-vf", "scale=360:-2", str(jpg)], capture_output=True)
+        if r.returncode or not jpg.exists():
+            continue
+        partes += [{"text": f"Imagen {k}: el paso dice «{pasos[k]['texto']}» (busqué: {pasos[k].get('busqueda')})"},
+                   {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpg.read_bytes()).decode()}}]
+        idx.append(k)
+    if not partes:
+        return []
+    partes.append({"text": "Son cuadros de videos de stock para un Reel de cocina. ¿Cuáles NO muestran claramente el ingrediente o la acción del paso "
+                           "(por ejemplo, el paso habla de garbanzos y la imagen muestra cebolla)? Responde SOLO JSON {\"no\":[números de imagen]}"})
+    try:
+        r = gemini.generar(partes, json_mode=True, temperatura=0.1)
+        return [int(k) for k in (r.get("no") if isinstance(r, dict) else []) or [] if int(k) in idx]
+    except Exception as e:
+        log("   (no pude revisar los videos:", str(e)[:120] + ")")
+        return []
+
+
 def hacer(pag, idea, carpeta):
     """Arma un Reel (≈15-25 s) a partir de la idea. Devuelve (ruta_mp4, crédito_música) o None si no hubo videos."""
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -67,11 +91,22 @@ def hacer(pag, idea, carpeta):
     if len(pasos) < 3:
         return None
     marca = pag.get("marca") or ("@" + (pag.get("nombre_fb") or pag["nombre"]).replace(" ", ""))
-    clips, n = [], len(pasos)
+    videos = {}
     for k, p in enumerate(pasos):
         v = visuales.pexels_video(str(p.get("busqueda") or p["texto"]), carpeta / f"v{k}.mp4", min_dur=3)
-        if not v:
+        if v:
+            videos[k] = v
+        else:
             log(f"   sin video para «{p.get('busqueda')}»")
+    for k in _no_coinciden(pasos, videos, carpeta):  # la IA mira un cuadro de cada video: si no muestra el paso, busco otro
+        v = visuales.pexels_video(str(pasos[k].get("alternativa") or pasos[k].get("busqueda")), carpeta / f"v{k}b.mp4", min_dur=3)
+        if v:
+            videos[k] = v
+            log(f"   🔁 cambié el video del paso {k + 1} (no mostraba «{pasos[k]['texto']}»)")
+    clips, n = [], len(pasos)
+    for k, p in enumerate(pasos):
+        v = videos.get(k)
+        if not v:
             continue
         dur = 3.0 if k == 0 else (3.4 if k == n - 1 else 2.6)
         if k == 0:  # el gancho va sobre el primer video
