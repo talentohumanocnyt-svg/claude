@@ -98,22 +98,39 @@ def hacer(pag, idea, carpeta):
             videos[k] = v
         else:
             log(f"   sin video para «{p.get('busqueda')}»")
-    for k in _no_coinciden(pasos, videos, carpeta):  # la IA mira un cuadro de cada video: si no muestra el paso, busco otro
-        v = visuales.pexels_video(str(pasos[k].get("alternativa") or pasos[k].get("busqueda")), carpeta / f"v{k}b.mp4", min_dur=3)
-        if v:
-            videos[k] = v
-            log(f"   🔁 cambié el video del paso {k + 1} (no mostraba «{pasos[k]['texto']}»)")
-    clips, n = [], len(pasos)
+    # la IA mira un cuadro de cada video: si no muestra el paso, pruebo otro (hasta 2 veces); si ninguno sirve, ese paso se quita
+    revisar = dict(videos)
+    for ronda in range(3):
+        malos = _no_coinciden(pasos, revisar, carpeta)
+        if not malos:
+            break
+        revisar = {}
+        for k in malos:
+            if ronda == 2:
+                videos.pop(k, None)
+                log(f"   ✂ quité el paso {k + 1}: no encontré un video que muestre «{pasos[k]['texto']}»")
+                continue
+            q = pasos[k].get("alternativa") if ronda == 0 else pasos[k].get("busqueda")
+            v = visuales.pexels_video(str(q or pasos[k].get("busqueda") or pasos[k]["texto"]), carpeta / f"v{k}_{ronda}.mp4", min_dur=3)
+            if v:
+                videos[k] = revisar[k] = v
+                log(f"   🔁 otro video para el paso {k + 1} («{pasos[k]['texto']}»)")
+            else:
+                videos.pop(k, None)
+    if len(videos) < 3 or (len(pasos) - 1) not in videos:  # sin el plato final no sirve
+        return None
+    clips, n, num = [], len(videos), 0
     for k, p in enumerate(pasos):
         v = videos.get(k)
         if not v:
             continue
-        dur = 3.0 if k == 0 else (3.4 if k == n - 1 else 2.6)
-        if k == 0:  # el gancho va sobre el primer video
+        num += 1
+        dur = 3.0 if num == 1 else (3.4 if k == len(pasos) - 1 else 2.6)
+        if num == 1:  # el gancho va sobre el primer video
             _tarjeta(str(idea.get("titulo") or p["texto"]), 0, n, marca, titulo=True).save(carpeta / "t0.png")
             _clip(v["ruta"], carpeta / "t0.png", 2.2, carpeta / "c_t.mp4")
             clips.append(carpeta / "c_t.mp4")
-        _tarjeta(p["texto"], k + 1, n, marca).save(carpeta / f"t{k + 1}.png")
+        _tarjeta(p["texto"], num, n, marca).save(carpeta / f"t{k + 1}.png")
         _clip(v["ruta"], carpeta / f"t{k + 1}.png", dur, carpeta / f"c{k}.mp4")
         clips.append(carpeta / f"c{k}.mp4")
     if len(clips) < 4:
@@ -144,16 +161,18 @@ def generar(pag, n=None, solo_borrador=False):
     d = F.cargar(pag["id"])
     receta = d.get("receta") or {}
     previos = [r.get("titulo", "") for r in (d.get("reels") or [])[-60:]]
-    r = gemini.generar(IDEAS.format(nombre=pag["nombre"], tema=pag.get("tema", ""), idioma=pag.get("idioma", "es"), n=n,
+    r = gemini.generar(IDEAS.format(nombre=pag["nombre"], tema=pag.get("tema", ""), idioma=pag.get("idioma", "es"), n=n + 2,
                                     receta=json.dumps({x: receta.get(x) for x in ("resumen", "tono", "hashtags", "evitar")}, ensure_ascii=False),
                                     previos=json.dumps(previos, ensure_ascii=False)), json_mode=True, temperatura=1.0)
     ideas = (r.get("reels") if isinstance(r, dict) else r) or []
     hechos, archivos = [], []
-    for k, idea in enumerate(ideas[:n]):
+    for k, idea in enumerate(ideas[:n + 2]):  # 2 de reserva por si alguna receta no tiene videos que la muestren
+        if len(hechos) >= n:
+            break
         if not isinstance(idea, dict):
             continue
         rid = f"{datetime.date.today().strftime('%y%m%d')}-r{uuid.uuid4().hex[:5]}"
-        log(f"🎬 Reel {k + 1}/{n}: {idea.get('titulo', '')}")
+        log(f"🎬 Reel {len(hechos) + 1}/{n}: {idea.get('titulo', '')}")
         try:
             res = hacer(pag, idea, F.TMP / rid)
         except Exception as e:
