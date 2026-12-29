@@ -1,6 +1,52 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261229-124952",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "Estrategia del Video Zombie en YouTube para Revivir Visitas",
+      "fecha": "2026-12-29T12:49:52.805450Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-124952/estrategia-del-video-zombie-en-youtube-p.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-124952/miniatura.jpg",
+      "descripcion": "Estrategia del Video Zombie en YouTube: cómo revivir videos viejos y multiplicar tus vistas. Descubre por qué el algoritmo no mata tus publicaciones y cómo optimizar la descripción y miniatura tras sesenta días para reactivar el tráfico sugerido. ¿Tienes algún video estancado que quieras resucitar esta semana?\n\nMúsica: \"Ouroboros\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#creoenyoutube",
+        "#algoritmoyoutube",
+        "#estrategiayoutube",
+        "#shortscrecimiento"
+      ],
+      "etiquetas": [
+        "como revivir videos en youtube",
+        "estrategia video zombie",
+        "algoritmo de youtube explicacion",
+        "como conseguir vistas en youtube",
+        "como crecer en youtube rapido",
+        "trafico de busqueda youtube",
+        "editar metadatos youtube",
+        "aumentar ctr youtube",
+        "youtube studio trucos"
+      ],
+      "comentario_fijado": "¿Cuál es tu video con menos vistas ahora mismo? Ve a probar esto y vuelve a contarme en 7 días.",
+      "estilo": "Creativa IA: Tech Growth Punch",
+      "duracion": 34.5,
+      "idea": "20261227-9137c7",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "e0e83b",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7724707242968156178",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-29T12:50:09.879911Z"
+      },
+      "youtube": {
+        "id": "pPYxUZob4a4",
+        "url": "https://youtube.com/shorts/pPYxUZob4a4",
+        "estado": "programado",
+        "publica": "2026-12-30T18:00:00-05:00",
+        "subido": "2026-12-29T12:50:13.226328Z"
+      }
+    },
+    {
       "tag": "crece-en-youtube-20261229-122313",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
@@ -34,7 +80,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724700234816325639",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T12:23:24.541679Z"
+        "enviado": "2026-12-29T12:23:24.541679Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "youtube": {
         "id": "IKpPtOD1F1A",
