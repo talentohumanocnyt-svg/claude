@@ -692,6 +692,25 @@ def subir_pendientes(tags, canal_destino=""):
     return hechos
 
 
+def _fusionar_videos():
+    """Si otra corrida (o el clipper) guardó videos al mismo tiempo, el rebase deja solo nuestra lista: recupero los suyos."""
+    try:
+        rem = json.loads(subprocess.run(["git", "show", "origin/main:data/videos.json"], capture_output=True, text=True, check=True).stdout)["videos"]
+        ruta = DATA / "videos.json"
+        cur = json.loads(ruta.read_text(encoding="utf-8"))
+        tags = {v.get("tag") for v in cur["videos"]}
+        faltan = [v for v in rem if v.get("tag") not in tags]
+        if not faltan:
+            return
+        cur["videos"] = sorted(faltan + cur["videos"], key=lambda v: str(v.get("fecha") or ""), reverse=True)
+        ruta.write_text(json.dumps(cur, ensure_ascii=False, indent=2), encoding="utf-8")
+        subprocess.run(["git", "add", "data/videos.json"], check=True)
+        subprocess.run(["git", "commit", "--amend", "--no-edit", "-q"], check=True, capture_output=True)
+        log(f"🔀 Recuperé {len(faltan)} video(s) que guardó otra corrida al mismo tiempo")
+    except Exception as e:
+        log("fusión de videos:", str(e)[:150])
+
+
 def git_guardar(msg):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
@@ -702,6 +721,7 @@ def git_guardar(msg):
                 return
             subprocess.run(["git", "commit", "-m", msg], check=True, capture_output=True)
             subprocess.run(["git", "pull", "--rebase", "-X", "theirs", "-q"], check=True, capture_output=True)
+            _fusionar_videos()
             subprocess.run(["git", "push", "-q"], check=True, capture_output=True)
             return
         except subprocess.CalledProcessError as e:
