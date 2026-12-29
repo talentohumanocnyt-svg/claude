@@ -1,6 +1,47 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261229-004157",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "El error del 70% que destruye tus Shorts en YouTube",
+      "fecha": "2026-12-29T00:41:57.275616Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-004157/el-error-del-70-que-destruye-tus-shorts.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-004157/miniatura.jpg",
+      "descripcion": "El error en YouTube Shorts que mata tus vistas antes de empezar. Muchos creadores se obsesionan con la retención del cien por ciento, pero ignoran la métrica de vistos versus descartados en YouTube Studio. ¿Cuál es tu porcentaje promedio de vistos en tus últimos Shorts?\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#creoenyoutube",
+        "#algoritmoyoutube",
+        "#crecerenyoutube",
+        "#youtubeshorts"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "algoritmo de youtube shorts",
+        "retencion en shorts",
+        "visto vs descartado",
+        "metricas de youtube studio",
+        "trucos para shorts virales",
+        "como viralizar un short",
+        "creadores de contenido youtube",
+        "aumentar vistas en youtube"
+      ],
+      "comentario_fijado": "¿Qué porcentaje de 'Visto vs. Descartado' tienen tus Shorts ahora mismo? Los leo a todos abajo.",
+      "estilo": "Creativa IA: Tech Growth Punch",
+      "duracion": 23.8,
+      "idea": "20261227-cce9d4",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "fb6d41",
+      "youtube": {
+        "id": "8UERK2SfJnQ",
+        "url": "https://youtube.com/shorts/8UERK2SfJnQ",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-29T00:42:03.270602Z"
+      }
+    },
+    {
       "tag": "clips-virales-es1-20261228-014217",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
