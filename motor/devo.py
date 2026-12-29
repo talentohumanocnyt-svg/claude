@@ -446,6 +446,7 @@ def _marco(ruta):
 PROMPT_MG = """Eres el editor de un canal de alta retención con edición «cargada» (estilo motion design de TikTok: palabras que saltan,
 ventanas de programas en 3D con cursor, buscadores que escriben, checklists, contadores, relojes, teclas). Voz en off sobre gameplay.
 Video: «{titulo}». Para CADA escena elige UN gráfico que muestre lo que se dice (o "nada" en ~10 % de las escenas). Tipos y sus datos:
+(Los ejemplos solo muestran el FORMATO: escribe textos propios sobre lo que dice cada escena, nunca copies «Efectos», «Search» ni «rápido».)
 - palabra: frase-golpe de 1-4 palabras con *acento* en la clave {{"texto":"más *rápido*"}}
 - ventana: una app/programa con opciones y el cursor elige una {{"titulo":"*Efectos*","app":"nombre corto","items":["3-5 opciones"],"elegido":1}}
 - busqueda: buscador que escribe y muestra resultados {{"titulo":"Fx *Search*","consulta":"lo que se teclea","resultados":["2-3"]}}
@@ -524,7 +525,7 @@ def _mograf(partes_por_escena, carpeta, canal, est):
         spec["acento2"] = "#%02x%02x%02x" % spec["acento2"][:3]
     ruta = sub / "spec.json"
     ruta.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
-    n_proc = 2 if len(escenas) > 3 else 1
+    n_proc = min(3, max(1, (os.cpu_count() or 2) - 1), len(escenas))
     procs = []
     for p in range(n_proc):
         env = {**os.environ, "SOLO": ",".join(str(j) for j in range(p, len(escenas), n_proc))}
@@ -661,6 +662,8 @@ def generar(g, escenas_t, carpeta, canal):
             mg = {}
     clips = []
     g["_sfx_devo"] = []
+    g["_tramos_devo"] = [(round(ini + a, 3), round(ini + b, 3)) for (ini, _), (_, partes) in zip(escenas_t, todas)
+                         for gp, a, b in partes if gp.get("tipo") not in (None, "nada")]
     for i, (ini, d) in enumerate(escenas_t):
         gi, partes = todas[i]
         for gp, a, b in partes:

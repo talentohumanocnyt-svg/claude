@@ -203,6 +203,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 continue
             if p["s"] - ult < 1.3:
                 continue
+            if any(a0 - 0.2 <= p["s"] <= b0 for a0, b0 in (e.get("evitar") or [])):  # ya hay un gráfico con texto en pantalla
+                continue
             fin = min(p["s"] + 0.95, palabras[i + 1]["e"] + 0.5 if i + 1 < len(palabras) else p["e"] + 0.6)
             pal = re.sub(r"^[^\wáéíóúñü%$#@]+|[^\wáéíóúñü%$#@]+$", "", p["w"], flags=re.I) or p["w"]
             t_css = ajustar(txt(pal), fuente, int(tam * 1.3), MAXW)

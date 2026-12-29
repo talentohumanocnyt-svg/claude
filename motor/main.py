@@ -274,7 +274,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             from . import devo
             anim = devo.generar(g, escenas_t, carpeta, canal)
             ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False)
-            sub.update(modo="clave", golpes=False, subrayado=False)  # solo palabras clave: el resto lo cuentan los gráficos y el personaje
+            sub.update(modo="clave", golpes=False, subrayado=False, evitar=g.get("_tramos_devo") or [])  # palabras clave solo cuando no hay gráfico
             if not HORIZONTAL:
                 sub["pos"] = 0.555
         except Exception as e:
