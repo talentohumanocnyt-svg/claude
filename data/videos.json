@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261229-033020",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Epic fight against a giant cave dragon!",
+      "fecha": "2026-12-29T03:30:20.342304Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261229-033020/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261229-033020/miniatura.jpg",
+      "descripcion": "Sintel faces off against a giant dragon inside a dark crystal cave. Will she survive the fire breath?\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "#DragonBattle",
+        "#EpicFight",
+        "#ActionScene",
+        "#3DAnimation",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 29.0,
+      "idea": "clip-jzw8zsv-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "pelea",
+      "gancho": "Solo warrior vs massive dragon battle",
+      "tramo": [
+        551.0,
+        580.0
+      ],
+      "por_que": "Secuencia de acción pura con llamada de fuego y acrobacias de combate contra el dragón gigante que mantiene al espectador al borde de su asiento."
+    },
+    {
       "tag": "clips-virales-es1-20261229-032911",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
