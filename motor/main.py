@@ -369,6 +369,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     tomas[-1]["largo"] += 0.1
     log(f"Visuales listos: {len(tomas)} tomas ({len(tomas) - len(buenas)} de respaldo)")
 
+    if g.get("_sfx_devo"):  # sonidos de los gráficos del estilo gameplay (clics, checks, teclas…)
+        eventos += g["_sfx_devo"]
     # 4. Sonido
     musica, credito_musica = None, None
     modo_musica = canal.get("musica", "auto")

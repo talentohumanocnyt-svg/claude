@@ -536,6 +536,41 @@ def _mograf(partes_por_escena, carpeta, canal, est):
             raise RuntimeError("gráficos: " + (err or out)[-300:])
     return {c: sub / f"mg_{j:03d}.mov" for j, c in enumerate(claves) if (sub / f"mg_{j:03d}.mov").exists()}
 
+def _sonidos(tipo, d, a):
+    """Efectos de sonido (del banco del canal) pegados a lo que pasa en cada gráfico: clics del cursor, checks, teclas, conteos."""
+    ev = []
+    if tipo in ("palabra", "titulo", "emoji"):
+        ev.append((a + 0.05, "pop", 0.32))
+    elif tipo == "ventana":
+        ev += [(a + 0.3, "whoosh", 0.22), (a + 1.25, "pop", 0.4)]
+    elif tipo == "busqueda":
+        n = len(str(d.get("consulta") or d.get("texto") or "buscar"))
+        ev += [(a + 0.35 + k * 0.07, "pop", 0.12) for k in range(0, n, 3)] + [(a + 0.35 + n * 0.07 + 0.8, "pop", 0.4)]
+    elif tipo == "lista":
+        ev += [(a + 0.45 + k * 0.32, "pop", 0.3) for k in range(len(d.get("items") or [])[:5])]
+    elif tipo == "comparacion":
+        ev += [(a + 0.1, "error", 0.35), (a + 0.55, "ding", 0.3)]
+    elif tipo == "contador":
+        ev += [(a + 1.15, "riser", 0.3)] + ([(a + 1.05, "ding", 0.32)] if d.get("subida") else [])
+    elif tipo == "grafica":
+        ev.append((a + 1.4, "riser", 0.28))
+    elif tipo == "teclas":
+        ev += [(a + 0.95 + k * 0.18, "pop", 0.38) for k in range(len(d.get("teclas") or [1, 2])[:3])]
+    elif tipo == "reloj":
+        ev.append((a + 0.1, "giro", 0.35))
+    elif tipo == "monitor":
+        ev.append((a + 0.3, "estatica", 0.35))
+    elif tipo == "imagen":
+        ev.append((a + 0.05, "camara", 0.4))
+    elif tipo == "onda":
+        ev.append((a + 0.5, "whoosh", 0.25))
+    elif tipo == "cierre":
+        ev += [(a + 0.05, "pop", 0.35), (a + 0.55, "ding", 0.35)]
+    elif tipo == "pasos":
+        ev.append((a + 0.15, "pop", 0.35))
+    return ev
+
+
 def _normalizar(x):
     """La IA a veces anida el gráfico ({"grafico": {...}}) o pone los datos sueltos: lo dejo en {tipo, texto, datos, reaccion, extra}."""
     if not isinstance(x, dict):
@@ -625,8 +660,12 @@ def generar(g, escenas_t, carpeta, canal):
             log("⚠ Los gráficos en movimiento fallaron; uso las tarjetas simples:", str(e)[:250])
             mg = {}
     clips = []
+    g["_sfx_devo"] = []
     for i, (ini, d) in enumerate(escenas_t):
         gi, partes = todas[i]
+        for gp, a, b in partes:
+            if gp.get("tipo") not in (None, "nada"):
+                g["_sfx_devo"] += [(round(ini + t, 3), n, v) for t, n, v in _sonidos(gp.get("tipo"), gp.get("datos") or {}, a) if t < b]
         dir_s = carpeta / f"devo_{i:03d}"
         dir_s.mkdir(exist_ok=True)
         capas = []  # (carpeta_seq, n_cuadros, inicio, fin)
