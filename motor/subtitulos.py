@@ -204,9 +204,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if p["s"] - ult < 1.3:
                 continue
             fin = min(p["s"] + 0.95, palabras[i + 1]["e"] + 0.5 if i + 1 < len(palabras) else p["e"] + 0.6)
-            t_css = ajustar(txt(p["w"]), fuente, int(tam * 1.3), MAXW)
+            pal = re.sub(r"^[^\wáéíóúñü%$#@]+|[^\wáéíóúñü%$#@]+$", "", p["w"], flags=re.I) or p["w"]
+            t_css = ajustar(txt(pal), fuente, int(tam * 1.3), MAXW)
             rot = -4 if (i % 2) else 3
-            ev.append((1, p["s"] - 0.03, fin, "Sub", rf"{{\pos({xx},{y})\fs{fs_ass(fuente, t_css)}\c{res}\frz{rot}\fscx60\fscy60\t(0,90,\fscx115\fscy115)\t(90,170,\fscx100\fscy100)\fad(0,120)}}{txt(p['w'])}"))
+            ev.append((1, p["s"] - 0.03, fin, "Sub", rf"{{\pos({xx},{y})\fs{fs_ass(fuente, t_css)}\c{res}\frz{rot}\fscx60\fscy60\t(0,90,\fscx115\fscy115)\t(90,170,\fscx100\fscy100)\fad(0,120)}}{txt(pal)}"))
             ult = p["s"]
     else:  # karaoke y maquina
         grupos = _grupos(palabras, int(e.get("palabras", 3)), 20,

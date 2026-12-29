@@ -53,7 +53,8 @@ const oBack = x => { const c = 1.9; x = cl(x); return 1 + (c + 1) * Math.pow(x -
 const ioS = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const h = (tag, cls, html, css) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (css) e.style.cssText = css; return e; };
-const limpio = s => String(s ?? '').replace(/[<>]/g, '');
+const limpio = s => String(s ?? '').replace(/[<>*]/g, '');
+const crudo = s => String(s ?? '').replace(/[<>]/g, '');
 const CURSOR = '<svg viewBox="0 0 24 24"><path d="M3 2l17 9.5-7.4 1.6L9 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const ICONOS = ['✦', '◐', '▣', '✚', '◆', '❖', '▲', '●'];
 
@@ -61,7 +62,7 @@ const ICONOS = ['✦', '◐', '▣', '✚', '◆', '❖', '▲', '●'];
 function titulo(texto, tam) {
   const e = h('div', 'titulo'); if (tam) e.style.fontSize = tam + 'px';
   const letras = []; let k = 0;
-  limpio(texto).split(/(\*[^*]+\*)/).forEach(parte => {
+  crudo(texto).replace(/\*\s*\*/g, '').split(/(\*[^*]+\*)/).forEach(parte => {
     if (!parte) return;
     const ac = parte.startsWith('*'); const txt = ac ? parte.slice(1, -1) : parte;
     for (const ch of txt) { const s = h('span', ac ? 'acento' : '', ch === ' ' ? '&nbsp;' : ch); e.appendChild(s); letras.push({ s, k: k++ }); }
@@ -214,7 +215,7 @@ const TIPOS = {
   },
   imagen(d, g) {
     const im = h('img', 'foto', null, `width:${VERT ? 600 : 620}px;height:${VERT ? 440 : 400}px;object-fit:cover`); if (d._img) im.src = d._img;
-    const t = d.texto ? ajustar(titulo('*' + limpio(d.texto).replace(/\*/g, '') + '*', 70), 620) : null; const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:26px'); caja.appendChild(im); if (t) caja.appendChild(t); g.appendChild(caja);
+    const t = d.texto ? ajustar(titulo('*' + limpio(d.texto) + '*', 70), 620) : null; const caja = h('div', '', '', 'display:flex;flex-direction:column;align-items:center;gap:26px'); caja.appendChild(im); if (t) caja.appendChild(t); g.appendChild(caja);
     return tt => { const p = oExpo(lin(tt, 0, .5)); im.style.transform = `rotate(${(hash(7) - .5) * 8 * p}deg) scale(${1.15 - .15 * p + tt * .015})`; im.style.opacity = p; if (t) t._anim(tt, .3); };
   },
   cierre(d, g) {
