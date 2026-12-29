@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261229-032911",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Baby dragon takes flight for the first time!",
+      "fecha": "2026-12-29T03:29:11.944758Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261229-032911/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261229-032911/miniatura.jpg",
+      "descripcion": "Sintel cheers on her baby dragon as he attempts to fly along with other dragons at sunset. What a magical view!\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "#Dragons",
+        "#Cinematic",
+        "#Blender3D",
+        "#Wholesome",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 28.0,
+      "idea": "clip-jzw8zsv-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "emocion",
+      "gancho": "Teaching a baby dragon how to fly",
+      "tramo": [
+        284.0,
+        312.0
+      ],
+      "por_que": "Escena visualmente deslumbrante al atardecer con un momento emotivo de superación y libertad que atrae interacciones de admiración."
+    },
+    {
       "tag": "clips-virales-es1-20261229-032802",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
