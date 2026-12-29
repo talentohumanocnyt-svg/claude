@@ -8,7 +8,7 @@
         "creativa": false,
         "usar_guardado": false
       },
-      "yt_publicar": "manual",
+      "yt_publicar": "auto",
       "yt_visibilidad": "public",
       "duracion": 50,
       "estrategia": "replicar",
@@ -34,7 +34,8 @@
         "nombre": "El archivo de Guss",
         "foto": "https://yt3.ggpht.com/4HWyMBwVMWU7PVWDJeM0oPHS3ojZ0bk6jJL46lBl3RzRD9ByEDAxRNSYKtTtUiEEQzZVO4DukQ=s88-c-k-c0x00ffffff-no-rj"
       },
-      "yt_horas": "11:00, 20:00"
+      "yt_horas": "11:00,20:00",
+      "auto_mejora": false
     },
     {
       "id": "ki-abkurzung-de1",
