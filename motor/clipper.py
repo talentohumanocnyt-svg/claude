@@ -271,7 +271,12 @@ def publicar_ya(canal, reg, video, redes):
             elif red == "facebook" and meta.conectado(canal):
                 hechos["facebook"] = meta.subir_facebook(canal, video, info)
             elif red == "tiktok" and tiktok.conectado(canal):
-                hechos["tiktok"] = tiktok.subir(canal, video)
+                M.cola_tiktok(canal, forzar=True)
+                if M._hueco_tiktok(canal) <= 0:  # máx. 5 borradores sin publicar en 24 h: queda en espera y sale después
+                    log("⏸ TikTok: tu bandeja ya tiene 5 borradores sin publicar; este clip queda en espera")
+                    hechos["tiktok"] = {"estado": "en espera: publica o descarta los borradores de tu bandeja de TikTok", "en_cola": True}
+                else:
+                    hechos["tiktok"] = tiktok.subir(canal, video)
         except Exception as e:
             log(f"⚠ {red}:", str(e)[:250])
             hechos[red] = {"error": str(e)[:300]}

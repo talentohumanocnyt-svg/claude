@@ -620,17 +620,56 @@ def rendimiento(canal_id):
             ("\nLos peores:\n" + "\n".join(map(linea, bajo)) if bajo else ""))
 
 
+def _hueco_tiktok(canal):
+    """Cuántos borradores más caben hoy en la bandeja de TikTok de la cuenta de este canal (máx. 5 sin publicar en 24 h)."""
+    from . import tiktok
+    vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+    n, cambios = tiktok.pendientes(canal, vids, canales())
+    for tag, tk in cambios.items():
+        actualizar_video(tag, {"tiktok": tk})
+    return tiktok.LIMITE - n
+
+
 def a_tiktok(canal, video, registro):
-    """Si el canal tiene «enviar a TikTok automáticamente», manda el video a la bandeja de borradores."""
+    """Si el canal tiene «enviar a TikTok automáticamente», manda el video a la bandeja de borradores,
+    sin pasar nunca de 5 borradores sin publicar en 24 h (si está llena, el video queda en espera y se manda después)."""
     if not canal.get("tt_auto") or registro.get("formato") == "largo":
         return
     try:
         from . import tiktok
-        if tiktok.conectado(canal):
-            actualizar_video(registro["tag"], {"tiktok": tiktok.subir(canal, video)})
+        if not tiktok.conectado(canal):
+            return
+        cola_tiktok(canal)
+        if _hueco_tiktok(canal) <= 0:
+            log("⏸ TikTok: tu bandeja ya tiene 5 borradores sin publicar; este video queda en espera")
+            actualizar_video(registro["tag"], {"tiktok": {"estado": "en espera: publica o descarta los borradores de tu bandeja de TikTok", "en_cola": True}})
+            return
+        actualizar_video(registro["tag"], {"tiktok": tiktok.subir(canal, video)})
     except Exception as e:
         log("⚠ TikTok:", str(e)[:200])
         actualizar_video(registro["tag"], {"tiktok": {"error": str(e)[:300]}})
+
+
+def cola_tiktok(canal, forzar=False):
+    """Manda a TikTok los videos que quedaron en espera (los más viejos primero, de la última semana) si ya hay hueco."""
+    from . import tiktok
+    if not (forzar or canal.get("tt_auto")) or not tiktok.conectado(canal):
+        return
+    vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+    hace7 = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).isoformat()
+    cola = [v for v in vids if v.get("canal") == canal["id"] and isinstance(v.get("tiktok"), dict) and v["tiktok"].get("en_cola")
+            and str(v.get("fecha", "")) >= hace7]
+    for v in sorted(cola, key=lambda v: str(v.get("fecha", ""))):
+        if _hueco_tiktok(canal) <= 0:
+            return
+        try:
+            destino = TMP / f"{v['tag']}_tt.mp4"
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(__import__("requests").get(v["video"], timeout=600).content)
+            actualizar_video(v["tag"], {"tiktok": tiktok.subir(canal, destino)})
+        except Exception as e:
+            log("⚠ TikTok (en espera):", str(e)[:200])
+            return
 
 
 def a_meta(canal, video, registro, cuando=None):
@@ -975,7 +1014,11 @@ def main():
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_bytes(__import__("requests").get(reg["video"], timeout=600).content)
             try:
-                actualizar_video(tag, {"tiktok": tiktok.subir(c, destino)})
+                if _hueco_tiktok(c) <= 0:  # máx. 5 borradores sin publicar en 24 h
+                    log("⏸ TikTok: tu bandeja ya tiene 5 borradores sin publicar; queda en espera")
+                    actualizar_video(tag, {"tiktok": {"estado": "en espera: publica o descarta los borradores de tu bandeja de TikTok", "en_cola": True}})
+                else:
+                    actualizar_video(tag, {"tiktok": tiktok.subir(c, destino)})
             except Exception as e:
                 actualizar_video(tag, {"tiktok": {"error": str(e)[:300]}})
             git_guardar(f"📲 TikTok: {reg['titulo']}")
@@ -1117,6 +1160,11 @@ def main():
     if accion == "diario":
         estado = leer_json(DATA / "estado.json", {}) or {}
         hoy_txt = datetime.date.today().isoformat()
+        for c in todos:  # videos que esperaban hueco en la bandeja de TikTok (máx. 5 borradores sin publicar)
+            try:
+                cola_tiktok(c, forzar=True)
+            except Exception as e:
+                log("⚠ Cola de TikTok:", str(e)[:150])
         if estado.get("metricas") != hoy_txt:  # vistas y análisis: una vez al día
             actualizar_metricas()
             calendario.cerrar_vencidos(todos)

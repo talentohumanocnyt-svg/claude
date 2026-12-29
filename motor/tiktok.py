@@ -92,3 +92,48 @@ def subir(canal, video):
                 raise RuntimeError(f"TikTok no recibió el video ({r.status_code}): {r.text[:200]}")
     log(f"📲 Enviado a la bandeja de TikTok (publish_id {pid})")
     return {"publish_id": pid, "estado": "en tu bandeja de TikTok", "enviado": datetime.datetime.utcnow().isoformat() + "Z"}
+
+
+LIMITE = 5  # TikTok: máximo 5 borradores sin publicar en la bandeja por cuenta en 24 h (si no, falla con spam_risk_too_many_pending_share)
+
+
+def estado(canal, publish_id):
+    """Estado de un envío: SEND_TO_USER_INBOX (en tu bandeja), PUBLISH_COMPLETE (ya lo publicaste), FAILED…"""
+    token = _acceso(canal)
+    r = requests.post(f"{API}/post/publish/status/fetch/", timeout=30, json={"publish_id": publish_id},
+                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"})
+    return ((r.json() or {}).get("data") or {}).get("status") or ""
+
+
+def pendientes(canal, videos, canales):
+    """Cuántos borradores siguen sin publicar en la bandeja de ESTA cuenta de TikTok en las últimas 24 h.
+    Devuelve (n, cambios) donde cambios = {tag: tiktok_actualizado} con el estado consultado a TikTok."""
+    cuenta = (canal.get("tiktok") or {}).get("nombre")
+    mismos = {c["id"] for c in canales if c["id"] == canal["id"] or (cuenta and (c.get("tiktok") or {}).get("nombre") == cuenta)}
+    hace24 = datetime.datetime.utcnow() - datetime.timedelta(hours=24)
+    n, cambios = 0, {}
+    for v in videos:
+        tk = v.get("tiktok") if isinstance(v.get("tiktok"), dict) else None
+        if not tk or not tk.get("publish_id") or v.get("canal") not in mismos:
+            continue
+        try:
+            if datetime.datetime.fromisoformat(str(tk.get("enviado", "")).rstrip("Z")) < hace24:
+                continue
+        except ValueError:
+            continue
+        if tk.get("status") in ("PUBLISH_COMPLETE", "FAILED"):
+            continue
+        try:
+            st = estado(canal, tk["publish_id"])
+        except Exception:
+            st = ""
+        if st and st != tk.get("status"):
+            nuevo = {**tk, "status": st}
+            if st == "PUBLISH_COMPLETE":
+                nuevo["estado"] = "publicado en TikTok"
+            elif st == "FAILED":
+                nuevo["estado"] = "TikTok no lo procesó"
+            cambios[v["tag"]] = nuevo
+        if st not in ("PUBLISH_COMPLETE", "FAILED"):
+            n += 1
+    return n, cambios
