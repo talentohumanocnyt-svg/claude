@@ -477,5 +477,11 @@ def diario(estado):
             hechos += len(generar(pag))
         except Exception as e:
             log("⚠ Facebook", pag.get("nombre"), str(e)[:200])
+        if int(pag.get("reels_por_dia") or 0) > 0:  # Reels sin voz (recetas/tips con video real)
+            try:
+                from . import fb_reels
+                hechos += len(fb_reels.generar(pag))
+            except Exception as e:
+                log("⚠ Reels de Facebook", pag.get("nombre"), str(e)[:200])
         estado.setdefault("facebook", {})[pag["id"]] = hoy
     return hechos

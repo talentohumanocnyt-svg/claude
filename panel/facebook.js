@@ -29,7 +29,7 @@ async function verFacebook() {
   const pub = posts.filter(p => p.stats), inter = p => (p.stats?.reacciones || 0) + (p.stats?.comentarios || 0) + (p.stats?.compartidos || 0);
   const porTipo = {}; pub.forEach(p => (porTipo[p.tipo || '?'] ||= []).push(inter(p)));
   const rank = Object.entries(porTipo).map(([t, l]) => [t, l.reduce((a, b) => a + b, 0) / l.length, l.length]).sort((a, b) => b[1] - a[1]);
-  const borr = posts.filter(p => p.estado === 'borrador' || p.estado === 'error');
+  const borr = posts.filter(p => p.estado === 'borrador' || p.estado === 'error').concat((datos.reels || []).filter(r => r.estado === 'borrador' || r.estado === 'error'));
   const ok = !!pag.meta, dis = rec.diseno || {};
 
   m.innerHTML = `<div class="fila" style="justify-content:space-between"><div><h1>📘 ${esc(pag.nombre)}</h1><p class="sub" style="margin:0">${esc(pag.tema || '')}</p></div>
@@ -39,14 +39,15 @@ async function verFacebook() {
     <div class="chips"><span class="chip">${esc(PL.idiomas[pag.idioma] || pag.idioma || 'es')}</span><span class="chip a">${pag.por_dia || 30} posts/día</span>
       <span class="chip ${pag.auto ? 'v' : ''}">${pag.auto ? 'Automático cada día' : 'Manual'}</span><span class="chip">${pag.publicar === 'auto' ? 'Se programan solos' : 'Los apruebo yo'}</span>
       <span class="chip ${ok ? 'v' : ''}">${ok ? '📘 Conectada: ' + esc(pag.meta.pagina || '') : '📘 Sin conectar'}</span>
-      ${(() => { const cr = CANALES.find(c => c.fb_pagina === pag.id); return cr ? `<span class="chip a">🎬 Reels: ${esc(cr.nombre)}${cr.auto ? ` · ${cr.por_dia || 1}/día` : ' · manual'}</span>` : '<span class="chip">🎬 Sin Reels</span>'; })()}</div>
+      ${+pag.reels_por_dia ? `<span class="chip a">🎬 ${pag.reels_por_dia} Reels/día sin voz</span>` : ''}${(() => { const cr = CANALES.find(c => c.fb_pagina === pag.id); return cr ? `<span class="chip a">🎙 Reels con voz: ${esc(cr.nombre)}${cr.auto ? ` · ${cr.por_dia || 1}/día` : ' · manual'}</span>` : (+pag.reels_por_dia ? '' : '<span class="chip">🎬 Sin Reels</span>'); })()}</div>
     ${pag.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(pag.meta_error)}</div>` : ''}
     <div class="ayuda">${posts.length} posts hechos · ${pub.length} con datos · ${borr.length} esperando aprobación</div>
     ${(() => { const prox = posts.filter(p => p.estado === 'programado' && p.fb?.publica && new Date(p.fb.publica) > new Date()).sort((a, b) => new Date(a.fb.publica) - new Date(b.fb.publica)); return prox.length ? `<div style="margin-top:6px">⏰ Próximo post: <b>${esc(fbHora(prox[0].fb.publica))}</b> · ${prox.length} en cola hasta ${esc(fbHora(prox[prox.length - 1].fb.publica))}</div>` : ''; })()}</div>
     <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
       <div class="fila"><select id="fb-n" style="width:auto">${[5, 10, 20, 30].map(n => `<option ${n === Math.min(30, +pag.por_dia || 30) ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="btn pri" id="fb-hacer" style="flex:1">🖼 Hacer posts ahora</button></div>
       ${ok ? `<button class="btn ${borr.length ? 'pri' : ''}" id="fb-prog" ${borr.length ? '' : 'disabled'}>📤 Aprobar y programar ${borr.length || ''} borradores</button>` : `<button class="btn pri" id="fb-con">📘 Conectar mi página</button>`}
-      ${CANALES.some(c => c.fb_pagina === pag.id) ? '<button class="btn" id="fb-reel">🎬 Hacer un Reel ahora</button>' : ''}
+      <button class="btn" id="fb-reels">🎬 Hacer Reels sin voz ahora</button>
+      ${CANALES.some(c => c.fb_pagina === pag.id) ? '<button class="btn" id="fb-reel">🎙 Hacer un Reel con voz</button>' : ''}
       <div class="fila"><button class="btn mini" id="fb-est" style="flex:1">🧠 Re-estudiar referencias</button><button class="btn mini" id="fb-ed" style="flex:1">Editar</button>${ok ? '<button class="btn mini" id="fb-con">Reconectar</button>' : ''}</div>
     </div></div></div>
   ${rec.resumen ? `<details class="tarjeta plegable" style="margin-top:12px"><summary><b>🧠 Estilo aprendido de tus referencias</b> <span class="ayuda">— ${esc(rec.fecha || '')}${rec.con_ejemplos ? ` · con ${rec.con_ejemplos} ejemplos` : ''}</span></summary>
@@ -57,6 +58,8 @@ async function verFacebook() {
     <div class="chips">${Object.entries(datos.horas).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([h, w]) => `<span class="chip ${w > 1.15 ? 'v' : ''}">${String(h).padStart(2, '0')}:00 · ${w > 1 ? '+' : ''}${Math.round((w - 1) * 100)}%</span>`).join('')}</div></div>`
     : `<div class="ayuda" style="margin-top:10px">🕒 Por ahora reparte los posts parejo en el día. Cuando haya unos 20 publicados con reacciones, aprende a qué horas responde tu público y pone más posts ahí.</div>`}
   ${rank.length ? `<div class="tarjeta" style="margin-top:12px"><b>📈 Lo que mejor funciona en tu página</b>${rank.map(([t, v, n]) => `<div class="ayuda">• <b>${esc(t)}</b>: ${Math.round(v)} interacciones promedio (${n} posts)</div>`).join('')}</div>` : ''}
+  ${(datos.reels || []).length ? `<h2 style="margin:22px 0 10px">🎬 Reels sin voz</h2><div class="posts">${(datos.reels || []).slice().reverse().slice(0, 12).map(r => `<div class="post"><video src="${esc(r.video || '')}" controls preload="none" playsinline style="width:100%;aspect-ratio:9/16;background:#000;border-radius:10px"></video>
+    <div class="ayuda" style="margin:6px 0 0"><b>${esc(r.titulo || '')}</b></div><div class="chips">${r.estado === 'programado' ? `<span class="chip v">⏰ ${esc(fbHora(r.fb?.publica || ''))}</span>` : r.estado === 'error' ? `<span class="chip r" title="${esc(r.error || '')}">⚠ error</span>` : '<span class="chip">borrador</span>'}</div></div>`).join('')}</div>` : ''}
   <div class="fila" style="justify-content:space-between;margin:22px 0 10px"><h2 style="margin:0">Posts</h2>
     <select id="fb-f" style="width:auto"><option value="">Todos</option><option value="borrador">Borradores</option><option value="programado">Programados</option><option value="publicado">Publicados</option><option value="error">Con error</option></select></div>
   <div class="posts" id="fb-posts"></div>`;
@@ -87,6 +90,7 @@ async function verFacebook() {
     await lanzar({ accion: 'producir', canal: cr.id, idea: '', cantidad: '1' });
     toast(`🎬 Haciendo un Reel con el canal «${cr.nombre}» (8-12 min). Sale en tu página apenas esté${cr.youtube ? ' y en YouTube según tu aprobación' : ''}.`, 9000);
   });
+  $('#fb-reels').onclick = e => conCarga(e.currentTarget, async () => { const n = Math.max(1, +pag.reels_por_dia || 2); await lanzar({ accion: 'fb_reels', canal: pag.id, idea: String(n), cantidad: '1' }); toast(`🎬 Haciendo ${n} Reels de video real con texto y música (5-10 min). ${pag.publicar === 'auto' ? 'Se programan solos en tu página.' : 'Quedan para que los apruebes.'}`, 9000); });
   $('#fb-est').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'fb_estudiar', canal: pag.id, idea: '', cantidad: '1' }); toast('🧠 Estudiando tus páginas de referencia (1-3 min)', 7000); });
   if ($('#fb-prog')) $('#fb-prog').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'fb_programar', canal: pag.id, idea: '', cantidad: '1' }); toast(`📤 Programando ${borr.length} posts en tu página, repartidos entre las ${pag.hora_inicio || '06:00'} y las ${pag.hora_fin || '23:00'} (1-2 min).`, 9000); });
 }
@@ -109,7 +113,9 @@ function editarPaginaFB(pag) {
     <label>Imágenes</label><div class="opciones">${op('imagenes', [['mixto', 'Mixto', 'IA y fotos reales'], ['ia', 'IA', 'Ilustraciones generadas'], ['fotos', 'Fotos reales', 'De Pexels']])}</div>
     <div class="dos"><div><label>Publicar desde</label><input type="text" id="p-hi" value="${esc(p.hora_inicio || '06:00')}"></div><div><label>hasta (hora Colombia)</label><input type="text" id="p-hf" value="${esc(p.hora_fin || '23:00')}"></div></div>
     <label>Nombre exacto de la página en Facebook</label><input type="text" id="p-nfb" value="${esc(p.nombre_fb || '')}" placeholder="Si administras varias páginas, para conectar la correcta">
-    <label>🎬 Reels (videos) en esta página</label>
+    <label>🎬 Reels sin voz por día: <b id="v-rpd">${+p.reels_por_dia || 0}</b></label><input type="range" id="p-rpd" min="0" max="6" value="${+p.reels_por_dia || 0}" style="width:100%">
+    <div class="ayuda">Como los de las páginas de recetas: video real (manos cocinando, ingredientes, el plato final), cada paso escrito encima y música de fondo. Sin voz. Se programan en las horas que más rinden, junto con los posts. 0 = ninguno.</div>
+    <label>🎙 Reels con voz (opcional)</label>
     <div class="tarjeta" style="padding:12px"><div class="ayuda" style="margin:0 0 8px">Elige un canal de videos de la fábrica: cada short que haga también sale aquí como Reel, a la misma hora del calendario. Si no tienes uno de este tema, crea uno nuevo (queda en automático; YouTube es opcional).</div>
       <select id="p-canal"><option value="">Sin Reels</option>${CANALES.filter(c => c.estilo_visual !== 'clipper').map(c => `<option value="${esc(c.id)}" ${c.fb_pagina && c.fb_pagina === p.id ? 'selected' : ''}>${esc(c.nombre)} · ${esc(c.tema || '')}</option>`).join('')}<option value="__nuevo">➕ Crear un canal de videos para esta página</option></select>
       <div class="dos" id="p-nuevo" style="display:none"><div><label>Reels por día</label><select id="p-rd">${[1, 2, 3, 4].map(n => `<option ${n === 2 ? 'selected' : ''}>${n}</option>`).join('')}</select></div><div><label>Duración</label><select id="p-dur"><option value="30">30 s</option><option value="45" selected>45 s</option><option value="60">60 s</option></select></div></div></div>
@@ -121,6 +127,7 @@ function editarPaginaFB(pag) {
   const cerrar = () => capa.remove();
   $('#x', capa).onclick = $('#p-cancelar', capa).onclick = cerrar;
   $('#p-pd', capa).oninput = e => $('#v-pd', capa).textContent = e.target.value;
+  $('#p-rpd', capa).oninput = e => $('#v-rpd', capa).textContent = e.target.value;
   $('#p-canal', capa).onchange = e => $('#p-nuevo', capa).style.display = e.target.value === '__nuevo' ? 'grid' : 'none';
   $$('.opcion[data-campo]', capa).forEach(o => o.onclick = () => { p[o.dataset.campo] = o.dataset.val; $$(`.opcion[data-campo="${o.dataset.campo}"]`, capa).forEach(x => x.classList.toggle('sel', x === o)); });
   if ($('#p-borrar', capa)) $('#p-borrar', capa).onclick = e => {
@@ -132,7 +139,7 @@ function editarPaginaFB(pag) {
     const refsAntes = JSON.stringify([p.referencias, p.ejemplos]);
     Object.assign(p, { nombre: $('#p-nom', capa).value.trim(), idioma: $('#p-idi', capa).value, tema: $('#p-tema', capa).value.trim(),
       referencias: $('#p-refs', capa).value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 8), ejemplos: $('#p-ej', capa).value.trim(),
-      por_dia: +$('#p-pd', capa).value, marca: $('#p-marca', capa).value.trim(), hora_inicio: $('#p-hi', capa).value.trim() || '06:00', hora_fin: $('#p-hf', capa).value.trim() || '23:00',
+      por_dia: +$('#p-pd', capa).value, reels_por_dia: +$('#p-rpd', capa).value, marca: $('#p-marca', capa).value.trim(), hora_inicio: $('#p-hi', capa).value.trim() || '06:00', hora_fin: $('#p-hf', capa).value.trim() || '23:00',
       nombre_fb: $('#p-nfb', capa).value.trim(), auto: $('#p-auto', capa).checked });
     if (!p.nombre || !p.tema) throw new Error('Ponle nombre y tema a la página');
     if (!/^\d{1,2}:\d{2}$/.test(p.hora_inicio) || !/^\d{1,2}:\d{2}$/.test(p.hora_fin)) throw new Error('Escribe las horas así: 06:00 y 23:00');

@@ -887,7 +887,7 @@ def main():
             accion = "chequeo"
         elif orden and orden[0] == "estilo_ref":  # estilo_ref <nombre> <url1,url2,...>
             accion, cid, idea_arg, cantidad = "estilo_ref", orden[1] if len(orden) > 1 else "estilo", orden[2] if len(orden) > 2 else "", 1
-        elif orden and orden[0] in ("referencia", "clonar_canal", "facebook", "fb_estudiar", "fb_programar", "descubrir_ref"):
+        elif orden and orden[0] in ("referencia", "clonar_canal", "facebook", "fb_estudiar", "fb_programar", "fb_reels", "descubrir_ref"):
             accion, cid = orden[0], (orden[1] if len(orden) > 1 else "")
             idea_arg = orden[2] if len(orden) > 2 and not orden[2].startswith("#") else ""
             cantidad = int(orden[3]) if len(orden) > 3 and orden[3].isdigit() else 2
@@ -1031,7 +1031,7 @@ def main():
             traceback.print_exc(); log("⚠", str(e)[:300]); sys.exit(1)
         git_guardar(f"🎞 estilo de edición: {cid}")
         return
-    if accion in ("facebook", "fb_estudiar", "fb_programar"):
+    if accion in ("facebook", "fb_estudiar", "fb_programar", "fb_reels"):
         from . import facebook
         pag = next((x for x in facebook.paginas() if x["id"] == cid), None)
         if not pag:
@@ -1042,7 +1042,13 @@ def main():
                 git_guardar(f"📘 estilo de {pag['nombre']}")
             elif accion == "fb_programar":
                 n = facebook.programar(pag, [x for x in idea_arg.split(",") if x] or None)
-                git_guardar(f"📘 {n} posts programados en {pag['nombre']}")
+                from . import fb_reels
+                nr = fb_reels.programar(pag, [x for x in idea_arg.split(",") if x] or None)
+                git_guardar(f"📘 {n} posts y {nr} Reels programados en {pag['nombre']}")
+            elif accion == "fb_reels":
+                from . import fb_reels
+                hechos = fb_reels.generar(pag, int(idea_arg) if idea_arg.isdigit() else None, solo_borrador=idea_arg == "prueba")
+                git_guardar(f"🎬 {len(hechos)} Reels para {pag['nombre']}")
             else:
                 facebook.metricas(pag)
                 hechos = facebook.generar(pag, cantidad if os.environ.get("EVENTO") == "push" else (int(idea_arg) if idea_arg.isdigit() else None))

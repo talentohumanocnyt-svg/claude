@@ -32,7 +32,8 @@
           "Historia Bestia"
         ]
       },
-      "meta_error": null
+      "meta_error": null,
+      "reels_por_dia": 2
     }
   ]
 }
