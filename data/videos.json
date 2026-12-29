@@ -1,6 +1,50 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261229-122313",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "El botón oculto para triplicar tus vistas en YouTube",
+      "fecha": "2026-12-29T12:23:13.133338Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-122313/el-boton-oculto-para-triplicar-tus-vista.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-122313/miniatura.jpg",
+      "descripcion": "El botón oculto de YouTube para conectar Shorts con videos largos. Aprende cómo redirigir tráfico viral hacia tu contenido monetizado y convierte suscriptores casuales en una comunidad fiel. ¿Ya usas esta función en tus Shorts?\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#creceenyoutube",
+        "#youtubeshorts",
+        "#estrategiasyoutube",
+        "#creadoresdecontenido"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "trucos youtube shorts",
+        "monetizar youtube",
+        "trafico youtube",
+        "algoritmo youtube",
+        "crecimiento rapido youtube",
+        "tutorial youtube studio"
+      ],
+      "comentario_fijado": "¿Ya habías probado esta función de video relacionado o la tenías olvidada?",
+      "estilo": "Creativa IA: High Impact Growth",
+      "duracion": 31.9,
+      "idea": "20261227-14f805",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "b53843",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7724700234816325639",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-29T12:23:24.541679Z"
+      },
+      "youtube": {
+        "id": "IKpPtOD1F1A",
+        "url": "https://youtube.com/shorts/IKpPtOD1F1A",
+        "estado": "programado",
+        "publica": "2026-12-29T18:00:00-05:00",
+        "subido": "2026-12-29T12:23:27.235173Z"
+      }
+    },
+    {
       "tag": "clips-virales-es1-20261229-033020",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
@@ -158,7 +202,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724573578154330133",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T04:12:13.551977Z"
+        "enviado": "2026-12-29T04:12:13.551977Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-29T04:12:13.552788+00:00"
     },
@@ -268,7 +313,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724573515122395157",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T04:12:24.580745Z"
+        "enviado": "2026-12-29T04:12:24.580745Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-29T04:12:24.581557+00:00"
     },
