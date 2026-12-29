@@ -1,6 +1,45 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261229-023329",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "Por qué nadie ve tus primeros videos en YouTube (y la solución)",
+      "fecha": "2026-12-29T02:33:29.121771Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-023329/por-que-nadie-ve-tus-primeros-videos-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261229-023329/miniatura.jpg",
+      "descripcion": "Cómo solucionar el problema de 0 vistas en YouTube rápido. Si tus videos no reciben visitas al inicio, necesitas enseñarle al algoritmo a quién recomendárselos con estos tres pasos sencillos. ¿Cuántas vistas tiene tu video más visto actualmente?\n\nMúsica: \"Funkorama\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#crecerenyoutube",
+        "#algoritmoyoutube",
+        "#consejosyoutube"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "por que nadie ve mis videos",
+        "algoritmo de youtube explicacion",
+        "cero vistas youtube",
+        "como conseguir vistas en youtube",
+        "primeros videos youtube",
+        "trucos para youtube shorts",
+        "como posicionar videos en youtube"
+      ],
+      "comentario_fijado": "¿Cuántas vistas tuvo tu primer video en YouTube? Los leo a todos en los comentarios.",
+      "estilo": "Creativa IA: Alto Impacto Creador",
+      "duracion": 32.3,
+      "idea": "libre-b099d6",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "2c8738",
+      "youtube": {
+        "id": "e-VQxk5pv8k",
+        "url": "https://youtube.com/shorts/e-VQxk5pv8k",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-29T02:33:48.428985Z"
+      }
+    },
+    {
       "tag": "crece-en-youtube-20261229-004157",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
