@@ -1,6 +1,51 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261230-080905",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "La trampa del bucle perfecto en Shorts",
+      "fecha": "2026-12-30T08:09:05.119071Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261230-080905/la-trampa-del-bucle-perfecto-en-shorts.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261230-080905/miniatura.jpg",
+      "descripcion": "La trampa del bucle perfecto en Shorts. Descubre por qué los bucles forzados pueden dañar la retención real de tu canal de YouTube y qué hacer en su lugar para atraer audiencia calificada. ¿Usas bucles en tus videos?\n\nMúsica: \"Investigations\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#CrecerEnYouTube",
+        "#YouTubeShorts",
+        "#AlgoritmoYouTube",
+        "#ShortsVirales"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "retencion youtube shorts",
+        "algoritmo de youtube shorts",
+        "trucos para youtube shorts",
+        "bucle en shorts",
+        "estrategia de creadores",
+        "analiticas de youtube",
+        "monetizar youtube"
+      ],
+      "comentario_fijado": "¿Usas bucles en tus Shorts o prefieres un cierre directo? Te leo en los comentarios.",
+      "estilo": "Creativa IA: Growth Impact Cyber",
+      "duracion": 21.8,
+      "idea": "20261227-ae922d",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "766b99",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7725005784909449224",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-30T08:09:30.924287Z"
+      },
+      "youtube": {
+        "id": "04r8_3shyGQ",
+        "url": "https://youtube.com/shorts/04r8_3shyGQ",
+        "estado": "programado",
+        "publica": "2027-01-01T18:00:00-05:00",
+        "subido": "2026-12-30T08:09:32.878588Z"
+      }
+    },
+    {
       "tag": "clips-virales-es1-20261230-012516",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
@@ -259,7 +304,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724712308095240200",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T13:09:42.679525Z"
+        "enviado": "2026-12-29T13:09:42.679525Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "youtube": {
         "id": "j93dX4SBjWE",
