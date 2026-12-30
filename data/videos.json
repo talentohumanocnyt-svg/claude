@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261230-012409",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Elon Musk's House Cost Less Than A Boxabl",
+      "fecha": "2026-12-30T01:24:09.930611Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-012409/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-012409/miniatura.jpg",
+      "descripcion": "Elon reveals his thoughts on Boxabl and explains why his primary tiny home was actually cheaper than a Casita. What do you think of prefabricated living?\n\n@boxabl",
+      "hashtags": [
+        "#Boxabl",
+        "#ElonMusk",
+        "#TinyHome",
+        "#FullSend",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 31.0,
+      "idea": "clip-lwvh2lk-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Elon Musk Cheaper Than A Boxabl?",
+      "tramo": [
+        61.0,
+        92.0
+      ],
+      "por_que": "El contraste entre el hombre más rico del mundo y una casa de $45k frente al costo de una Boxabl es un imán de debate en comentarios."
+    },
+    {
       "tag": "clips-virales-es1-20261230-012253",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
