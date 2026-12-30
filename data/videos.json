@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261230-011045",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Elon Musk's Backyard Folding House Revealed",
+      "fecha": "2026-12-30T01:10:45.646514Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-011045/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-011045/miniatura.jpg",
+      "descripcion": "Find out why the Boxabl Casita in SpaceX Texas became the most famous secret home purchase. Would you live in one?\n\n@boxabl",
+      "hashtags": [
+        "boxabl",
+        "casita",
+        "elonmusk",
+        "prefabhouse",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 21.0,
+      "idea": "clip-lwvh2lk-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Elon Musk Bought A Boxabl House!",
+      "tramo": [
+        4.5,
+        25.5
+      ],
+      "por_que": "Directly leverages the proven success of the 'Elon Musk Bought A Foldable House?' clip angle with fast pacing and clear house reveal."
+    },
+    {
       "tag": "clips-virales-es1-20261230-010945",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
