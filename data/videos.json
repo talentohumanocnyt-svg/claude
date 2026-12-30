@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261230-012516",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "How Elon Musk Actually Uses His Boxabl",
+      "fecha": "2026-12-30T01:25:16.404722Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-012516/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-012516/miniatura.jpg",
+      "descripcion": "Elon explains how he uses the Boxabl Casita as a dedicated guest house for friends visiting Starbase. Would you put a Boxabl in your backyard?\n\n@boxabl",
+      "hashtags": [
+        "#Boxabl",
+        "#ElonMusk",
+        "#GuestHouse",
+        "#PrefabHome",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 34.0,
+      "idea": "clip-lwvh2lk-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "historia",
+      "gancho": "Elon Musk Uses Boxabl For Guests!",
+      "tramo": [
+        129.0,
+        163.0
+      ],
+      "por_que": "Muestra el caso de uso real y aspiracional de la Casita Boxabl como casa de huéspedes según el propio Elon Musk."
+    },
+    {
       "tag": "clips-virales-es1-20261230-012409",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
