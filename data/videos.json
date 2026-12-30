@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261230-010324",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Did Elon Musk actually buy a Boxabl house?",
+      "fecha": "2026-12-30T01:03:24.397254Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-010324/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261230-010324/miniatura.jpg",
+      "descripcion": "Elon Musk bought this $50,000 foldable home by Boxabl that sets up in under an hour. Would you live in one? Check out @boxabl\n\n@boxabl",
+      "hashtags": [
+        "boxabl",
+        "elonmusk",
+        "tinyhome",
+        "prefabhouse",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 12.0,
+      "idea": "clip-lwvh2lk-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "historia",
+      "gancho": "Elon Musk Bought A Foldable House?",
+      "tramo": [
+        0.0,
+        12.0
+      ],
+      "por_que": "Uses the proven top-performing hook style around Elon Musk and Boxabl's folding house for maximum views."
+    },
+    {
       "tag": "crece-en-youtube-20261229-130917",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
