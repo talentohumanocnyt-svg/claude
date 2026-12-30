@@ -276,7 +276,20 @@
         284.0,
         312.0
       ],
-      "por_que": "Escena visualmente deslumbrante al atardecer con un momento emotivo de superación y libertad que atrae interacciones de admiración."
+      "por_que": "Escena visualmente deslumbrante al atardecer con un momento emotivo de superación y libertad que atrae interacciones de admiración.",
+      "youtube": {
+        "id": "RhzFtF9oiqE",
+        "url": "https://youtube.com/shorts/RhzFtF9oiqE",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-30T01:04:43.744432Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7724896684880005127",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-30T01:04:48.308825Z"
+      },
+      "publicado_en": "2026-12-30T01:04:48.309666+00:00"
     },
     {
       "tag": "clips-virales-es1-20261229-032802",
@@ -681,7 +694,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724548413920020501",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T02:35:05.514756Z"
+        "enviado": "2026-12-29T02:35:05.514756Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-29T02:35:05.515498+00:00"
     },
@@ -813,7 +827,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724540788440582164",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-29T02:14:40.134181Z"
+        "enviado": "2026-12-29T02:14:40.134181Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-29T02:14:40.134813+00:00"
     },
