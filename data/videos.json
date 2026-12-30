@@ -149,7 +149,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724902307330213894",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-30T01:27:28.956962Z"
+        "enviado": "2026-12-30T01:27:28.956962Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-30T01:27:28.957712+00:00"
     },
@@ -513,7 +514,20 @@
         248.0,
         283.0
       ],
-      "por_que": "Un momento divertido y dinámico de persecución en el mercado que conecta de inmediato con la audiencia por lo tierno y cómico de la interacción."
+      "por_que": "Un momento divertido y dinámico de persecución en el mercado que conecta de inmediato con la audiencia por lo tierno y cómico de la interacción.",
+      "youtube": {
+        "id": "rC8560YUXdo",
+        "url": "https://youtube.com/shorts/rC8560YUXdo",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-30T01:44:13.303616Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7724906504286488597",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-30T01:44:19.685446Z"
+      },
+      "publicado_en": "2026-12-30T01:44:19.686158+00:00"
     },
     {
       "tag": "crece-en-youtube-20261229-030951",
