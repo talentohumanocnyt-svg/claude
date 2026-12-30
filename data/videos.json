@@ -138,7 +138,20 @@
         4.5,
         25.5
       ],
-      "por_que": "Directly leverages the proven success of the 'Elon Musk Bought A Foldable House?' clip angle with fast pacing and clear house reveal."
+      "por_que": "Directly leverages the proven success of the 'Elon Musk Bought A Foldable House?' clip angle with fast pacing and clear house reveal.",
+      "youtube": {
+        "id": "RcxoWxDu6Ug",
+        "url": "https://youtube.com/shorts/RcxoWxDu6Ug",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-30T01:27:24.526107Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7724902307330213894",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-30T01:27:28.956962Z"
+      },
+      "publicado_en": "2026-12-30T01:27:28.957712+00:00"
     },
     {
       "tag": "clips-virales-es1-20261230-010945",
@@ -462,7 +475,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724896684880005127",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-30T01:04:48.308825Z"
+        "enviado": "2026-12-30T01:04:48.308825Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-30T01:04:48.309666+00:00"
     },
