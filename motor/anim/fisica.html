@@ -166,12 +166,17 @@ function lluviaFx() {
 // ---------- actores ----------
 function rueda(r = .33, w = .18) { const m = cyl(r, r, w, '#17181b', 14); m.rotation.z = Math.PI / 2; const rin = cyl(r * .55, r * .55, w + .02, mat('#c9ced6', { metalness: .7, roughness: .3 }), 10); m.add(rin); return m; }
 function piloto(c = '#d93a2a', casco = '#f2f2f2') {
-  const g = new THREE.Group();
-  en(g, box(.46, .6, .3, c), 0, 1.25, .05); en(g, box(.5, .14, .32, '#222'), 0, .94, .05);
-  const ca = sph(.24, mat(casco), 1); ca.position.set(0, 1.78, .02); ca.scale.set(1, 1.05, 1.1); g.add(ca);
-  en(g, box(.36, .14, .05, mat('#1a1d24', { metalness: .6, roughness: .2 })), 0, 1.78, -.2);
-  for (const s of [-1, 1]) { const b = box(.12, .5, .12, c); b.position.set(s * .27, 1.28, -.18); b.rotation.x = -1.1; g.add(b);
-    const p = box(.15, .55, .15, '#30343c'); p.position.set(s * .17, .78, -.12); p.rotation.x = -1.2; g.add(p); }
+  const g = new THREE.Group(), ropa = mat(c, { flatShading: false, roughness: .7 }), oscuro = mat('#2b2f38', { flatShading: false });
+  const tor = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .36, 4, 10), ropa); tor.position.set(0, 1.34, .02); tor.rotation.x = .42; tor.scale.set(1.15, 1, .8); tor.castShadow = true; g.add(tor);
+  const ca = new THREE.Mesh(new THREE.SphereGeometry(.2, 18, 14), mat(casco, { flatShading: false, roughness: .25, metalness: .2 })); ca.position.set(0, 1.72, -.2); ca.scale.set(1, 1.05, 1.12); ca.castShadow = true; g.add(ca);
+  const vis = new THREE.Mesh(new THREE.SphereGeometry(.205, 18, 10, -Math.PI * .35, Math.PI * .7, Math.PI * .36, Math.PI * .26), mat('#15181f', { metalness: .7, roughness: .1, flatShading: false })); vis.rotation.y = Math.PI; vis.position.copy(ca.position); vis.scale.copy(ca.scale); g.add(vis);
+  const fr = box(.42, .05, .26, emi('#ff3b3b', .4)); fr.position.set(0, 1.6, .02); fr.visible = false; g.add(fr);
+  for (const s2 of [-1, 1]) {
+    const br = new THREE.Mesh(new THREE.CapsuleGeometry(.065, .42, 4, 8), ropa); br.position.set(s2 * .25, 1.3, -.22); br.rotation.x = -1.05; br.rotation.z = s2 * -.15; g.add(br);
+    const mu = new THREE.Mesh(new THREE.CapsuleGeometry(.09, .36, 4, 8), oscuro); mu.position.set(s2 * .17, 1.03, .05); mu.rotation.x = -1.35; g.add(mu);
+    const pi = new THREE.Mesh(new THREE.CapsuleGeometry(.075, .36, 4, 8), oscuro); pi.position.set(s2 * .2, .7, -.12); pi.rotation.x = .35; g.add(pi);
+    const bo = box(.12, .12, .24, '#111'); bo.position.set(s2 * .2, .5, -.2); g.add(bo);
+  }
   return g;
 }
 function persona(o) {
@@ -231,18 +236,23 @@ function vehiculo(o) {
   g.userData.largo = L; return g;
 }
 function moto(o) {
-  const g = new THREE.Group(), c = col(o.color || '#2aa7e0');
-  const ch = box(.32, .35, 1.3, c); ch.position.set(0, .72, .05); g.add(ch);
-  const tq = box(.38, .26, .55, c); tq.position.set(0, .95, -.2); g.add(tq);
-  const as = box(.3, .1, .6, '#1b1b1f'); as.position.set(0, .93, .38); g.add(as);
-  const fr = cyl(.035, .035, .9, '#9aa0a8', 6); fr.position.set(0, .7, -.72); fr.rotation.x = .35; g.add(fr);
-  const ma = box(.75, .05, .05, '#222'); ma.position.set(0, 1.1, -.62); g.add(ma);
-  const fa = box(.22, .18, .1, emi('#fffbe8', o.luces ? 1.2 : .5)); fa.position.set(0, .98, -.82); g.add(fa);
-  const w1 = rueda(.33, .14), w2 = rueda(.33, .16); w1.position.set(0, .33, -.86); w2.position.set(0, .33, .72); g.add(w1, w2);
+  const g = new THREE.Group(), c = col(o.color || '#2aa7e0'), pint = mat(c, { roughness: .35, metalness: .4, flatShading: false }), negro = mat('#1b1c20', { flatShading: false }), cromo = mat('#c9ced6', { metalness: .8, roughness: .25, flatShading: false });
+  const tq = new THREE.Mesh(new THREE.CapsuleGeometry(.2, .42, 6, 12), pint); tq.rotation.x = Math.PI / 2 + .12; tq.scale.set(1.05, 1, .85); tq.position.set(0, .98, -.18); tq.castShadow = true; g.add(tq);
+  const car = new THREE.Mesh(new THREE.CapsuleGeometry(.17, .5, 6, 12), pint); car.rotation.x = Math.PI / 2 - .25; car.position.set(0, .9, .55); car.castShadow = true; g.add(car);
+  const mot = box(.34, .34, .46, mat('#3a3d44', { metalness: .6, roughness: .4, flatShading: false })); mot.position.set(0, .58, -.05); g.add(mot);
+  const as = new THREE.Mesh(new THREE.CapsuleGeometry(.13, .5, 4, 10), negro); as.rotation.x = Math.PI / 2 - .05; as.position.set(0, 1.03, .3); as.scale.set(1.2, 1, .6); g.add(as);
+  const esc = cyl(.06, .07, .7, cromo, 10); esc.rotation.x = Math.PI / 2 - .2; esc.position.set(.2, .46, .45); g.add(esc);
+  const fr = cyl(.035, .035, .95, cromo, 8); fr.position.set(.09, .7, -.74); fr.rotation.x = .38; g.add(fr); const fr2 = fr.clone(); fr2.position.x = -.09; g.add(fr2);
+  const ma = cyl(.025, .025, .78, negro, 6); ma.rotation.z = Math.PI / 2; ma.position.set(0, 1.12, -.6); g.add(ma);
+  const cupula = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), pint); cupula.rotation.x = -Math.PI / 2 - .3; cupula.position.set(0, 1.02, -.7); g.add(cupula);
+  const fa = new THREE.Mesh(new THREE.CircleGeometry(.1, 16), emi('#fffbe8', o.luces ? 1.4 : .6)); fa.position.set(0, 1.0, -.86); fa.rotation.y = Math.PI; g.add(fa);
+  const st = box(.18, .06, .04, emi('#ff2020', .9)); st.position.set(0, .98, .98); g.add(st);
+  const gu1 = new THREE.Mesh(new THREE.TorusGeometry(.38, .05, 6, 16, Math.PI), pint); gu1.rotation.y = Math.PI / 2; gu1.position.set(0, .36, -.86); g.add(gu1);
+  const w1 = rueda(.33, .14), w2 = rueda(.34, .18); w1.position.set(0, .33, -.86); w2.position.set(0, .34, .74); g.add(w1, w2);
   const pi = piloto(o.piloto || '#d93a2a', o.casco || '#f2f2f2'); pi.position.z = .25; g.add(pi);
-  if (o.luces) faroles(g, [-.86, .98, 0], o, true);
-  g.userData.anim = (u, v, st) => { w1.rotation.x = w2.rotation.x = -st.dist / .33; };
-  g.userData.largo = 2; return g;
+  if (o.luces) faroles(g, [-.86, 1.0, 0], o, true);
+  g.userData.anim = (u, v, st2) => { w1.rotation.x = w2.rotation.x = -st2.dist / .33; };
+  g.userData.largo = 2.1; return g;
 }
 function bici(o) {
   const g = new THREE.Group(), c = col(o.color || '#2fbf71');
