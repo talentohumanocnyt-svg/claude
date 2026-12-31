@@ -1,6 +1,53 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20261231-112808",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "Cuánto paga YouTube por 1 millón de vistas en Shorts",
+      "fecha": "2026-12-31T11:28:08.954302Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261231-112808/cuanto-paga-youtube-por-1-millon-de-vist.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20261231-112808/miniatura.jpg",
+      "descripcion": "Monetización en YouTube Shorts: revelamos las ganancias reales de 1 millón de vistas. Comparamos paneles de ingresos de dos canales distintos para ver la diferencia de RPM entre humor y nichos técnicos. ¿En qué nicho está tu canal actualmente?\n\nMúsica: \"Movement Proposition\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#creoenyoutube",
+        "#monetizacionyoutube",
+        "#ingresosshorts",
+        "#shortscreadores"
+      ],
+      "etiquetas": [
+        "cuanto paga youtube por 1 millon de vistas",
+        "monetizar shorts",
+        "rpm youtube shorts",
+        "ingresos youtube shorts reales",
+        "ganar dinero con youtube shorts",
+        "nichos mas rentables youtube",
+        "crecer en youtube shorts",
+        "analytics youtube ingresos",
+        "cuanto paga youtube shorts",
+        "rpm humor vs tutoriales"
+      ],
+      "comentario_fijado": "¿Cuánto fue lo máximo que te pagó YouTube por un video? Te leo en comentarios.",
+      "estilo": "Creativa IA: Cash Impact Viral",
+      "duracion": 35.8,
+      "idea": "20261231-6e0e27",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "f91026",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7725428206161823750",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-31T11:28:33.404162Z"
+      },
+      "youtube": {
+        "id": "taUynwCwLwg",
+        "url": "https://youtube.com/shorts/taUynwCwLwg",
+        "estado": "programado",
+        "publica": "2027-01-02T18:00:00-05:00",
+        "subido": "2026-12-31T11:28:36.077915Z"
+      }
+    },
+    {
       "tag": "clips-virales-es1-20261231-011903",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
