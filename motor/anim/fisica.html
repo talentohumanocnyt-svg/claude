@@ -104,13 +104,18 @@ const MUNDOS = {
   playa(v) {
     cielo('#2f86e8', '#cfe9fb'); ESC.fog = new THREE.Fog('#cfe9fb', 80, 520); LUZ.hemi.intensity = 1; LUZ.sol.intensity = 1.6;
     const arena = new THREE.Mesh(new THREE.PlaneGeometry(1600, 400), mat('#e8d39a')); arena.rotation.x = -Math.PI / 2; arena.position.z = 200; arena.receiveShadow = true; ESC.add(arena);
-    const geo = new THREE.PlaneGeometry(1600, 900, 120, 70); const mar = new THREE.Mesh(geo, mat('#0d5fa8', { roughness: .3, metalness: .2, transparent: true, opacity: .95 }));
+    const geo = new THREE.PlaneGeometry(1600, 900, 120, 90); { const p = geo.attributes.position, cc = [], c1 = new THREE.Color('#2fd0d6'), c2 = new THREE.Color('#1475c4'), c3 = new THREE.Color('#0a3f86');
+      for (let k = 0; k < p.count; k++) { const d = p.getY(k) + 450; const c = d < 40 ? c1.clone().lerp(c2, d / 40) : c2.clone().lerp(c3, cl((d - 40) / 160)); cc.push(c.r, c.g, c.b); } geo.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); }
+    const mar = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .22, metalness: .25, flatShading: true }));
     mar.rotation.x = -Math.PI / 2; mar.position.set(0, .1, -450); mar.receiveShadow = true; ESC.add(mar);
     const base = Float32Array.from(geo.attributes.position.array);
     DIN.push(t => { const p = geo.attributes.position; for (let k = 0; k < p.count; k++) { const x = base[k * 3], y = base[k * 3 + 1]; const dorilla = cl((y + 450) / 40);
       p.setZ(k, (Math.sin(x * .05 + t * 1.3) * .35 + Math.sin(y * .09 - t * 2.1) * .55) * (.4 + .6 * dorilla)); } p.needsUpdate = true; geo.computeVertexNormals(); });
     const esp = new THREE.Mesh(new THREE.PlaneGeometry(1600, 6), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .7 })); esp.rotation.x = -Math.PI / 2; esp.position.set(0, .2, 0); ESC.add(esp);
     DIN.push(t => { esp.position.z = Math.sin(t * .9) * 2.5; esp.material.opacity = .45 + .3 * Math.sin(t * 1.7); });
+    const crestas = []; for (let k = 0; k < 6; k++) { const c = new THREE.Mesh(new THREE.PlaneGeometry(400, .5), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .5, depthWrite: false })); c.rotation.x = -Math.PI / 2; ESC.add(c); crestas.push(c); }
+    DIN.push(t => crestas.forEach((c, k) => { const q = ((t * .08 + k / 6) % 1); c.position.set(0, .75, -60 + q * 58); c.material.opacity = .3 * Math.sin(q * Math.PI); }));
+    MUNDO = 'playa';
     const r = azar(9); for (let k = 0; k < 12; k++) { const x = (r() - .5) * 120, z = 18 + r() * 60; palmera(x < 0 ? x - 15 : x + 15, z); }
     for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(new THREE.ConeGeometry(80 + r() * 50, 40 + r() * 40, 5), mat('#7fa0b5')); m.position.set(-300 + k * 150, 10, -820); ESC.add(m); }
   },
@@ -195,7 +200,7 @@ function persona(o) {
   g.userData.anim = (u, v, st) => {
     const paso = Math.sin(st.dist * (o.tipo === 'nino' ? 4.4 : 3.1)), amp = cl(Math.abs(v) / 2.2, 0, 1) * .75;
     piernas[0].rotation.x = paso * amp; piernas[1].rotation.x = -paso * amp; brazos[0].rotation.x = -paso * amp * .8; brazos[1].rotation.x = paso * amp * .8;
-    if (st.nadar) { cuerpo.rotation.x = -1.35; cuerpo.position.y = -.9; brazos[0].rotation.x = u * 5; brazos[1].rotation.x = u * 5 + Math.PI; piernas[0].rotation.x = Math.sin(u * 9) * .3; piernas[1].rotation.x = -Math.sin(u * 9) * .3; }
+    if (st.nadar) { cuerpo.rotation.x = -1.35; cuerpo.position.set(0, .35, .9); brazos[0].rotation.x = u * 5; brazos[1].rotation.x = u * 5 + Math.PI; piernas[0].rotation.x = Math.sin(u * 9) * .3; piernas[1].rotation.x = -Math.sin(u * 9) * .3; }
     if (st.brazos) { brazos[0].rotation.z = -2.6 + Math.sin(u * 7) * .4; brazos[1].rotation.z = 2.6 - Math.sin(u * 7) * .4; }
   };
   return g;
@@ -422,11 +427,11 @@ function crearEfecto(e) {
     case 'zona': { const t = e.tam || [3.2, 30], f = e.forma === 'circulo';
       const geo = f ? new THREE.CircleGeometry(t[0], 40) : new THREE.PlaneGeometry(t[0], t[1]);
       const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
-      m.rotation.x = -Math.PI / 2; m.position.y = .05; g.add(m);
+      m.rotation.x = -Math.PI / 2; m.position.y = MUNDO === 'playa' ? .85 : .05; g.add(m);
       const bor = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: c })); bor.rotation.x = -Math.PI / 2; bor.position.y = .06; g.add(bor);
       const p = e.pos || [0, 0]; g.position.set(p[0], 0, p[1]); g.rotation.y = -rad(e.rot || 0);
       g.userData.f = (u, a) => { m.material.opacity = (.32 + .18 * Math.sin(u * 4)) * a; bor.material.opacity = a; bor.material.transparent = true; m.scale.set(1, f ? 1 : a, 1); }; break; }
-    case 'trayectoria': { const pts = (e.puntos || [[0, 0], [0, -20]]).map(p => V(p[0], e.altura || .08, p[1])), curva = new THREE.CatmullRomCurve3(pts);
+    case 'trayectoria': { const pts = (e.puntos || [[0, 0], [0, -20]]).map(p => V(p[0], e.altura || (MUNDO === 'playa' ? .9 : .08), p[1])), curva = new THREE.CatmullRomCurve3(pts);
       const geo = new THREE.TubeGeometry(curva, 120, e.grosor || .22, 6); geo.setDrawRange(0, 0);
       const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(m);
       const fin = pts[pts.length - 1], ant = pts[pts.length - 2] || pts[0], cab = new THREE.Mesh(new THREE.ConeGeometry((e.grosor || .22) * 3.2, (e.grosor || .22) * 6, 10), m.material);
@@ -471,7 +476,7 @@ function crearEfecto(e) {
           p[k * 3 + 2] = q.z + (a2 - .5) * rad0 * (1 + vida * (e.tipo === 'chispas' ? 6 : 1.5)); }
         geo.attributes.position.needsUpdate = true; pts.material.opacity = .8 * a; }; break; }
     case 'flujo': { // partículas que recorren una curva (sangre por una vena, agua, corriente de resaca)
-      const pts = (e.puntos || [[0, 0], [0, -10]]).map((p, k) => V(p[0], p[2] ?? (e.altura ?? .3), p[1])), curva = new THREE.CatmullRomCurve3(pts), n = e.cantidad || 40;
+      const pts = (e.puntos || [[0, 0], [0, -10]]).map((p, k) => V(p[0], p[2] ?? (e.altura ?? (MUNDO === 'playa' ? .9 : .3)), p[1])), curva = new THREE.CatmullRomCurve3(pts), n = e.cantidad || 40;
       const piezas = []; for (let k = 0; k < n; k++) { const m = e.forma === 'globulo' ? globulo() : sph(e.tam || .12, emi(c), 1); if (e.forma === 'globulo') m.scale.setScalar((e.tam || .12) * 2.2); g.add(m); piezas.push(m); }
       g.userData.f = (u, a, lt) => { piezas.forEach((m, k) => { const q = ((k / n) + lt * (e.vel || .25)) % 1; m.position.copy(curva.getPointAt(q)); m.visible = a > .05; }); }; break; }
     case 'ola': { const p = P(e.pos || [0, -20]); const geo = new THREE.CylinderGeometry(e.radio || 3, e.radio || 3, e.ancho || 40, 20, 1, true, 0, Math.PI);
@@ -540,7 +545,7 @@ window.cargar = async s => {
 function montar(i) {
   const e = S.escenas[i], m = e.mundo || S.mundo || 'calle_noche';
   for (const g of EFX) if (g.userData.div) g.userData.div.remove();
-  ESC = new THREE.Scene(); DIN = []; ACT = {}; EFX = [];
+  ESC = new THREE.Scene(); DIN = []; ACT = {}; EFX = []; MUNDO = null;
   LUZ.hemi = new THREE.HemisphereLight('#ffffff', '#666655', 1); ESC.add(LUZ.hemi);
   LUZ.sol = new THREE.DirectionalLight('#fff4e0', 1.5); LUZ.sol.position.set(30, 50, 20); LUZ.sol.castShadow = true; LUZ.sol.shadow.mapSize.set(1024, 1024);
   Object.assign(LUZ.sol.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 }); ESC.add(LUZ.sol); ESC.add(LUZ.sol.target);
