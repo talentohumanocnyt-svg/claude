@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-184812",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Qué le pasa a tu cuerpo si no duermes en 3 días",
+      "fecha": "2026-12-31T18:48:12.230481Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-184812/que-le-pasa-a-tu-cuerpo-si-no-duermes-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-184812/miniatura.jpg",
+      "descripcion": "Qué le pasa a tu cuerpo si no duermes en tres días explicado con ciencia. A las 72 horas sin dormir, tu cerebro activa microsueños involuntarios que pueden ser mortales si estás manejando o caminando. ¿Cuál es el récord máximo de horas que has pasado despierto?\n\nMúsica: \"Investigations\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#cienciadelsueño",
+        "#microsueños",
+        "#fisicadesupervivencia"
+      ],
+      "etiquetas": [
+        "que le pasa a tu cuerpo si no duermes",
+        "72 horas sin dormir",
+        "microsueños al volante",
+        "efectos de no dormir",
+        "privacion de sueno cerebro",
+        "cortisol y falta de sueno",
+        "fisica de supervivencia",
+        "salud del cerebro 3d"
+      ],
+      "comentario_fijado": "¿Cuántas horas seguidas es lo máximo que has aguantado despierto y qué empezaste a sentir?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 52.2,
+      "idea": "libre-deeba2",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-181024",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
