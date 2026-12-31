@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-233119",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Qué le pasa a tu cuerpo si te quedas sin agua bajo el sol extremo",
+      "fecha": "2026-12-31T23:31:19.405897Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-233119/que-le-pasa-a-tu-cuerpo-si-te-quedas-sin.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-233119/miniatura.jpg",
+      "descripcion": "Qué le pasa a tu cuerpo si te quedas sin agua bajo un calor extremo. Descubre la física y biología detrás de la deshidratación severa y el golpe de calor en cámara lenta. Aprende los 3 pasos clave de supervivencia para evitar emergencias. ¿Alguna vez has sentido los síntomas del golpe de calor?\n\nMúsica: \"Dangerous\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#fisica",
+        "#deshidratacion",
+        "#golpedecalor",
+        "#supervivencia"
+      ],
+      "etiquetas": [
+        "fisica de supervivencia",
+        "que pasa si no tomas agua",
+        "golpe de calor cuerpo",
+        "deshidratacion sintomas",
+        "fisica al limite",
+        "camara lenta cuerpo humano",
+        "3d biologia cuerpo",
+        "calor extremo supervivencia"
+      ],
+      "comentario_fijado": "¿Sabías que tomar agua helada durante un golpe de calor puede ser peligroso por shock térmico?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 46.6,
+      "idea": "libre-70b3b5",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-223153",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
