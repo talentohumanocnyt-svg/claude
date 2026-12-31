@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-181024",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Luces altas de noche: cuántos metros avanzas a ciegas",
+      "fecha": "2026-12-31T18:10:24.703585Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-181024/luces-altas-de-noche-cuantos-metros-avan.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-181024/miniatura.jpg",
+      "descripcion": "Luces altas de noche te dejan ciego por un segundo entero. A solo 60 km/h recorres 17 metros sin ver absolutamente nada en la calle. Conoce la física del deslumbramiento y la regla de supervivencia que debes aplicar. ¿Alguna vez te han dejado ciego con las altas en carretera?\n\nMúsica: \"Dangerous\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#seguridadvial",
+        "#fisicadesupervivencia",
+        "#conducirdenoche",
+        "#shortsdeciencia"
+      ],
+      "etiquetas": [
+        "luces altas de noche",
+        "deslumbramiento al conducir",
+        "metros recorridos a 60 km h",
+        "ceguera por encandilamiento",
+        "como manejar de noche",
+        "fisica de conduccion",
+        "seguridad vial carretera",
+        "linea blanca del borde",
+        "peligros de la calle",
+        "supervivencia en auto"
+      ],
+      "comentario_fijado": "¿Qué haces tú cuando un carro de frente no baja las luces altas? Te leo abajo.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 50.4,
+      "idea": "libre-b609e3",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "crece-en-youtube-20261231-112808",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
