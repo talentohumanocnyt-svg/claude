@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-223153",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Física de arrancar en moto: por qué el semáforo en verde es peligroso",
+      "fecha": "2026-12-31T22:31:53.278590Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-223153/fisica-de-arrancar-en-moto-por-que-el-se.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-223153/miniatura.jpg",
+      "descripcion": "Física de moto en cruce nocturno: por qué arrancar apenas el semáforo cambia a verde puede ser fatal. A 60 km/h recorres 17 metros por segundo sin margen de reacción. ¿Sueles esperar dos segundos antes de acelerar en un semáforo?\n\nMúsica: \"Dangerous\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#FisicaDeSupervivencia",
+        "#SeguridadVial",
+        "#MotosEnLaCalle",
+        "#FisicaEn3D"
+      ],
+      "etiquetas": [
+        "fisica de moto",
+        "accidente de moto camara lenta",
+        "regla de los dos segundos",
+        "tiempo de reaccion choque",
+        "fisica al limite",
+        "supervivencia en moto",
+        "peligros de la calle",
+        "choque en semaforo 3d"
+      ],
+      "comentario_fijado": "¿Conocías la regla de los dos segundos al cambiar el semáforo?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 37.7,
+      "idea": "libre-dc371c",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-201947",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
