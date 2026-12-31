@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-194614",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Por qué JAMÁS debes refugiarte bajo un árbol en tormenta",
+      "fecha": "2026-12-31T19:46:14.254901Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-194614/por-que-jamas-debes-refugiarte-bajo-un-a.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-194614/miniatura.jpg",
+      "descripcion": "Rayo en tormenta: por qué un árbol es una trampa mortal. Cuando un rayo cae, no solo destruye el tronco: la corriente salta a tu cuerpo y viaja por el suelo. ¿Sabías cómo colocarte para salvar tu vida?\n\nMúsica: \"Dangerous\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#fisica",
+        "#supervivencia",
+        "#rayos",
+        "#ciencia"
+      ],
+      "etiquetas": [
+        "que hacer en tormenta electrica",
+        "por que no ponerse bajo un arbol",
+        "rayo arbol fisica",
+        "tension de paso rayo",
+        "descarga lateral rayo",
+        "postura del rayo supervivencia",
+        "como sobrevivir a un rayo",
+        "fisica de rayos 3d"
+      ],
+      "comentario_fijado": "¿Alguna vez te refugiaste bajo un árbol durante una tormenta sin saber esto?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 55.5,
+      "idea": "libre-a3bd4c",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-191945",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
