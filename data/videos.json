@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261231-011903",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "The Deck & Mission Behind Boxabl",
+      "fecha": "2026-12-31T01:19:03.762548Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261231-011903/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261231-011903/miniatura.jpg",
+      "descripcion": "From outdoor patio space to manufacturing speed, see how Boxabl aims to deliver affordable high-quality homes. Is this the future of housing?\n\n@boxabl",
+      "hashtags": [
+        "#Boxabl",
+        "#AffordableHousing",
+        "#Innovation",
+        "#ModularHome",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 55.0,
+      "idea": "clip-lwvh2lk-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Solving The Housing Crisis With Boxabl?",
+      "tramo": [
+        270.0,
+        325.0
+      ],
+      "por_que": "Combina el atractivo visual del patio exterior con la misión audaz de la empresa, generando engagement y comentarios."
+    },
+    {
       "tag": "clips-virales-es1-20261231-011750",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
