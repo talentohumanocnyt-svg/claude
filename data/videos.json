@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-191945",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Corriente de resaca: por qué nadar a la orilla te ahoga",
+      "fecha": "2026-12-31T19:19:45.781147Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-191945/corriente-de-resaca-por-que-nadar-a-la-o.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-191945/miniatura.jpg",
+      "descripcion": "Corriente de resaca: por qué nadar a la orilla te ahoga y qué hacer en segundos. Descubre la física exacta de las corrientes marinas y el error común que agota tu cuerpo. ¿Alguna vez sentiste que el mar te jalaba hacia adentro?\n\nMúsica: \"Anxiety\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#ciencia",
+        "#supervivencia",
+        "#playa",
+        "#curiosidades"
+      ],
+      "etiquetas": [
+        "corriente de resaca",
+        "como salir de una corriente de resaca",
+        "fisica de supervivencia",
+        "peligros del mar",
+        "ahogamiento en playa",
+        "seguridad en el mar",
+        "resaca marina explicacion",
+        "que hacer en resaca marina"
+      ],
+      "comentario_fijado": "¿Sabías que una corriente de resaca jamás te jala hacia el fondo? Cuéntame si alguna vez te atrapó una.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 58.6,
+      "idea": "libre-62094c",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-184812",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
