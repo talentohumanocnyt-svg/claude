@@ -102,9 +102,9 @@ const MUNDOS = {
     if (tormenta) { lluviaFx(); for (let k = 0; k < 14; k++) { const n = sph(18 + r() * 14, mat('#2a3040', { transparent: true, opacity: .92 }), 1); n.scale.y = .45; n.position.set((r() - .5) * 300, 70 + r() * 20, -60 - r() * 200); n.castShadow = false; ESC.add(n); } }
   },
   playa(v) {
-    cielo('#3d9cff', '#e9f6ff'); ESC.fog = new THREE.Fog('#dff2ff', 60, 420); LUZ.hemi.intensity = 1; LUZ.sol.intensity = 1.6;
+    cielo('#2f86e8', '#cfe9fb'); ESC.fog = new THREE.Fog('#cfe9fb', 80, 520); LUZ.hemi.intensity = 1; LUZ.sol.intensity = 1.6;
     const arena = new THREE.Mesh(new THREE.PlaneGeometry(1600, 400), mat('#e8d39a')); arena.rotation.x = -Math.PI / 2; arena.position.z = 200; arena.receiveShadow = true; ESC.add(arena);
-    const geo = new THREE.PlaneGeometry(1600, 900, 120, 70); const mar = new THREE.Mesh(geo, mat('#1f8fd6', { roughness: .25, metalness: .25, transparent: true, opacity: .93 }));
+    const geo = new THREE.PlaneGeometry(1600, 900, 120, 70); const mar = new THREE.Mesh(geo, mat('#0d5fa8', { roughness: .3, metalness: .2, transparent: true, opacity: .95 }));
     mar.rotation.x = -Math.PI / 2; mar.position.set(0, .1, -450); mar.receiveShadow = true; ESC.add(mar);
     const base = Float32Array.from(geo.attributes.position.array);
     DIN.push(t => { const p = geo.attributes.position; for (let k = 0; k < p.count; k++) { const x = base[k * 3], y = base[k * 3 + 1]; const dorilla = cl((y + 450) / 40);
@@ -311,7 +311,7 @@ function cuerpoHumano(o) {
     const lat = 1 + .12 * Math.pow(Math.max(0, Math.sin(u * (o.pulso || 72) / 60 * Math.PI * 2)), 6);
     org.corazon.scale.copy(org.corazon.userData.base).multiplyScalar(lat);
     const resp = 1 + .07 * Math.sin(u * (o.respiracion || 14) / 60 * Math.PI * 2); org.pulmones.scale.set(resp, 1 + (resp - 1) * 1.2, resp);
-    for (const k of res) if (org[k]) org[k].traverse(m => { if (m.material && m.material.emissive) { m.material.emissiveIntensity = .5 + .6 * (0.5 + .5 * Math.sin(u * 5)); } });
+    for (const k of res) if (org[k]) org[k].traverse(m => { if (m.material && m.material.emissive) { m.material.emissiveIntensity = .3 + .3 * (0.5 + .5 * Math.sin(u * 5)); } });
   };
   g.scale.setScalar(o.escala || 1);
   return g;
@@ -468,7 +468,7 @@ function camara(esc, lt) {
   let pos;
   const desde = c.desde ? V(...c.desde) : null, hasta = c.hasta ? V(...c.hasta) : null;
   switch (c.modo) {
-    case 'pov': { const A = ob || Object.values(ACT)[0]; const d = A.st.dir; pos = A.g.position.clone().add(V(0, c.altura ?? 1.75, 0)).add(d.clone().multiplyScalar(.3));
+    case 'pov': { const A = ob || Object.values(ACT)[0]; const d = A.st.dir; A.g.visible = false; pos = A.g.position.clone().add(V(0, c.altura ?? 1.75, 0)).add(d.clone().multiplyScalar(.3));
       CAM.position.copy(pos); CAM.lookAt(pos.clone().add(d.clone().multiplyScalar(10)).add(V(0, -.6, 0))); return; }
     case 'seguir': { const A = ob; const d = A ? A.st.dir : V(0, 0, -1), lado = V(-d.z, 0, d.x); const of = c.offset || [0, 2.4, 6.5];
       const off = lado.clone().multiplyScalar(of[0]).add(V(0, of[1], 0)).add(d.clone().multiplyScalar(-of[2]));
