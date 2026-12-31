@@ -9,7 +9,7 @@ html,body{margin:0;overflow:hidden;background:#000}canvas{display:block}
 .tit{position:absolute;left:6%;right:6%;top:9%;font-size:9.2vw;line-height:1.08;letter-spacing:.02em;color:#fff;text-transform:uppercase;
  text-shadow:0 .5vw 1.6vw rgba(0,0,0,.55),0 0 .3vw rgba(0,0,0,.6)}
 .tit .ac{color:var(--ac,#ff3d7f)}
-.eti{position:absolute;background:rgba(10,14,24,.78);color:#fff;font-size:4.4vw;padding:.9vw 2.4vw .9vw 2.2vw;border-left:1vw solid #2de2e6;border-radius:.6vw;white-space:nowrap}
+.eti{position:absolute;max-width:62%;white-space:normal!important;background:rgba(10,14,24,.78);color:#fff;font-size:4.4vw;padding:.9vw 2.4vw .9vw 2.2vw;border-left:1vw solid #2de2e6;border-radius:.6vw;white-space:nowrap}
 .num{position:absolute;color:#fff;font-size:15vw;text-shadow:0 .6vw 2vw rgba(0,0,0,.6)}
 .num small{font-size:6vw;color:var(--ac,#ffd23f)}
 </style></head>
@@ -164,7 +164,7 @@ function lluviaFx() {
 }
 
 // ---------- actores ----------
-function rueda(r = .33, w = .18) { const m = cyl(r, r, w, '#17181b', 12); m.rotation.z = Math.PI / 2; return m; }
+function rueda(r = .33, w = .18) { const m = cyl(r, r, w, '#17181b', 14); m.rotation.z = Math.PI / 2; const rin = cyl(r * .55, r * .55, w + .02, mat('#c9ced6', { metalness: .7, roughness: .3 }), 10); m.add(rin); return m; }
 function piloto(c = '#d93a2a', casco = '#f2f2f2') {
   const g = new THREE.Group();
   en(g, box(.46, .6, .3, c), 0, 1.25, .05); en(g, box(.5, .14, .32, '#222'), 0, .94, .05);
@@ -196,17 +196,26 @@ function persona(o) {
   return g;
 }
 function vehiculo(o) {
-  const g = new THREE.Group(), t = o.tipo, c = col(o.color || ({ carro: '#c8ccd2', taxi: '#f2c40c', camion: '#d9dde2', bus: '#2f7bff', camioneta: '#3a3f47' })[t] || '#c8ccd2');
+  const g = new THREE.Group(), t = o.tipo, c = col(o.color || ({ carro: ['#c8ccd2', '#b3262c', '#f2f2f0', '#2b2f36', '#2f5f9e'][Math.abs((o.id || '').length * 7 + (o.pos || [0])[0] | 0) % 5], taxi: '#f2c40c', camion: '#d9dde2', bus: '#2f7bff', camioneta: '#3a3f47' })[t] || '#c8ccd2');
   const vid = mat('#1d2633', { metalness: .6, roughness: .15 });
   let L = 4.3, W = 1.8, ruedas = [[1.35, .33], [-1.35, .33]], faros = [-2.16, .78, .62];
   if (t === 'carro' || t === 'taxi' || t === 'camioneta') {
-    const alto = t === 'camioneta' ? 1.0 : .75; en(g, box(W, alto, L, c), 0, .32 + alto / 2, 0);
-    const cab = box(W * .9, .62, L * .5, c); en(g, cab, 0, .32 + alto + .31, .25);
-    en(g, box(W * .91, .5, .05, vid), 0, .32 + alto + .31, -L * .25 + .22).rotation.x = -.5;
-    for (const s of [-1, 1]) en(g, box(.05, .45, L * .44, vid), s * W * .455, .32 + alto + .33, .25);
-    if (t === 'taxi') en(g, box(.6, .2, .3, emi('#fff6b0', .9)), 0, .32 + alto + .72, .3);
-    faros = [-L / 2 - .01, .32 + alto * .62, .6];
-    en(g, box(W * .96, .14, .06, emi('#ff2020', .7)), 0, .32 + alto * .62, L / 2 + .01);
+    const suv = t === 'camioneta', k = suv ? 1.18 : 1;
+    const perfil = suv ? [[2.25, .38], [2.3, .82], [2.1, 1.02], [1.2, 1.12], [.75, 1.78], [-1.9, 1.8], [-2.25, 1.6], [-2.28, .4]]
+      : [[2.15, .36], [2.22, .72], [2.02, .86], [.95, .97], [.35, 1.42], [-.8, 1.44], [-1.5, 1.0], [-2.15, .95], [-2.2, .4]];
+    const sh = new THREE.Shape(perfil.map(([z, y]) => new THREE.Vector2(z, y)));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: W, bevelEnabled: true, bevelThickness: .06, bevelSize: .06, bevelSegments: 2 });
+    geo.rotateY(Math.PI / 2); geo.translate(-W / 2, 0, 0);
+    const cuerpo = new THREE.Mesh(geo, mat(c, { roughness: .35, metalness: .45, flatShading: false })); cuerpo.castShadow = cuerpo.receiveShadow = true; g.add(cuerpo);
+    const cab = suv ? [[1.12, 1.16], [.73, 1.7], [-1.85, 1.72], [-1.85, 1.16]] : [[.9, 1.0], [.37, 1.36], [-.78, 1.38], [-1.42, 1.02]];
+    const gsh = new THREE.Shape(cab.map(([z, y]) => new THREE.Vector2(z, y)));
+    const gg = new THREE.ExtrudeGeometry(gsh, { depth: W + .1, bevelEnabled: false }); gg.rotateY(Math.PI / 2); gg.translate(-(W + .1) / 2, 0, 0);
+    const vidrio = new THREE.Mesh(gg, vid); g.add(vidrio);
+    if (t === 'taxi') en(g, box(.6, .2, .3, emi('#fff6b0', .9)), 0, 1.55, .2);
+    for (const s2 of [-1, 1]) { en(g, box(.42, .14, .06, emi('#fffbe8', o.luces ? 1.3 : .6)), s2 * .58, .75 * k, -2.2 * k); en(g, box(.4, .12, .06, emi('#ff2020', .8)), s2 * .6, .82 * k, 2.2 * k);
+      en(g, box(.05, .05, .9, '#d7dbe0'), s2 * (W / 2 + .07), .62, 0); }
+    en(g, box(W * .9, .16, .1, '#1c1d20'), 0, .42, -2.24 * k); en(g, box(W * .9, .16, .1, '#1c1d20'), 0, .42, 2.25 * k);
+    L = 4.4 * k; ruedas = [[1.4 * k, .36], [-1.4 * k, .36]]; faros = [-2.25 * k, .75 * k, .58];
   } else if (t === 'camion') {
     L = 11; W = 2.5; const cab = box(W, 2.6, 2.4, c); en(g, cab, 0, 1.75, -L / 2 + 1.2); en(g, box(W * .9, 1, .05, vid), 0, 2.4, -L / 2 - .01);
     en(g, box(W * 1.02, 3.2, L - 2.8, o.carga || '#eef0f2'), 0, 2.15, 1.3); en(g, box(W * .98, .3, L, '#30333a'), 0, .62, 0);
@@ -265,8 +274,8 @@ function pelota(o) { const m = sph(.18, mat(o.color || '#ff3d3d'), 2); m.positio
 function globulo() { const g = new THREE.Mesh(new THREE.TorusGeometry(.45, .3, 10, 20), mat('#d4202c', { roughness: .4, flatShading: false })); const c = new THREE.Mesh(new THREE.CircleGeometry(.46, 18), mat('#a8101c')); g.add(c); g.scale.z = .6; return g; }
 function virus(o) { const g = new THREE.Group(), c = col(o.color || '#58d66a'); g.add(sph(.8, mat(c, { flatShading: false }), 2)); const r = azar(8);
   for (let k = 0; k < 26; k++) { const v = V(r() - .5, r() - .5, r() - .5).normalize(); const p = cyl(.05, .05, .5, c, 5); p.position.copy(v.clone().multiplyScalar(.95)); p.lookAt(v.clone().multiplyScalar(3)); p.rotateX(Math.PI / 2); g.add(p);
-    const b = sph(.1, mat('#ffd23f'), 0); b.position.copy(v.clone().multiplyScalar(1.22)); g.add(b); } g.position.y = 2; return g; }
-function celula(o) { const g = new THREE.Group(); const m = sph(1.2, mat(o.color || '#ff9ec2', { transparent: true, opacity: .55, flatShading: false }), 3); g.add(m); g.add(sph(.45, mat('#7b2d8f'), 2)); g.position.y = 2; return g; }
+    const b = sph(.1, mat('#ffd23f'), 0); b.position.copy(v.clone().multiplyScalar(1.22)); g.add(b); } return g; }
+function celula(o) { const g = new THREE.Group(); const m = sph(1.2, mat(o.color || '#ff9ec2', { transparent: true, opacity: .55, flatShading: false }), 3); g.add(m); g.add(sph(.45, mat('#7b2d8f'), 2)); return g; }
 
 // ---------- cuerpo humano translúcido ----------
 function cuerpoHumano(o) {
@@ -317,8 +326,18 @@ function cuerpoHumano(o) {
   return g;
 }
 
-const FAB = { carro: vehiculo, taxi: vehiculo, camioneta: vehiculo, camion: vehiculo, bus: vehiculo, moto, bici, persona, nino: persona, perro, pelota, virus, celula,
-  globulo: () => { const g = new THREE.Group(); const m = globulo(); m.position.y = 1.5; g.add(m); return g; }, cuerpo: cuerpoHumano,
+function ojo(o) {
+  const g = new THREE.Group(), R0 = 1.2; const bola = sph(R0, new THREE.MeshStandardMaterial({ color: '#f7f3ee', roughness: .25, emissive: '#3a2a2a', emissiveIntensity: .25 }), 4); g.add(bola);
+  const iris = new THREE.Mesh(new THREE.SphereGeometry(R0 * 1.004, 48, 12, 0, Math.PI * 2, 0, .56), new THREE.MeshStandardMaterial({ color: col(o.color || '#3d7a5a'), roughness: .4 })); iris.rotation.x = Math.PI / 2; g.add(iris);
+  const pup = new THREE.Mesh(new THREE.SphereGeometry(R0 * 1.009, 40, 8, 0, Math.PI * 2, 0, .3), new THREE.MeshBasicMaterial({ color: '#050505' })); pup.rotation.x = Math.PI / 2; g.add(pup);
+  const brilloO = sph(.09, emi('#ffffff', 1.5), 1); brilloO.position.set(.22, .25, R0 * 1.0); g.add(brilloO);
+  g.position.y = 2;
+  g.userData.anim = (u) => { let k = o.pupila ?? .5; for (const a of o.acciones || []) if (a.tipo === 'contrae' && u >= (a.t || 0)) k = .5 - .3 * eOut((u - a.t) / .25); else if (a.tipo === 'dilata' && u >= (a.t || 0)) k = .5 + .42 * eOut((u - a.t) / .6);
+    const q = cl(k, .08, .98) * 1.7; pup.scale.set(q, 1, q); };
+  return g;
+}
+const FAB = { ojo, carro: vehiculo, taxi: vehiculo, camioneta: vehiculo, camion: vehiculo, bus: vehiculo, moto, bici, persona, nino: persona, perro, pelota, virus, celula,
+  globulo: () => { const g = new THREE.Group(); const m = globulo(); g.add(m); return g; }, cuerpo: cuerpoHumano,
   arbol: o => { const g = new THREE.Group(); const t = arbol(0, 0, o.escala || 1); ESC.remove(t); g.add(t); return g; },
   cono: o => { const g = new THREE.Group(); en(g, new THREE.Mesh(new THREE.ConeGeometry(.22, .7, 10), mat('#ff6a00')), 0, .35, 0); en(g, box(.5, .04, .5, '#222'), 0, .02, 0); return g; },
   bache: o => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CircleGeometry(o.radio || .9, 14), new THREE.MeshStandardMaterial({ color: '#141414', roughness: 1 })); m.rotation.x = -Math.PI / 2; m.position.y = .02; m.scale.y = .7; g.add(m); return g; },
@@ -398,9 +417,11 @@ function crearEfecto(e) {
       const [tx, asp] = textoCanvas(e.texto || `${a.distanceTo(b).toFixed(0)} m`, '#fff', 'rgba(8,12,22,.85)'), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false }));
       const h = e.tam_texto || 1.1; sp.scale.set(h * asp, h, 1); sp.position.copy(a.clone().lerp(b, .5)).setY(1.4); g.add(sp);
       g.userData.f = (u, al, lt) => { const k = cl(lt / .5); lin.scale.set(1, 1, 1); sp.material.opacity = al * k; lin.visible = k > 0; }; break; }
-    case 'encandilar': { const s = brillo('#fff9e8', 1, 1); g.add(s); g.userData.f = (u, a, lt) => {
-      const ac = ACT[e.actor]; if (ac) { const f = ac.g.userData.faro || { y: 1, z: -2 }; s.position.copy(ac.g.localToWorld(V(0, f.y, f.z - .3))); }
-      const k = cl(lt / (e.subida || .6)) * a * (e.fuerza || 1); s.scale.setScalar(2 + k * 20); s.material.opacity = cl(k); blanco.style.opacity = Math.max(+blanco.style.opacity || 0, cl(k * .38 * (e.fuerza || 1), 0, .5)); }; break; }
+    case 'encandilar': { const div = document.createElement('div'); div.style.cssText = 'position:fixed;inset:0;pointer-events:none'; document.body.appendChild(div); g.userData.div = div;
+      g.userData.f = (u, a, lt) => { const ac = ACT[e.actor]; let x = 50, y = 45;
+        if (ac && ac.g.visible !== false) { const f = ac.g.userData.faro || { y: 1, z: -2 }; const p = ac.g.localToWorld(V(0, f.y, f.z - .3)); p.project(CAM); if (p.z < 1) { x = cl((p.x * .5 + .5) * 100, 5, 95); y = cl((-p.y * .5 + .5) * 100, 5, 95); } }
+        const k = cl(lt / (e.subida || .6)) * a * (e.fuerza || 1), r = 8 + k * 90;
+        div.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,250,${cl(k)}) 0%, rgba(255,250,235,${cl(k * .8)}) ${r * .25}%, rgba(255,245,220,${cl(k * .35)}) ${r * .6}%, rgba(255,240,210,0) ${r}%)`; }; break; }
     case 'impacto': { const p = e.pos ? P(e.pos) : null; const fl = brillo(c === '#ff2d7a' ? '#ffffff' : c, 1, 1); const an = new THREE.Mesh(new THREE.RingGeometry(.8, 1.1, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, side: THREE.DoubleSide }));
       an.rotation.x = -Math.PI / 2; g.add(fl, an);
       g.userData.f = (u, a, lt) => { const q = e.actor && ACT[e.actor] ? ACT[e.actor].g.position : p || V(); fl.position.copy(q).setY(1); an.position.copy(q).setY(.15);
@@ -452,7 +473,7 @@ function pintarTextos(esc, lt) {
     if (tx.tipo === 'titulo') { d.className = 'tit'; d.innerHTML = htmlTitulo(tx.texto); d.style.setProperty('--ac', col(tx.color || 'rosa')); const n = Math.ceil(cl(k / (tx.escribir ?? .45)) * String(tx.texto).length);
       d.innerHTML = htmlTitulo(String(tx.texto).slice(0, n)); if (tx.abajo) { d.style.top = 'auto'; d.style.bottom = '30%'; } }
     else if (tx.tipo === 'etiqueta') { d.className = 'eti'; d.textContent = tx.texto; d.style.left = '7%'; d.style.top = (tx.y ?? 21) + '%'; d.style.borderLeftColor = col(tx.color || 'cian');
-      const A = tx.actor && ACT[tx.actor]; if (A) { const p = A.g.position.clone().setY((tx.altura || 2.6)); p.project(CAM); if (p.z < 1) { d.style.left = cl((p.x * .5 + .5) * 100, 4, 70) + '%'; d.style.top = cl((-p.y * .5 + .5) * 100 - 4, 8, 70) + '%'; } }
+      const A = tx.actor && ACT[tx.actor]; if (A) { const p = A.g.position.clone().setY((tx.altura || 2.6)); p.project(CAM); if (p.z < 1) { d.style.left = cl((p.x * .5 + .5) * 100, 4, 42) + '%'; d.style.top = cl((-p.y * .5 + .5) * 100 - 4, 8, 70) + '%'; } }
       d.style.opacity = cl(k / .2); d.style.transform = `translateX(${(1 - eOut(k / .25)) * -6}vw)`; }
     else if (tx.tipo === 'numero') { d.className = 'num'; d.style.setProperty('--ac', col(tx.color || 'amarillo')); const v = +tx.valor || 0, dec = String(tx.valor).includes('.') ? 1 : 0;
       d.innerHTML = `${(v * eOut(k / (tx.contar || .8))).toFixed(dec)}<small> ${tx.unidad || ''}</small>`; d.style.left = '7%'; d.style.top = (tx.y ?? 24) + '%'; }
@@ -463,7 +484,10 @@ function pintarTextos(esc, lt) {
 // ---------- cámara ----------
 function camara(esc, lt) {
   const c = esc.camara || {}, u = eIO(lt / Math.max(.1, esc.dur)), ob = c.objetivo && ACT[c.objetivo];
-  const foco = ob ? ob.g.position.clone().add(V(0, c.altura_foco ?? (ob.o.tipo === 'cuerpo' ? 1.1 * (ob.o.escala || 1) : 1), 0)) : V(...(c.hacia || [0, 1, -10]));
+  const tam = ob ? (ob.tam ??= (() => { if (ob.g.userData.largo) return ob.g.userData.largo; const b = new THREE.Box3();
+    ob.g.updateMatrixWorld(true); ob.g.traverse(m => { if (m.isMesh && !(m.material && m.material.blending === THREE.AdditiveBlending)) b.expandByObject(m); });
+    const v = b.getSize(V()); return Math.min(12, Math.max(v.x, v.y, v.z)) || 2; })()) : 2;
+  const foco = ob ? ob.g.position.clone().add(V(0, c.altura_foco ?? (ob.o.tipo === 'cuerpo' ? 1.1 * (ob.o.escala || 1) : ['ojo', 'virus', 'celula'].includes(ob.o.tipo) ? 0 : 1), 0)) : V(...(c.hacia || [0, 1, -10]));
   if (c.organo && ob && ob.g.userData.org && ob.g.userData.org[c.organo]) { ob.g.userData.org[c.organo].getWorldPosition(foco); }
   let pos;
   const desde = c.desde ? V(...c.desde) : null, hasta = c.hasta ? V(...c.hasta) : null;
@@ -473,8 +497,8 @@ function camara(esc, lt) {
     case 'seguir': { const A = ob; const d = A ? A.st.dir : V(0, 0, -1), lado = V(-d.z, 0, d.x); const of = c.offset || [0, 2.4, 6.5];
       const off = lado.clone().multiplyScalar(of[0]).add(V(0, of[1], 0)).add(d.clone().multiplyScalar(-of[2]));
       const of2 = c.offset_fin ? lado.clone().multiplyScalar(c.offset_fin[0]).add(V(0, c.offset_fin[1], 0)).add(d.clone().multiplyScalar(-c.offset_fin[2])) : off;
-      pos = foco.clone().add(off.lerp(of2, u)); break; }
-    case 'orbita': { const r = c.radio || 8, a0 = rad(c.angulo ?? 30), a1 = a0 + rad(c.giro ?? 50), a = a0 + (a1 - a0) * u, h = c.altura ?? 3, r1 = c.radio_fin ?? r, rr = r + (r1 - r) * u;
+      const minD = tam * 1.55 + 1.5, o2 = off.lerp(of2, u); if (o2.length() < minD) o2.setLength(minD); pos = foco.clone().add(o2); break; }
+    case 'orbita': { const r = Math.max(c.radio || 8, ob && ob.o.tipo !== 'cuerpo' ? tam * 1.3 + 1 : 0), a0 = rad(c.angulo ?? 30), a1 = a0 + rad(c.giro ?? 50), a = a0 + (a1 - a0) * u, h = c.altura ?? 3, r1 = c.radio_fin ?? r, rr = r + (r1 - r) * u;
       pos = foco.clone().add(V(Math.sin(a) * rr, h + ((c.altura_fin ?? h) - h) * u, Math.cos(a) * rr)); break; }
     case 'cenital': pos = foco.clone().add(V(.01, c.altura || 25, 2)); break;
     default: pos = desde ? (hasta ? desde.clone().lerp(hasta, u) : desde.clone()) : foco.clone().add(V(6, 3, 8));
@@ -493,6 +517,7 @@ window.cargar = async s => {
 };
 function montar(i) {
   const e = S.escenas[i], m = e.mundo || S.mundo || 'calle_noche';
+  for (const g of EFX) if (g.userData.div) g.userData.div.remove();
   ESC = new THREE.Scene(); DIN = []; ACT = {}; EFX = [];
   LUZ.hemi = new THREE.HemisphereLight('#ffffff', '#666655', 1); ESC.add(LUZ.hemi);
   LUZ.sol = new THREE.DirectionalLight('#fff4e0', 1.5); LUZ.sol.position.set(30, 50, 20); LUZ.sol.castShadow = true; LUZ.sol.shadow.mapSize.set(1024, 1024);
@@ -508,8 +533,8 @@ window.frame = (i, t) => {
   const e = S.escenas[i], vel = e.tiempo || 1, u = t * vel;  // u = tiempo de la acción (cámara lenta si tiempo < 1)
   blanco.style.opacity = 0;
   for (const k in ACT) { const A = ACT[k], st = simular(A.o, u); A.st = st; const g = A.g;
-    g.position.copy(st.pos); g.position.y += st.y + (A.o.altura || 0);
-    if (A.o.tipo !== 'cuerpo' && A.o.tipo !== 'virus' && A.o.tipo !== 'celula') g.rotation.y = Math.atan2(-st.dir.x, -st.dir.z);
+    g.position.copy(st.pos); g.position.y += st.y + (A.o.altura ?? ({ ojo: 2, virus: 2, celula: 2, globulo: 2, nube: 25 })[A.o.tipo] ?? 0);
+    if (!['cuerpo', 'virus', 'celula', 'ojo'].includes(A.o.tipo)) g.rotation.y = Math.atan2(-st.dir.x, -st.dir.z);
     else g.rotation.y = rad(A.o.rot || 0) + (A.o.girar ? u * A.o.girar : 0);
     if (st.caida >= 0) { const q = eOut(st.caida / .55); g.rotation.z = (A.o.lado_caida || 1) * q * Math.PI / 2 * (A.o.tipo === 'persona' || A.o.tipo === 'nino' ? 1 : .95); g.position.y += (A.o.tipo === 'moto' ? .15 : .2) * q; }
     if (st.choque >= 0 && st.choque < .6) { g.rotation.x = Math.sin(st.choque * 20) * .12 * (1 - st.choque / .6); }
@@ -520,7 +545,7 @@ window.frame = (i, t) => {
   LUZ.fill.position.copy(CAM.position).add(V(0, 1, 0));
   if (S.sombra_foco !== false) { const A = Object.values(ACT)[0]; if (A) { LUZ.sol.target.position.copy(A.g.position); LUZ.sol.position.copy(A.g.position).add(V(30, 50, 20)); } }
   for (const g of EFX) { const ef = g.userData.e, t0 = +ef.t || 0, t1 = ef.hasta ?? 1e9, lt = (t - t0) * (ef.real ? 1 : vel);
-    const a = t < t0 ? 0 : cl((t - t0) / .25) * cl((t1 - t) / .25); g.visible = a > 0.001; if (g.userData.f && t >= t0) g.userData.f(u, a, Math.max(0, lt)); }
+    const a = t < t0 ? 0 : cl((t - t0) / .25) * cl((t1 - t) / .25); g.visible = a > 0.001; if (g.userData.div && a <= 0.001) g.userData.div.style.background = 'none'; if (g.userData.f && t >= t0) g.userData.f(u, a, Math.max(0, lt)); }
   pintarTextos(e, t);
   R.render(ESC, CAM);
 };

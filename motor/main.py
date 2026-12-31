@@ -479,7 +479,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
             "canal": cid, "idea": idea.get("id"), "voz": voz_id, **({"producto": prod["id"]} if prod else {}),
-            **({"formula": idea["formula"]} if idea.get("formula") else {})}
+            **({"formula": idea["formula"]} if idea.get("formula") else {}), **({"tomas_3d": g["_fisica_spec"]} if g.get("_fisica_spec") else {})}
     if prod:
         productos.contar_uso(cid, prod["id"])
         vistos = set()

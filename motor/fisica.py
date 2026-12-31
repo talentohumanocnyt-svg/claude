@@ -35,8 +35,8 @@ ACTORES: {"id":"nombre único","tipo":...,"pos":[x,z],"rot":grados (0 = mira hac
   "luces":true (faros encendidos, de noche), "ruta":[[x,z],...] (opcional, recorre esos puntos), "acciones":[{"t":segundo de la acción,"tipo":...}]}
 tipos: moto (con piloto), carro, taxi, camioneta, camion, bus, bici, persona, nino, perro, pelota, cono, bache, charco, semaforo ("estado":"rojo|amarillo|verde"), arbol, caja ("tam":[w,h,d]),
   estufa, olla, mesa, escalera, enchufe, nube, cuerpo ("organos":["corazon","pulmones","cerebro","estomago","higado","rinones","intestinos","venas","esqueleto"], "resaltar":["corazon"], "escala":1.5-2.5, "pulso":latidos por minuto, "respiracion":por minuto),
-  virus, celula, globulo.
-acciones: frena {"fuerza":m/s²}, acelera {"fuerza":m/s²,"hasta":m/s}, para, velocidad {"valor":m/s}, gira {"grados":g,"dur":s}, cae / resbala (se va al suelo), choca (golpe y rebote), salta {"altura":m}, nada (persona nadando), auxilio (persona agitando los brazos).
+  virus, celula, globulo, ojo (ojo humano gigante en primer plano, "pupila":0-1, acciones "contrae" / "dilata"; mira hacia la cámara en órbita con "angulo":0).
+acciones (con su "t"): contrae / dilata (solo el ojo), frena {"fuerza":m/s²}, acelera {"fuerza":m/s²,"hasta":m/s}, para, velocidad {"valor":m/s}, gira {"grados":g,"dur":s}, cae / resbala (se va al suelo), choca (golpe y rebote), salta {"altura":m}, nada (persona nadando), auxilio (persona agitando los brazos).
 Velocidades reales: 60 km/h = 16.7 m/s, 30 km/h = 8.3 m/s, caminar 1.4 m/s, correr 4 m/s. Personas: "vel":0 si están quietas.
 
 EFECTOS (lo que hace entender la física; "t" = segundo en que aparece, "hasta" opcional):
@@ -65,12 +65,14 @@ TEXTOS en pantalla (pocos, cortos, solo lo esencial):
 - {"tipo":"numero","valor":17,"unidad":"metros","t":0.3}: cifra grande que cuenta (solo cifras dichas en la narración).
 Abajo de la pantalla van los subtítulos: deja libre el tercio inferior (no pongas títulos con "abajo").
 
+Encuadre: en "seguir" usa offsets que dejen ver el vehículo completo con su entorno (moto [1.5,2.2,6]; carro [2,2.6,8]; camión o bus [3,4,16]); en "orbita" radio ≥ 1.3 veces el largo del actor. Para hablar de los ojos o la vista usa el actor "ojo" (mundo "cuerpo") con cámara "orbita" "angulo":0 "radio":4.
+El "encandilar" siempre sobre un vehículo QUE VIENE DE FRENTE (no sobre el propio).
 Reglas: coherencia entre tomas (mismos actores, colores y mundo mientras dure la situación). Que el actor principal se vea grande y claro.
 Posiciones dentro de ±60 m del origen. Cada toma arranca la acción desde t=0 (las posiciones son las del inicio de esa toma).
 No inventes tipos ni campos."""
 
 TIPOS_ACT = {"moto", "carro", "taxi", "camioneta", "camion", "bus", "bici", "persona", "nino", "perro", "pelota", "cono", "bache", "charco", "semaforo", "arbol",
-             "caja", "estufa", "olla", "mesa", "escalera", "enchufe", "nube", "cuerpo", "virus", "celula", "globulo"}
+             "caja", "estufa", "olla", "mesa", "escalera", "enchufe", "nube", "cuerpo", "virus", "celula", "globulo", "ojo"}
 TIPOS_EF = {"zona", "trayectoria", "distancia", "encandilar", "impacto", "rayo", "ola", "flujo", "humo", "fuego", "chispas", "particulas", "punto_ciego",
             "flecha", "marcador", "temperatura"}
 MUNDOS = {"calle_dia", "calle_noche", "calle_lluvia", "calle_atardecer", "ciudad_noche", "ciudad_dia", "campo_dia", "campo_tormenta", "campo_noche", "playa", "casa", "cuerpo", "micro"}
@@ -193,6 +195,6 @@ Responde SOLO JSON: {{"escenas":[{{"mundo":"...","tiempo":1,"actores":[...],"efe
         if not c.exists():
             raise RuntimeError(f"Falta la toma 3D {i + 1}")
         clips.append({"tipo": "video", "ruta": str(c), "dur": limpias[i]["dur"], "credito": "animación propia"})
-    g["_fisica"] = {"tomas": len(limpias), "lentas": sum(1 for e in limpias if e["tiempo"] < 0.8)}
+    g["_fisica_spec"] = limpias
     return clips
 
