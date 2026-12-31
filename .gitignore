@@ -4,3 +4,4 @@ __pycache__/
 node_modules/
 assets/sfx/
 motor/anim/_tmp/
+motor/blender/mpfb.zip

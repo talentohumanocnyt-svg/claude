@@ -1,0 +1,4 @@
+ferrari.glb: «Ferrari 458 Italia» por vicent091036 (Sketchfab), CC-BY 4.0 — https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6 (copiado de los ejemplos de three.js). Logotipos retirados.
+Xbot.glb: animaciones de Mixamo (mixamo.com), libres de regalías; de los ejemplos de three.js (MIT).
+Personas: MPFB2 / MakeHuman (código GPL, malla base CC0) — https://github.com/makehumancommunity/mpfb2
+Render: Blender (bpy) — https://www.blender.org

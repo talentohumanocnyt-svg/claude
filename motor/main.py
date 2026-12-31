@@ -206,6 +206,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
         g = json.loads(json.dumps(g_base))
     elif demo and not _gm.clave():
         g = json.loads(json.dumps(G.GUION_DEMO))
+    elif canal.get("estilo_visual") == "fisica3d" and canal.get("motor_3d") == "blender":
+        from . import fisica_blender
+        g = fisica_blender.guion(canal, idea)  # situación dirigida a mano: narración y tomas fijas, cifras calculadas
     else:
         g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
     G.pulir_metadatos(g, canal.get("idioma", "es"))
@@ -283,8 +286,12 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             anim = None
     if estilo == "fisica3d" and not vis_base:  # explicador 3D low-poly con cámara lenta (física de supervivencia / cuerpo)
         try:
-            from . import fisica
-            anim = fisica.generar(g, escenas_t, carpeta, canal)
+            if g.get("_plantilla_3d"):
+                from . import fisica_blender
+                anim = fisica_blender.generar(g, escenas_t, carpeta, canal)
+            else:
+                from . import fisica
+                anim = fisica.generar(g, escenas_t, carpeta, canal)
             ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=False, sacudida_gancho=False)
             sub.update(modo="bloque", fuente="JetBrains Mono ExtraBold", mayus=False, caja=True, caja_color="#0a0e18", caja_opacidad=0.8,
                        color="#FFFFFF", resalte="#FFFFFF", palabras=3, tam=56, golpes=False, subrayado=False, anim="fade", grosor=0, sombra=0, rotar=False)
