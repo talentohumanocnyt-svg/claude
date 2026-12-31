@@ -115,7 +115,7 @@ def _chatterbox(texto, idioma, ref, salida):
     import torch, wave
     m = _CB["modelo"]
     with torch.inference_mode():
-        wav = m.generate(texto, language_id=(idioma or "es")[:2], audio_prompt_path=str(ref), exaggeration=0.55, cfg_weight=0.45)
+        wav = m.generate(texto, language_id=(idioma or "es")[:2], audio_prompt_path=str(ref), exaggeration=0.5, cfg_weight=0.35)
     a = wav.squeeze().cpu().numpy().astype(np.float32)
     pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
     with wave.open(str(salida), "wb") as wf:
@@ -138,8 +138,12 @@ def referencia_natural(canal, idioma, voz, velocidad, carpeta):
     url = (canal or {}).get("voz_ref")
     if url:
         try:
-            from .gameplay import bajar
-            crudo = bajar(url, carpeta / "voz_ref_crudo")
+            local = Path(__file__).resolve().parent.parent / url
+            if not str(url).startswith("http") and local.exists():  # muestra guardada en el repo (data/voces/…)
+                crudo = local
+            else:
+                from .gameplay import bajar
+                crudo = bajar(url, carpeta / "voz_ref_crudo")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(crudo), "-t", "20", "-ac", "1", "-ar", "24000", str(ref)], check=True)
             return ref
         except Exception as e:
@@ -150,6 +154,51 @@ def referencia_natural(canal, idioma, voz, velocidad, carpeta):
     return ref
 
 
+def _sin_huecos(audio, max_hueco=0.22, deja=0.11):
+    """Acorta las pausas largas dentro de una frase (Chatterbox a veces deja silencios de medio segundo)."""
+    f = int(0.02 * SR)
+    if len(audio) < f * 10:
+        return audio
+    n = len(audio) // f
+    rms = np.sqrt(np.mean(audio[:n * f].reshape(n, f) ** 2, axis=1))
+    umbral = max(0.006, float(np.percentile(rms, 95)) * 0.06)
+    sil = rms < umbral
+    partes, k, fade = [], 0, int(0.005 * SR)
+    while k < n:
+        j = k
+        while j < n and sil[j] == sil[k]:
+            j += 1
+        trozo = audio[k * f:j * f]
+        if sil[k] and (j - k) * 0.02 > max_hueco:
+            m = int(deja * SR) // 2
+            a, b = trozo[:m].copy(), trozo[-m:].copy()
+            if len(a) > fade:
+                a[-fade:] *= np.linspace(1, 0, fade)
+                b[:fade] *= np.linspace(0, 1, fade)
+            trozo = np.concatenate([a, b])
+        partes.append(trozo)
+        k = j
+    partes.append(audio[n * f:])
+    return np.concatenate(partes).astype(np.float32)
+
+
+def _ritmo(audio, texto, objetivo=2.75, maximo=1.2):
+    """Si la voz va lenta (pocas palabras por segundo), la acelera sin cambiar el tono."""
+    pal = len(texto.split())
+    dur = len(audio) / SR
+    if pal < 3 or dur <= 0:
+        return audio
+    k = min(maximo, objetivo / (pal / dur))
+    if k <= 1.03:
+        return audio
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={k:.3f}",
+                            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=audio.astype(np.float32).tobytes(), capture_output=True, check=True)
+        return np.frombuffer(r.stdout, np.float32).copy()
+    except Exception:
+        return audio
+
+
 def sintetizar_natural(texto, idioma, voz, velocidad, carpeta, n, ref):
     """Voz natural con tiempos por palabra: los tiempos salen de edge-tts (mismo texto) escalados a la duracion real."""
     carpeta = Path(carpeta)
@@ -158,6 +207,7 @@ def sintetizar_natural(texto, idioma, voz, velocidad, carpeta, n, ref):
     audio, _ = _recortar(decodificar(wav))
     if len(audio) < SR * 0.3:
         raise RuntimeError("voz natural vacía")
+    audio = _ritmo(_sin_huecos(audio), texto)
     pals = None
     try:
         mp3 = carpeta / f"voz_{n:02d}.mp3"
