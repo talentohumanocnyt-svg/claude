@@ -480,6 +480,7 @@ def diario(estado):
         if int(pag.get("reels_por_dia") or 0) > 0:  # Reels sin voz (recetas/tips con video real)
             try:
                 from . import fb_reels
+                fb_reels.revisar(pag)  # marca como publicados los de ayer
                 hechos += len(fb_reels.generar(pag))
             except Exception as e:
                 log("⚠ Reels de Facebook", pag.get("nombre"), str(e)[:200])
