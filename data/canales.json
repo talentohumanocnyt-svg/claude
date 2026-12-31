@@ -8,23 +8,23 @@
         "creativa": false,
         "usar_guardado": false
       },
-      "yt_publicar": "auto",
+      "yt_publicar": "manual",
       "yt_visibilidad": "public",
       "duracion": 50,
       "estrategia": "replicar",
-      "visual": "auto",
+      "visual": "ia",
       "por_dia": 2,
       "velocidad": "+8%",
-      "musica": "ninguna",
+      "musica": "auto",
       "nombre": "El archivo de gust",
-      "tema": "MISTERIOS REALES BASADOS EN EVIDENCIAS Y CASOS REALES ESPELUNANTES E INTERESANTES",
+      "tema": "mitología griega (y otras mitologías: nórdica, egipcia, azteca) en listas Top 3 / Top 5: dioses, titanes, diosas temidas, traiciones, maldiciones y castigos, hijos de dioses con destinos trágicos, héroes, armas legendarias, profecías y criaturas",
       "voz": "es-CO-GonzaloNeural",
-      "publico": "",
+      "publico": "hispanohablantes de 14 a 35 años curiosos por la mitología, los dioses y las leyendas antiguas",
       "cta": "",
       "repertorio": "",
-      "notas": "",
+      "notas": "Formato que más vistas le ha dado al canal (19 k, 15 k, 7 k): listas tipo «Top 3 traiciones más impactantes de la mitología griega», «Mujeres que desafiaron a los dioses», «Los 5 titanes más poderosos», «Las peores maldiciones», «Las diosas más temidas», «Top 5 hijos de dioses con destinos trágicos», «Las armas más poderosas». Cada punto numerado («1. HERA Y HERACLES») con la historia contada rápido, dramática y fiel al mito. Imágenes épicas realistas de dioses, héroes y criaturas. Títulos con #mitologíagriega y los nombres de los personajes como hashtags.",
       "auto": false,
-      "bucle": true,
+      "bucle": false,
       "clones": [],
       "yt_hora": "18:00",
       "id": "el-archivo-de-gust-yl1",
@@ -35,7 +35,15 @@
         "foto": "https://yt3.ggpht.com/4HWyMBwVMWU7PVWDJeM0oPHS3ojZ0bk6jJL46lBl3RzRD9ByEDAxRNSYKtTtUiEEQzZVO4DukQ=s88-c-k-c0x00ffffff-no-rj"
       },
       "yt_horas": "11:00,20:00",
-      "auto_mejora": false
+      "auto_mejora": false,
+      "estilo_visual": "ia",
+      "referencias": [
+        "https://www.youtube.com/shorts/muchw6M5r2w",
+        "https://www.youtube.com/shorts/sTO80j-tjnw",
+        "https://www.youtube.com/shorts/JPJ72-xwFYY",
+        "https://www.youtube.com/shorts/sOSTynzcmdc",
+        "https://www.youtube.com/shorts/JNlPTsDRx_o"
+      ]
     },
     {
       "id": "fisica-supervivencia-es1",
@@ -54,7 +62,7 @@
         "edicion": "dinamica"
       },
       "duracion": 45,
-      "bucle": true,
+      "bucle": false,
       "musica": "auto",
       "cta": "",
       "notas": "Formato tipo Segundo estirado: segunda persona («vas en moto…»), un número físico concreto y correcto, cámara lenta en el momento clave y lo que te salva al final. Todo verificable, nada de miedo exagerado.",
