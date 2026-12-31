@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261231-011750",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Full Bathroom and Laundry Tour in Boxabl",
+      "fecha": "2026-12-31T01:17:50.388179Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261231-011750/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261231-011750/miniatura.jpg",
+      "descripcion": "A complete walk-through of the bathroom layout and washer-dryer space inside the Boxabl Casita. What do you think of this layout?\n\n@boxabl",
+      "hashtags": [
+        "#Boxabl",
+        "#HomeTour",
+        "#TinyHouseMovement",
+        "#InteriorDesign",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 45.0,
+      "idea": "clip-lwvh2lk-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Full Bathroom & Laundry In A Tiny House?",
+      "tramo": [
+        100.0,
+        145.0
+      ],
+      "por_que": "Muestra las comodidades completas (cama queen, baño de cristal y lavadora) desmitificando que las casas pequeñas sean incómodas."
+    },
+    {
       "tag": "clips-virales-es1-20261231-011624",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
