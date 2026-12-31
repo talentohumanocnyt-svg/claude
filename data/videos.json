@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20261231-011624",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Inside the Dimensions of a Boxabl Casita",
+      "fecha": "2026-12-31T01:16:24.351665Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261231-011624/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20261231-011624/miniatura.jpg",
+      "descripcion": "Discover how Boxabl creates a spacious feeling with high ceilings and wide layouts. Would you live in one?\n\n@boxabl",
+      "hashtags": [
+        "#Boxabl",
+        "#TinyHome",
+        "#FoldableHouse",
+        "#Architecture",
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 30.0,
+      "idea": "clip-lwvh2lk-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "How Big Is A Boxabl Casita?",
+      "tramo": [
+        23.0,
+        53.0
+      ],
+      "por_que": "Resalta datos concretos y métricas exactas del tamaño de la vivienda que sorprenden a los espectadores interesados en casas prefabricadas."
+    },
+    {
       "tag": "crece-en-youtube-20261230-080905",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
