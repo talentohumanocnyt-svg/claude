@@ -15,7 +15,7 @@ const LS = {
   get: k => { try { return localStorage.getItem('fabrica.' + k) || ''; } catch { return ''; } },
   set: (k, v) => { try { localStorage.setItem('fabrica.' + k, v); } catch { } },
 };
-const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec'), sfx: LS.get('sfx'), metaId: LS.get('metaId'), metaSec: LS.get('metaSec'), metaCfg: LS.get('metaCfg') };
+const cfg = { token: LS.get('token'), gemini: LS.get('gemini'), pexels: LS.get('pexels'), ytId: LS.get('ytId'), ytSecret: LS.get('ytSecret'), cfId: LS.get('cfId'), cfTok: LS.get('cfTok'), ttKey: LS.get('ttKey'), ttSec: LS.get('ttSec'), sfx: LS.get('sfx'), metaId: LS.get('metaId'), metaSec: LS.get('metaSec'), metaCfg: LS.get('metaCfg'), sketch: LS.get('sketch') };
 const REDIRECT = location.origin + location.pathname.replace(/index\.html$/, '');
 
 let PL = null, CANALES = [], VIDEOS = [], CONFIG = {}, RUNS = [], activo = LS.get('canal');
@@ -908,6 +908,11 @@ function verAjustes() {
       <input type="text" id="a-metaid" placeholder="Identificador de la app (App ID)" value="${esc(cfg.metaId || '')}" style="margin-top:8px">
       <input type="password" id="a-metasec" placeholder="Clave secreta de la app (App Secret)" value="${esc(cfg.metaSec || '')}" style="margin-top:8px">
       <input type="text" id="a-metacfg" placeholder="ID de configuración (Inicio de sesión con Facebook para empresas → Configuraciones)" value="${esc(cfg.metaCfg || '')}" style="margin-top:8px"></div></div>
+    <div class="paso ${cfg.sketch ? 'listo' : ''}"><div class="n">10</div><div><b>Modelos 3D reales para Física al Límite (gratis, 2 min)</b><div class="ayuda">Con esto la fábrica baja motos, carros, buses y personas 3D de verdad (gratuitos y con licencia libre) desde Sketchfab.<br>
+      1. Crea una cuenta gratis en <a href="https://sketchfab.com/signup" target="_blank" rel="noopener">sketchfab.com</a>.<br>
+      2. Entra a <a href="https://sketchfab.com/settings/password" target="_blank" rel="noopener">Settings → Password &amp; API</a> y copia tu <b>API Token</b>.<br>
+      3. Pégalo aquí abajo → Guardar.</div>
+      <input type="password" id="a-sketch" placeholder="API Token de Sketchfab" value="${esc(cfg.sketch || '')}" style="margin-top:8px"></div></div>
     <button class="btn pri gde" id="a-guardar">Guardar y probar todo</button>
     <div id="a-res" style="margin-top:14px"></div>
   </div>
@@ -924,16 +929,16 @@ function verAjustes() {
   });
   $('#a-guardar').onclick = e => conCarga(e.currentTarget, async () => {
     const res = [], ok = (b, t) => res.push(`<div>${b ? '✅' : '❌'} ${t}</div>`);
-    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim(); cfg.metaId = $('#a-metaid').value.trim(); cfg.metaSec = $('#a-metasec').value.trim();
+    cfg.token = $('#a-token').value.trim(); cfg.gemini = $('#a-gemini').value.trim(); cfg.pexels = $('#a-pexels').value.trim(); cfg.ytId = $('#a-ytid').value.trim(); cfg.ytSecret = $('#a-ytsec').value.trim(); cfg.cfId = $('#a-cfid').value.trim(); cfg.cfTok = $('#a-cftok').value.trim(); cfg.ttKey = $('#a-ttkey').value.trim(); cfg.ttSec = $('#a-ttsec').value.trim(); cfg.sfx = $('#a-sfx').value.trim(); cfg.metaId = $('#a-metaid').value.trim(); cfg.metaSec = $('#a-metasec').value.trim(); cfg.sketch = $('#a-sketch').value.trim();
     cfg.metaCfg = $('#a-metacfg').value.trim();
-    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec', 'sfx', 'metaId', 'metaSec', 'metaCfg'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
+    ['token', 'gemini', 'pexels', 'ytId', 'ytSecret', 'cfId', 'cfTok', 'ttKey', 'ttSec', 'sfx', 'metaId', 'metaSec', 'metaCfg', 'sketch'].forEach(k => LS.set(k, cfg[k])); MODELOS = null;
     let repoOk = false;
     try { const r = await gh(`/repos/${REPO.o}/${REPO.r}`); repoOk = !!r.permissions?.push; ok(repoOk, repoOk ? 'GitHub conectado' : 'El token no tiene permiso de escritura'); } catch (er) { ok(false, 'GitHub: token inválido'); }
     if (cfg.gemini) { try { const ms = await modelos(); ok(true, `Gemini funciona (${ms[0]})`); } catch (er) { ok(false, 'Gemini: ' + er.message); } }
     if (cfg.pexels) { try { const r = await fetch('https://api.pexels.com/v1/search?query=ocean&per_page=1', { headers: { Authorization: cfg.pexels } }); ok(r.ok, r.ok ? 'Pexels funciona' : 'Pexels: clave inválida'); } catch { ok(true, 'Pexels guardada (se usa en el motor)'); } }
     if (repoOk) {
       try {
-        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec], ['SFX_CLAVE', cfg.sfx], ['META_APP_ID', cfg.metaId], ['META_APP_SECRET', cfg.metaSec]]) if (v) await guardarSecreto(n, v);
+        for (const [n, v] of [['GEMINI_API_KEY', cfg.gemini], ['PEXELS_API_KEY', cfg.pexels], ['YT_CLIENT_ID', cfg.ytId], ['YT_CLIENT_SECRET', cfg.ytSecret], ['CF_ACCOUNT_ID', cfg.cfId], ['CF_API_TOKEN', cfg.cfTok], ['TT_CLIENT_KEY', cfg.ttKey], ['TT_CLIENT_SECRET', cfg.ttSec], ['SFX_CLAVE', cfg.sfx], ['META_APP_ID', cfg.metaId], ['META_APP_SECRET', cfg.metaSec], ['SKETCHFAB_TOKEN', cfg.sketch]]) if (v) await guardarSecreto(n, v);
         ok(true, 'Claves guardadas cifradas para el motor');
       } catch (er) { ok(false, 'No pude guardar las claves en GitHub: ' + er.message); }
       const rep = $('#a-rep').value.trim();
