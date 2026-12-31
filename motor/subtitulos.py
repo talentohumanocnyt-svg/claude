@@ -11,7 +11,8 @@ FUENTE = {"Anton": ("Anton-Regular.ttf", 1.733), "Archivo Black": ("ArchivoBlack
           "Lilita One": ("LilitaOne-Regular.ttf", 1.143), "Luckiest Guy": ("LuckiestGuy-Regular.ttf", 1.226),
           "Permanent Marker": ("PermanentMarker-Regular.ttf", 1.427), "Poppins ExtraBold": ("Poppins-ExtraBold.ttf", 1.762),
           "Poppins SemiBold": ("Poppins-SemiBold.ttf", 1.762), "Rubik Mono One": ("RubikMonoOne-Regular.ttf", 1.238),
-          "Special Elite": ("SpecialElite-Regular.ttf", 1.000), "VT323": ("VT323-Regular.ttf", 1.280)}
+          "Special Elite": ("SpecialElite-Regular.ttf", 1.000), "VT323": ("VT323-Regular.ttf", 1.280),
+          "JetBrains Mono ExtraBold": ("JetBrainsMono-ExtraBold.ttf", 1.320)}
 
 
 @lru_cache(maxsize=64)

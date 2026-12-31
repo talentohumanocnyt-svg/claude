@@ -281,6 +281,19 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             traceback.print_exc()
             log("⚠ El estilo gameplay+gráficos falló; uso imágenes reales:", str(e)[:200])
             anim = None
+    if estilo == "fisica3d" and not vis_base:  # explicador 3D low-poly con cámara lenta (física de supervivencia / cuerpo)
+        try:
+            from . import fisica
+            anim = fisica.generar(g, escenas_t, carpeta, canal)
+            ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=False, sacudida_gancho=False)
+            sub.update(modo="bloque", fuente="JetBrains Mono ExtraBold", mayus=False, caja=True, caja_color="#0a0e18", caja_opacidad=0.8,
+                       color="#FFFFFF", resalte="#FFFFFF", palabras=3, tam=56, golpes=False, subrayado=False, anim="fade", grosor=0, sombra=0, rotar=False)
+            if not HORIZONTAL:
+                sub["pos"] = 0.70
+        except Exception as e:
+            traceback.print_exc()
+            log("⚠ El estilo 3D de física falló; uso imágenes reales:", str(e)[:200])
+            anim = None
     plan, por_frase = [], {}
     max_largo = 5.5 if HORIZONTAL else 2.6  # en shorts la imagen cambia cada ~2 s (como los virales)
     for i, esc in enumerate(g["escenas"]):
@@ -396,7 +409,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             if t_d < total - 1:
                 datos.append((t_d, min(2.4, escenas_t[i][1] + 0.6), dt))
                 eventos.append((t_d, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
-    if estilo == "devo" and anim:  # las tarjetas del estilo ya muestran los datos: sin recuadros amarillos encima
+    if estilo in ("devo", "fisica3d") and anim:  # las tarjetas/textos del estilo ya muestran los datos: sin recuadros amarillos encima
         datos = []
     ed["datos"] = datos
     # videos largos: tarjeta de capítulo (documental) con subida + golpe al entrar
@@ -441,7 +454,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     golpes = [t for t, _ in subtitulos.tiempos_golpe(palabras)] if sub.get("golpes") and sub.get("modo") != "palabra" else []
     if canal.get("estilo_visual") in ("animado3d", "animado2d", "animado_svg", "maqueta3d"):
         ed = {**ed, "gancho_caja": True}  # sobre animación el gancho va en caja oscura arriba, para no tapar los íconos
-    ass = subtitulos.generar(palabras, sub, g.get("texto_gancho", ""), total, ed, carpeta / "subs.ass", idioma)
+    gancho_sub = "" if (canal.get("estilo_visual") == "fisica3d" and anim) else g.get("texto_gancho", "")  # en 3D el título va dentro de la toma
+    ass = subtitulos.generar(palabras, sub, gancho_sub, total, ed, carpeta / "subs.ass", idioma)
     base = edicion.montar(tomas, ed, carpeta, carpeta / "base.mp4")
     nombre_archivo = slug(g.get("titulo", "video"))
     salida = carpeta / f"{nombre_archivo}.mp4"

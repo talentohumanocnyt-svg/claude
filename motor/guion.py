@@ -93,6 +93,9 @@ FORMATO UGC (video de creador que recomienda un producto o servicio, apto para T
 Estructura: gancho con un problema o deseo (0-3 s) → presento el producto → 2-3 beneficios concretos → demostración/uso → llamado a la acción ("link en mi perfil" o cómo encontrarlo).
 Tono cercano en primera persona, frases cortas, energía. PROHIBIDO inventar testimonios, reseñas, cifras, premios o experiencias que no estén en la información del producto.
 Las escenas que muestran el producto llevan visual.tipo = "producto"; las demás, video de stock REAL (personas reales, manos, celular, escritorio, reacción) — nada generado."""
+    if canal.get("estilo_visual") == "fisica3d":
+        from .fisica import GUION
+        ugc += "\n" + GUION
     formula = ""
     if canal.get("_formula"):
         from . import referentes
