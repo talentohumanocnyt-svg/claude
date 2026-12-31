@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20261231-234347",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Los 3 castigos más crueles de los dioses griegos",
+      "fecha": "2026-12-31T23:43:47.722084Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261231-234347/los-3-castigos-mas-crueles-de-los-dioses.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20261231-234347/miniatura.jpg",
+      "descripcion": "Los castigos de los dioses griegos eran más brutales de lo que imaginas. Desde el tormento infinito de Tántalo hasta la furia sanguinaria de Apolo contra los mortales que osaron desafiarlo en el Olimpo. ¿Cuál de estos tres castigos crees que fue el más aterrador?\n\nMúsica: \"Hidden Agenda\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#mitologíagriega",
+        "#diosesgriegos",
+        "#curiosidadesmitologicas",
+        "#shortsmitologia"
+      ],
+      "etiquetas": [
+        "mitologia griega",
+        "castigos de los dioses",
+        "dioses del olimpo",
+        "prometeo y el aguila",
+        "tantalo mito",
+        "marsias y apolo",
+        "mitos griegos oscuros",
+        "tartaro inframundo",
+        "zeus castigos"
+      ],
+      "comentario_fijado": "Si fueras condenado por el Olimpo, ¿cuál de estos 3 castigos soportarías menos?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 35.3,
+      "idea": "libre-73b770",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "878f66"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-233119",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
