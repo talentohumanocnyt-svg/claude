@@ -68,7 +68,20 @@
         100.0,
         145.0
       ],
-      "por_que": "Muestra las comodidades completas (cama queen, baño de cristal y lavadora) desmitificando que las casas pequeñas sean incómodas."
+      "por_que": "Muestra las comodidades completas (cama queen, baño de cristal y lavadora) desmitificando que las casas pequeñas sean incómodas.",
+      "youtube": {
+        "id": "KSi0yb1J4Ag",
+        "url": "https://youtube.com/shorts/KSi0yb1J4Ag",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-31T01:36:06.239570Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7725275582908483591",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-31T01:36:09.904298Z"
+      },
+      "publicado_en": "2026-12-31T01:36:09.905159+00:00"
     },
     {
       "tag": "clips-virales-es1-20261231-011624",
@@ -592,7 +605,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7725271505113827334",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-31T01:20:11.588992Z"
+        "enviado": "2026-12-31T01:20:11.588992Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-31T01:20:11.589850+00:00"
     },
