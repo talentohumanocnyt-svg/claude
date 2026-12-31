@@ -230,3 +230,30 @@ def programar(pag, ids=None, archivos=None):
     guardar_json(F.ruta(pag["id"]), d)
     log(f"🎬 {hechos} Reels programados")
     return hechos
+
+
+def revisar(pag):
+    """Pregunta a Facebook en qué quedó cada Reel programado (publicado, programado, en proceso o con error)."""
+    import requests
+    from . import meta
+    dd = meta._datos(F._clave(pag))
+    if not dd:
+        log("⚠ La página no está conectada")
+        return
+    d = F.cargar(pag["id"])
+    for r in d.get("reels") or []:
+        vid = (r.get("fb") or {}).get("id")
+        if not vid:
+            continue
+        j = requests.get(f"{meta.G}/{vid}", timeout=30, params={"access_token": dd["token"],
+                         "fields": "status,published,scheduled_publish_time,permalink_url,created_time"}).json()
+        log(f"🔎 Reel «{r.get('titulo', '')}» ({r.get('fb', {}).get('publica', '')}): {json.dumps(j, ensure_ascii=False)[:400]}")
+        st = (j.get("status") or {})
+        if j.get("published"):
+            r["estado"] = "publicado"
+        elif st.get("video_status") == "error" or st.get("processing_phase", {}).get("status") == "error":
+            r["estado"] = "error"
+            r["error"] = json.dumps(st, ensure_ascii=False)[:200]
+    guardar_json(F.ruta(pag["id"]), d)
+    lst = requests.get(f"{meta.G}/{dd['pagina_id']}/video_reels", timeout=30, params={"access_token": dd["token"], "fields": "id,status,published,scheduled_publish_time,permalink_url"}).json()
+    log("📋 Reels en la página:", json.dumps(lst, ensure_ascii=False)[:1500])
