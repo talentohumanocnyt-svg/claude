@@ -185,24 +185,32 @@ function piloto(c = '#d93a2a', casco = '#f2f2f2') {
   return g;
 }
 function persona(o) {
-  const g = new THREE.Group(), s = o.tipo === 'nino' ? .62 : 1, piel = o.piel || '#e0ac7e', ropa = col(o.color || '#e2734a'), pant = o.pantalon || '#3b5a8a';
+  const g = new THREE.Group(), s = o.tipo === 'nino' ? .62 : 1, pielM = mat(o.piel || '#d9a27a', { flatShading: false }), ropa = mat(col(o.color || '#e2734a'), { flatShading: false, roughness: .75 }), pant = mat(o.pantalon || '#34507d', { flatShading: false, roughness: .8 });
   const cuerpo = new THREE.Group(); g.add(cuerpo);
-  const tor = box(.5 * s, .66 * s, .28 * s, ropa); tor.position.y = 1.28 * s; cuerpo.add(tor);
-  const cab = sph(.2 * s, mat(piel), 1); cab.position.y = 1.83 * s; cuerpo.add(cab);
-  const pelo = sph(.21 * s, mat(o.pelo || '#3a2618'), 1); pelo.scale.set(1, .62, 1.02); pelo.position.set(0, 1.93 * s, .03 * s); cuerpo.add(pelo);
+  const tor = new THREE.Mesh(new THREE.CapsuleGeometry(.2 * s, .38 * s, 4, 12), ropa); tor.position.y = 1.3 * s; tor.scale.set(1.15, 1, .72); tor.castShadow = true; cuerpo.add(tor);
+  const cad = new THREE.Mesh(new THREE.CapsuleGeometry(.17 * s, .08 * s, 4, 10), pant); cad.position.y = .98 * s; cad.scale.set(1.15, 1, .75); cuerpo.add(cad);
+  const cue = new THREE.Mesh(new THREE.CylinderGeometry(.06 * s, .07 * s, .1 * s, 8), pielM); cue.position.y = 1.64 * s; cuerpo.add(cue);
+  const cab = new THREE.Mesh(new THREE.SphereGeometry(.15 * s, 18, 14), pielM); cab.position.y = 1.83 * s; cab.scale.set(.92, 1.08, 1); cab.castShadow = true; cuerpo.add(cab);
+  const pelo = new THREE.Mesh(new THREE.SphereGeometry(.158 * s, 18, 12, 0, Math.PI * 2, 0, Math.PI * .55), mat(o.pelo || '#2e1f14', { flatShading: false })); pelo.position.set(0, 1.85 * s, .015 * s); pelo.rotation.x = .25; pelo.scale.set(.95, 1.05, 1.04); cuerpo.add(pelo);
+  for (const k of [-1, 1]) { const ojo = new THREE.Mesh(new THREE.SphereGeometry(.018 * s, 8, 6), mat('#1a1a1a')); ojo.position.set(k * .05 * s, 1.85 * s, -.135 * s); cuerpo.add(ojo); }
   const piernas = [], brazos = [];
   for (const k of [-1, 1]) {
-    const pi = new THREE.Group(); pi.position.set(k * .13 * s, .95 * s, 0); const pm = box(.18 * s, .92 * s, .2 * s, pant); pm.position.y = -.46 * s; pi.add(pm);
-    const za = box(.2 * s, .1 * s, .3 * s, '#222'); za.position.set(0, -.92 * s, -.04 * s); pi.add(za); cuerpo.add(pi); piernas.push(pi);
-    const br = new THREE.Group(); br.position.set(k * .33 * s, 1.56 * s, 0); const bm = box(.13 * s, .62 * s, .14 * s, ropa); bm.position.y = -.3 * s; br.add(bm);
-    const ma = sph(.07 * s, mat(piel), 0); ma.position.y = -.64 * s; br.add(ma); cuerpo.add(br); brazos.push(br);
+    const pi = new THREE.Group(); pi.position.set(k * .1 * s, .95 * s, 0);
+    const mu = new THREE.Mesh(new THREE.CapsuleGeometry(.075 * s, .72 * s, 4, 8), pant); mu.position.y = -.44 * s; mu.castShadow = true; pi.add(mu);
+    const za = new THREE.Mesh(new THREE.CapsuleGeometry(.06 * s, .14 * s, 4, 8), mat('#1d1d22', { flatShading: false })); za.rotation.x = Math.PI / 2; za.position.set(0, -.88 * s, -.05 * s); pi.add(za);
+    cuerpo.add(pi); piernas.push(pi);
+    const br = new THREE.Group(); br.position.set(k * .27 * s, 1.55 * s, 0);
+    const bm = new THREE.Mesh(new THREE.CapsuleGeometry(.055 * s, .5 * s, 4, 8), ropa); bm.position.y = -.28 * s; bm.castShadow = true; br.add(bm);
+    const ma = new THREE.Mesh(new THREE.SphereGeometry(.055 * s, 10, 8), pielM); ma.position.y = -.6 * s; br.add(ma); br.rotation.z = k * .08; cuerpo.add(br); brazos.push(br);
   }
   g.userData.anim = (u, v, st) => {
-    const paso = Math.sin(st.dist * (o.tipo === 'nino' ? 4.4 : 3.1)), amp = cl(Math.abs(v) / 2.2, 0, 1) * .75;
+    const paso = Math.sin(st.dist * (o.tipo === 'nino' ? 4.4 : 3.1)), amp = cl(Math.abs(v) / 2.2, 0, 1) * .7, resp = Math.sin(u * 2) * .015;
     piernas[0].rotation.x = paso * amp; piernas[1].rotation.x = -paso * amp; brazos[0].rotation.x = -paso * amp * .8; brazos[1].rotation.x = paso * amp * .8;
+    tor.scale.y = 1 + resp; cuerpo.position.y = Math.abs(paso) * amp * .05;
     if (st.nadar) { cuerpo.rotation.x = -1.35; cuerpo.position.set(0, .35, .9); brazos[0].rotation.x = u * 5; brazos[1].rotation.x = u * 5 + Math.PI; piernas[0].rotation.x = Math.sin(u * 9) * .3; piernas[1].rotation.x = -Math.sin(u * 9) * .3; }
     if (st.brazos) { brazos[0].rotation.z = -2.6 + Math.sin(u * 7) * .4; brazos[1].rotation.z = 2.6 - Math.sin(u * 7) * .4; }
   };
+  g.userData.largo = 1.9 * s;
   return g;
 }
 function vehiculo(o) {
@@ -526,8 +534,8 @@ function camara(esc, lt) {
     case 'seguir': { const A = ob; const d = A ? A.st.dir : V(0, 0, -1), lado = V(-d.z, 0, d.x); const of = c.offset || [0, 2.4, 6.5];
       const off = lado.clone().multiplyScalar(of[0]).add(V(0, of[1], 0)).add(d.clone().multiplyScalar(-of[2]));
       const of2 = c.offset_fin ? lado.clone().multiplyScalar(c.offset_fin[0]).add(V(0, c.offset_fin[1], 0)).add(d.clone().multiplyScalar(-c.offset_fin[2])) : off;
-      const minD = tam * 1.55 + 1.5, o2 = off.lerp(of2, u); if (o2.length() < minD) o2.setLength(minD); pos = foco.clone().add(o2); break; }
-    case 'orbita': { const r = Math.max(c.radio || 8, ob && ob.o.tipo !== 'cuerpo' ? tam * 1.3 + 1 : ob ? (c.organo ? .75 : 1.6) * (ob.o.escala || 1) : 0), a0 = rad(c.angulo ?? 30), a1 = a0 + rad(c.giro ?? 50), a = a0 + (a1 - a0) * u, h = c.altura ?? 3, r1 = Math.max(c.radio_fin ?? r, ob && ob.o.tipo === 'cuerpo' ? (c.organo ? .75 : 1.6) * (ob.o.escala || 1) : 0), rr = r + (r1 - r) * u;
+      const minD = Math.max(tam * 1.55 + 1.5, ob && (ob.o.tipo === 'persona' || ob.o.tipo === 'nino') ? 4.8 : 0), o2 = off.lerp(of2, u); if (o2.length() < minD) o2.setLength(minD); pos = foco.clone().add(o2); break; }
+    case 'orbita': { const r = Math.max(c.radio || 8, ob && ob.o.tipo !== 'cuerpo' ? Math.max(tam * 1.3 + 1, ob.o.tipo === 'persona' || ob.o.tipo === 'nino' ? 4.2 : 0) : ob ? (c.organo ? .75 : 1.6) * (ob.o.escala || 1) : 0), a0 = rad(c.angulo ?? 30), a1 = a0 + rad(c.giro ?? 50), a = a0 + (a1 - a0) * u, h = c.altura ?? 3, r1 = Math.max(c.radio_fin ?? r, ob && ob.o.tipo === 'cuerpo' ? (c.organo ? .75 : 1.6) * (ob.o.escala || 1) : 0), rr = r + (r1 - r) * u;
       pos = foco.clone().add(V(Math.sin(a) * rr, h + ((c.altura_fin ?? h) - h) * u, Math.cos(a) * rr)); break; }
     case 'cenital': pos = foco.clone().add(V(.01, c.altura || 25, 2)); break;
     default: pos = desde ? (hasta ? desde.clone().lerp(hasta, u) : desde.clone()) : foco.clone().add(V(6, 3, 8));
