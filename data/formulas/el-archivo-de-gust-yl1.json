@@ -281,6 +281,114 @@
       "titulo": "The Wendigo | Scary Short Horror Film (Sony FX3 + SIRUI 40mm)",
       "vistas": 1057108,
       "canal_origen": "CO2"
+    },
+    {
+      "nombre": "Reto a los escépticos + Misterio perturbador con cliffhanger",
+      "idioma_original": "hi",
+      "tema_original": "Misterio paranormal y supuesta brujería (historia de Eliana Morgan)",
+      "duracion_s": 23,
+      "por_que_funciona": "Abre con un impacto visual grotesco/chocante que engancha al instante; desafía directamente la creencia del espectador ('compártelo con quien no crea en esto') incentivando compartir y comentar, y corta en el punto culminante generando curiosidad insatisfecha.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "Visual de foto con agujas clavadas y una mujer desfigurada con el texto 'Its Black Magic'",
+        "plantilla": "Si eres de los que dice que [tema sobrenatural/conspiración/misterio] no existe, mira este video antes de hablar."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Micro-gancho visual hiper impactante con música tétrica y texto misterioso.",
+          "texto_pantalla": "Its Black Magic",
+          "visual": "Foto intervenida con agujas y corte rápido al rostro transformado de una mujer cantando."
+        },
+        {
+          "seg": "3-17",
+          "que_pasa": "El creador interrumpe hablando a cámara con urgencia, desafía a los escépticos, pide compartir, comentar y suscribirse.",
+          "texto_pantalla": "HORROR STORIES (en logo)",
+          "visual": "Plano medio del presentador con fondo de luces de neón moradas y gesticulación intensa."
+        },
+        {
+          "seg": "18-23",
+          "que_pasa": "Vuelve al video perturbador mostrando la historia/caso con una barra de carga incompleta que corta abruptamente.",
+          "texto_pantalla": "Its Black Magic / Eliana Morgan / Loading [||||||||  ] 70%",
+          "visual": "Montaje de fotos del caso misterioso con estética VHS/glitch y barra de progreso."
+        }
+      ],
+      "ritmo": "Corte vertiginoso en el segundo 2 para meter al presentador; el presentador habla 14 segundos continuos con cortes de respiración y vuelve al metraje inquietante en los últimos 5 segundos.",
+      "textos_pantalla": "Texto en inglés simple y directo superpuesto en caja negra ('Its Black Magic'), nombre del caso en tipografía estilo máquina de escribir y barra de carga gráfica.",
+      "voz": "Tono urgente, misterioso, directo y desafiante; segunda persona dirigiéndose al espectador.",
+      "musica_sonidos": "Voz femenina distorsionada cantando a capela (canción de cuna/terror), corte a silencio/música de suspenso baja mientras habla el host, y retorno de la pista tétrica al final.",
+      "cierre": "Cliffhanger total con barra de carga que se queda en 70%, forzando al espectador a buscar la parte 2 o comentar para saber más.",
+      "cta": "Pide compartir con amigos escépticos, dejar la opinión en los comentarios y suscribirse si eres un 'verdadero fan del terror'.",
+      "para_ugc": "",
+      "adaptacion": "Usa una foto antigua o metraje real inquietante de un caso local (ej. la casa embrujada de Cañitas, un fenómeno OVNI o una leyenda urbana). Muestra 2 segundos del misterio, corta a tu rostro diciendo: 'Mándale este video a tu amigo que jura que los fantasmas no existen. Miren esto y dejen su teoría en los comentarios'. Regresa al metraje aterrador y corta justo antes de la revelación con una barra de 'Cargando parte 2'.",
+      "id": "878f66",
+      "url": "https://www.youtube.com/shorts/up_tGy2Eoek",
+      "activo": true,
+      "fecha": "2026-12-31",
+      "usos": 0,
+      "titulo": "Hindi Horror Stories l khooni Monday Horror story l Scary Pumpkin Horror story l Paranormal",
+      "vistas": 1256465,
+      "canal_origen": "Hindi Horror 1.M"
+    },
+    {
+      "nombre": "Misterio Real + POV Visual + Cliffhanger Parte 2",
+      "idioma_original": "en",
+      "tema_original": "Caso de misterio real: Desaparición y hallazgo de Joshua Maddux en una chimenea",
+      "duracion_s": 128,
+      "por_que_funciona": "Genera intriga inmediata con un gancho POV inquietante y mantiene la retención mediante revelaciones progresivas y un cierre en cliffhanger.",
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Pov: You're whole family thinks you just ran away one day until they find out the dark truth",
+        "plantilla": "POV: Tu [grupo/familia] piensa que [creencia común] hasta que descubren [la oscura/impactante verdad]"
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Montaje de imágenes misteriosas con texto POV en pantalla.",
+          "texto_pantalla": "Pov: You're whole family thinks you just ran away one day until they find out the dark truth",
+          "visual": "Imágenes estáticas con transiciones rápidas y filtro oscuro"
+        },
+        {
+          "seg": "5-44",
+          "que_pasa": "Presentación del caso, sujeto y contexto de la desaparición.",
+          "texto_pantalla": "Subtítulos dinámicos de la narración",
+          "visual": "Narradora en esquina inferior izquierda + fotos de la víctima"
+        },
+        {
+          "seg": "44-115",
+          "que_pasa": "Explicación de las hipótesis familiares y el paso de 7 años.",
+          "texto_pantalla": "Subtítulos dinámicos de la narración",
+          "visual": "Ficha de persona desaparecida y fotos de archivo"
+        },
+        {
+          "seg": "115-150",
+          "que_pasa": "Revelación del hallazgo del cuerpo dentro de la chimenea.",
+          "texto_pantalla": "Subtítulos dinámicos de la narración",
+          "visual": "Foto de la cabaña demolida y del interior de la chimenea"
+        },
+        {
+          "seg": "150-128",
+          "que_pasa": "Aumento del misterio sobre la causa de muerte y llamada a la acción.",
+          "texto_pantalla": "Subtítulos dinámicos de la narración",
+          "visual": "Foto de la víctima + narradora hablando a cámara"
+        }
+      ],
+      "ritmo": "Cambio de imagen de fondo cada 5 a 10 segundos alineado con los giros del relato.",
+      "textos_pantalla": "Texto inicial centrado en blanco para el gancho; subtítulos automáticos en la parte central durante el resto del video.",
+      "voz": "Tono serio, pausado y misterioso en primera/tercera persona.",
+      "musica_sonidos": "Música ambiental de suspenso/misterio de fondo a volumen bajo.",
+      "cierre": "Cliffhanger dejando preguntas abiertas e indicando seguir para la parte 2.",
+      "cta": "comment, and follow for part two",
+      "para_ugc": "",
+      "adaptacion": "Elegir un caso de misterio o historia impactante en español. Usar la plantilla POV inicial, narrar los hechos cronológicamente con fotos de fondo y cortar en el momento de mayor tensión pidiendo seguir para la parte 2.",
+      "id": "5cdcb6",
+      "url": "https://www.youtube.com/shorts/qeGsLcXFFkk",
+      "activo": true,
+      "fecha": "2026-12-31",
+      "usos": 0,
+      "titulo": "Missing teenager spent the last 7 years stuck in a chimney #unsolved #scarystories #creepy #viral",
+      "vistas": 264927,
+      "canal_origen": "Oddities on Elm Street"
     }
   ]
 }

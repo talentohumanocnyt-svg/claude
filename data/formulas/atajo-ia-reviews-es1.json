@@ -249,6 +249,174 @@
       "titulo": "When You Use AI On Your Essay #Shorts",
       "vistas": 1226476,
       "canal_origen": "Luke Davidson"
+    },
+    {
+      "nombre": "Gimmick de 'video prohibido' + Prompts en pantalla",
+      "idioma_original": "Hindi",
+      "tema_original": "Prompts secretos de ChatGPT para desarrollo personal",
+      "duracion_s": 50,
+      "por_que_funciona": "Genera curiosidad con la narrativa de 'contenido censurado' y ofrece utilidad inmediata mediante capturas de pantalla fáciles de replicar.",
+      "gancho": {
+        "tipo": "secreto",
+        "texto_original": "Bhai is bande ne aisa kya kar dala ki har koi iska video delete karwane ke piche pada hai...",
+        "plantilla": "¿Qué hizo [persona/cuenta] para que todos quieran borrar este video? Te enseño el secreto:"
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "Introducción intrigante usando PIP de un creador que reacciona.",
+          "texto_pantalla": "ChatGPT can change your life in 1 Day",
+          "visual": "Cara del creador con PIP flotante"
+        },
+        {
+          "seg": "5-15",
+          "que_pasa": "Muestra el primer prompt tipeado en ChatGPT.",
+          "texto_pantalla": "Using my context, contrast...",
+          "visual": "Captura de pantalla de app móvil con teclado"
+        },
+        {
+          "seg": "15-28",
+          "que_pasa": "Explicación breve y demostración del segundo y tercer prompt.",
+          "texto_pantalla": "Be completely ruthless...",
+          "visual": "Alternancia entre cara a cámara y pantalla"
+        },
+        {
+          "seg": "28-40",
+          "que_pasa": "Cuarto prompt enfocado en visión a futuro.",
+          "texto_pantalla": "What will my life be like in 1, 5 and 10 years...",
+          "visual": "Escribiendo texto en interfaz ChatGPT"
+        },
+        {
+          "seg": "40-50",
+          "que_pasa": "Prompt final de acción a 30 días y conclusión impactante.",
+          "texto_pantalla": "With this in mind, what is the most important step...",
+          "visual": "Cara a cámara dando cierre rápido"
+        }
+      ],
+      "ritmo": "Cambio visual dinámico cada 2-4 segundos alternando rostro en primer plano y pantalla grabada de smartphone.",
+      "textos_pantalla": "Encabezados tipo título en la parte superior e interfaz real de la aplicación siendo tipeada en tiempo real.",
+      "voz": "Entusiasta, rápida, cercana en 2ª persona.",
+      "musica_sonidos": "Música de fondo sutil y electrónica de bajo volumen.",
+      "cierre": "Conclusión abrupta enfatizando la transformación del usuario sin llamada directa al botón de seguir.",
+      "cta": "",
+      "para_ugc": "Presentar un producto como 'el secreto que la competencia no quiere que sepa' mostrando la interfaz de uso.",
+      "adaptacion": "Usa la narrativa de 'el truco que quieren censurar' para mostrar 3 a 5 comandos o trucos de software/apps clave en tu nicho.",
+      "id": "71c14c",
+      "url": "https://www.youtube.com/shorts/hF_dFgIqDs4",
+      "activo": true,
+      "fecha": "2026-12-31",
+      "usos": 0,
+      "titulo": "Secret ChatGPT Tricks 🤫 | Hidden ChatGPT Features Everyone Should Know #shorts",
+      "vistas": 1285774,
+      "canal_origen": "Ansh Soni"
+    },
+    {
+      "nombre": "Diálogo conceptual paso a paso con avatar sci-fi / IA",
+      "idioma_original": "en",
+      "tema_original": "Física teórica y explicación visual de las 10 dimensiones del universo",
+      "duracion_s": 176,
+      "por_que_funciona": "Explicación de un concepto altamente complejo y abstracto desglosado de forma visual e inmersiva. El formato de diálogo entre un humano dudoso y un ser omnisciente genera identificación inmediata. El ritmo visual asistido por CGI/IA mantiene una retención muy alta al cambiar de escenario en cada dimensión.",
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "Everyone says the universe has 10 dimensions. And I can't even wrap my head around the fourth.",
+        "plantilla": "Todos dicen que [concepto complejo], y yo ni siquiera puedo entender [nivel básico]. [Experto/IA] me lo explica de 0 a 10."
+      },
+      "estructura": [
+        {
+          "seg": "0-6",
+          "que_pasa": "El humano expresa su incapacidad para entender la cuarta dimensión. El ser alienígena propone explicarle desde la dimensión 0 a la 10.",
+          "texto_pantalla": "EVERYONE SAYS THE UNIVERSE HAS 10 DIMENSIONS",
+          "visual": "Plano medio en un departamento entre un hombre con chaqueta y un ser alienígena femenino en vestido blanco."
+        },
+        {
+          "seg": "6-14",
+          "que_pasa": "Explicación de la dimensión cero (un punto). El entorno se comprime a una habitación blanca con un punto luminoso.",
+          "texto_pantalla": "ZERO DIMENSIONS IS JUST A POINT",
+          "visual": "El cuarto se encoge a un cubo blanco con una esfera luminosa suspendida en el centro."
+        },
+        {
+          "seg": "14-20",
+          "que_pasa": "Explicación de la 1ª dimensión (longitud). El punto se estira formando una línea infinita.",
+          "texto_pantalla": "AND YOU GET THE 1ST DIMENSION / just length",
+          "visual": "El personaje alienígena extiende un rayo de luz en la calle; luego ambos caminan por una línea recta infinita."
+        },
+        {
+          "seg": "20-26",
+          "que_pasa": "Explicación de la 2ª dimensión (superficie 2D con longitud y anchura).",
+          "texto_pantalla": "WIDEN THAT LINE AND YOU GET A 2D SURFACE",
+          "visual": "La línea recta se expande lateralmente convirtiéndose en un plano blanco bidimensional."
+        },
+        {
+          "seg": "26-34",
+          "que_pasa": "Explicación de la 3ª dimensión (grosor y profundidad, el mundo tridimensional).",
+          "texto_pantalla": "ADD THICKNESS AND DEPTH AND YOU GET THE 3D WORLD",
+          "visual": "Los personajes vuelven al apartamento donde los muebles adquieren volumen y profundidad 3D."
+        },
+        {
+          "seg": "34-53",
+          "que_pasa": "Explicación de la 4ª dimensión (el tiempo como una línea continua y cómo fluye distinto según la velocidad/gravedad).",
+          "texto_pantalla": "THE 4TH DIMENSION IS TIME / REAL TIME IS A ONE-WAY RIVER",
+          "visual": "Un pasillo de tiempo con sombras del pasado/futuro, seguido de un canal de agua con una esfera negra y un reloj."
+        },
+        {
+          "seg": "53-103",
+          "que_pasa": "Ejemplo práctico de dilatación temporal con un cactus gigante y transición a la 5ª dimensión.",
+          "texto_pantalla": "THAT'S TIME DILATION / NEXT WE MOVE INTO THE 5TH DIMENSION AND BEYOND",
+          "visual": "El humano nota que su cactus creció años en un minuto; luego caminan hacia una sala geométrica futurista."
+        },
+        {
+          "seg": "103-124",
+          "que_pasa": "Explicación de la 5ª dimensión (universos paralelos basados en decisiones).",
+          "texto_pantalla": "THE 5TH DIMENSION: PARALLEL UNIVERSES",
+          "visual": "Un árbol gigante en un campo abierto donde cada rama representa una línea de decisión y universo distinto."
+        },
+        {
+          "seg": "124-141",
+          "que_pasa": "Explicación de la 6ª dimensión (interconexión y plegado de mundos paralelos).",
+          "texto_pantalla": "IN THE 6TH DIMENSION THOSE PARALLEL WORLDS ARE NO LONGER CUT OFF",
+          "visual": "Decenas de habitaciones flotantes e independientes en el aire representando líneas temporales conectadas."
+        },
+        {
+          "seg": "141-200",
+          "que_pasa": "Explicación de la 7ª dimensión (el multiverso como biblioteca) y 8ª dimensión (red de líneas temporales).",
+          "texto_pantalla": "THE 7TH DIMENSION IS THE MULTIVERSE / THAT'S THE 8TH DIMENSION",
+          "visual": "Gran biblioteca clásica con hologramas 3D saliendo de un libro abierto; luego una esfera brillante emitiendo rayos de luz."
+        },
+        {
+          "seg": "200-233",
+          "que_pasa": "Explicación de la 9ª dimensión (el origen/creador, reescritura de leyes físicas).",
+          "texto_pantalla": "THE 9TH DIMENSION: BEYOND REALITY ITSELF",
+          "visual": "El humano doblando un papel dorado frente a una cascada y ventanas flotantes mostrando múltiples realidades."
+        },
+        {
+          "seg": "233-256",
+          "que_pasa": "Explicación de la 10ª dimensión (colapso de todas las posibilidades en un único punto final y de origen).",
+          "texto_pantalla": "AND WHAT ABOUT THE 10TH DIMENSION? / EVERY POSSIBILITY COLLAPSES",
+          "visual": "Galería de imágenes colapsando hacia una habitación blanca pura donde todo vuelve al punto inicial."
+        },
+        {
+          "seg": "256-296",
+          "que_pasa": "Pregunta final sobre qué hay más allá de la 10ª dimensión. Respuesta: Nada, el concepto de 'afuera' desaparece.",
+          "texto_pantalla": "EVEN 'OUTSIDE' ITSELF NO LONGER EXISTS",
+          "visual": "Ambos personajes en un plano lejano dentro de un vacío blanco infinito."
+        }
+      ],
+      "ritmo": "Cambios visuales constantes cada 3 a 5 segundos con transiciones cinemáticas continuas según el tema explicado.",
+      "textos_pantalla": "Subtítulos dinámicos en la parte inferior central, en color blanco con tipografía san-serif clara, destacando palabras clave en mayúsculas.",
+      "voz": "Diálogo a dos voces: voz masculina curiosa y expresiva (humano) vs. voz femenina serena, pausada y omnisciente (entidad/IA).",
+      "musica_sonidos": "Música ambiental cinemática de ciencia ficción (synth pad misterioso) que evoluciona con tonos épicos en las dimensiones superiores.",
+      "cierre": "Cierre filosófico y reflexivo sin llamada a la acción explícita, dejando un efecto de asombro total.",
+      "cta": "",
+      "para_ugc": "Se puede adaptar para explicar los 'Niveles de calidad de un producto' o 'Los 5 niveles de un problema' (ej. Nivel 0: Síntoma, Nivel 5: Solución definitiva) usando una conversación entre cliente y experto.",
+      "adaptacion": "Para replicar en español: Crear un video educativo/divulgativo tipo diálogo entre dos personajes (o un creador y su clon IA) explicando un tema jerárquico o por niveles (ej. 'Los 7 niveles de Inteligencia Artificial', 'Los 5 niveles de riqueza'). Usar imágenes conceptuales/generadas por IA muy llamativas en cada nivel para mantener el enganche visual.",
+      "id": "70001c",
+      "url": "https://www.youtube.com/shorts/TM6NozRugLg",
+      "activo": true,
+      "fecha": "2026-12-31",
+      "usos": 0,
+      "titulo": "Can You Picture the 10th Dimension? AI Explains Higher Dimensions 🌌 #shorts",
+      "vistas": 1244161,
+      "canal_origen": "Claudia Singh AI"
     }
   ]
 }
