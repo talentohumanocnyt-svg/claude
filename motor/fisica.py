@@ -17,7 +17,7 @@ GUION = """FORMATO «FÍSICA DE SUPERVIVENCIA 3D» (como los explicadores virale
 - Frases MUY cortas (3 a 9 palabras). Cada escena = UNA sola frase (2 a 3 segundos), así cambia la toma 3D a cada rato. Entre 12 y 18 escenas.
 - Temas válidos: peligros de la calle (moto, carro, peatón, bus, camión, lluvia, noche), del agua (playa, corriente de resaca, piscina), de la naturaleza (rayos, tormenta, calor, frío), de la casa (cocina, electricidad, escaleras) y «¿qué pasa en tu cuerpo si…?» (no dormir, no tomar agua, aguantar la respiración, frío extremo, calor extremo, corazón, cerebro, pulmones).
 - "texto_gancho": el título en pantalla, 2 a 5 palabras en MAYÚSCULAS terminadas en punto o signo, con UNA palabra clave entre asteriscos (ej. "AHÍ HAY *UNA PERSONA.*", "EL AGUA *TE JALA.*").
-- Todo debe ser verdad y verificable. Cero miedo exagerado: educativo."""
+- Todo debe ser verdad y verificable: usa solo cifras de guías oficiales (OMS, CDC, NOAA, Cruz Roja, agencias de tránsito) o calculadas (velocidad × tiempo). Si no estás seguro de una cifra, no la pongas. Cero miedo exagerado: educativo."""
 
 REGLAS = """Eres director de animación 3D de explicadores virales tipo «física de lo que te puede matar, en 3D y cámara lenta».
 Estilo: 3D low-poly limpio, tomas cortas y cinematográficas, cámara lenta en el momento clave, zonas y trayectorias brillantes que muestran la física.
@@ -67,6 +67,8 @@ Abajo de la pantalla van los subtítulos: deja libre el tercio inferior (no pong
 
 Encuadre: en "seguir" usa offsets que dejen ver el vehículo completo con su entorno (moto [1.5,2.2,6]; carro [2,2.6,8]; camión o bus [3,4,16]); en "orbita" radio ≥ 1.3 veces el largo del actor. Para hablar de los ojos o la vista usa el actor "ojo" (mundo "cuerpo") con cámara "orbita" "angulo":0 "radio":4.
 El "encandilar" siempre sobre un vehículo QUE VIENE DE FRENTE (no sobre el propio).
+Nunca pongas etiquetas como «cámara lenta»: eso se nota solo. Etiquetas y marcadores de máximo 14 caracteres.
+En "cuerpo" y "micro" no uses humo, fuego ni chispas. En la playa, las personas dentro del agua nadan ("nada") o flotan pidiendo auxilio.
 Reglas: coherencia entre tomas (mismos actores, colores y mundo mientras dure la situación). Que el actor principal se vea grande y claro.
 Posiciones dentro de ±60 m del origen. Cada toma arranca la acción desde t=0 (las posiciones son las del inicio de esa toma).
 No inventes tipos ni campos."""
@@ -112,7 +114,11 @@ def _limpiar(esc, dur, mundo_previo, titulo=None):
         ids.add("yo")
     e["actores"] = acts
     e["efectos"] = [f for f in (esc.get("efectos") or []) if isinstance(f, dict) and f.get("tipo") in TIPOS_EF
-                    and (not f.get("actor") or f["actor"] in ids)][:8]
+                    and (not f.get("actor") or f["actor"] in ids)
+                    and not (e["mundo"] in ("cuerpo", "micro") and f.get("tipo") in ("humo", "fuego", "chispas"))][:8]
+    for f in e["efectos"]:
+        if f.get("tipo") == "marcador":
+            f["texto"] = str(f.get("texto") or "")[:14]
     c = esc.get("camara") if isinstance(esc.get("camara"), dict) else {}
     if c.get("objetivo") not in ids:
         c["objetivo"] = acts[0]["id"]
@@ -129,6 +135,8 @@ def _limpiar(esc, dur, mundo_previo, titulo=None):
         if isinstance(t, dict) and t.get("tipo") in ("titulo", "etiqueta", "numero") and (t.get("texto") or t.get("valor") is not None):
             t = dict(t)
             t.pop("abajo", None)
+            if t["tipo"] == "etiqueta" and "lenta" in str(t.get("texto", "")).lower():
+                continue
             txt.append(t)
     if titulo:
         txt = [t for t in txt if t.get("tipo") != "titulo"]
@@ -151,24 +159,39 @@ def _titulo(g):
     return t
 
 
+def _cortar(dur):
+    """Cuántas tomas lleva una escena: una nueva cada ~2.6 s, como los virales."""
+    return max(1, min(4, round(dur / 2.6)))
+
+
 def generar(g, escenas_t, carpeta, canal):
-    escenas = [{"i": i, "texto": e["texto"], "dur": round(escenas_t[i][1], 1)} for i, e in enumerate(g["escenas"])]
+    escenas = [{"i": i, "texto": e["texto"], "tomas": _cortar(escenas_t[i][1]), "dur_toma": round(escenas_t[i][1] / _cortar(escenas_t[i][1]), 1)}
+               for i, e in enumerate(g["escenas"])]
     prompt = f"""{REGLAS}
 
 Video: «{g.get('titulo')}». Título en pantalla: «{g.get('texto_gancho')}». Tema del canal: {canal.get('tema')}.
-Escenas narradas (texto y duración en segundos): {json.dumps(escenas, ensure_ascii=False)}
-Responde SOLO JSON: {{"escenas":[{{"mundo":"...","tiempo":1,"actores":[...],"efectos":[...],"camara":{{...}},"textos":[...]}}]}} con EXACTAMENTE {len(escenas)} tomas en el mismo orden."""
+Escenas narradas con cuántas tomas lleva cada una y cuánto dura cada toma (segundos): {json.dumps(escenas, ensure_ascii=False)}
+Si una escena lleva varias tomas, cuéntala como en una película: plano general → detalle → cámara lenta o reacción (cada toma con otra cámara).
+Responde SOLO JSON: {{"escenas":[{{"tomas":[{{"mundo":"...","tiempo":1,"actores":[...],"efectos":[...],"camara":{{...}},"textos":[...]}}]}}]}} con EXACTAMENTE {len(escenas)} escenas en el mismo orden y en cada una EXACTAMENTE el número de tomas pedido."""
     spec = gemini.generar(prompt, json_mode=True, temperatura=0.55)
-    tomas = spec.get("escenas") or []
-    if not tomas:
+    bruto = spec.get("escenas") or []
+    if not bruto:
         raise RuntimeError("La IA no devolvió tomas 3D")
-    while len(tomas) < len(escenas):
-        tomas.append(dict(tomas[-1]))
-    titulo, previo, limpias = _titulo(g), None, []
-    for i, t in enumerate(tomas[:len(escenas)]):
-        e = _limpiar(t if isinstance(t, dict) else {}, escenas_t[i][1] + 0.05, previo, titulo if i == 0 else None)
-        previo = e["mundo"]
-        limpias.append(e)
+    titulo, previo, limpias, mapa = _titulo(g), None, [], []
+    for i, esc in enumerate(escenas):
+        b = bruto[i] if i < len(bruto) and isinstance(bruto[i], dict) else (bruto[-1] if isinstance(bruto[-1], dict) else {})
+        tomas = b.get("tomas") if isinstance(b.get("tomas"), list) else [b]
+        tomas = [t for t in tomas if isinstance(t, dict)] or [{}]
+        n = esc["tomas"]
+        while len(tomas) < n:
+            tomas.append(dict(tomas[-1]))
+        d_total = escenas_t[i][1] + 0.05
+        for k in range(n):
+            d = round(d_total / n, 3)
+            e = _limpiar(tomas[k], d, previo, titulo if (i == 0 and k == 0) else None)
+            previo = e["mundo"]
+            limpias.append(e)
+            mapa.append(i)
     sub = Path(carpeta) / "fisica"
     sub.mkdir(exist_ok=True)
     ruta = sub / "spec.json"
@@ -177,7 +200,7 @@ Responde SOLO JSON: {{"escenas":[{{"mundo":"...","tiempo":1,"actores":[...],"efe
     _asegurar_navegador()
     n = len(limpias)
     n_proc = min(3, max(1, (os.cpu_count() or 2) - 1), n)
-    log(f"🎬 Renderizando {n} tomas 3D en {n_proc} procesos…")
+    log(f"🎬 Renderizando {n} tomas 3D ({len(escenas)} escenas) en {n_proc} procesos…")
     procs = []
     for p in range(n_proc):
         env = {**os.environ, "SOLO": ",".join(str(j) for j in range(p, n, n_proc))}
@@ -190,11 +213,19 @@ Responde SOLO JSON: {{"escenas":[{{"mundo":"...","tiempo":1,"actores":[...],"efe
         if "ERROR página" in (err or ""):
             log("⚠ " + err[-300:])
     clips = []
-    for i in range(n):
-        c = sub / f"anim_{i:03d}.mp4"
-        if not c.exists():
-            raise RuntimeError(f"Falta la toma 3D {i + 1}")
-        clips.append({"tipo": "video", "ruta": str(c), "dur": limpias[i]["dur"], "credito": "animación propia"})
+    for i in range(len(escenas)):  # las tomas de cada escena se pegan en un solo clip
+        partes = [sub / f"anim_{j:03d}.mp4" for j, m in enumerate(mapa) if m == i]
+        for c in partes:
+            if not c.exists():
+                raise RuntimeError(f"Falta una toma 3D de la escena {i + 1}")
+        if len(partes) == 1:
+            ruta_c = partes[0]
+        else:
+            lista = sub / f"lista_{i:03d}.txt"
+            lista.write_text("".join(f"file '{c}'\n" for c in partes))
+            ruta_c = sub / f"escena_{i:03d}.mp4"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(ruta_c)], check=True)
+        clips.append({"tipo": "video", "ruta": str(ruta_c), "dur": round(escenas_t[i][1] + 0.05, 3), "credito": "animación propia"})
     g["_fisica_spec"] = limpias
     return clips
 

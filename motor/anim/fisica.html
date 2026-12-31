@@ -484,8 +484,10 @@ function crearEfecto(e) {
       const esp = new THREE.Mesh(new THREE.BoxGeometry(e.ancho || 40, .4, .8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); g.add(esp);
       g.userData.f = (u, a, lt) => { const z = p.z + lt * (e.vel || 4); m.position.set(p.x, (e.radio || 3) * .3, z); esp.position.set(p.x, (e.radio || 3) * 1.2, z + .5); g.visible = a > .05; }; break; }
     case 'temperatura': { const cc = e.valor === 'frio' ? '#2f7bff' : '#ff3b1f'; g.userData.f = (u, a, lt) => { capa.style.boxShadow = `inset 0 0 ${18 + 8 * Math.sin(u * 3)}vw ${cc}${Math.round(cl(lt / .8) * a * 140).toString(16).padStart(2, '0')}`; }; break; }
-    case 'marcador': { const [tx, asp] = textoCanvas(e.texto || '1', '#111', col(e.color || 'amarillo'), 120), sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, depthTest: false })); const h = e.tam || 1.4; sp.scale.set(h * asp, h, 1); g.add(sp);
-      g.userData.f = (u, a, lt) => { const A = ACT[e.actor]; const q = A ? A.g.position : P(e.pos || [0, 0]); sp.position.copy(q).setY((e.altura || 3.2) + Math.sin(u * 4) * .1); sp.material.opacity = a; sp.scale.set(h * asp * eOut(lt / .25), h * eOut(lt / .25), 1); }; break; }
+    case 'marcador': { const div = document.createElement('div'); div.className = 'eti'; div.style.cssText = `font-family:JBM,monospace;background:${col(e.color || 'amarillo')};color:#111;border-left:0;font-size:5vw;padding:.6vw 2vw;transform:translate(-50%,-100%)`;
+      div.textContent = String(e.texto || '1').slice(0, 14); document.body.appendChild(div); g.userData.div = div;
+      g.userData.f = (u, a, lt) => { const A = ACT[e.actor]; const q = A ? A.g.position.clone().add(V(0, e.altura || (A.g.userData.largo > 5 ? 4.5 : 2.4), 0)) : P(e.pos || [0, 0]).setY(e.altura || 2.4); q.project(CAM);
+        if (q.z > 1) { div.style.opacity = 0; return; } div.style.left = cl((q.x * .5 + .5) * 100, 8, 88) + '%'; div.style.top = cl((-q.y * .5 + .5) * 100, 8, 66) + '%'; div.style.opacity = a * cl(lt / .2); }; break; }
   }
   ESC.add(g); return g;
 }
@@ -500,7 +502,7 @@ function pintarTextos(esc, lt) {
     if (tx.tipo === 'titulo') { d.className = 'tit'; d.innerHTML = htmlTitulo(tx.texto); d.style.setProperty('--ac', col(tx.color || 'rosa')); const n = Math.ceil(cl(k / (tx.escribir ?? .45)) * String(tx.texto).length);
       d.innerHTML = htmlTitulo(String(tx.texto).slice(0, n)); if (tx.abajo) { d.style.top = 'auto'; d.style.bottom = '30%'; } }
     else if (tx.tipo === 'etiqueta') { d.className = 'eti'; d.textContent = tx.texto; d.style.left = '7%'; d.style.top = (tx.y ?? 21) + '%'; d.style.borderLeftColor = col(tx.color || 'cian');
-      const A = tx.actor && ACT[tx.actor]; if (A) { const p = A.g.position.clone().setY((tx.altura || 2.6)); p.project(CAM); if (p.z < 1) { d.style.left = cl((p.x * .5 + .5) * 100, 4, 42) + '%'; d.style.top = cl((-p.y * .5 + .5) * 100 - 4, 8, 70) + '%'; } }
+      const A = tx.actor && ACT[tx.actor]; if (A) { const p = A.g.position.clone().add(V(0, tx.altura || 2.6, 0)); p.project(CAM); if (p.z < 1) { d.style.left = cl((p.x * .5 + .5) * 100, 4, 42) + '%'; d.style.top = cl((-p.y * .5 + .5) * 100 - 4, 8, 70) + '%'; } }
       d.style.opacity = cl(k / .2); d.style.transform = `translateX(${(1 - eOut(k / .25)) * -6}vw)`; }
     else if (tx.tipo === 'numero') { d.className = 'num'; d.style.setProperty('--ac', col(tx.color || 'amarillo')); const v = +tx.valor || 0, dec = String(tx.valor).includes('.') ? 1 : 0;
       d.innerHTML = `${(v * eOut(k / (tx.contar || .8))).toFixed(dec)}<small> ${tx.unidad || ''}</small>`; d.style.left = '7%'; d.style.top = (tx.y ?? 24) + '%'; }
@@ -520,7 +522,7 @@ function camara(esc, lt) {
   const desde = c.desde ? V(...c.desde) : null, hasta = c.hasta ? V(...c.hasta) : null;
   switch (c.modo) {
     case 'pov': { const A = ob || Object.values(ACT)[0]; const d = A.st.dir; A.g.visible = false; pos = A.g.position.clone().add(V(0, c.altura ?? 1.75, 0)).add(d.clone().multiplyScalar(.3));
-      CAM.position.copy(pos); CAM.lookAt(pos.clone().add(d.clone().multiplyScalar(10)).add(V(0, -.6, 0))); return; }
+      CAM.position.copy(pos); CAM.lookAt(pos.clone().add(d.clone().multiplyScalar(10)).add(V(0, -.6, 0))); CAM.updateMatrixWorld(true); return; }
     case 'seguir': { const A = ob; const d = A ? A.st.dir : V(0, 0, -1), lado = V(-d.z, 0, d.x); const of = c.offset || [0, 2.4, 6.5];
       const off = lado.clone().multiplyScalar(of[0]).add(V(0, of[1], 0)).add(d.clone().multiplyScalar(-of[2]));
       const of2 = c.offset_fin ? lado.clone().multiplyScalar(c.offset_fin[0]).add(V(0, c.offset_fin[1], 0)).add(d.clone().multiplyScalar(-c.offset_fin[2])) : off;
@@ -531,7 +533,7 @@ function camara(esc, lt) {
     default: pos = desde ? (hasta ? desde.clone().lerp(hasta, u) : desde.clone()) : foco.clone().add(V(6, 3, 8));
   }
   if (c.temblor) { const k = c.temblor * (lt < (c.temblor_t ?? 99) + .5 && lt > (c.temblor_t ?? 0) ? 1 : 0); pos.x += Math.sin(lt * 63) * .08 * k; pos.y += Math.cos(lt * 71) * .08 * k; }
-  CAM.position.copy(pos); CAM.lookAt(foco); CAM.fov = c.fov || 50; CAM.updateProjectionMatrix();
+  CAM.position.copy(pos); CAM.lookAt(foco); CAM.fov = c.fov || 50; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld(true);
 }
 
 // ---------- ciclo ----------
@@ -565,6 +567,8 @@ window.frame = (i, t) => {
     else g.rotation.y = rad(A.o.rot || 0) + (A.o.girar ? u * A.o.girar : 0);
     if (st.caida >= 0) { const q = eOut(st.caida / .55); g.rotation.z = (A.o.lado_caida || 1) * q * Math.PI / 2 * (A.o.tipo === 'persona' || A.o.tipo === 'nino' ? 1 : .95); g.position.y += (A.o.tipo === 'moto' ? .15 : .2) * q; }
     if (st.choque >= 0 && st.choque < .6) { g.rotation.x = Math.sin(st.choque * 20) * .12 * (1 - st.choque / .6); }
+    if (MUNDO === 'playa' && (A.o.tipo === 'persona' || A.o.tipo === 'nino') && st.pos.z < -3 && st.caida < 0) {
+      if (Math.abs(st.v) > .2 || st.nadar) st.nadar = true; else { g.position.y -= 1.05 + Math.sin(u * 2.2) * .06; st.brazos = st.brazos || true; } }
     if (g.userData.anim) g.userData.anim(u, st.v, st);
   }
   for (const f of DIN) f(u, CAM);
@@ -572,7 +576,7 @@ window.frame = (i, t) => {
   LUZ.fill.position.copy(CAM.position).add(V(0, 1, 0));
   if (S.sombra_foco !== false) { const A = Object.values(ACT)[0]; if (A) { LUZ.sol.target.position.copy(A.g.position); LUZ.sol.position.copy(A.g.position).add(V(30, 50, 20)); } }
   for (const g of EFX) { const ef = g.userData.e, t0 = +ef.t || 0, t1 = ef.hasta ?? 1e9, lt = (t - t0) * (ef.real ? 1 : vel);
-    const a = t < t0 ? 0 : cl((t - t0) / .25) * cl((t1 - t) / .25); g.visible = a > 0.001; if (g.userData.div && a <= 0.001) g.userData.div.style.background = 'none'; if (g.userData.f && t >= t0) g.userData.f(u, a, Math.max(0, lt)); }
+    const a = t < t0 ? 0 : cl((t - t0) / .25) * cl((t1 - t) / .25); g.visible = a > 0.001; if (g.userData.div && a <= 0.001) { if (g.userData.e.tipo === 'marcador') g.userData.div.style.opacity = 0; else g.userData.div.style.background = 'none'; } if (g.userData.f && t >= t0) g.userData.f(u, a, Math.max(0, lt)); }
   pintarTextos(e, t);
   R.render(ESC, CAM);
 };
