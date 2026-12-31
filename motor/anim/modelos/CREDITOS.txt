@@ -1,0 +1,2 @@
+Soldier.glb, Michelle.glb, Xbot.glb: personajes y animaciones de Mixamo (mixamo.com), libres de regalías; copiados de los ejemplos de three.js (MIT).
+hdri/*.hdr: Poly Haven (polyhaven.com), CC0; copiados de los ejemplos de three.js.
