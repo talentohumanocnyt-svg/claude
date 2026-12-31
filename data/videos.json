@@ -581,7 +581,20 @@
         551.0,
         580.0
       ],
-      "por_que": "Secuencia de acción pura con llamada de fuego y acrobacias de combate contra el dragón gigante que mantiene al espectador al borde de su asiento."
+      "por_que": "Secuencia de acción pura con llamada de fuego y acrobacias de combate contra el dragón gigante que mantiene al espectador al borde de su asiento.",
+      "youtube": {
+        "id": "1bNRAWHRjGA",
+        "url": "https://youtube.com/shorts/1bNRAWHRjGA",
+        "estado": "public",
+        "publica": null,
+        "subido": "2026-12-31T01:20:03.796379Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7725271505113827334",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2026-12-31T01:20:11.588992Z"
+      },
+      "publicado_en": "2026-12-31T01:20:11.589850+00:00"
     },
     {
       "tag": "clips-virales-es1-20261229-032911",
@@ -676,7 +689,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7724906504286488597",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-30T01:44:19.685446Z"
+        "enviado": "2026-12-30T01:44:19.685446Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2026-12-30T01:44:19.686158+00:00"
     },
