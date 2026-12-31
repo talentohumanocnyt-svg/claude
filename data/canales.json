@@ -67,7 +67,8 @@
       "yt_hora": "12:30",
       "yt_publicar": "manual",
       "yt_visibilidad": "public",
-      "largos_semana": 0
+      "largos_semana": 0,
+      "voz_ref": "data/voces/fisica-al-limite.mp3"
     },
     {
       "id": "atajo-ia-reviews-es1",
