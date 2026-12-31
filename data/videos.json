@@ -1,6 +1,37 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20261231-201947",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "El punto ciego del camión que aplasta motos al girar",
+      "fecha": "2026-12-31T20:19:47.791899Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-201947/el-punto-ciego-del-camion-que-aplasta-mo.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20261231-201947/miniatura.jpg",
+      "descripcion": "Puntos ciegos de camiones y por qué aplastan motos al girar. Descubre la física detrás del radio de giro de un tráiler y cómo evitar quedar atrapado en su zona ciega de 10 metros. ¿Alguna vez te quedaste atrapado al lado de un camión grande?\n\nMúsica: \"Spy Glass\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#fisica",
+        "#seguridadvial",
+        "#motos"
+      ],
+      "etiquetas": [
+        "punto ciego camion",
+        "accidente moto camion giro",
+        "radio de giro trailer",
+        "como rebasar un camion en moto",
+        "zona ciega trailers",
+        "seguridad en moto fisica",
+        "fisica de choque en moto",
+        "supervivencia en moto"
+      ],
+      "comentario_fijado": "¿Sabías que los camiones tienen más de diez metros ciegos a su derecha? Cuéntame tu experiencia en los comentarios.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 48.6,
+      "idea": "libre-9c7f4b",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20261231-194614",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
