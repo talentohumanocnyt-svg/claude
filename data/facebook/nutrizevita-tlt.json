@@ -2279,6 +2279,576 @@
         "foto": "122156153571017970",
         "publica": "2026-12-30T22:35-05:00"
       }
+    },
+    {
+      "id": "261231-b8aefb",
+      "fecha": "2026-12-30T22:22-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "¿CUÁL PREFIERES?",
+      "texto": "¿Avena trasnochada helada o avena caliente reconfortante? ¡Elige tu favorita!",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Cómo prefieres disfrutar tus copos de avena por las mañanas? Ambos métodos conservan toda la fibra y saciedad que necesitas para iniciar tu día lleno de energía. Guarda esta idea y coméntanos tu versión favorita. 🥣✨ #Nutrizevita #DesayunoSaludable #AvenaOrgánica #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-b8aefb.jpg",
+      "fb": {
+        "id": "122156255691017970",
+        "foto": "122156255691017970",
+        "publica": "2026-12-31T06:02-05:00"
+      }
+    },
+    {
+      "id": "261231-e95b92",
+      "fecha": "2026-12-30T22:22-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "SNACK DIGESTIVO",
+      "texto": "1 taza de papaya, queso cottage, chía y miel de abeja.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Buscas un snack refrescante que cuide tu digestión y aporte proteína? La combinación de la papaína y los probióticos del lácteo es perfecta para media tarde. ¿Te animas a prepararlo hoy? 🍍🍯 #Nutrizevita #RecetasSaludables #SnackProteico #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-e95b92.jpg",
+      "fb": {
+        "id": "122156255739017970",
+        "foto": "122156255739017970",
+        "publica": "2026-12-31T06:35-05:00"
+      }
+    },
+    {
+      "id": "261231-5b7a70",
+      "fecha": "2026-12-30T22:22-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "DESMITIFICANDO ALIMENTOS",
+      "texto": "MITO: Las verduras congeladas pierden sus nutrientes. REALIDAD: Mantienen sus vitaminas.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Evitas comprar vegetales congelados pensando que son menos nutritivos? Al ultracongelarse en su punto óptimo de maduración, conservan casi el 100% de sus micronutrientes. ¿Sueles tenerlos en tu congelador? 🥦❄️ #Nutrizevita #NutricionPractica #MitosNutricionales #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-5b7a70.jpg",
+      "fb": {
+        "id": "122156255787017970",
+        "foto": "122156255787017970",
+        "publica": "2026-12-31T07:17-05:00"
+      }
+    },
+    {
+      "id": "261231-ff93b5",
+      "fecha": "2026-12-30T22:22-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "sobre",
+      "titulo": "CAMBIA Y MEJORA",
+      "texto": "Mermelada ultraprocesada azucarada vs. Mermelada casera de chía y fresas naturales.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Quieres reducir el azúcar refinado en tus desayunos sin perder el sabor dulce? Cocina frutos rojos con agua y agrega semillas de chía para espesar de forma natural y llena de fibra. Comenta tu fruta favorita para untar. 🍓🥄 #Nutrizevita #VidaSaludable #ReemplazoSaludable #SinAzucar",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-ff93b5.jpg",
+      "fb": {
+        "id": "122156255835017970",
+        "foto": "122156255835017970",
+        "publica": "2026-12-31T07:42-05:00"
+      }
+    },
+    {
+      "id": "261231-8286ff",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "",
+      "texto": "",
+      "arriba": "Hoy prepararé una ensalada súper ligera y sencilla",
+      "abajo": "Yo 5 minutos después agregándole pollo, aguacate, nueces y semillas",
+      "pie": "¿A quién más le pasa que su ensalada ligera termina siendo un banquete completo? Lo importante es que cada ingrediente sume nutrientes de calidad a tu plato. Etiqueta a tu amigo que hace lo mismo. 🥗🥑 #Nutrizevita #HumorNutritivo #VidaSaludable #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-8286ff.jpg",
+      "fb": {
+        "id": "122156255883017970",
+        "foto": "122156255883017970",
+        "publica": "2026-12-31T08:20-05:00"
+      }
+    },
+    {
+      "id": "261231-fc11e4",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "VOTA POR TU FAVORITO",
+      "texto": "¿Camote horneado con especias o papa crujiente al horno para hoy?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Cuál es tu guarnición de carbohidratos complejos preferida para el almuerzo? Ambas opciones horneadas con un toque de aceite de oliva aportan excelente energía durable y fibra. ¡Vota en los comentarios! 🍠🥔 #Nutrizevita #NutricionPractica #ComidaReal #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-fc11e4.jpg",
+      "fb": {
+        "id": "122156255937017970",
+        "foto": "122156255937017970",
+        "publica": "2026-12-31T09:01-05:00"
+      }
+    },
+    {
+      "id": "261231-857d38",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "CENA RECONFORTANTE",
+      "texto": "Calabaza cocida, leche de coco, jengibre fresco y pipas de girasol.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Te provocan las cenas calientitas y reconfortantes durante la semana? Esta crema es antiinflamatoria, baja en calorías y súper cremosa sin necesidad de crema de leche. ¡Guarda la receta para esta noche! 🎃🥣 #Nutrizevita #RecetasSaludables #CenasLigeras #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-857d38.jpg",
+      "fb": {
+        "id": "122156255985017970",
+        "foto": "122156255985017970",
+        "publica": "2026-12-31T09:31-05:00"
+      }
+    },
+    {
+      "id": "261231-2272ee",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "SABÍAS QUE…",
+      "texto": "Los pistaches son una de las fuentes naturales más ricas en melatonina.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Te cuesta conciliar el sueño por las noches de forma natural? Consumir un puñado pequeño de pistaches antes de dormir aporta melatonina y magnesio, favoreciendo el descanso profundo. ¿Ya conocías este beneficio? 🥜🌙 #Nutrizevita #NutricionPractica #DatoSaludable #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-2272ee.jpg",
+      "fb": {
+        "id": "122156256045017970",
+        "foto": "122156256045017970",
+        "publica": "2026-12-31T10:03-05:00"
+      }
+    },
+    {
+      "id": "261231-1c8912",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "sobre",
+      "titulo": "OPCIÓN MÁS NUTRICIONAL",
+      "texto": "Botanas fritas empaquetadas vs. Garbanzos crujientes horneados con pimentón y cúrcuma.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Te atacan los antojos crujientes mientras ves una película o trabajas? Escoge garbanzos sazonados al horno o freidora de aire para obtener proteína vegetal, fibra y crujido sin grasas trans. ¡Comparte con quien ame las botanas! 🧆✨ #Nutrizevita #ReemplazoSaludable #SnackSaludable #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-1c8912.jpg",
+      "fb": {
+        "id": "122156256093017970",
+        "foto": "122156256093017970",
+        "publica": "2026-12-31T10:38-05:00"
+      }
+    },
+    {
+      "id": "261231-9c17ef",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "",
+      "texto": "",
+      "arriba": "Esperando 3 días a que el aguacate madure a la perfección",
+      "abajo": "Distraerte 5 minutos y ver que ya se puso negro por dentro",
+      "pie": "¡La ventana de tiempo para comer el aguacate perfecto es de exactamente dos minutos! 😅 Si te pasa seguido, recuerda que puedes refrigerarlo en cuanto sientas que está suave al tacto. ¡Déjanos tu sticker de aguacate en los comentarios! 🥑⏳ #Nutrizevita #HumorSaludable #VidaSaludable #CocinaReal",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-9c17ef.jpg",
+      "fb": {
+        "id": "122156256213017970",
+        "foto": "122156256213017970",
+        "publica": "2026-12-31T11:11-05:00"
+      }
+    },
+    {
+      "id": "261231-0edcfb",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "RITUAL NOCTURNO",
+      "texto": "¿Té de manzanilla relajante o infusión caliente de jengibre con limón?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Cuál es tu ritual favorito en taza para cerrar el día con calma? Las infusiones herbales sin cafeína ayudan a hidratar tu cuerpo y preparar tu sistema digestivo para el descanso nocturno. ¡Comenta tu infusión preferida! ☕🌿 #Nutrizevita #VidaSaludable #HabitosSaludables #BienestarTotal",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-0edcfb.jpg",
+      "fb": {
+        "id": "122156256267017970",
+        "foto": "122156256267017970",
+        "publica": "2026-12-31T11:41-05:00"
+      }
+    },
+    {
+      "id": "261231-388b09",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "TOAST DELICIOSO",
+      "texto": "Pan de centeno, queso requesón, higos frescos, canela y nueces.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Quieres transformar tu desayuno rápido en una experiencia gourmet y nutritiva? La frescura del queso con la dulzura natural del higo aporta calcio, hierro y fibra de alta calidad. ¿Se te antoja probarlo este fin de semana? 🍞🌾 #Nutrizevita #RecetasSaludables #DesayunoNutritivo #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-388b09.jpg",
+      "fb": {
+        "id": "122156256321017970",
+        "foto": "122156256321017970",
+        "publica": "2026-12-31T12:23-05:00"
+      }
+    },
+    {
+      "id": "261231-ae398a",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "DATO NUTRITIVO",
+      "texto": "DATO: Cocinar ligeramente el tomate aumenta la absorción de su licopeno.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Sabías que no todas las verduras aprovechan mejor sus nutrientes al comerse crudas? El calor rompe las paredes celulares del jitomate, haciendo que su potente antioxidante licopeno esté más disponible. ¡Aprende más guardando este post! 🍅🔥 #Nutrizevita #DatoNutritivo #NutricionPractica #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-ae398a.jpg",
+      "fb": {
+        "id": "122156256381017970",
+        "foto": "122156256381017970",
+        "publica": "2026-12-31T12:51-05:00"
+      }
+    },
+    {
+      "id": "261231-93e896",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "sobre",
+      "titulo": "DESAYUNO INTELIGENTE",
+      "texto": "Cereal azucarado de caja vs. Porridge espeso de avena con manzana.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Buscas desayunos llenos de energía limpia que mantengan la saciedad por horas? La avena cocida con trozos de manzana aporta carbohidratos de absorción lenta y evita los picos drásticos de glucosa. ¿Cómo la preparas en casa? 🥣🍎 #Nutrizevita #ReemplazoSaludable #VidaSaludable #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-93e896.jpg",
+      "fb": {
+        "id": "122156256465017970",
+        "foto": "122156256465017970",
+        "publica": "2026-12-31T13:30-05:00"
+      }
+    },
+    {
+      "id": "261231-e9acc4",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "HORA DEL SNACK",
+      "texto": "¿Bastones de zanahoria con hummus o tostada con crema de cacahuate?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Qué tipo de snack recarga tus energías a mitad de la tarde? Ambas opciones aportan grasas saludables y fibra para mantener la concentración hasta la cena. ¡Cuéntanos cuál eliges hoy! 🥕🥜 #Nutrizevita #SnackSaludable #NutricionPractica #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-e9acc4.jpg",
+      "fb": {
+        "id": "122156256531017970",
+        "foto": "122156256531017970",
+        "publica": "2026-12-31T14:02-05:00"
+      }
+    },
+    {
+      "id": "261231-1423b7",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Pregunta al público",
+      "plantilla": "sobre",
+      "titulo": "¿CUÁL PREFIERES HOY?",
+      "texto": "¿Huevos pochados sobre tostada o batido verde por la mañana?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Cómo empieza tu mañana ideal para tener la máxima energía diaria? Para un desayuno completo, procura combinar siempre proteína fresca con una buena fuente de fibra. Comenta tu opción favorita hoy mismo. 🥑🍳 #Nutrizevita #RecetasSaludables #VidaSaludable #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-1423b7.jpg",
+      "fb": {
+        "id": "122156256681017970",
+        "foto": "122156256681017970",
+        "publica": "2026-12-31T14:39-05:00"
+      }
+    },
+    {
+      "id": "261231-e5afcb",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "franja",
+      "titulo": "CENA EXPRESS",
+      "texto": "CENA SALUDABLE EN 5 MINUTOS: Atún, aguacate, maíz dulce y cilantro",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Llegas a casa con mucha hambre y poco tiempo para cocinar? Mezclando estos ingredientes obtienes una cena nutritiva, fresca y muy alta en proteína saciante. Guarda este post para la semana. 🥗🐟 #Nutrizevita #CocinaFacil #RecetasSaludables #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-e5afcb.jpg",
+      "fb": {
+        "id": "122156256807017970",
+        "foto": "122156256807017970",
+        "publica": "2026-12-31T15:10-05:00"
+      }
+    },
+    {
+      "id": "261231-e003ca",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "DATO NUTRICIONAL",
+      "texto": "Las almendras consumidas con piel aportan el doble de antioxidantes",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Sabías que la cáscara delgada de las almendras guarda grandes beneficios? Ahí se concentra la mayor cantidad de flavonoides que protegen tus células del envejecimiento. Consúmelas siempre al natural y sin pelar. Comparte este dato útil. 🥜✨ #Nutrizevita #HabitosSaludables #VidaSaludable #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-e003ca.jpg",
+      "fb": {
+        "id": "122156256861017970",
+        "foto": "122156256861017970",
+        "publica": "2026-12-31T15:42-05:00"
+      }
+    },
+    {
+      "id": "261231-c19076",
+      "fecha": "2026-12-30T22:23-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "CAMBIA ESTO POR ESTO",
+      "texto": "Barritas de cereal comerciales vs. Barritas caseras de dátiles y avena",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Buscas un snack práctico para llevar al trabajo sin azúcar añadida? Las versiones caseras procesadas con dátiles y frutos secos ofrecen energía limpia y duradera. Guarda esta alternativa fácil para tus mañanas. 🍫🌱 #Nutrizevita #ComidaSana #HabitosSaludables #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-c19076.jpg",
+      "fb": {
+        "id": "122156256915017970",
+        "foto": "122156256915017970",
+        "publica": "2026-12-31T16:14-05:00"
+      }
+    },
+    {
+      "id": "261231-c881cd",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "",
+      "texto": "",
+      "arriba": "Yo jurando que cenaré únicamente una ensalada súper sencilla",
+      "abajo": "Mi tazón lleno de pollo, aguacate, nueces, queso y aderezo",
+      "pie": "¿A alguien más le pasa que la ensalada termina convertida en un festín? Añadir variedad de nutrientes y texturas es perfecto para mantener la saciedad toda la noche. ¡Etiqueta a tu amigo que hace lo mismo! 🥗🥑 #Nutrizevita #RecetasSaludables #VidaSaludable #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-c881cd.jpg",
+      "fb": {
+        "id": "122156256969017970",
+        "foto": "122156256969017970",
+        "publica": "2026-12-31T16:48-05:00"
+      }
+    },
+    {
+      "id": "261231-d33daf",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Pregunta al público",
+      "plantilla": "sobre",
+      "titulo": "¿CUÁL ES TU ELECCIÓN?",
+      "texto": "¿Pechuga de pollo a las hierbas o filete de pescado?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Qué proteína magra prefieres incluir en tus comidas principales? Ambas son excelentes opciones para cuidar tus músculos y mantener tu metabolismo activo. Dinos en los comentarios cuál vas a preparar hoy. 🍗🐟 #Nutrizevita #NutricionPractica #ComidaSana #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-d33daf.jpg",
+      "fb": {
+        "id": "122156257023017970",
+        "foto": "122156257023017970",
+        "publica": "2026-12-31T17:20-05:00"
+      }
+    },
+    {
+      "id": "261231-ef6412",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "franja",
+      "titulo": "SNACK RÁPIDO",
+      "texto": "MERIENDA SALUDABLE: Rodajas de pepino, queso cottage y pimentón dulce",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Sientes antojo de algo salado y crujiente entre comidas? Este snack bajo en calorías te dará volumen y bastante proteína sin pesadez digestiva. Guarda esta receta práctica y pruébala hoy. 🥒🧀 #Nutrizevita #RecetasSaludables #CocinaFacil #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-ef6412.jpg",
+      "fb": {
+        "id": "122156257143017970",
+        "foto": "122156257143017970",
+        "publica": "2026-12-31T17:54-05:00"
+      }
+    },
+    {
+      "id": "261231-1028fc",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "REALIDAD NUTRICIONAL",
+      "texto": "El camote contiene betacarotenos que benefician la salud de tu vista",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Incluyes tubérculos nutritivos en tus platillos cotidianos de forma regular? El color naranja del camote indica una alta presencia de provitamina A, clave para tu piel e inmunidad. Comenta abajo cómo te gusta cocinarlo. 🍠🧡 #Nutrizevita #VidaSaludable #ComidaSana #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-1028fc.jpg",
+      "fb": {
+        "id": "122156257275017970",
+        "foto": "122156257275017970",
+        "publica": "2026-12-31T18:36-05:00"
+      }
+    },
+    {
+      "id": "261231-87bf59",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "MEJORA TU OPCIÓN",
+      "texto": "Papas fritas comerciales vs. Garbanzos especiados horneados extremadamente crujientes",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Quieres una alternativa crujiente para tus tardes de películas o descanso? Al hornear garbanzos con aceite de oliva y pimentón logras un snack cargado de fibra vegetal. Guarda la idea para el fin de semana. 🧆✨ #Nutrizevita #HabitosSaludables #RecetasSaludables #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-87bf59.jpg",
+      "fb": {
+        "id": "122156257335017970",
+        "foto": "122156257335017970",
+        "publica": "2026-12-31T19:05-05:00"
+      }
+    },
+    {
+      "id": "261231-da0eb0",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "",
+      "texto": "",
+      "arriba": "Cuando abro el refrigerador por quinta vez en el día",
+      "abajo": "Esperando que milagrosamente aparezca un postre saludable preparado",
+      "pie": "La paciencia frente al refrigerador a veces no da frutos mágicos. Lo mejor es tener siempre snacks saludables listos para no caer en tentaciones ultraprocesadas. Cuéntanos qué snack guardas siempre. 🍎🥦 #Nutrizevita #ComidaSana #VidaSaludable #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-da0eb0.jpg",
+      "fb": {
+        "id": "122156257395017970",
+        "foto": "122156257395017970",
+        "publica": "2026-12-31T19:44-05:00"
+      }
+    },
+    {
+      "id": "261231-dcb995",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Pregunta al público",
+      "plantilla": "sobre",
+      "titulo": "¡QUEREMOS SABER!",
+      "texto": "¿Sopa de lentejas casera o crema vegetal de calabaza?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Qué plato reconfortante prefieres para tus almuerzos de entre semana? Las legumbres y las hortalizas cocidas aportan calidez y máxima nutrición a tu sistema digestivo. Vota por tu favorito aquí abajo. 🥣🎃 #Nutrizevita #ComidaSana #RecetasSaludables #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-dcb995.jpg",
+      "fb": {
+        "id": "122156257449017970",
+        "foto": "122156257449017970",
+        "publica": "2026-12-31T20:11-05:00"
+      }
+    },
+    {
+      "id": "261231-6827fc",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "franja",
+      "titulo": "POSTRE LIGERO",
+      "texto": "DELICIA DULCE: Fresas picadas, yogur griego, cacao puro y nueces",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Te da antojo de algo dulce después de comer en tus tardes? Esta combinación sacia el deseo de postre aportando antioxidantes y proteína de calidad. Guarda esta receta fácil para tu semana. 🍓🍫 #Nutrizevita #RecetasSaludables #CocinaFacil #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-6827fc.jpg",
+      "fb": {
+        "id": "122156257593017970",
+        "foto": "122156257593017970",
+        "publica": "2026-12-31T20:48-05:00"
+      }
+    },
+    {
+      "id": "261231-ed18e6",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "MITO O REALIDAD",
+      "texto": "REALIDAD: Las semillas de chía hidratadas mejoran la digestión intestinal",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Sueles agregar semillas activadas a tus batidos o desayunos diarios? Al remojar la chía se forma un mucílago soluble que protege y regula tu tránsito digestivo. Comparte esta información con tu familia. 🥤🌱 #Nutrizevita #HabitosSaludables #NutricionPractica #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-ed18e6.jpg",
+      "fb": {
+        "id": "122156257653017970",
+        "foto": "122156257653017970",
+        "publica": "2026-12-31T21:28-05:00"
+      }
+    },
+    {
+      "id": "261231-d5c174",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "CAMBIO INTELIGENTE",
+      "texto": "Crema de avellanas comercial vs. Mantequilla de maní 100% natural",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Revisas la lista de ingredientes antes de comprar tus untables favoritos? Elige opciones cuyo único ingrediente sean frutos secos tostados, sin aceites ni azúcares añadidos. Etiqueta a alguien que ame untar tostadas. 🥜🍞 #Nutrizevita #HabitosSaludables #VidaSaludable #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-d5c174.jpg",
+      "fb": {
+        "id": "122156257713017970",
+        "foto": "122156257713017970",
+        "publica": "2026-12-31T21:54-05:00"
+      }
+    },
+    {
+      "id": "261231-22ff66",
+      "fecha": "2026-12-30T22:24-05:00",
+      "estado": "programado",
+      "credito": "IA",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "",
+      "texto": "",
+      "arriba": "Mi mente comprando verduras frescas con gran entusiasmo el lunes",
+      "abajo": "Las verduras viéndome pedir comida rápida el viernes por la noche",
+      "pie": "¡Que no se nos olvide ese cajón de verduras al final de la semana! Organizar tus compras te ayuda a mantener el compromiso con tus metas de salud. Comenta qué verdura vas a rescatar hoy. 🥬🥕 #Nutrizevita #RecetasSaludables #VidaSaludable #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-22ff66.jpg",
+      "fb": {
+        "id": "122156257815017970",
+        "foto": "122156257815017970",
+        "publica": "2026-12-31T22:34-05:00"
+      }
     }
   ],
   "receta": {
@@ -2356,7 +2926,7 @@
     {
       "id": "261229-rb54d6",
       "fecha": "2026-12-29T18:37-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "titulo": "Pancakes esponjosos sin harina ni azúcar",
       "pie": "¡El desayuno perfecto para empezar el día con energía y sin complicaciones! 🥞✨\n\nIngredientes:\n- 1 plátano maduro\n- 1 taza de copos de avena\n- 2 huevos\n- 1 cdta de canela en polvo\n- 1 cdta de extracto de vainilla (opcional)\n\nPreparación:\n1. Coloca todos los ingredientes en la licuadora y tritura hasta lograr una mezcla homogénea.\n2. Calienta una sartén antiadherente a fuego medio con una gota de aceite de coco o mantequilla.\n3. Vierte porciones de la mezcla y cocina hasta que salgan burbujas en la superficie.\n4. Voltea con cuidado y cocina 1-2 minutos más por el otro lado.\n5. Sirve con tus frutas favoritas y un chorrito de miel natural.\n\n¿Los prefieres con fresas o con arándanos? Déjamelo en comentarios 👇\n\nMúsica: \"Smooth Lovin\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
       "hashtags": [
@@ -2387,7 +2957,7 @@
     {
       "id": "261229-r384b4",
       "fecha": "2026-12-29T18:51-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "titulo": "Bizcocho de chocolate en 2 minutos",
       "pie": "¿Antojo de dulce a media tarde? Este bizcocho en taza sin azúcar añadida te salva en 2 minutos.\n\nIngredientes:\n- 1 plátano maduro\n- 1 huevo\n- 1 cda de cacao puro en polvo\n- 2 cdas de harina de avena\n- Opcional: chips de chocolate negro\n\nPreparación:\n1. Aplasta el plátano en una taza apta para microondas.\n2. Agrega el huevo, el cacao y la avena; mezcla hasta integrar bien.\n3. Cocina en el microondas a potencia máxima durante 90 segundos.\n4. Deja templar 1 minuto y decora al gusto.\n\n¿Te animas a prepararlo hoy para la merienda?\n\nMúsica: \"Life of Riley\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
       "hashtags": [
@@ -2471,6 +3041,66 @@
         "subido": "2026-12-30T00:59:33.740155+00:00",
         "estado": "programado",
         "publica": "2026-12-30T16:44-05:00"
+      }
+    },
+    {
+      "id": "261231-rc5bc9",
+      "fecha": "2026-12-30T22:28-05:00",
+      "estado": "programado",
+      "titulo": "Helado cremoso de plátano y fresa",
+      "pie": "¿Antojo de algo dulce pero saludable? 🍌🍓 Este helado cremoso se prepara en menos de 5 minutos y no lleva azúcar añadida.\n\nIngredientes:\n- 2 plátanos congelados\n- 1 taza de fresas congeladas\n- 50 ml de leche de almendras o tu leche favorita\n- Nueces picadas para decorar\n\nPasos:\n1. Coloca las frutas congeladas y la leche en una batidora o procesador.\n2. Procesa hasta obtener una textura suave y homogénea.\n3. Sirve de inmediato y decora con tus toppings favoritos.\n\n¿Te animas a prepararlo hoy mismo como merienda?\n\nMúsica: \"Airport Lounge\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#Nutrizevita",
+        "#RecetasSaludables",
+        "#HeladoSaludable",
+        "#PostreFit",
+        "#ComidaSana"
+      ],
+      "pasos": [
+        "Corta 2 plátanos maduros congelados",
+        "Añade 1 taza de fresas congeladas",
+        "Agrega 50 ml de leche vegetal",
+        "Tritura hasta lograr una textura cremosa",
+        "Sirve en un tazón con nueces",
+        "¡Postre cremoso y 100% natural listo!"
+      ],
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-rc5bc9.mp4",
+      "fb": {
+        "id": "2661197594379487",
+        "url": "https://www.facebook.com/reel/2661197594379487",
+        "subido": "2026-12-31T03:31:01.458255+00:00",
+        "estado": "programado",
+        "publica": "2026-12-31T07:43-05:00"
+      }
+    },
+    {
+      "id": "261231-ra8687",
+      "fecha": "2026-12-30T22:30-05:00",
+      "estado": "programado",
+      "titulo": "Ensalada proteica de garbanzos y aguacate",
+      "pie": "Resuelve tu cena en 5 minutos con esta ensalada cargada de proteína vegetal y grasas saludables. 🥑🥗\n\nIngredientes:\n- 1 taza de garbanzos cocidos (enjuagados)\n- 1 aguacate en cubos\n- 1/2 taza de tomates cherry partidos a la mitad\n- 1 cda. de aceite de oliva virgen extra\n- Jugo de 1/2 limón\n- Sal y pimienta al gusto\n\nPasos:\n1. Integra todos los ingredientes en un tazón espacioso.\n2. Aliña con el aceite, el limón, la sal y mezcla con cuidado para no deshacer el aguacate.\n3. Sirve al momento.\n\n¿Prefieres comer los garbanzos fríos o salteados previamente?\n\nMúsica: \"Easy Lemon\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#Nutrizevita",
+        "#EnsaladaSaludable",
+        "#ComidaSana",
+        "#CocinaFacil",
+        "#HabitosSaludables"
+      ],
+      "pasos": [
+        "Coloca 1 taza de garbanzos cocidos",
+        "Añade 1 aguacate picado en cubos",
+        "Suma 1/2 taza de tomates cherry",
+        "Adereza con oliva, limón y sal",
+        "Mezcla suavemente todos los ingredientes",
+        "¡Cena nutritiva y fresca lista!"
+      ],
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202612/261231-ra8687.mp4",
+      "fb": {
+        "id": "1047704217764762",
+        "url": "https://www.facebook.com/reel/1047704217764762",
+        "subido": "2026-12-31T03:31:09.477066+00:00",
+        "estado": "programado",
+        "publica": "2026-12-31T15:37-05:00"
       }
     }
   ]
