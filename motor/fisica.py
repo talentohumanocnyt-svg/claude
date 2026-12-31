@@ -53,7 +53,7 @@ CÁMARA (una por toma, variada entre tomas como en una película):
 - {"modo":"seguir","objetivo":"id","offset":[lado,altura,atrás],"offset_fin":[...]}: detrás/al lado del actor (ej. [1.2,2.2,6]); se puede acercar con offset_fin.
 - {"modo":"pov","objetivo":"id"}: lo que ve el actor (primera persona; ideal para «tú no lo ves»).
 - {"modo":"orbita","objetivo":"id","radio":m,"angulo":g,"giro":g,"altura":m,"radio_fin":m}: gira alrededor (ideal para cámara lenta y para el cuerpo).
-- {"modo":"fija","desde":[x,y,z],"hacia":[x,y,z]} o con "hasta":[x,y,z] para que la cámara se desplace.
+- {"modo":"fija","desde":[x,y,z],"hacia":[x,y,z]} o con "hasta":[x,y,z] para que la cámara se desplace. En la calle la cámara va entre x=-11 y x=11 (más afuera están los edificios).
 - {"modo":"cenital","objetivo":"id","altura":m}: desde arriba (ideal para distancias y trayectorias).
 - En "cuerpo": "organo":"corazon" hace que la cámara mire ese órgano (radio 0.8-1.6 para acercarse).
 - "temblor":1 y "temblor_t":segundo para sacudir en un golpe.
@@ -125,6 +125,8 @@ def _limpiar(esc, dur, mundo_previo, titulo=None):
     if c.get("modo") not in ("seguir", "pov", "orbita", "fija", "cenital"):
         c["modo"] = "orbita" if e["mundo"] in ("cuerpo", "micro") else "seguir"
     if c["modo"] == "fija" and not c.get("desde"):
+        c["modo"] = "orbita"
+    if e["mundo"] == "cuerpo" and c["modo"] in ("fija", "seguir", "pov", "cenital"):
         c["modo"] = "orbita"
     if c["modo"] == "orbita" and acts[0]["tipo"] == "cuerpo":
         c.setdefault("radio", 3.2 * _num(acts[0].get("escala", 2), 1, 3, 2) / 2)

@@ -29,7 +29,7 @@ import { OutputPass } from './jsm/postprocessing/OutputPass.js';
 import { Water } from './jsm/objects/Water.js';
 import { Sky } from './jsm/objects/Sky.js';
 import { RoundedBoxGeometry } from './jsm/geometries/RoundedBoxGeometry.js';
-let COMP, PASE, BLOOM, ENVS = {}, GLB = {}, CLIPS = {}, ENVK = 1;
+let COMP, PASE, BLOOM, ENVS = {}, GLB = {}, CLIPS = {}, ENVK = 1, OBST = [];
 let S, R, ESC, CAM, CUR = -1, ACT = {}, EFX = [], DIN = [], MUNDO = null, LUZ = {}, RNG;
 const capa = document.getElementById('capa'), blanco = document.getElementById('blanco');
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -154,6 +154,7 @@ const MUNDOS = {
     const r = azar(33); for (let z = -230; z < 230; z += 17 + r() * 10) arbol((r() < .5 ? -1 : 1) * (7.4 + r() * .6), z, .75 + r() * .3);
     if (!ciudad) for (let q = 0; q < 9; q++) { const m = new THREE.Mesh(new THREE.ConeGeometry(70 + r() * 60, 50 + r() * 60, 7), mat(noche ? '#0d1530' : '#7d95ab', { flatShading: true })); m.position.set((r() - .5) * 800, 12, -420 - r() * 150); ESC.add(m); }
     if (lluvia) lluviaFx();
+    MUNDO = 'calle';
   },
   campo(v) {
     const tormenta = v.includes('tormenta'), noche = v.includes('noche');
@@ -222,7 +223,7 @@ function copa(r, color, semilla) { const geo = new THREE.SphereGeometry(r, 28, 1
 function arbol(x, z, s = 1) {
   const g = new THREE.Group(), r = azar(Math.abs(x * 13 + z * 7 | 0) + 3); const tr = cyl(.16 * s, .3 * s, 3 * s, mat('#5b4030', { roughness: .95 }), 9); tr.position.y = 1.5 * s; g.add(tr);
   for (let k = 0; k < 4; k++) { const c = copa((1.1 + r() * .7) * s, r() < .5 ? '#3f7d34' : '#4b8c3a', k * 7 + (x | 0)); c.position.set((r() - .5) * 1.6 * s, (3.2 + r() * 1.4) * s, (r() - .5) * 1.6 * s); g.add(c); }
-  g.position.set(x, 0, z); ESC.add(g); return g;
+  g.position.set(x, 0, z); ESC.add(g); OBST.push({ g, c: V(x, 3.6 * s, z), r: 3.4 * s }); return g;
 }
 function palmera(x, z) { const g = new THREE.Group(), tr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, 0, 0), V(.4, 3, 0), V(1.1, 6, 0), V(1.6, 8, 0)]), 20, .2, 8), mat('#8c6d48', { roughness: .95 })); tr.castShadow = true; g.add(tr);
   for (let k = 0; k < 8; k++) { const h = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9, 6, 1), mat('#3e9b47', { side: THREE.DoubleSide })); const p = h.geometry.attributes.position; for (let q = 0; q < p.count; q++) p.setZ(q, -Math.pow(p.getX(q) / 1.8, 2) * .9); h.geometry.computeVertexNormals();
@@ -233,7 +234,7 @@ function poste(x, z, lado, noche) {
   const cab = new THREE.Mesh(new RoundedBoxGeometry(.9, .16, .4, 2, .06), metal); cab.position.set(-lado * 2.1, 7.05, 0); g.add(cab);
   const l = new THREE.Mesh(new THREE.PlaneGeometry(.75, .3), noche ? emi('#ffd9a0', 3) : mat('#e8e8e8')); l.rotation.x = Math.PI / 2; l.position.set(-lado * 2.1, 6.96, 0); g.add(l);
   if (noche) { const p = new THREE.Mesh(new THREE.CircleGeometry(5, 32), new THREE.MeshBasicMaterial({ map: GLOW, color: '#ffb35c', transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false }));
-    p.rotation.x = -Math.PI / 2; p.position.set(-lado * 2.1, .03, 0); g.add(p); const b = brillo('#ffcf8a', 1.6, .85); b.position.set(-lado * 2.1, 6.9, 0); g.add(b); }
+    p.rotation.x = -Math.PI / 2; p.position.set(-lado * 2.1, .03, 0); g.add(p); const b = brillo('#ffcf8a', .7, .7); b.position.set(-lado * 2.1, 6.9, 0); g.add(b); }
   g.position.set(x, 0, z); ESC.add(g);
 }
 function cebra(z) { const m = mat('#eeeeee', { roughness: .55 }); for (let x = -5; x <= 5; x += 1.1) { const f = new THREE.Mesh(new THREE.PlaneGeometry(.6, 3.2), m); f.rotation.x = -Math.PI / 2; f.position.set(x, .013, z); f.receiveShadow = true; ESC.add(f); } }
@@ -713,7 +714,7 @@ function camara(esc, lt) {
     ob.g.updateMatrixWorld(true); ob.g.traverse(m => { if (m.isMesh && !(m.material && m.material.blending === THREE.AdditiveBlending)) b.expandByObject(m); });
     const v = b.getSize(V()); return Math.min(12, Math.max(v.x, v.y, v.z)) || 2; })()) : 2;
   const foco = ob ? ob.g.position.clone().add(V(0, c.altura_foco ?? (ob.o.tipo === 'cuerpo' ? 1.1 * (ob.o.escala || 1) : ['ojo', 'virus', 'celula'].includes(ob.o.tipo) ? 0 : 1), 0)) : V(...(c.hacia || [0, 1, -10]));
-  if (c.organo && ob && ob.g.userData.org && ob.g.userData.org[c.organo]) { ob.g.userData.org[c.organo].getWorldPosition(foco); }
+  if (c.organo && !['esqueleto', 'venas'].includes(c.organo) && ob && ob.g.userData.org && ob.g.userData.org[c.organo]) { ob.g.userData.org[c.organo].getWorldPosition(foco); }
   let pos;
   const desde = c.desde ? V(...c.desde) : null, hasta = c.hasta ? V(...c.hasta) : null;
   switch (c.modo) {
@@ -729,7 +730,10 @@ function camara(esc, lt) {
     default: pos = desde ? (hasta ? desde.clone().lerp(hasta, u) : desde.clone()) : foco.clone().add(V(6, 3, 8));
   }
   if (c.temblor) { const k = c.temblor * (lt < (c.temblor_t ?? 99) + .5 && lt > (c.temblor_t ?? 0) ? 1 : 0); pos.x += Math.sin(lt * 63) * .08 * k; pos.y += Math.cos(lt * 71) * .08 * k; }
+  if (MUNDO === 'calle') { pos.x = cl(pos.x, -11.6, 11.6); pos.y = Math.max(pos.y, .6); }
+  if (ob && ob.o.tipo === 'cuerpo') { const k = ob.o.escala || 1, h = V(pos.x - ob.g.position.x, 0, pos.z - ob.g.position.z), dm = (c.organo && !['esqueleto', 'venas'].includes(c.organo) ? .75 : 1.3) * k; if (h.length() < dm) { h.setLength(dm); pos.x = ob.g.position.x + h.x; pos.z = ob.g.position.z + h.z; } }
   CAM.position.copy(pos); CAM.lookAt(foco); CAM.fov = c.fov || 50; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld(true);
+  for (const o2 of OBST) o2.g.visible = o2.c.distanceTo(pos) > o2.r;
 }
 
 // ---------- ciclo ----------
@@ -754,7 +758,7 @@ function limpiarClip(c) { c = c.clone(); c.tracks = c.tracks.filter(t => !t.name
 function montar(i) {
   const e = S.escenas[i], m = e.mundo || S.mundo || 'calle_noche';
   for (const g of EFX) if (g.userData.div) g.userData.div.remove();
-  ESC = new THREE.Scene(); DIN = []; ACT = {}; EFX = []; MUNDO = null;
+  ESC = new THREE.Scene(); DIN = []; ACT = {}; EFX = []; MUNDO = null; OBST = [];
   LUZ.hemi = new THREE.HemisphereLight('#ffffff', '#666655', 1); ESC.add(LUZ.hemi);
   LUZ.sol = new THREE.DirectionalLight('#fff4e0', 1.5); LUZ.sol.position.set(30, 50, 20); LUZ.sol.castShadow = true; LUZ.sol.shadow.mapSize.set(1024, 1024);
   Object.assign(LUZ.sol.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 160 }); ESC.add(LUZ.sol); ESC.add(LUZ.sol.target);
