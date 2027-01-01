@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270101-024451",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "The Moment Everything Changed For Sintel",
+      "fecha": "2027-01-01T02:44:51.818218Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270101-024451/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270101-024451/miniatura.jpg",
+      "descripcion": "A giant dragon swoops down from nowhere and snatches Scales away right before her eyes. Did you expect this sudden attack?\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "Sintel",
+        "DragonAttack",
+        "AnimationLovers",
+        "Blender3D",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 29.0,
+      "idea": "clip-jzw8zsv-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "historia",
+      "gancho": "A Giant Dragon Snatches Her Pet!",
+      "tramo": [
+        512.0,
+        541.0
+      ],
+      "por_que": "El momento de giro dramático de la película donde el dragón gigante rapta a Scales; pura adrenalina, suspenso y un gancho visual instantáneo sin spoilear el desenlace final."
+    },
+    {
       "tag": "fisica-supervivencia-es1-20270101-022002",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
