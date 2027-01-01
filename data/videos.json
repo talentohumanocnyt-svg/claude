@@ -1,6 +1,45 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20270101-175210",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "La escalofriante llamada al 911 de Brandon Lawson",
+      "fecha": "2027-01-01T17:52:10.138489Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270101-175210/la-escalofriante-llamada-al-911-de-brand.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270101-175210/miniatura.jpg",
+      "descripcion": "La misteriosa llamada al 911 de Brandon Lawson en la carretera de Texas. Análisis del inquietante caso real donde un hombre se esfumó en la oscuridad tras reportar disparos. ¿Crees que fue perseguido por alguien o por algo inexplicable?\n\nMúsica: \"Hidden Agenda\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#misterio",
+        "#casosreales",
+        "#leyendasurbanas",
+        "#misteriosdelmundo"
+      ],
+      "etiquetas": [
+        "brandon lawson",
+        "llamada 911",
+        "misterios sin resolver",
+        "casos reales",
+        "historias de terror",
+        "llamada inquietante",
+        "texas misterio"
+      ],
+      "comentario_fijado": "¿Qué crees que fue la extraña voz escuchada al fondo de la llamada?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 39.8,
+      "idea": "20261227-18e5e2",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085",
+      "youtube": {
+        "id": "jw1Eabt4GXM",
+        "url": "https://youtube.com/shorts/jw1Eabt4GXM",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-01T17:52:28.942740Z"
+      }
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20270101-174529",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",
