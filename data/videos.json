@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270101-024545",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "The Shaman Reveals Sintel's True Path",
+      "fecha": "2027-01-01T02:45:45.672524Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270101-024545/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270101-024545/miniatura.jpg",
+      "descripcion": "The mysterious elder gives Sintel a legendary dragon-slaying weapon and reveals her quest is closer than she thinks. Would you take on this quest?\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "EpicQuest",
+        "FantasyStory",
+        "BlenderShort",
+        "AnimationCommunity",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 28.0,
+      "idea": "clip-jzw8zsv-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "historia",
+      "gancho": "She Received A Legendary Dragon Blade!",
+      "tramo": [
+        725.0,
+        753.0
+      ],
+      "por_que": "Escena clave de lore y entrega de arma con diálogo impactante ('These are dragon lands, Sintel... You are closer than you know') que funciona perfecto como gancho narrativo de fantasía."
+    },
+    {
       "tag": "clips-virales-es1-20270101-024521",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
