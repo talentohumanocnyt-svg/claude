@@ -95,7 +95,7 @@ def componer(img, meta, beat, W, H, F):
             etiqueta(dr, beat['etiqueta'], F['etiqueta'], px, py - H * 0.16, W, H, (255, 255, 255), a, (px, py - 12))
     if beat.get('titulo2') and u > 0.5:
         txt = escribir(beat['titulo2'], min(1, (u - 0.5) * 5))
-        texto_centrado(dr, txt, F['titulo'], W / 2, H * 0.12, W, color=(255, 90, 170))
+        texto_centrado(dr, txt, F['titulo'], W / 2, H * 0.12, W, color=(255, 255, 255))
     return Image.alpha_composite(img.convert('RGBA'), capa).convert('RGB')
 
 
