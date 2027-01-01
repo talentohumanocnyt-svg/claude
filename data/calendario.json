@@ -1204,9 +1204,12 @@
         "id": "o7njc0y",
         "fecha": "2027-01-03",
         "hora": "18:00",
-        "idea": "20261227-14f805",
-        "titulo": "El puente invisible: de Shorts a videos largos",
-        "estado": "planeado"
+        "idea": "20261231-fede30",
+        "titulo": "Creé un canal secreto para probar que el algoritmo no es suerte",
+        "estado": "programado",
+        "tag": "crece-en-youtube-20270101-092043",
+        "error": null,
+        "yt_url": "https://youtube.com/shorts/6E4LlLlY6Ig"
       }
     ],
     "ciclos": [],

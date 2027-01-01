@@ -1,6 +1,51 @@
 {
   "videos": [
     {
+      "tag": "crece-en-youtube-20270101-092043",
+      "canal": "crece-en-youtube",
+      "canal_nombre": "Crece en YouTube",
+      "titulo": "Creé un canal secreto para probar que el algoritmo no es suerte",
+      "fecha": "2027-01-01T09:20:43.695036Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20270101-092043/cree-un-canal-secreto-para-probar-que-el.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/crece-en-youtube-20270101-092043/miniatura.jpg",
+      "descripcion": "Creé un canal secreto en YouTube para demostrarte que el algoritmo no es suerte. Descubre el paso a paso del experimento real que superó las 60 mil vistas en solo 7 días sin seguidores. ¿Cuál crees que es el mayor error al editar tu primer fotograma?\n\nMúsica: \"Fearless First\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#crecerenyoutube",
+        "#algoritmoyoutube",
+        "#shortsviral",
+        "#trucosyoutube"
+      ],
+      "etiquetas": [
+        "como crecer en youtube",
+        "algoritmo de youtube 2026",
+        "crear canal secreto youtube",
+        "experimento shorts youtube",
+        "retencion de audiencia shorts",
+        "primer fotograma miniatura",
+        "ganchos para shorts",
+        "como hacerse viral en youtube"
+      ],
+      "comentario_fijado": "¿Crees que podrías aplicar esta prueba en tu canal esta semana? Dime tu nicho en comentarios.",
+      "estilo": "Creativa IA: Cyber Growth Proof",
+      "duracion": 31.3,
+      "idea": "20261231-fede30",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "13d2d3",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7725766371333867527",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-01T09:20:52.998691Z"
+      },
+      "youtube": {
+        "id": "6E4LlLlY6Ig",
+        "url": "https://youtube.com/shorts/6E4LlLlY6Ig",
+        "estado": "programado",
+        "publica": "2027-01-03T18:00:00-05:00",
+        "subido": "2027-01-01T09:20:54.549554Z"
+      }
+    },
+    {
       "tag": "fisica-supervivencia-es1-20270101-035803",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
@@ -428,7 +473,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7725428206161823750",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2026-12-31T11:28:33.404162Z"
+        "enviado": "2026-12-31T11:28:33.404162Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "youtube": {
         "id": "taUynwCwLwg",
