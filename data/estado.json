@@ -1,17 +1,20 @@
 {
-  "metricas": "2026-12-31",
+  "metricas": "2027-01-01",
   "referentes": {
     "el-archivo-de-gust-yl1": "2026-12-31",
     "atajo-ia-es1": "2026-12-24",
     "atajo-ia-reviews-es1": "2026-12-31",
     "clips-virales-es1": "2026-12-27",
     "ki-abkurzung-de1": "2026-12-28",
-    "crece-en-youtube": "2026-12-28"
+    "crece-en-youtube": "2026-12-28",
+    "fisica-supervivencia-es1": "2027-01-01"
   },
   "facebook": {
     "nutrizevita-tlt": "2026-12-31"
   },
   "referencias": {
-    "crece-en-youtube": "2026-12-28"
+    "crece-en-youtube": "2026-12-28",
+    "el-archivo-de-gust-yl1": "2027-01-01",
+    "fisica-supervivencia-es1": "2027-01-01"
   }
 }

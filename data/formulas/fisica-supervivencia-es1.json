@@ -1,0 +1,148 @@
+{
+  "formulas": [
+    {
+      "nombre": "Slapstick en cadena de un villano con giro tierno final",
+      "idioma_original": "en",
+      "tema_original": "Parodia navideña de comedia física donde personajes navideños golpean al Grinch hasta que un niño tiene un gesto cariñoso",
+      "duracion_s": 52,
+      "por_que_funciona": "Humor físico universal (slapstick) sin barrera de idioma que genera satisfacción cómica instantánea; ritmo de montaje dinámico donde cada pocos segundos hay un nuevo agresor; y un giro emocional sorpresivo al final que despierta ternura y fomenta que la gente lo comparta o comente.",
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "EVERYBODY BEATS UP THE GRINCH 2 (Visual: El Grinch ataca a un Cascanueces de madera, su arma se quiebra y recibe una paliza inmediata)",
+        "plantilla": "TODOS LE DAN SU MERECIDO A [PERSONAJE ANTAGONISTA/MOLESTO] (Acción física cómica instantánea en los primeros 2 segundos)"
+      },
+      "estructura": [
+        {
+          "seg": "0-7",
+          "que_pasa": "Primer enfrentamiento cómico: el Grinch intenta golpear a un cascanueces gigante, falla y es pateado y lanzado fuera de la casa.",
+          "texto_pantalla": "EVERYBODY BEATS UP THE GRINCH 2",
+          "visual": "Plano general exterior nevado con iluminación cinematográfica y efectos slapstick."
+        },
+        {
+          "seg": "7-16",
+          "que_pasa": "Segunda golpiza: aterriza en el taller de duendes; los elfos se le echan encima, lo empaquetan en una caja de regalo y le ponen etiqueta.",
+          "texto_pantalla": "Subscribe / Botón animado",
+          "visual": "Interior cálido del taller, montaje acelerado de los duendes trabajando y empaquetándolo."
+        },
+        {
+          "seg": "16-24",
+          "que_pasa": "Tercera golpiza: despierta en el establo, se burla de Rodolfo el reno y una manada de renos lo atropella en estampida.",
+          "texto_pantalla": "",
+          "visual": "Plano medio del reno con nariz roja luminosa seguido de estampida en contrapicado."
+        },
+        {
+          "seg": "24-31",
+          "que_pasa": "Cuarta agresión: ataca a un muñeco de nieve que resulta ser un Yeti abominable gigante que lo azota y lo patea como bola de nieve ladera abajo.",
+          "texto_pantalla": "",
+          "visual": "Exterior invernal, transformación/revelación de la criatura gigante."
+        },
+        {
+          "seg": "31-39",
+          "que_pasa": "Quinta golpiza: llega herido a tocar la puerta de Santa Claus; abre Mamá Noel y le asesta un golpe seco con el rodillo de amasar.",
+          "texto_pantalla": "",
+          "visual": "Entrada de cabaña acogedora, remate cómico con Santa leyendo de fondo y diálogo mínimo."
+        },
+        {
+          "seg": "39-52",
+          "que_pasa": "Clímax y resolución emotiva: tirado en la nieve, un niño se acerca y le entrega un regalo; es un casco protector para que no lo golpeen más, terminando en un abrazo conmovedor.",
+          "texto_pantalla": "",
+          "visual": "Plano medio y primer plano del Grinch emocionado colocándose el casco y abrazando al niño."
+        }
+      ],
+      "ritmo": "Cortes continuos cada 4 a 6 segundos; cada viñeta presenta un agresor distinto con escala de daño cómica progresiva hasta frenar el tempo en el segundo 39 para el giro emotivo.",
+      "textos_pantalla": "Banner superior permanente y llamativo con texto en mayúsculas estilo póster cinematográfico (blanco y rojo con silueta del personaje) que contextualiza de inmediato la temática.",
+      "voz": "Sin narrador; solo gemidos cómicos de dolor, efectos vocales exagerados y un breve intercambio de dos líneas al abrir la puerta.",
+      "musica_sonidos": "Canción icónica reconocible de tono nostálgico/festivo contrastada con efectos sonoros caricaturescos de golpes secos, impactos, crujidos y risas.",
+      "cierre": "Giro narrativo conmovedor: el regalo del casco resignifica todas las golpizas previas y culmina con un abrazo emotivo que enternece a la audiencia.",
+      "cta": "Sin CTA explícito hablado; incluye animación visual no intrusiva de suscripción en el tercio inferior durante el segundo 10-12.",
+      "para_ugc": "Sirve para mostrar la durabilidad extrema o necesidad de un producto: el protagonista sufre múltiples percances diarios/laborales hasta que alguien le entrega el producto que soluciona su dolor de forma tierna.",
+      "adaptacion": "Para el público en español, recrear la misma estructura con otra festividad o arquetipo (ej. 'Todos se vengan del jefe de oficina en la fiesta de fin de año', 'Todos derrotan al Grinch de Halloween' o 'El villano de las rebajas'). Mantener el humor 90% visual con efectos de sonido exagerados, música irónica de fondo y el regalo final empático que le ofrece protección o consuelo.",
+      "id": "015fc2",
+      "url": "https://www.youtube.com/shorts/uqs7iCA2Aho",
+      "activo": true,
+      "fecha": "2027-01-01",
+      "usos": 0,
+      "titulo": "This is what happens when you steal Christmas #Grinch #Christmas #Shorts",
+      "vistas": 103174008,
+      "canal_origen": "WrongTimelineTV"
+    },
+    {
+      "nombre": "Comparación Imposible + Culpable Oculto + Ciencia Visual",
+      "idioma_original": "Hindi",
+      "tema_original": "Hígado graso no alcohólico causado por fructosa y azúcar líquida vs alcohol",
+      "duracion_s": 88,
+      "por_que_funciona": "Comienza con un acertijo visualmente idéntico que desafía el sentido común (el hígado de un alcohólico luce igual al de un abstemio), desarma mitos con evidencia científica visual (papers y mapas), y utiliza un estilo stop-motion de papel/scrapbook táctil que hipnotiza al espectador.",
+      "gancho": {
+        "tipo": "reto",
+        "texto_original": "Yeh do liver dekho. Ek roz daaru peene wale ka... Farak bata sakte ho? Nahi bata paoge...",
+        "plantilla": "Mira estos dos [órganos / casos / resultados]. Uno de alguien que hace [hábito dañino obvio], el otro de quien nunca lo ha hecho en su vida. ¿Ves alguna diferencia? No la vas a notar..."
+      },
+      "estructura": [
+        {
+          "seg": "0-10",
+          "que_pasa": "Muestra dos maquetas de hígados idénticos en mal estado. Revela que uno bebe diario y el otro jamás probó alcohol.",
+          "texto_pantalla": "YEH DO LIVER / EK ROZ DAARU / FARAK BATA SAKTE HO?",
+          "visual": "Fondo textura cuaderno vintage con dos maquetas 3D de hígados sobre soportes, aparece un vaso con licor."
+        },
+        {
+          "seg": "10-18",
+          "que_pasa": "Pregunta quién causó ese daño si no fue el alcohol y apunta a una bebida cotidiana.",
+          "texto_pantalla": "DOOSRE WALE KA YEH HAAL KISNE KIYA? / EK AISI CHEEZ...",
+          "visual": "Siluetas de bebidas (té, café, refresco, jugo en caja) con relojes debajo."
+        },
+        {
+          "seg": "18-38",
+          "que_pasa": "Cita estudios médicos oficiales (AIIMS, JAMA) y estadísticas demoledoras en la población general y rural.",
+          "texto_pantalla": "50 STUDIES / HAR TEEN MEIN SE EK / 38.6%",
+          "visual": "Aparición de artículos médicos reales en pantalla, mapa con pines, cuadrícula de iconos de órganos y personas delgadas afectadas."
+        },
+        {
+          "seg": "38-46",
+          "que_pasa": "Explica la naturaleza silenciosa de la enfermedad: el hígado casi no tiene terminaciones de dolor y el daño avanza en silencio.",
+          "texto_pantalla": "DARD NA KE BARABAR / SAALON TAK CHUPCHAAP",
+          "visual": "Línea temporal con reloj que avanza años y el modelo del hígado degradándose con nódulos y cicatrices."
+        },
+        {
+          "seg": "46-65",
+          "que_pasa": "Explica el mecanismo biológico exacto: Glucosa vs Fructosa (la fructosa solo la procesa el hígado como si fuera etanol).",
+          "texto_pantalla": "FRUCTOSE / GLUCOSE / BOJH LIVER PE",
+          "visual": "Animación de cuchara con azúcar dividida en moléculas 3D, y células saturándose de gotas de grasa."
+        },
+        {
+          "seg": "65-75",
+          "que_pasa": "Desmiente mitos: panela, miel o jugos procesados tienen el mismo efecto por la sobrecarga sin fibra.",
+          "texto_pantalla": "GUD? SHAHD? / DIKKAT HAI ROZ KA TOTAL",
+          "visual": "Tarro de miel, jaggery/panela y un termómetro medidor de acumulación diaria de azúcar."
+        },
+        {
+          "seg": "75-82",
+          "que_pasa": "Aporta solución y esperanza: muestra un estudio clínico donde en 8 semanas se reduce la grasa drásticamente.",
+          "texto_pantalla": "ACHHI KHABAR? / 8 HAFTE MEIN...",
+          "visual": "Noticias médicas, calendario deshojando semanas y el hígado recuperando color sano."
+        },
+        {
+          "seg": "82-88",
+          "que_pasa": "Lanza la pregunta final de autoevaluación cotidiana para disparar comentarios.",
+          "texto_pantalla": "KITNE CUP CHAI? / KITNE CHAMMACH CHEENI?",
+          "visual": "Cucharada de azúcar vertiéndose en una taza de té humeante con signos de interrogación."
+        }
+      ],
+      "ritmo": "Rápido y continuo: cambio de elemento gráfico cada 1.5 - 2.5 segundos. Transiciones estilo recorte de papel (stop-motion digital) con capas superpuestas.",
+      "textos_pantalla": "Titulares condensados en mayúsculas estilo sello editorial (beige/rojo/amarillo sobre fondos marrones o contrastantes), destacando porcentajes y preguntas breves.",
+      "voz": "Narrador documental enérgico y firme, tono pedagógico y revelador, hablando directamente de 'tú'.",
+      "musica_sonidos": "Fondo rítmico sutil de suspenso documental mezclado con diseño sonoro foley hiperrealista (páginas hojeándose, tintineo de hielos, cortes de tijeras, tazas de cerámica).",
+      "cierre": "Pregunta de reflexión personal cotidiana invitando a comentar.",
+      "cta": "Comenta en los comentarios cuántas tazas tomas al día y cuántas cucharadas de azúcar le pones.",
+      "para_ugc": "Ideal para suplementos detox hepático, edulcorantes naturales (monk fruit/stevia), o apps de registro nutricional sustituyendo el final con 'así fue como reduje mi consumo con [Producto]'.",
+      "adaptacion": "Replicar en español abordando el hígado graso no alcohólico en América Latina / España: contrastar dos hígados (bebedor vs consumidor de refresco/zumos envasados), mostrar datos de prevalencia local, explicar visualmente la ruta metabólica de la fructosa y cerrar preguntando cuántas bebidas azucaradas consume la audiencia al día.",
+      "id": "7e4bcb",
+      "url": "https://www.youtube.com/shorts/lKkkz6FYcko",
+      "activo": true,
+      "fecha": "2027-01-01",
+      "usos": 0,
+      "titulo": "Daaru Nahi Peeta, Phir Bhi Fatty Liver? #shorts #ytshorts #facts #science #documentary #factsinhindi",
+      "vistas": 18613697,
+      "canal_origen": "Meanwhilefact"
+    }
+  ]
+}
