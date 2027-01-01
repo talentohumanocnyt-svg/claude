@@ -1,6 +1,49 @@
 {
   "videos": [
     {
+      "tag": "nutrizevita-es1-20270101-163022",
+      "canal": "nutrizevita-es1",
+      "canal_nombre": "Nutrizevita",
+      "titulo": "Comer 2 huevos al día: lo que le pasa a tu cuerpo en verdad",
+      "fecha": "2027-01-01T16:30:22.005887Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270101-163022/comer-2-huevos-al-dia-lo-que-le-pasa-a-t.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270101-163022/miniatura.jpg",
+      "descripcion": "Comer huevo todos los días: esto le pasa a tu cuerpo si consumes dos enteros a diario. Descubre los beneficios reales de su proteína y colina según la ciencia actual. ¿Tú cuántos huevos sueles comer por semana?\n\nMúsica: \"Movement Proposition\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#NutricionSaludable",
+        "#ComerHuevo",
+        "#MitosDeComida",
+        "#ReelsViral"
+      ],
+      "etiquetas": [
+        "comer huevo todos los dias",
+        "beneficios del huevo",
+        "cuantos huevos comer al dia",
+        "colesterol en el huevo",
+        "huevo para la memoria",
+        "proteina del huevo",
+        "nutricion facil en casa",
+        "mitos sobre el huevo",
+        "desayuno saludable con huevo",
+        "nutrizevita"
+      ],
+      "comentario_fijado": "¿Tú cuántos huevos te comes a la semana y cómo te gusta prepararlos? Te leo abajo 👇",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 26.7,
+      "idea": "20270101-005e85",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "transformacion_cotidiana",
+      "instagram": {
+        "error": "No hay Instagram profesional vinculado a la página de Facebook conectada"
+      },
+      "facebook": {
+        "id": "1224025149973452",
+        "url": "https://www.facebook.com/reel/1224025149973452",
+        "subido": "2027-01-01T16:30:34.571947+00:00"
+      }
+    },
+    {
       "tag": "crece-en-youtube-20270101-092043",
       "canal": "crece-en-youtube",
       "canal_nombre": "Crece en YouTube",
