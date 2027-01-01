@@ -70,11 +70,11 @@
       "referencias": [
         "https://www.facebook.com/reel/1472559511247291"
       ],
-      "auto": false,
-      "por_dia": 2,
-      "yt_horas": "12:30, 19:30",
+      "auto": true,
+      "por_dia": 3,
+      "yt_horas": "12:30,19:30",
       "yt_hora": "12:30",
-      "yt_publicar": "manual",
+      "yt_publicar": "auto",
       "yt_visibilidad": "public",
       "largos_semana": 0,
       "voz_ref": "data/voces/fisica-al-limite.mp3",
@@ -90,7 +90,8 @@
         "foto": "data/fotos/fisica-supervivencia-es1.jpg"
       },
       "efectos": "ninguno",
-      "enfoque": "facebook"
+      "enfoque": "facebook",
+      "auto_mejora": true
     },
     {
       "id": "atajo-ia-reviews-es1",
