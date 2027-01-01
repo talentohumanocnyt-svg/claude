@@ -1104,7 +1104,8 @@ def main():
                 sys.exit(1)
             return
         try:
-            info = meta.conectar({"id": cid}, p["code"], p["redirect"], p.get("pagina", ""))
+            c_ = next((x for x in canales() if x["id"] == cid), {})
+            info = meta.conectar({"id": cid}, p["code"], p["redirect"], p.get("pagina") or c_.get("fb_nombre") or c_.get("nombre", ""))  # la página que se llama como el canal
         except Exception as e:
             log("⚠", str(e)[:300])
             _marcar_canal(cid, {"meta_error": str(e)[:200]})
