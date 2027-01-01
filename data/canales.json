@@ -77,7 +77,15 @@
       "yt_visibilidad": "public",
       "largos_semana": 0,
       "voz_ref": "data/voces/fisica-al-limite.mp3",
-      "motor_3d": "blender"
+      "motor_3d": "blender",
+      "meta": {
+        "pagina": "Física al Límite",
+        "instagram": "",
+        "conectado": "2027-01-01",
+        "otras_paginas": [
+          "Nutrizevita"
+        ]
+      }
     },
     {
       "id": "atajo-ia-reviews-es1",
