@@ -1,6 +1,45 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20270101-174529",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Amber Tuccaro: La llamada antes de desaparecer",
+      "fecha": "2027-01-01T17:45:29.752561Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270101-174529/amber-tuccaro-la-llamada-antes-de-desapa.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270101-174529/miniatura.jpg",
+      "descripcion": "Amber Tuccaro: la aterradora llamada real que dejó grabada antes de desaparecer en un auto en Canadá. Su voz temblando reveló el engaño de un desconocido que jamás fue identificado. ¿Crees que el culpable aún vive en esa misma zona?\n\nMúsica: \"Long Note Four\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#misterio",
+        "#ambertuccaro",
+        "#casosreales"
+      ],
+      "etiquetas": [
+        "amber tuccaro",
+        "llamada amber tuccaro",
+        "casos reales de misterio",
+        "true crime en español",
+        "misterios sin resolver",
+        "desapariciones misteriosas",
+        "grabacion aterradora",
+        "el archivo de gust"
+      ],
+      "comentario_fijado": "¿Crees que la policía debió actuar más rápido al escuchar la llamada?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 30.2,
+      "idea": "20261227-4xrin0",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "317085",
+      "youtube": {
+        "id": "5-HCI9sDE5E",
+        "url": "https://youtube.com/shorts/5-HCI9sDE5E",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-01T17:45:34.172319Z"
+      }
+    },
+    {
       "tag": "nutrizevita-es1-20270101-163022",
       "canal": "nutrizevita-es1",
       "canal_nombre": "Nutrizevita",
