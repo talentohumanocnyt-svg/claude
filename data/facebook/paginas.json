@@ -53,7 +53,16 @@
       "auto": true,
       "referencias": [],
       "reels_por_dia": 0,
-      "meta": null,
+      "meta": {
+        "pagina": "Física al Límite",
+        "pagina_id": "1137183949485116",
+        "foto": "data/fotos/fbp-fisica-al-limite.jpg",
+        "instagram": "",
+        "conectado": "2027-01-01",
+        "otras_paginas": [
+          "Nutrizevita"
+        ]
+      },
       "meta_error": null
     }
   ]
