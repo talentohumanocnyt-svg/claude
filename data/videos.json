@@ -1,6 +1,34 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20270101-035803",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Si un carro te encandila de noche, haz esto",
+      "fecha": "2027-01-01T03:58:03.869223Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20270101-035803/si-un-carro-te-encandila-de-noche-haz-es.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20270101-035803/miniatura.jpg",
+      "descripcion": "De noche, las luces altas de un carro que viene de frente te dejan casi ciego unos segundos. A 60 km/h recorres 17 metros por segundo. Qué hacer para no atropellar a nadie.\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#seguridadvial",
+        "#fisica",
+        "#manejo",
+        "#noche"
+      ],
+      "etiquetas": [
+        "seguridadvial",
+        "fisica",
+        "manejo",
+        "noche"
+      ],
+      "comentario_fijado": "¿A ti te ha pasado? Cuéntame en qué ciudad.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 25.0,
+      "idea": "libre-d138e2",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "clips-virales-es1-20270101-024545",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
