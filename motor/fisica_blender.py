@@ -68,6 +68,7 @@ def _asegurar_blender():
 
 
 def generar(g, escenas_t, carpeta, canal):
+    log("🔑 Sketchfab: " + ("token listo" if os.environ.get("SKETCHFAB_TOKEN") else "sin token"))
     _asegurar_blender()
     nombre = g.get("_plantilla_3d") or "deslumbre"
     sub = Path(carpeta) / "blender"
