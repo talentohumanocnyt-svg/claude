@@ -8,7 +8,7 @@
         "creativa": false,
         "usar_guardado": false
       },
-      "yt_publicar": "manual",
+      "yt_publicar": "auto",
       "yt_visibilidad": "public",
       "duracion": 50,
       "estrategia": "replicar",
