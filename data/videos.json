@@ -103,7 +103,20 @@
         512.0,
         541.0
       ],
-      "por_que": "El momento de giro dramático de la película donde el dragón gigante rapta a Scales; pura adrenalina, suspenso y un gancho visual instantáneo sin spoilear el desenlace final."
+      "por_que": "El momento de giro dramático de la película donde el dragón gigante rapta a Scales; pura adrenalina, suspenso y un gancho visual instantáneo sin spoilear el desenlace final.",
+      "youtube": {
+        "id": "79PggW_-qp4",
+        "url": "https://youtube.com/shorts/79PggW_-qp4",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-01T02:51:51.116720Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7725665943658596359",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-01T02:51:56.146142Z"
+      },
+      "publicado_en": "2027-01-01T02:51:56.146881+00:00"
     },
     {
       "tag": "fisica-supervivencia-es1-20270101-022002",
@@ -418,7 +431,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7725662190855653396",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2027-01-01T02:37:42.530833Z"
+        "enviado": "2027-01-01T02:37:42.530833Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2027-01-01T02:37:42.531664+00:00"
     },
