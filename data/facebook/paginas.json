@@ -36,6 +36,25 @@
       },
       "meta_error": null,
       "reels_por_dia": 0
+    },
+    {
+      "id": "fisica-al-limite",
+      "nombre": "Física al Límite",
+      "nombre_fb": "Física al Límite",
+      "idioma": "es",
+      "tema": "física de supervivencia y datos que sorprenden: qué hacer en peligros de la calle, el agua y la naturaleza, qué le pasa a tu cuerpo en situaciones extremas, y física cotidiana explicada fácil",
+      "ejemplos": "",
+      "marca": "",
+      "por_dia": 10,
+      "imagenes": "mixto",
+      "hora_inicio": "07:00",
+      "hora_fin": "22:00",
+      "publicar": "auto",
+      "auto": true,
+      "referencias": [],
+      "reels_por_dia": 0,
+      "meta": null,
+      "meta_error": null
     }
   ]
 }
