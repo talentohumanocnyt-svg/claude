@@ -28,7 +28,8 @@ permissions:
 
 concurrency:
   # conectar cuentas y revisar conexiones va por su propio carril: no espera a que termine un video
-  group: ${{ contains(fromJSON('["tiktok_conectar","meta_conectar","chequeo"]'), inputs.accion) && format('fabrica-rapido-{0}', github.run_id) || 'fabrica' }}
+  # los videos 3D de Blender tardan ~2 h: van por su propio carril para no frenar lo demás
+  group: ${{ contains(fromJSON('["tiktok_conectar","meta_conectar","chequeo","publicar_ya"]'), inputs.accion) && format('fabrica-rapido-{0}', github.run_id) || (inputs.canal == 'fisica-supervivencia-es1' && inputs.accion == 'producir') && 'fabrica-3d' || 'fabrica' }}
   cancel-in-progress: false
 
 jobs:

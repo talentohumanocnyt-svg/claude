@@ -449,6 +449,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             continue
         limpio_ev.append(e)
     eventos = limpio_ev
+    if canal.get("efectos") == "ninguno":  # canal limpio como su referencia: solo voz y música, sin whooshes ni golpes
+        eventos = []
+        log("🔇 Sin efectos de sonido (como la referencia)")
     propios = {}
     for nombre in ("whoosh", "boom", "pop", "riser", "ding", "estatica"):
         r = repertorio.sonido_para(rep, nombre)
