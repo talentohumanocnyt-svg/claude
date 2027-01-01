@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270101-024521",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Entering The Dark Lair Of The Beast",
+      "fecha": "2027-01-01T02:45:21.746102Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270101-024521/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270101-024521/miniatura.jpg",
+      "descripcion": "Sintel tracks the beast into a glowing crystal cave, but the dragon awakens. Would you dare enter a dragon's lair?\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "FantasyAnimation",
+        "DragonEncounter",
+        "CGIAnimation",
+        "EpicScene",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 15.1,
+      "idea": "clip-jzw8zsv-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "pelea",
+      "gancho": "Sneaking Into The Dragon's Lair!",
+      "tramo": [
+        873.0,
+        888.1
+      ],
+      "por_que": "Comienza justo cuando Sintel se adentra sigilosamente en la cueva y encuentra una criatura, desatando una llamarada y tensión inmediata en los primeros 3 segundos."
+    },
+    {
       "tag": "clips-virales-es1-20270101-024451",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
