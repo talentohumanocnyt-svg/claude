@@ -65,7 +65,8 @@ def conectar(canal, code, redirect, pagina=""):
         or next((x for x in paginas if x.get("instagram_business_account")), paginas[0])
     ig = p.get("instagram_business_account") or {}
     _guardar(canal["id"], {"pagina_id": p["id"], "pagina": p["name"], "token": p["access_token"], "ig_id": ig.get("id"), "ig_usuario": ig.get("username")})
-    return {"pagina": p["name"], "instagram": ig.get("username") or "", "conectado": datetime.date.today().isoformat(),
+    return {"pagina": p["name"], "pagina_id": p["id"], "foto": f"https://graph.facebook.com/{p['id']}/picture?type=large",
+            "instagram": ig.get("username") or "", "conectado": datetime.date.today().isoformat(),
             "otras_paginas": [x["name"] for x in paginas if x["id"] != p["id"]]}
 
 

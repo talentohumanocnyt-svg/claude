@@ -85,9 +85,12 @@
         "conectado": "2027-01-01",
         "otras_paginas": [
           "Nutrizevita"
-        ]
+        ],
+        "pagina_id": "61591099697606",
+        "foto": "https://graph.facebook.com/61591099697606/picture?type=large"
       },
-      "efectos": "ninguno"
+      "efectos": "ninguno",
+      "enfoque": "facebook"
     },
     {
       "id": "atajo-ia-reviews-es1",

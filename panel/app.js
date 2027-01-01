@@ -228,9 +228,77 @@ async function cargarTodo() {
   CONFIG = (await leer('data/config.json', {})).data || {};
   if (!CANALES.find(c => c.id === activo) && CANALES[0]) activo = CANALES[0].id;
   pintarSelector();
+  cargarIdentidades().then(n => { pintarSelector(); if (n && ['canales', 'producir'].includes(vistaActual) && !$('.capa-modal')) irA(vistaActual); });
 }
 // cada canal con su color, para no confundirlos en ninguna pantalla
-function colorCanal(id) { let h = 0; for (const ch of String(id || '')) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 75% 58%)`; }
+function colorHash(id) { let h = 0; for (const ch of String(id || '')) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 75% 58%)`; }
+function colorCanal(id) { return COLORES[id] || colorHash(id); }
+// ---------- identidad de cada canal: su foto (de YouTube, TikTok o la página de Facebook) y su color ----------
+const COLORES = {};
+const enfoque = c => c?.enfoque || (c?.meta && !c?.youtube && !c?.tiktok ? 'facebook' : 'video');
+function fotoCanal(c) {
+  if (!c) return '';
+  const fb = c.meta?.foto || (c.meta?.pagina_id ? `https://graph.facebook.com/${c.meta.pagina_id}/picture?type=large` : '');
+  return enfoque(c) === 'facebook' ? (fb || c.youtube?.foto || '') : (c.youtube?.foto || fb || c.tiktok?.foto || '');
+}
+function iniciales(n) { return String(n || '?').split(/\s+/).filter(w => w.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?'; }
+function avatarCanal(c, tam = 40) {
+  const f = fotoCanal(c), col = colorCanal(c?.id);
+  return `<span class="avatar" style="width:${tam}px;height:${tam}px;font-size:${Math.round(tam * .38)}px;--c:${col};background-color:${col}">${esc(iniciales(c?.nombre))}${f ? `<img src="${esc(f)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`;
+}
+function leerColor(url) {  // color dominante (el más vivo) de la foto del canal
+  return new Promise(res => {
+    const img = new Image(); img.crossOrigin = 'anonymous'; img.referrerPolicy = 'no-referrer';
+    img.onload = () => { try {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 28; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, 28, 28);
+      const d = x.getImageData(0, 0, 28, 28).data; let mejor = null, pm = -1;
+      const cubos = {};
+      for (let i = 0; i < d.length; i += 4) { const [r, g, b] = [d[i], d[i + 1], d[i + 2]]; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx ? (mx - mn) / mx : 0;
+        if (mx < 45 || sat < .28) continue; const k = `${r >> 5}-${g >> 5}-${b >> 5}`; (cubos[k] ||= { n: 0, r: 0, g: 0, b: 0, s: 0 }); const q = cubos[k]; q.n++; q.r += r; q.g += g; q.b += b; q.s += sat; }
+      for (const q of Object.values(cubos)) { const p = q.n * (q.s / q.n) ** 2; if (p > pm) { pm = p; mejor = q; } }
+      if (!mejor) return res(null);
+      let [r, g, b] = [mejor.r / mejor.n, mejor.g / mejor.n, mejor.b / mejor.n]; const mx = Math.max(r, g, b); if (mx < 170) { const f = 170 / mx; r *= f; g *= f; b *= f; }
+      res(`rgb(${Math.min(255, r | 0)} ${Math.min(255, g | 0)} ${Math.min(255, b | 0)})`);
+    } catch { res(null); } };
+    img.onerror = () => res(null); img.src = url;
+  });
+}
+async function cargarIdentidades() {
+  let nuevos = 0;
+  await Promise.all(CANALES.map(async c => {
+    const f = fotoCanal(c); if (c.color) { COLORES[c.id] = c.color; return; } if (!f) return;
+    const k = 'col:' + c.id + ':' + f.slice(-40), guardado = LS.get(k);
+    if (guardado) { COLORES[c.id] = guardado; return; }
+    const col = await leerColor(f); if (col) { COLORES[c.id] = col; LS.set(k, col); nuevos++; }
+  }));
+  return nuevos;
+}
+function textoSobre(col) {  // negro o blanco según qué tan claro sea el color
+  const m = String(col).match(/\d+(\.\d+)?/g); if (!m) return '#07080c';
+  let [r, g, b] = m.map(Number); if (/hsl/.test(col)) return '#07080c';
+  return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#07080c' : '#ffffff';
+}
+function aplicarTema() {
+  const c = canal(), col = c ? colorCanal(c.id) : '#7CFF4F', R = document.documentElement.style;
+  R.setProperty('--canal', col); R.setProperty('--canal-txt', textoSobre(col)); R.setProperty('--canal-suave', `color-mix(in srgb, ${col} 16%, transparent)`);
+}
+function redesMini(c) {
+  return `<span class="redes-mini"><span class="red yt ${c.youtube ? 'on' : ''}" title="YouTube${c.youtube ? ': ' + esc(c.youtube.nombre) : ' sin conectar'}">▶</span><span class="red tt ${c.tiktok ? 'on' : ''}" title="TikTok${c.tiktok ? ': @' + esc(c.tiktok.nombre) : ' sin conectar'}">♪</span><span class="red ig ${c.meta?.instagram ? 'on' : ''}" title="Instagram${c.meta?.instagram ? ': @' + esc(c.meta.instagram) : ' sin conectar'}">◎</span><span class="red fb ${c.meta ? 'on' : ''}" title="Facebook${c.meta ? ': ' + esc(c.meta.pagina) : ' sin conectar'}">f</span></span>`;
+}
+function menuCanales(ancla) {
+  $('.menu-canales')?.remove();
+  const m = document.createElement('div'); m.className = 'menu-canales';
+  const item = c => `<button data-c="${c.id}" class="${c.id === activo ? 'sel' : ''}">${avatarCanal(c, 34)}<span><b>${esc(c.nombre)}</b><small>${esc(PL.idiomas[c.idioma] || c.idioma)} · ${esc((c.tema || '').slice(0, 34))}</small></span></button>`;
+  const v = CANALES.filter(c => enfoque(c) !== 'facebook'), f = CANALES.filter(c => enfoque(c) === 'facebook');
+  m.innerHTML = `${v.length ? `<h4>▶ YouTube y TikTok</h4>${v.map(item).join('')}` : ''}${f.length ? `<h4>📘 Páginas de Facebook</h4>${f.map(item).join('')}` : ''}
+    <button data-todos style="margin-top:6px;color:var(--suave)"><span class="avatar" style="width:34px;height:34px;--c:#555;background:var(--panel2);color:var(--texto)">＋</span><span><b>Ver todos los canales</b></span></button>`;
+  document.body.appendChild(m);
+  const r = ancla.getBoundingClientRect(); m.style.left = r.left + 'px'; m.style.top = (r.bottom + 6) + 'px';
+  if (r.bottom + m.offsetHeight > innerHeight) m.style.top = Math.max(8, r.top - m.offsetHeight - 6) + 'px';
+  $$('[data-c]', m).forEach(b => b.onclick = () => { activo = b.dataset.c; LS.set('canal', activo); m.remove(); pintarSelector(); irA(vistaActual === 'canales' ? 'producir' : vistaActual); });
+  $('[data-todos]', m).onclick = () => { m.remove(); irA('canales'); };
+  setTimeout(() => document.addEventListener('click', function fuera(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', fuera); } }), 0);
+}
 function marcaCanal(c, tam = 12) { return c ? `<span class="punto-canal" style="width:${tam}px;height:${tam}px;background:${colorCanal(c.id)}"></span>` : ''; }
 // la misma cuenta de YouTube/TikTok/Facebook conectada en otro canal
 function cuentaRepetida(c, red) {
@@ -246,6 +314,9 @@ function avisoRepetida(c, red) {
 }
 
 function pintarSelector() {
+  aplicarTema();
+  const bc = $('#cambiar-canal'), cc = canal();
+  if (bc) { bc.innerHTML = cc ? `${avatarCanal(cc, 38)}<span class="nom"><b>${esc(cc.nombre)}</b><small>${enfoque(cc) === 'facebook' ? '📘 Página de Facebook' : '▶ YouTube · TikTok'}</small></span>` : '<span class="nom"><b>Sin canales</b></span>'; bc.onclick = e => { e.stopPropagation(); if (CANALES.length) menuCanales(bc); }; }
   const s = $('#selcanal');
   const ca = CANALES.find(x => x.id === activo);
   s.style.borderLeft = ca ? `6px solid ${colorCanal(ca.id)}` : '';
@@ -282,7 +353,7 @@ let vistaActual = 'producir', VISTAS_VIVAS = [];
 const VISTAS = { producir: verProducir, calendario: () => verCalendario(), ideas: verIdeas, canales: verCanales, plantillas: verPlantillas, videos: verVideos, ajustes: verAjustes };
 function irA(v) {
   vistaActual = v;
-  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === (v === 'plantillas' ? 'canales' : v)));
+  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === (['plantillas', 'facebook'].includes(v) ? 'canales' : v)));
   VISTAS_VIVAS.forEach(x => x.destruir()); VISTAS_VIVAS = [];
   VISTAS[v]();
   window.scrollTo(0, 0);
@@ -312,22 +383,22 @@ function verProducir() {
     return;
   }
   const c = canal();
+  const vids = VIDEOS.filter(v => v.canal === c.id), semana = vids.filter(v => Date.now() - new Date(v.fecha) < 7 * 864e5).length;
+  const vistas = vids.reduce((a, v) => a + (v.youtube?.stats?.vistas || 0), 0);
   m.innerHTML = `${avisoConexion()}
-  <div class="tarjeta resalta canal-hero">
-    <div><div class="sub" style="margin:0 0 4px">Canal activo</div><h1>${esc(c.nombre)}</h1>
-      <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip">${esc(c.tema)}</span>
-      <span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}
-      <span class="chip ${c.estrategia === 'creativa' ? 'a' : ''}">${c.estrategia === 'creativa' ? 'Ideas creativas' : 'Replica lo viral'}</span>
-      ${c.auto ? `<span class="chip a">Automático ${c.por_dia || 1}/día</span>` : ''}
-      ${(c.clones || []).map(id => CANALES.find(x => x.id === id)).filter(Boolean).map(x => `<span class="chip a">🌎 + ${esc(PL.idiomas[x.idioma] || x.idioma)}</span>`).join('')}
-      ${c.youtube ? `<span class="chip v">▶ ${esc(c.youtube.nombre)}</span>` : ''}</div></div>
-    <div style="display:flex;flex-direction:column;gap:8px;min-width:240px">
+  <div class="hero">${avatarCanal(c, 86)}
+    <div><div class="sub" style="margin:0">${enfoque(c) === 'facebook' ? '📘 Página de Facebook' : '▶ Canal de shorts'} · ${esc(PL.idiomas[c.idioma] || c.idioma)}</div><h1>${esc(c.nombre)}</h1>
+      <div class="sub" style="margin:0 0 10px">${esc(c.tema || '')}</div>
+      <div class="fila">${redesMini(c)}<button class="btn mini" id="h-ajustes">⚙ Ajustes y conexiones</button></div></div>
+    <div class="acciones">
       <button class="btn pri gde" id="crear">🎬 Crear video ahora</button>
       <div class="fila"><select id="cant" style="width:auto"><option value="1">1 video</option><option value="2">2 videos</option><option value="3">3 videos</option><option value="5">5 videos</option></select>
       <button class="btn" id="mi-idea" style="flex:1">✍ Con mi idea</button></div>
       <button class="btn" id="crear-largo">🎞 Video largo + sus shorts</button>
     </div>
   </div>
+  <div class="kpis"><div class="kpi"><b>${vids.length}</b><small>videos hechos</small></div><div class="kpi"><b>${semana}</b><small>esta semana</small></div>
+    <div class="kpi"><b>${vistas.toLocaleString('es-CO')}</b><small>vistas en YouTube</small></div><div class="kpi"><b>${c.auto ? (c.por_dia || 1) + '/día' : 'Manual'}</b><small>${c.auto ? 'piloto automático' : 'produce cuando tú digas'}</small></div></div>
   <div id="caja-idea" class="tarjeta oculto" style="margin-top:12px"><label style="margin-top:0">¿De qué quieres el video? (un tema o una idea, como se la dirías a un editor)</label>
     <textarea id="txt-idea" placeholder="Ej: la verdadera razón por la que los faraones tenían mascotas"></textarea>
     <div class="fila" style="margin-top:10px"><button class="btn pri" id="crear-idea">Crear este video</button></div></div>
@@ -335,8 +406,8 @@ function verProducir() {
   <details class="tarjeta plegable" style="margin-top:12px"><summary><b>🎮 Editar un gameplay</b> <span class="ayuda">— tus grabaciones crudas convertidas en shorts</span></summary><p class="sub" style="margin:10px 0 10px">Sube tu grabación cruda a Drive (Compartir → «Cualquier persona con el enlace»), pega el enlace y di en qué enfocarse. La IA ve todo el video, saca los mejores momentos y los edita como shorts.</p>
     <div class="dos"><div><input type="url" id="gp-url" placeholder="https://drive.google.com/file/d/…"></div><div><input type="text" id="gp-tema" placeholder="Ej: las muertes más chistosas, el bug del pico, reacciones"></div></div>
     <div class="fila" style="margin-top:10px"><select id="gp-n" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="ayuda" style="margin:0">shorts</span><button class="btn pri" id="gp-ir">🎮 Editar gameplay</button></div></details>
-  <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>
-  <h2>Otros canales</h2><div class="grid" id="otros"></div>`;
+  <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>`;
+  $('#h-ajustes').onclick = () => editarCanal(c);
   $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
   $('#mi-idea').onclick = () => $('#caja-idea').classList.toggle('oculto');
   $('#gp-ir').onclick = e => conCarga(e.currentTarget, async () => {
@@ -346,10 +417,6 @@ function verProducir() {
   });
   $('#crear-largo').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea')?.value.trim() || ''; await lanzar({ accion: 'largo', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); toast(`🎞 Haciendo un video largo de ${c.largo_minutos || 10} min y ${c.shorts_por_largo || 4} shorts que llevan a él (tarda 40-90 min).`, 9000); });
   $('#crear-idea').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea').value.trim(); if (!t) throw new Error('Escribe la idea'); await lanzar({ accion: 'producir', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); $('#txt-idea').value = ''; toast('🚀 Produciendo tu idea'); });
-  $('#otros').innerHTML = CANALES.filter(x => x.id !== c.id).map(x => `<div class="tarjeta" style="border-top:4px solid ${colorCanal(x.id)}"><h3>${marcaCanal(x)} ${esc(x.nombre)}</h3><div class="chips"><span class="chip">${esc(PL.idiomas[x.idioma] || x.idioma)}</span><span class="chip v">${esc(nombreSub(x))}</span></div>
-    <div class="fila"><button class="btn mini pri" data-crear="${x.id}">🎬 Crear video</button><button class="btn mini" data-activar="${x.id}">Abrir</button></div></div>`).join('') || '<div class="sub">Solo tienes este canal. Crea más en la pestaña Canales.</div>';
-  $$('[data-crear]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: b.dataset.crear, idea: '', cantidad: '1' }); toast('🚀 En producción'); }));
-  $$('[data-activar]').forEach(b => b.onclick = () => { activo = b.dataset.activar; LS.set('canal', activo); pintarSelector(); irA('producir'); });
   if ($('#act-stats')) $('#act-stats').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'metricas', canal: '', idea: '', cantidad: '1' }); toast('📊 Actualizando vistas (1 min)…'); });
   pintarCola(); cargarRuns();
 }
@@ -567,24 +634,58 @@ async function pintarFormulas(c) {
 }
 
 // ================= CANALES =================
-function verCanales() {
+function tarjetaCanal(c) {
+  const col = colorCanal(c.id), f = fotoCanal(c), rep = ['youtube', 'tiktok', 'meta'].some(r => cuentaRepetida(c, r));
+  return `<div class="canal-card" data-abrir="${c.id}" style="--c:${col};${f ? `--foto:url('${esc(f)}')` : ''}">
+    <div class="banda"></div>${c.id === activo ? '<span class="activo-tag">● Abierto</span>' : ''}<button class="editar" data-ed="${c.id}" title="Ajustes del canal">⚙</button>
+    <div class="cuerpo">${avatarCanal(c, 60)}<h3>${esc(c.nombre)}</h3><div class="tema">${esc(c.tema || '')}</div>
+      <div class="pie">${redesMini(c)}<span style="flex:1"></span><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span>${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}${rep ? '<span class="chip r" title="La misma cuenta está en otro canal">⚠</span>' : ''}</div></div></div>`;
+}
+async function verCanales() {
   const m = $('main');
-  m.innerHTML = `<div class="fila" style="justify-content:space-between;margin-bottom:14px"><div><h1>Canales</h1><p class="sub">Cada canal tiene su tema, idioma, voz, estrategia y plantillas. Todo el contenido se hace según el canal.</p></div>
-  <div class="fila"><button class="btn" onclick="irA('plantillas')">🎨 Ver plantillas</button><button class="btn" id="btn-desc">🧭 Descubrir nichos</button><button class="btn" id="btn-clonar">🧲 Copiar un canal que funciona</button><button class="btn pri" id="nuevo">＋ Nuevo canal</button></div></div>
-  <div id="caja-clonar" class="tarjeta oculto" style="margin-bottom:14px"><b>🧲 Crear un canal a partir de otro que ya funciona</b>
-    <p class="ayuda" style="margin:4px 0 10px">Pega el enlace de un canal de YouTube o un perfil de TikTok. La IA lee sus videos, ve qué le da vistas y te arma un canal nuevo con el mismo formato y tipo de temas, en el idioma que elijas, con contenido propio (nunca copia sus videos). Queda en modo manual para que lo revises.</p>
+  const video = CANALES.filter(c => enfoque(c) !== 'facebook'), face = CANALES.filter(c => enfoque(c) === 'facebook');
+  m.innerHTML = `<div class="fila" style="justify-content:space-between;align-items:flex-end"><div><h1>Canales</h1><p class="sub" style="margin:0">Toca un canal para abrirlo. ⚙ para sus ajustes y conexiones.</p></div>
+  <div class="fila"><details class="mas-menu"><summary class="btn">⋯ Más</summary><div class="menu-canales" style="position:absolute;right:0;top:46px;width:270px">
+    <button id="btn-desc">🧭 <span><b>Descubrir nichos con IA</b><small>Temas con buen RPM y poca competencia</small></span></button>
+    <button id="btn-clonar">🧲 <span><b>Copiar un canal que funciona</b><small>Desde un enlace de YouTube o TikTok</small></span></button>
+    <button onclick="irA('plantillas')">🎨 <span><b>Plantillas de edición</b><small>Subtítulos y estilos</small></span></button></div></details>
+    <button class="btn pri" id="nuevo">＋ Nuevo canal</button></div></div>
+  <div id="caja-clonar" class="tarjeta oculto" style="margin-top:14px"><b>🧲 Crear un canal a partir de otro que ya funciona</b>
+    <p class="ayuda" style="margin:4px 0 10px">Pega el enlace de un canal de YouTube o un perfil de TikTok. La IA estudia qué le da vistas y te arma un canal con el mismo formato, con contenido propio. Queda en modo manual.</p>
     <div class="fila"><input type="url" id="cl-url" placeholder="https://www.youtube.com/@canal  o  https://www.tiktok.com/@usuario" style="flex:1;min-width:240px">
     <select id="cl-idi" style="width:auto">${Object.entries(PL.idiomas).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="btn pri" id="cl-ir">Crear canal</button></div></div>
-  <div class="grid" id="lista"></div><div id="nichos"></div>`;
-  $('#lista').innerHTML = CANALES.map(c => `<div class="tarjeta ${c.id === activo ? 'resalta' : ''}" style="border-top:4px solid ${colorCanal(c.id)}"><h3>${marcaCanal(c)} ${esc(c.nombre)}${c.id === activo ? ' <span class="chip v" style="font-size:11px">activo</span>' : ''}</h3><div class="sub" style="margin:0">${esc(c.tema)}</div>
-    <div class="chips"><span class="chip">${esc(PL.idiomas[c.idioma] || c.idioma)}</span><span class="chip v">${esc(nombreSub(c))}</span>${nombreEd(c) ? `<span class="chip v">${esc(nombreEd(c))}</span>` : ''}${c.auto ? `<span class="chip a">${c.por_dia || 1}/día</span>` : ''}${(c.referencias || []).length ? `<span class="chip a">🧲 ${c.referencias.length} referente${c.referencias.length > 1 ? 's' : ''}</span>` : ''}</div>
-    <div class="chips" style="margin-top:0">${c.youtube ? `<span class="chip ${cuentaRepetida(c, 'youtube') ? 'r' : 'v'}">▶ ${esc(c.youtube.nombre || 'YouTube')}</span>` : '<span class="chip">▶ sin YouTube</span>'}${c.tiktok ? `<span class="chip ${cuentaRepetida(c, 'tiktok') ? 'r' : 'v'}">📲 @${esc(c.tiktok.nombre || '')}</span>` : ''}${c.meta ? `<span class="chip ${cuentaRepetida(c, 'meta') ? 'r' : 'v'}">📘 ${esc(c.meta.pagina || '')}</span>` : ''}${['youtube', 'tiktok', 'meta'].some(r => cuentaRepetida(c, r)) ? '<span class="chip r">⚠ cuenta repetida</span>' : ''}</div>
-    <div class="fila"><button class="btn mini" data-ed="${c.id}">Editar</button><button class="btn mini" data-act="${c.id}">Usar este</button></div></div>`).join('') || '<div class="sub">Aún no tienes canales.</div>';
+  <div class="seccion-cab"><h2>▶ YouTube y TikTok</h2><span class="cuenta">${video.length}</span><span class="redes"><span class="red yt on">▶</span><span class="red tt on">♪</span></span></div>
+  <div class="canales-grid">${video.map(tarjetaCanal).join('')}<div class="canal-card nuevo" data-nuevo="video">＋ Nuevo canal de shorts</div></div>
+  <div class="seccion-cab"><h2>📘 Páginas de Facebook</h2><span class="cuenta" id="n-face">${face.length}</span><span class="redes"><span class="red fb on">f</span><span class="red ig on">◎</span></span></div>
+  <div class="canales-grid" id="grid-face">${face.map(tarjetaCanal).join('')}<div class="canal-card nuevo" data-nuevo="facebook">＋ Nueva página</div></div>
+  <p class="ayuda" style="margin-top:14px">Estar en una sección no limita nada: cualquier canal puede conectar YouTube, TikTok, Instagram y Facebook en ⚙.</p>
+  <div id="nichos"></div>`;
+  // páginas de posts con imágenes (Nutrizevita y las que crees) también viven aquí
+  try {
+    const pags = (await leer('data/facebook/paginas.json', { paginas: [] })).data.paginas || [];
+    const g = $('#grid-face'); if (g && pags.length) {
+      g.insertAdjacentHTML('afterbegin', pags.map(p => { const c = { id: 'fbp-' + p.id, nombre: p.nombre, meta: p.meta, enfoque: 'facebook' }; const col = colorCanal(c.id), f = fotoCanal(c);
+        return `<div class="canal-card" data-fbp="${esc(p.id)}" style="--c:${col};${f ? `--foto:url('${esc(f)}')` : ''}"><div class="banda"></div><span class="activo-tag">🖼 Posts con imágenes</span>
+        <div class="cuerpo">${avatarCanal(c, 60)}<h3>${esc(p.nombre)}</h3><div class="tema">${esc(p.tema || '')}</div><div class="pie">${redesMini(c)}<span style="flex:1"></span><span class="chip a">${p.por_dia || 30} posts/día</span></div></div></div>`; }).join(''));
+      $('#n-face').textContent = face.length + pags.length;
+      $$('[data-fbp]').forEach(b => b.onclick = () => { LS.set('fbpag', b.dataset.fbp); irA('facebook'); });
+    }
+  } catch (e) { console.warn(e); }
   $('#nuevo').onclick = () => editarCanal(null);
-  $$('[data-ed]').forEach(b => b.onclick = () => editarCanal(CANALES.find(c => c.id === b.dataset.ed)));
-  $$('[data-act]').forEach(b => b.onclick = () => { activo = b.dataset.act; LS.set('canal', activo); pintarSelector(); irA('producir'); });
-  $('#btn-desc').onclick = e => conCarga(e.currentTarget, descubrir);
-  $('#btn-clonar').onclick = () => $('#caja-clonar').classList.toggle('oculto');
+  $$('[data-nuevo]').forEach(b => b.onclick = e => {
+    if (b.dataset.nuevo !== 'facebook') return editarCanal({ enfoque: 'video' }, true);
+    e.stopPropagation(); $('.menu-canales.flota')?.remove();
+    const mm = document.createElement('div'); mm.className = 'menu-canales flota';
+    mm.innerHTML = `<h4>¿Qué tipo de página?</h4><button data-t="reels">🎬 <span><b>Página de Reels</b><small>Videos como Física al Límite</small></span></button><button data-t="posts">🖼 <span><b>Página de posts con imágenes</b><small>Como Nutrizevita, muchos posts al día</small></span></button>`;
+    document.body.appendChild(mm); const r = b.getBoundingClientRect(); mm.style.left = Math.min(r.left, innerWidth - 310) + 'px'; mm.style.top = Math.min(r.top + 20, innerHeight - mm.offsetHeight - 10) + 'px';
+    $('[data-t="reels"]', mm).onclick = () => { mm.remove(); editarCanal({ enfoque: 'facebook' }, true); };
+    $('[data-t="posts"]', mm).onclick = () => { mm.remove(); irA('facebook'); setTimeout(() => $('#fb-nueva')?.click(), 400); };
+    setTimeout(() => document.addEventListener('click', function f2(ev) { if (!mm.contains(ev.target)) { mm.remove(); document.removeEventListener('click', f2); } }), 0);
+  });
+  $$('[data-ed]').forEach(b => b.onclick = e => { e.stopPropagation(); editarCanal(CANALES.find(c => c.id === b.dataset.ed)); });
+  $$('[data-abrir]').forEach(b => b.onclick = () => { activo = b.dataset.abrir; LS.set('canal', activo); pintarSelector(); irA('producir'); });
+  $('#btn-desc').onclick = e => { $('.mas-menu').open = false; conCarga(e.currentTarget, descubrir); };
+  $('#btn-clonar').onclick = () => { $('.mas-menu').open = false; $('#caja-clonar').classList.toggle('oculto'); };
   $('#cl-ir').onclick = e => conCarga(e.currentTarget, async () => {
     const url = $('#cl-url').value.trim();
     if (!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|tiktok\.com)\//.test(url)) throw new Error('Pega el enlace de un canal de YouTube o un perfil de TikTok');
@@ -618,16 +719,17 @@ function editarCanal(c, nuevo = !c) {
   c.idioma ||= 'es'; c.plantilla ||= {}; c.plantilla.subtitulos ||= 'karaoke'; c.plantilla.edicion ||= 'dinamica';
   c.yt_publicar ||= 'manual'; c.yt_visibilidad ||= 'public';
   c.estilo_visual ||= 'real';
-  c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto'; c.sfx_tono ??= '';
+  c.enfoque ||= enfoque(c); c.duracion ||= 45; c.estrategia ||= 'replicar'; c.visual ||= 'auto'; c.por_dia ||= 1; c.velocidad ||= '+8%'; c.musica ||= 'auto'; c.sfx_tono ??= '';
   const existe = !!(c.id && CANALES.find(x => x.id === c.id));
   const capa = document.createElement('div'); capa.className = 'capa-modal';
   const op = (nombre, val, lista) => lista.map(([v, t, d]) => `<div class="opcion ${(c[nombre] ?? '') === v ? 'sel' : ''}" data-campo="${nombre}" data-val="${v}"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>`).join('');
-  capa.innerHTML = `<div class="modal" style="border-top:5px solid ${existe ? colorCanal(c.id) : 'var(--linea)'}"><div class="modal-cab"><div><h1 style="font-size:24px">${existe ? `${marcaCanal(c, 16)} ${esc(c.nombre)}` : 'Nuevo canal'}</h1>${existe ? '<div class="ayuda" style="margin:2px 0 0">Todo lo que cambies o conectes aquí es solo para este canal.</div>' : ''}</div><button class="btn mini" id="cerrar">✕</button></div>
+  capa.innerHTML = `<div class="modal" style="border-top:5px solid ${existe ? colorCanal(c.id) : 'var(--linea)'}"><div class="modal-cab"><div><h1 style="font-size:24px;display:flex;align-items:center;gap:12px">${existe ? `${avatarCanal(c, 44)} ${esc(c.nombre)}` : 'Nuevo canal'}</h1>${existe ? '<div class="ayuda" style="margin:2px 0 0">Todo lo que cambies o conectes aquí es solo para este canal.</div>' : ''}</div><button class="btn mini" id="cerrar">✕</button></div>
   <div class="editor"><div>
     <div class="pestanas" data-grupo="editor"><button data-t="b">📝 Básico</button><button data-t="e">🎨 Estilo</button><button data-t="r">📡 Redes</button><button data-t="p">🗓 Publicación</button><button data-t="i">🧠 IA y referentes</button></div>
     <section data-t="b">
     <div class="dos"><div><label>Nombre del canal</label><input type="text" id="f-nombre" value="${esc(c.nombre || '')}" placeholder="Ej: Historia Bestia"></div>
     <div><label>Idioma de publicación</label><select id="f-idioma">${Object.entries(PL.idiomas).map(([k, v]) => `<option value="${k}" ${c.idioma === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div>
+    <label>Sección</label><div class="opciones">${op('enfoque', 0, [['video', '▶ YouTube y TikTok', 'Canal de shorts'], ['facebook', '📘 Página de Facebook', 'Reels para una página']])}</div>
     <label>Tema / nicho (sé específico)</label><input type="text" id="f-tema" value="${esc(c.tema || '')}" placeholder="Ej: misterios reales de la historia antigua">
     <div class="dos"><div><label>Público</label><input type="text" id="f-publico" value="${esc(c.publico || '')}" placeholder="Ej: hombres 18-34 que aman los datos curiosos"></div>
     <div><label>Voz</label><select id="f-voz"></select></div></div>
@@ -658,21 +760,20 @@ function editarCanal(c, nuevo = !c) {
     <label>Efectos de sonido (de tu banco de sonidos)</label><div class="opciones">${op('sfx_tono', 0, [['', 'Automático', 'Según el tema del canal'], ['serio', 'Serios', 'Whoosh, booms, risers, suspenso'], ['chiste', 'Con memes', 'También vine boom, bonk, fahhh…']])}</div>
     <label>Música</label><div class="opciones">${op('musica', 0, [['auto', 'Automática', 'Tu Drive o música libre real'], ['libre', 'Música libre', 'Pistas reales CC BY'], ['generada', 'Generada', 'La del motor'], ['ninguna', 'Sin música', 'Solo voz y efectos']])}</div>
     </section><section data-t="r">
-    <label>YouTube</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero y luego lo conectas a YouTube.</div>' :
-      `<div class="fila" style="justify-content:space-between">${c.youtube ? `<div class="fila">${c.youtube.foto ? `<img src="${esc(c.youtube.foto)}" style="width:32px;height:32px;border-radius:50%">` : ''}<b>${esc(c.youtube.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}
-      <button class="btn mini" id="f-yt">${c.youtube ? 'Reconectar' : '▶ Conectar YouTube'}</button></div>${avisoRepetida(c, 'youtube')}`}
-      <label style="margin-top:12px">Cuándo publicar</label><div class="opciones">${op('yt_publicar', 0, [['manual', 'Con mi visto bueno', 'Reviso y toco «Subir»'], ['auto', 'Automático', 'Sube apenas sale el video']])}</div>
-      <label>Visibilidad</label><div class="opciones">${op('yt_visibilidad', 0, [['public', 'Público', 'Sale de una'], ['programado', 'Programado', 'A la hora que elijas'], ['unlisted', 'Oculto', 'Solo con enlace'], ['private', 'Privado', 'Solo tú']])}</div>
-      <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div>
-      <label>Horas para el calendario (separadas por coma)</label><input type="text" id="f-horas" value="${esc(c.yt_horas || c.yt_hora || '18:00')}" placeholder="12:00, 18:00, 21:00"><div class="ayuda">Si publicas varios al día, el calendario usa estas horas en orden.</div></div>
-    <label>TikTok</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
-      `<div class="fila" style="justify-content:space-between">${c.tiktok ? `<div class="fila"><b>${esc(c.tiktok.nombre)}</b><span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-tt">${c.tiktok ? 'Reconectar' : '📲 Conectar TikTok'}</button></div>${avisoRepetida(c, 'tiktok')}
-      <div class="ayuda" style="margin:8px 0 0">Antes de conectar, abre TikTok en este navegador con la cuenta de ESTE canal: TikTok usa la que tenga la sesión abierta.</div>`}
-      <label class="interruptor"><input type="checkbox" id="f-ttauto" ${c.tt_auto ? 'checked' : ''}><span></span><div><b>Enviar cada video a TikTok</b><div class="ayuda" style="margin:0">Llega a tu bandeja de TikTok como borrador: tocas la notificación, revisas y publicas. TikTok solo deja 5 borradores sin publicar en 24 h: si hay 5, los nuevos esperan y se mandan solos cuando publiques o descartes.</div></div></label></div>
-    <label>Instagram y Facebook Reels</label><div class="tarjeta" style="padding:12px">${!existe ? '<div class="ayuda" style="margin:0">Guarda el canal primero.</div>' :
-      `<div class="fila" style="justify-content:space-between">${c.meta ? `<div class="fila"><b>📘 ${esc(c.meta.pagina || '')}</b>${c.meta.instagram ? `<b>📸 @${esc(c.meta.instagram)}</b>` : ''}<span class="chip v">Conectado</span></div>` : '<span class="ayuda" style="margin:0">Sin conectar</span>'}<button class="btn mini" id="f-meta">${c.meta ? 'Reconectar' : '📸 Conectar Instagram y Facebook'}</button></div>
-      ${c.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(c.meta_error)}</div>` : ''}${avisoRepetida(c, 'meta')}`}
-      <label class="interruptor"><input type="checkbox" id="f-metaauto" ${c.meta_auto ? 'checked' : ''}><span></span><div><b>Publicar cada short también como Reel</b><div class="ayuda" style="margin:0">En Instagram y en la página de Facebook conectadas, apenas el video sale (necesita la app de Meta, Ajustes → paso 9).</div></div></label></div>
+    ${!existe ? '<div class="aviso">Guarda el canal primero y luego conectas sus cuentas.</div>' : `<div class="conexiones">
+      <div class="conexion"><span class="red yt ${c.youtube ? 'on' : ''}">▶</span><div class="txt"><b>${c.youtube ? esc(c.youtube.nombre) : 'YouTube'}</b><small>${c.youtube ? '● Conectado' : 'Sin conectar'}</small></div><button class="btn mini" id="f-yt">${c.youtube ? 'Cambiar' : 'Conectar'}</button></div>
+      <div class="conexion"><span class="red tt ${c.tiktok ? 'on' : ''}">♪</span><div class="txt"><b>${c.tiktok ? '@' + esc(c.tiktok.nombre) : 'TikTok'}</b><small>${c.tiktok ? '● Conectado' : 'Sin conectar'}</small></div><button class="btn mini" id="f-tt">${c.tiktok ? 'Cambiar' : 'Conectar'}</button></div>
+      <div class="conexion"><span class="red fb ${c.meta ? 'on' : ''}">f</span><div class="txt"><b>${c.meta ? esc(c.meta.pagina) : 'Página de Facebook'}</b><small>${c.meta ? '● Conectada' : 'Sin conectar'}</small></div><button class="btn mini" id="f-meta">${c.meta ? 'Cambiar' : 'Conectar'}</button></div>
+      <div class="conexion"><span class="red ig ${c.meta?.instagram ? 'on' : ''}">◎</span><div class="txt"><b>${c.meta?.instagram ? '@' + esc(c.meta.instagram) : 'Instagram'}</b><small>${c.meta?.instagram ? '● Conectado' : 'Se conecta junto con Facebook'}</small></div><button class="btn mini" id="f-meta2">${c.meta?.instagram ? 'Cambiar' : 'Conectar'}</button></div>
+    </div>
+    ${c.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(c.meta_error)}</div>` : ''}${avisoRepetida(c, 'youtube')}${avisoRepetida(c, 'tiktok')}${avisoRepetida(c, 'meta')}
+    <div class="ayuda">TikTok conecta la cuenta que tenga la sesión abierta en este navegador. Facebook escoge la página que se llama igual que este canal (o la que tenga Instagram).</div>`}
+    <label>Cuándo publicar en YouTube</label><div class="opciones">${op('yt_publicar', 0, [['manual', 'Con mi visto bueno', 'Reviso y toco «Subir»'], ['auto', 'Automático', 'Sube apenas sale el video']])}</div>
+    <label>Visibilidad en YouTube</label><div class="opciones">${op('yt_visibilidad', 0, [['public', 'Público', 'Sale de una'], ['programado', 'Programado', 'A la hora que elijas'], ['unlisted', 'Oculto', 'Solo con enlace'], ['private', 'Privado', 'Solo tú']])}</div>
+    <div id="caja-hora" class="${c.yt_visibilidad === 'programado' ? '' : 'oculto'}"><label>Hora de publicación (Colombia)</label><input type="time" id="f-hora" value="${esc(c.yt_hora || '18:00')}" style="width:auto;background:var(--panel2);border:1px solid var(--linea);border-radius:10px;padding:9px 12px"></div>
+    <label>Horas para el calendario (separadas por coma)</label><input type="text" id="f-horas" value="${esc(c.yt_horas || c.yt_hora || '18:00')}" placeholder="12:00, 18:00, 21:00">
+    <label class="interruptor"><input type="checkbox" id="f-ttauto" ${c.tt_auto ? 'checked' : ''}><span></span><div><b>Mandar cada video a TikTok</b><div class="ayuda" style="margin:0">Llega a tu bandeja de TikTok como borrador: abres la app, tocas la notificación y publicas. (Publicar directo necesita que TikTok apruebe la app.)</div></div></label>
+    <label class="interruptor"><input type="checkbox" id="f-metaauto" ${c.meta_auto ? 'checked' : ''}><span></span><div><b>Publicar cada video como Reel en Facebook e Instagram</b><div class="ayuda" style="margin:0">Apenas el video sale, en la página conectada.</div></div></label>
     </section><section data-t="p">
     <label>🎞 Videos largos (~10 min) + shorts que llevan a ellos</label><div class="tarjeta" style="padding:12px">
       <div class="dos"><div><label style="margin-top:0">Largos por semana</label><select id="f-lsem">${[0, 1, 2, 3].map(n => `<option value="${n}" ${(+c.largos_semana || 0) === n ? 'selected' : ''}>${n === 0 ? 'Ninguno' : n}</option>`).join('')}</select></div>
@@ -724,6 +825,7 @@ function editarCanal(c, nuevo = !c) {
     toast('🛍 Leyendo tu carpeta: fotos, videos e instrucciones (2-5 min). Vuelve a abrir el canal para ver los productos.', 9000);
   });
   if ($('#f-meta', capa)) $('#f-meta', capa).onclick = e => conCarga(e.currentTarget, async () => conectarMeta(c.id));
+  if ($('#f-meta2', capa)) $('#f-meta2', capa).onclick = e => conCarga(e.currentTarget, async () => conectarMeta(c.id));
   if ($('#f-yt', capa)) $('#f-yt', capa).onclick = e => conCarga(e.currentTarget, async () => conectarYouTube(c.id));
   $$('.opcion[data-pl]', capa).forEach(o => o.onclick = () => {
     c.plantilla[o.dataset.pl] = o.dataset.val; c.plantilla.creativa = false; c.plantilla.usar_guardado = false; $('#f-creativa', capa).checked = false; if ($('#f-fijo', capa)) $('#f-fijo', capa).checked = false;
