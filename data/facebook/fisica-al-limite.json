@@ -1,0 +1,264 @@
+{
+  "posts": [
+    {
+      "id": "270101-50b2c3",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "dato de supervivencia",
+      "plantilla": "franja",
+      "titulo": "SI CAES EN CORRIENTE DE RESACA:",
+      "texto": "Nunca nades directo a la orilla. Nada en paralelo a la playa para escapar del canal de baja presión.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ Luchar contra una corriente de retorno agota tu energía en menos de 3 minutos.\n🌊 Nada en paralelo hasta salir del flujo de agua y luego vuelve a la orilla flotando.\n¿Conocías este principio físico salvavidas? Etiqueta a quien vaya a la playa. #FisicaAlLimite #Supervivencia #DatosQueSalvanVidas",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-50b2c3.jpg",
+      "fb": {
+        "id": "122133805737369989",
+        "foto": "122133805737369989",
+        "publica": "2027-01-01T12:52-05:00"
+      }
+    },
+    {
+      "id": "270101-fd5053",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "qué le pasa a tu cuerpo",
+      "plantilla": "dato",
+      "titulo": "SHOCK POR AGUA HELADA",
+      "texto": "El contacto repentino con agua bajo 15°C activa el reflejo de jadeo: inhalas agua involuntariamente y tus vasos colapsan.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "💡 La tasa de transferencia térmica del agua líquida es 24 veces mayor que la del aire.\n⚠️ Tus pulmones inhalan por un arco reflejo incontrolable; el secreto es no nadar el primer minuto.\n¿Alguna vez te quedaste sin aire por el agua fría? Cuéntanos tu experiencia. #FisicaAlLimite #CienciaCuriosa #Supervivencia",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-fd5053.jpg",
+      "fb": {
+        "id": "122133805785369989",
+        "foto": "122133805785369989",
+        "publica": "2027-01-01T13:50-05:00"
+      }
+    },
+    {
+      "id": "270101-103774",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "física cotidiana",
+      "plantilla": "frase",
+      "titulo": "¿POR QUÉ EXPLOTA UN HUEVO EN EL MICROONDAS?",
+      "texto": "Las microondas sobrecalientan el agua interna más allá del punto de ebullición. Al pincharlo, vapor a alta presión detona violentamente.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ La cáscara y la membrana actúan como una caldera sellada sin válvula de escape.\n🍳 Al tocarlo o morderlo, la tensión superficial se quiebra y el agua vaporizada explota al instante.\n¿Te ha ocurrido alguna explosión extraña en la cocina? #FisicaFacil #CienciaCuriosa #FisicaAlLimite",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-103774.jpg",
+      "fb": {
+        "id": "122133805833369989",
+        "foto": "122133805833369989",
+        "publica": "2027-01-01T14:57-05:00"
+      }
+    },
+    {
+      "id": "270101-77f328",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "dato de supervivencia",
+      "plantilla": "sobre",
+      "titulo": "ASCENSOR EN CAÍDA LIBRE",
+      "texto": "No saltes antes del impacto. Acuéstate boca arriba en el suelo para distribuir la fuerza del impacto en toda tu superficie.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "💡 Saltar es inútil: no puedes contrarrestar físicamente una aceleración de caída libre con la fuerza de tus piernas.\n⚠️ Acostarte reparte la deceleración súbita entre todo tu cuerpo, evitando que la columna reciba toda la carga.\n¿Pensabas que saltar funcionaba? Comenta qué mito creías real. #Supervivencia #FisicaAlLimite #DatosQueSalvanVidas",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-77f328.jpg",
+      "fb": {
+        "id": "122133805887369989",
+        "foto": "122133805887369989",
+        "publica": "2027-01-01T15:40-05:00"
+      }
+    },
+    {
+      "id": "270101-63b33a",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "pregunta al público",
+      "plantilla": "sobre",
+      "titulo": "RAYOS EN CAMPO ABIERTO",
+      "texto": "¿Qué te salva la vida? Opción A: Acostarte plano en el pasto. Opción B: Agacharte en cuclillas juntando los talones.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚡ Si te acuestas en el suelo, la corriente crea una gran diferencia de potencial entre tu cabeza y tus pies.\n💡 La opción correcta es la B: disminuyes tu altura y evitas el voltaje de paso mortal.\n¿Cuál habrías elegido en medio de la tormenta? Vota en los comentarios. #FisicaAlLimite #Supervivencia #AprendeEnFacebook",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-63b33a.jpg",
+      "fb": {
+        "id": "122133805935369989",
+        "foto": "122133805935369989",
+        "publica": "2027-01-01T16:41-05:00"
+      }
+    },
+    {
+      "id": "270101-245d34",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "qué le pasa a tu cuerpo",
+      "plantilla": "dato",
+      "titulo": "DESCOMPRESIÓN EXPLOSIVA A 10.000 M",
+      "texto": "La caída súbita de presión atmosférica expande tus gases internos y reduce tu tiempo de conciencia útil a 15 segundos.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ Por la ley de Dalton, al caer la presión exterior el oxígeno ya no puede ingresar a tu torrente sanguíneo.\n💡 Tus pulmones vacían el oxígeno restante hacia la cabina en segundos, provocando un desmayo inmediato.\n¿Sabías por qué debes ponerte tu máscara antes de ayudar a otros? #FisicaAlLimite #CienciaCuriosa #Supervivencia",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-245d34.jpg",
+      "fb": {
+        "id": "122133805983369989",
+        "foto": "122133805983369989",
+        "publica": "2027-01-01T17:40-05:00"
+      }
+    },
+    {
+      "id": "270101-40b8ba",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "dato de supervivencia",
+      "plantilla": "franja",
+      "titulo": "SI CAES EN UN LAGO HELADO:",
+      "texto": "No intentes pararte. Sal rodando o arrastrándote boca abajo para repartir tu peso y no volver a quebrar el hielo.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "💡 La presión física es igual a la fuerza dividida entre la superficie de contacto.\n❄️ De pie concentras tu peso en centímetros cuadrados; rodando reduces el riesgo de que el hielo colapse otra vez.\n¿Sabías cómo actuar ante hielo quebradizo? Comparte este dato para salvar una vida. #FisicaAlLimite #Supervivencia #DatosQueSalvanVidas",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-40b8ba.jpg",
+      "fb": {
+        "id": "122133806049369989",
+        "foto": "122133806049369989",
+        "publica": "2027-01-01T18:27-05:00"
+      }
+    },
+    {
+      "id": "270101-637c07",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "física cotidiana",
+      "plantilla": "frase",
+      "titulo": "EL PELIGRO DEL ACUAPLANEO",
+      "texto": "A más de 80 km/h, una película fina de agua vence el peso del auto: tus neumáticos flotan sin fricción.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "🚗 La presión hidrodinámica del agua acumulada supera la adherencia del caucho contra el pavimento mojado.\n⚠️ Si te ocurre, jamás claves el freno: suelta el acelerador en línea recta hasta recuperar tracción.\n¿Alguna vez sentiste que tu auto flotaba bajo la lluvia? Cuéntanos. #FisicaFacil #FisicaAlLimite #CienciaCuriosa",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-637c07.jpg",
+      "fb": {
+        "id": "122133806097369989",
+        "foto": "122133806097369989",
+        "publica": "2027-01-01T19:19-05:00"
+      }
+    },
+    {
+      "id": "270101-1a5857",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "pregunta al público",
+      "plantilla": "franja",
+      "titulo": "FUEGO BAJO EL CAPÓ DEL AUTO",
+      "texto": "Ves humo saliendo del motor. ¿Qué haces? Opción A: Abrir el capó por completo. Opción B: Rociar extintor solo por la rendija.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "🔥 Abrir el capó permite el ingreso masivo de comburente (oxígeno) y genera una llamarada violenta inmediata.\n⚠️ La opción B sofoca el fuego sin alimentar la reacción química en cadena.\n¿Cuál de las dos opciones pensabas que era la adecuada? Te leemos en comentarios. #FisicaAlLimite #Supervivencia #AprendeEnFacebook",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-1a5857.jpg",
+      "fb": {
+        "id": "122133806187369989",
+        "foto": "122133806187369989",
+        "publica": "2027-01-01T20:14-05:00"
+      }
+    },
+    {
+      "id": "270101-2057bf",
+      "fecha": "2027-01-01T12:34-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "meme educativo",
+      "plantilla": "meme",
+      "titulo": "",
+      "texto": "",
+      "arriba": "TÚ: FRENÉ JUSTO A TIEMPO, ESTAMOS A SALVO.",
+      "abajo": "LA PRIMERA LEY DE NEWTON CON TU MOCHILA EN EL ASIENTO TRASERO:",
+      "pie": "💡 La inercia establece que un cuerpo conserva su velocidad hasta que una fuerza externa lo detenga.\n⚠️ A 60 km/h, cualquier objeto suelto dentro del vehículo impacta con la fuerza de un proyectil pesado.\n¿Qué objeto peligroso llevas suelto en tu auto ahora mismo? Confiesa abajo. #FisicaAlLimite #CienciaCuriosa #FisicaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270101-2057bf.jpg",
+      "fb": {
+        "id": "122133806295369989",
+        "foto": "122133806295369989",
+        "publica": "2027-01-01T21:09-05:00"
+      }
+    }
+  ],
+  "receta": {
+    "resumen": "Triunfan porque combinan el instinto de autopreservación con la curiosidad científica inmediata, usando ganchos de alto impacto visual y dilemas cotidianos. Presentan soluciones directas a peligros reales en segundos, lo que dispara los compartidos masivos y comentarios de debate en Facebook.",
+    "tipos": [
+      {
+        "tipo": "dato de supervivencia",
+        "como": "Imagen dramática de una situación de riesgo con un titular directo que indica la acción física contraintuitiva pero salvadora.",
+        "peso": 10,
+        "ejemplo_texto": "SI TU AUTO CAE AL AGUA: No intentes abrir la puerta de inmediato. Espera a que el agua llegue a tu pecho para igualar presiones."
+      },
+      {
+        "tipo": "qué le pasa a tu cuerpo",
+        "como": "Primer plano o corte anatómico que muestra el efecto de fuerzas físicas extremas en el organismo en tiempo real.",
+        "peso": 9,
+        "ejemplo_texto": "QUÉ OCURRE SI AGUANTAS LA RESPIRACIÓN AL ASCENDER EN EL AGUA: La ley de Boyle expande tus pulmones hasta reventarlos por la caída de presión."
+      },
+      {
+        "tipo": "física cotidiana",
+        "como": "Explicación sencilla de un fenómeno común que la gente interpreta erróneamente, respaldado por una regla física simple.",
+        "peso": 8,
+        "ejemplo_texto": "POR QUÉ UN RAYO SIEMPRE PREFIERE TU PARAGUAS: El efecto punta y la ionización del aire concentran la descarga en objetos afilados."
+      },
+      {
+        "tipo": "pregunta al público",
+        "como": "Dilema de supervivencia con dos opciones visuales A y B donde la física determina cuál te salva la vida.",
+        "peso": 7,
+        "ejemplo_texto": "¿CORRER O CAMINAR BAJO LA LLUVIA SIN MOJARTE? La física tiene la respuesta exacta. ¿Cuál eliges tú?"
+      },
+      {
+        "tipo": "meme educativo",
+        "como": "Formato de humor viral adaptado a la frustración con la inercia, la gravedad o la fricción en la vida diaria.",
+        "peso": 6,
+        "ejemplo_texto": "TÚ: Frené a tiempo, estamos a salvo. LA PRIMERA LEY DE NEWTON CON TU MOCHILA ATRÁS: Permíteme presentarme."
+      }
+    ],
+    "diseno": {
+      "plantillas": [
+        "franja",
+        "dato",
+        "sobre",
+        "meme",
+        "frase"
+      ],
+      "color_texto": "#FFFFFF",
+      "color_fondo": "#0F172A",
+      "color_acento": "#F59E0B",
+      "fuente": "Archivo Black",
+      "mayusculas": true,
+      "estilo_imagen": "Cinematic hyper-realistic photography, high drama natural disasters or physical phenomena, dramatic lighting, high contrast, clean composition with negative space for text, 8k resolution, documentary realism"
+    },
+    "tono": "Directo, urgente, pedagógico y fascinante; sin rodeos técnicos ni jerga académica aburrida.",
+    "largo_texto": "10 a 22 palabras",
+    "pie": "Gancho en primera línea que despierta miedo o asombro, 2 párrafos explicativos de 3 líneas con viñetas de emojis (⚠️, 💡, 🌊), y cierre con pregunta directa pidiendo al usuario etiquetar o comentar su experiencia.",
+    "hashtags": [
+      "#FisicaAlLimite",
+      "#Supervivencia",
+      "#CienciaCuriosa",
+      "#FisicaFacil",
+      "#DatosQueSalvanVidas",
+      "#AprendeEnFacebook"
+    ],
+    "evitar": [
+      "Heridas explícitas, sangre o gore que activen la censura de Facebook",
+      "Mitos o consejos falsos de supervivencia sin respaldo físico verificado",
+      "Bloques densos de texto en la imagen que arruinen el alcance algorítmico",
+      "Clickbait vacío sin dar la respuesta real en la publicación",
+      "Uso excesivo de tecnicismos y fórmulas matemáticas sin contexto"
+    ],
+    "fecha": "2027-01-01",
+    "con_ejemplos": 0
+  }
+}
