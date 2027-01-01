@@ -396,7 +396,7 @@ function verProducir() {
       <button class="btn pri gde" id="crear">🎬 Crear video ahora</button>
       <div class="fila"><select id="cant" style="width:auto"><option value="1">1 video</option><option value="2">2 videos</option><option value="3">3 videos</option><option value="5">5 videos</option></select>
       <button class="btn" id="mi-idea" style="flex:1">✍ Con mi idea</button></div>
-      <button class="btn" id="crear-largo">🎞 Video largo + sus shorts</button>
+      ${enfoque(c) === 'facebook' ? '<button class="btn" id="ir-posts">🖼 Posts con imágenes de la página</button>' : '<button class="btn" id="crear-largo">🎞 Video largo + sus shorts</button>'}
     </div>
   </div>
   <div class="kpis"><div class="kpi"><b>${vids.length}</b><small>videos hechos</small></div><div class="kpi"><b>${semana}</b><small>esta semana</small></div>
@@ -410,6 +410,13 @@ function verProducir() {
     <div class="fila" style="margin-top:10px"><select id="gp-n" style="width:auto">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="ayuda" style="margin:0">shorts</span><button class="btn pri" id="gp-ir">🎮 Editar gameplay</button></div></details>
   <h2>Producciones</h2><div class="cola" id="cola"><div class="sub">Cargando…</div></div>`;
   $('#h-ajustes').onclick = () => editarCanal(c);
+  if ($('#ir-posts')) $('#ir-posts').onclick = e => conCarga(e.currentTarget, async () => {
+    const pags = (await leer('data/facebook/paginas.json', { paginas: [] })).data.paginas || [];
+    const nom = (c.meta?.pagina || c.fb_nombre || c.nombre || '').toLowerCase();
+    const p = pags.find(x => (x.meta?.pagina || x.nombre_fb || x.nombre || '').toLowerCase() === nom);
+    if (p) { LS.set('fbpag', p.id); irA('facebook'); }
+    else { irA('facebook'); setTimeout(() => { $('#fb-nueva')?.click(); toast('Esta página todavía no hace posts con imágenes: llena el nombre y conéctala para activarlos.', 8000); }, 400); }
+  });
   $('#crear').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'producir', canal: c.id, idea: '', cantidad: $('#cant').value }); toast('🚀 En producción. Tarda unos 3 a 8 minutos por video.'); });
   $('#mi-idea').onclick = () => $('#caja-idea').classList.toggle('oculto');
   $('#gp-ir').onclick = e => conCarga(e.currentTarget, async () => {
@@ -417,7 +424,7 @@ function verProducir() {
     await lanzar({ accion: 'gameplay', canal: c.id, idea: JSON.stringify({ url, tema: $('#gp-tema').value.trim(), n: +$('#gp-n').value }), cantidad: '1' });
     toast('🎮 Editando tu gameplay (10-30 min según lo largo). Los clips aparecen en Videos.', 8000);
   });
-  $('#crear-largo').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea')?.value.trim() || ''; await lanzar({ accion: 'largo', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); toast(`🎞 Haciendo un video largo de ${c.largo_minutos || 10} min y ${c.shorts_por_largo || 4} shorts que llevan a él (tarda 40-90 min).`, 9000); });
+  if ($('#crear-largo')) $('#crear-largo').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea')?.value.trim() || ''; await lanzar({ accion: 'largo', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); toast(`🎞 Haciendo un video largo de ${c.largo_minutos || 10} min y ${c.shorts_por_largo || 4} shorts que llevan a él (tarda 40-90 min).`, 9000); });
   $('#crear-idea').onclick = e => conCarga(e.currentTarget, async () => { const t = $('#txt-idea').value.trim(); if (!t) throw new Error('Escribe la idea'); await lanzar({ accion: 'producir', canal: c.id, idea: t.slice(0, 300), cantidad: '1' }); $('#txt-idea').value = ''; toast('🚀 Produciendo tu idea'); });
   if ($('#act-stats')) $('#act-stats').onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'metricas', canal: '', idea: '', cantidad: '1' }); toast('📊 Actualizando vistas (1 min)…'); });
   pintarCola(); cargarRuns();
