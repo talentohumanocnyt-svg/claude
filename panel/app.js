@@ -355,7 +355,7 @@ let vistaActual = 'producir', VISTAS_VIVAS = [];
 const VISTAS = { producir: verProducir, calendario: () => verCalendario(), ideas: verIdeas, canales: verCanales, plantillas: verPlantillas, videos: verVideos, ajustes: verAjustes };
 function irA(v) {
   vistaActual = v;
-  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === (['plantillas', 'facebook'].includes(v) ? 'canales' : v)));
+  $$('nav button').forEach(b => b.classList.toggle('activo', b.dataset.v === (v === 'plantillas' ? 'estudio' : v === 'facebook' ? 'canales' : v)));
   VISTAS_VIVAS.forEach(x => x.destruir()); VISTAS_VIVAS = [];
   VISTAS[v]();
   window.scrollTo(0, 0);
@@ -657,7 +657,7 @@ async function verCanales() {
   <div class="fila"><details class="mas-menu"><summary class="btn">⋯ Más</summary><div class="menu-canales" style="position:absolute;right:0;top:46px;width:270px">
     <button id="btn-desc">🧭 <span><b>Descubrir nichos con IA</b><small>Temas con buen RPM y poca competencia</small></span></button>
     <button id="btn-clonar">🧲 <span><b>Copiar un canal que funciona</b><small>Desde un enlace de YouTube o TikTok</small></span></button>
-    <button onclick="irA('plantillas')">🎨 <span><b>Plantillas de edición</b><small>Subtítulos y estilos</small></span></button></div></details>
+    <button onclick="irA('estudio')">🎛 <span><b>Estudio de plantillas</b><small>Edita títulos, letras y ritmo en vivo</small></span></button></div></details>
     <button class="btn pri" id="nuevo">＋ Nuevo canal</button></div></div>
   <div id="caja-clonar" class="tarjeta oculto" style="margin-top:14px"><b>🧲 Crear un canal a partir de otro que ya funciona</b>
     <p class="ayuda" style="margin:4px 0 10px">Pega el enlace de un canal de YouTube o un perfil de TikTok. La IA estudia qué le da vistas y te arma un canal con el mismo formato, con contenido propio. Queda en modo manual.</p>

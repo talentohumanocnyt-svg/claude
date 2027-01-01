@@ -374,3 +374,26 @@ main{max-width:1180px;padding:28px 28px 90px}
   .lateral nav button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:9.5px;letter-spacing:-.1px}
   .lateral nav button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }
+/* estudio de plantillas */
+.estudio{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin-top:18px;align-items:start}
+.es-panel{display:flex;flex-direction:column;gap:12px}
+.es-grupo{padding:6px 16px 12px}
+.es-grupo>summary{cursor:pointer;font:700 15px var(--display);padding:10px 0;list-style:none}
+.es-grupo>summary::-webkit-details-marker{display:none}
+.es-grupo>summary:before{content:"▸ ";color:var(--canal)}
+.es-grupo[open]>summary:before{content:"▾ "}
+.es-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--linea);font-size:13.5px;color:var(--suave)}
+.es-fila.es-col{flex-direction:column;align-items:stretch;gap:6px}
+.es-fila b{color:var(--texto);font-weight:600;float:right}
+.es-fila input[type=range]{width:100%;accent-color:var(--canal)}
+.es-fila input[type=color]{width:44px;height:30px;padding:0;border:1px solid var(--linea);border-radius:8px;background:none;cursor:pointer}
+.es-fila input[type=checkbox]{width:20px;height:20px;accent-color:var(--canal)}
+.es-fuentes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.es-fuentes button{border:1px solid var(--linea);background:var(--panel2);color:var(--texto);border-radius:10px;padding:8px 4px;cursor:pointer;font-size:22px;line-height:1.1}
+.es-fuentes button small{display:block;font:500 10px var(--ui);color:var(--tenue);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-fuentes button.sel{border-color:var(--canal);background:var(--canal-suave)}
+.es-vista{position:sticky;top:20px;display:flex;flex-direction:column;gap:10px}
+.es-vista #es-tel{width:100%;max-width:330px;margin:0 auto}
+.es-acciones{display:flex;flex-direction:column;gap:8px}
+.es-bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+@media(max-width:860px){.estudio{grid-template-columns:1fr}.es-vista{position:static;order:-1}.es-vista #es-tel{max-width:230px}}
