@@ -363,9 +363,14 @@ main{max-width:1180px;padding:28px 28px 90px}
 .cambiar-canal .nom small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .canal-card .cuerpo .avatar{box-shadow:0 0 0 3px #0d0f15,0 0 0 5px color-mix(in srgb,var(--c) 55%,transparent)}
 .canal-card.nuevo{min-height:100%}
-.menu-canales button>span{min-width:0;flex:1}
+.menu-canales button>span:not(.avatar){min-width:0;flex:1}
 .menu-canales button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:860px){
   .lateral{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,11,16,.97)}
   .cambiar-canal{backdrop-filter:none;background:rgba(14,15,21,.97)}
+}
+@media(max-width:860px){
+  .lateral nav{overflow:hidden;gap:0}
+  .lateral nav button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:9.5px;letter-spacing:-.1px}
+  .lateral nav button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }

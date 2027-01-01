@@ -238,7 +238,9 @@ const COLORES = {};
 const enfoque = c => c?.enfoque || (c?.meta && !c?.youtube && !c?.tiktok ? 'facebook' : 'video');
 function fotoCanal(c) {
   if (!c) return '';
-  const fb = c.meta?.foto || (c.meta?.pagina_id ? `https://graph.facebook.com/${c.meta.pagina_id}/picture?type=large` : '');
+  const abs = u => u && !/^https?:/.test(u) ? `https://raw.githubusercontent.com/${REPO.o}/${REPO.r}/main/${u}` : u;
+  if (c.foto) return abs(c.foto);
+  const fb = abs(c.meta?.foto) || (c.meta?.pagina_id ? `https://graph.facebook.com/${c.meta.pagina_id}/picture?type=large` : '');
   return enfoque(c) === 'facebook' ? (fb || c.youtube?.foto || '') : (c.youtube?.foto || fb || c.tiktok?.foto || '');
 }
 function iniciales(n) { return String(n || '?').split(/\s+/).filter(w => w.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?'; }

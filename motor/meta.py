@@ -65,7 +65,18 @@ def conectar(canal, code, redirect, pagina=""):
         or next((x for x in paginas if x.get("instagram_business_account")), paginas[0])
     ig = p.get("instagram_business_account") or {}
     _guardar(canal["id"], {"pagina_id": p["id"], "pagina": p["name"], "token": p["access_token"], "ig_id": ig.get("id"), "ig_usuario": ig.get("username")})
-    return {"pagina": p["name"], "pagina_id": p["id"], "foto": f"https://graph.facebook.com/{p['id']}/picture?type=large",
+    foto = f"https://graph.facebook.com/{p['id']}/picture?type=large"
+    try:  # guardar la foto real de la página (la pública a veces sale como silueta)
+        from .util import DATA
+        u = requests.get(f"{G}/{p['id']}/picture", params={"type": "large", "redirect": "false", "access_token": p["access_token"]}, timeout=30).json()["data"]["url"]
+        img = requests.get(u, timeout=60).content
+        if len(img) > 2000:
+            (DATA / "fotos").mkdir(exist_ok=True)
+            (DATA / "fotos" / f"{canal['id']}.jpg").write_bytes(img)
+            foto = f"data/fotos/{canal['id']}.jpg"
+    except Exception:
+        pass
+    return {"pagina": p["name"], "pagina_id": p["id"], "foto": foto,
             "instagram": ig.get("username") or "", "conectado": datetime.date.today().isoformat(),
             "otras_paginas": [x["name"] for x in paginas if x["id"] != p["id"]]}
 

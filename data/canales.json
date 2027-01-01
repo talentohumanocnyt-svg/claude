@@ -87,7 +87,7 @@
           "Nutrizevita"
         ],
         "pagina_id": "61591099697606",
-        "foto": "https://graph.facebook.com/61591099697606/picture?type=large"
+        "foto": "data/fotos/fisica-supervivencia-es1.jpg"
       },
       "efectos": "ninguno",
       "enfoque": "facebook"
@@ -247,6 +247,50 @@
       },
       "voz_motor": "natural",
       "auto_mejora": true
+    },
+    {
+      "id": "nutrizevita-es1",
+      "nombre": "Nutrizevita",
+      "enfoque": "facebook",
+      "fb_nombre": "Nutrizevita",
+      "idioma": "es",
+      "tema": "nutrición viral para Reels: qué le pasa a tu cuerpo si comes (o dejas) X todos los días, alimentos que parecen sanos y no lo son, cuánta azúcar o sal tiene de verdad lo que comes, comparaciones de alimentos, mitos de la comida que casi todos creen y trucos fáciles de cocina saludable",
+      "publico": "hispanohablantes de 25 a 55 años en Facebook que quieren comer mejor sin dietas raras (sobre todo mamás y adultos que cocinan en casa)",
+      "notas": "Formato de Reel viral de Facebook: gancho en el primer segundo con una pregunta o dato que sorprende («Esto le pasa a tu cuerpo si comes 2 huevos al día», «Este jugo tiene más azúcar que una gaseosa»), luego 3-5 puntos rápidos y concretos con cifras reales, y cierre con una pregunta para comentar («¿Tú cuántos comes?»). Tono cercano, como una amiga que sabe de nutrición. Solo datos de fuentes serias (OMS, guías de nutrición); nada de curas milagrosas ni consejos médicos. Imágenes realistas y apetitosas de la comida y del cuerpo.",
+      "plantilla": {
+        "subtitulos": "pro",
+        "edicion": "documental",
+        "creativa": false,
+        "usar_guardado": false
+      },
+      "duracion": 35,
+      "estrategia": "replicar",
+      "visual": "ia",
+      "estilo_visual": "ia",
+      "velocidad": "+8%",
+      "musica": "auto",
+      "voz": "es-CO-SalomeNeural",
+      "cta": "",
+      "repertorio": "",
+      "efectos": "ninguno",
+      "bucle": false,
+      "auto": true,
+      "por_dia": 4,
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "yt_hora": "12:00",
+      "yt_horas": "07:00,12:00,17:00,20:30",
+      "yt_slot": 1,
+      "meta_auto": true,
+      "tt_auto": false,
+      "auto_mejora": false,
+      "clones": [],
+      "foto": "",
+      "referencias": [
+        "https://www.facebook.com/SomosRecetasCaseras/reels/",
+        "https://www.facebook.com/CocinandoRicoOficial/reels/",
+        "https://www.facebook.com/paulinacocina.net/reels/"
+      ]
     }
   ]
 }
