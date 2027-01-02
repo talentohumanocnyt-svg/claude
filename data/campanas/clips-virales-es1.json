@@ -117,7 +117,10 @@
       "fuentes": [
         "archive:title:(\"Night of the Living Dead\") AND year:1968",
         "archive:title:(\"House on Haunted Hill\") AND year:1959",
-        "archive:title:(\"Carnival of Souls\") AND year:1962"
+        "archive:title:(\"Carnival of Souls\") AND year:1962",
+        "archive:title:(\"Little Shop of Horrors\") AND year:1960",
+        "archive:title:(\"His Girl Friday\") AND year:1940",
+        "archive:title:(\"Last Man on Earth\") AND year:1964"
       ],
       "brief": "Contenido para HACER CRECER la cuenta. Escenas de películas de culto libres de derechos, contadas en español.",
       "hashtags": [

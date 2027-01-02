@@ -140,11 +140,19 @@ def narrar(clip, carpeta, k):
     return out
 
 
+def brillo(origen, a, b):
+    """Qué tan clara se ve la escena (0-255) y qué parte del tiempo está casi negra."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{b - a:.2f}", "-i", str(origen), "-vf", "fps=2,scale=160:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"], capture_output=True, text=True)
+    v = [float(x) for x in re.findall(r"YAVG=([\d.]+)", r.stdout)]
+    return (sum(v) / len(v), sum(x < 42 for x in v) / len(v)) if v else (90.0, 0.0)
+
+
 # ---------- elegir momentos ----------
 EXTRA = """ESTE CANAL CUENTA ESCENAS DE PELÍCULAS EN ESPAÑOL. Además:
 - narracion: lo que dice el narrador al empezar, encima de la escena: 10 a 18 palabras que ponen el contexto y la tensión (quiénes son, qué está en juego), sin contar el final.
 - cierre: 6 a 14 palabras al terminar: un dato real y comprobado de la película, o una opinión concreta con pregunta. Si no estás seguro del dato, usa opinión.
-- elige escenas que se entiendan con poco diálogo y mucha tensión, sorpresa o humor. Nada de gore ni desnudos.
+- elige escenas BIEN ILUMINADAS donde se vean las caras y pase algo: un susto, una pelea, un giro, una persecución, una respuesta graciosa. Prohibidas las escenas casi negras, de siluetas, o donde la gente está quieta sin que pase nada. Nada de gore ni desnudos ni acoso.
+- empieza cuando la acción ya arrancó y termina justo en el golpe de la escena.
 - el gancho, título y descripción en español latino. En la descripción di el nombre de la película y el año."""
 
 
@@ -228,6 +236,14 @@ def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
               f"[b]scale={W}:-2[v];[f][v]overlay=0:(H-h)/2-{int(H * 0.04)},"
               f"scale=w='2*trunc({W}*(1+{zoom})/2)':h='2*trunc({H}*(1+{zoom})/2)':eval=frame,crop={W}:{H},fps={FPS},format=yuv420p")
         sub["pos"] = 0.74
+    elif camp.get("espanol"):  # cine: cuadro grande y completo (no se cortan cabezas), letrero arriba y subtítulos abajo, con la luz levantada
+        luz, _ = brillo(origen, a, b)
+        g = min(1.75, max(1.0, 1 + (98 - luz) / 75))
+        fx = min(1, max(0, float(clip.get("foco_x", 0.5)))); alto = 1120
+        vf = (f"eq=gamma={g:.2f}:contrast=1.06,split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.10[f];"
+              f"[b]scale=-2:{alto},crop='min(iw,{W})':{alto}:'(iw-min(iw,{W}))*{fx:.3f}':0,unsharp=5:5:0.5[v];[f][v]overlay=(W-w)/2:{int(H * .205)},"
+              f"scale=w='2*trunc({W}*(1+{zoom})/2)':h='2*trunc({H}*(1+{zoom})/2)':eval=frame,crop={W}:{H},fps={FPS},format=yuv420p")
+        sub["pos"] = 0.76
     else:  # recorte vertical siguiendo la cara/acción
         fx = min(1, max(0, float(clip.get("foco_x", 0.5))))
         vf = (f"crop=w='min(iw,ih*9/16)':h=ih:x='(iw-min(iw,ih*9/16))*{fx:.3f}':y=0,scale={W}:{H},"
@@ -311,9 +327,14 @@ def hacer(canal, camp_id, n=5):
             run(["ffmpeg", "-y", "-v", "error", "-ss", str(corte), "-t", str(tramo), "-i", str(origen), "-vf", "scale=-2:360,fps=8", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31",
                  "-c:a", "aac", "-b:a", "48k", "-ac", "1", str(liviano)])
             log(f"✂ La IA está viendo «{origen.name}» ({dur / 60:.1f} min)…")
-            clips = momentos(subir_a_gemini(liviano), camp, n - len(hechos), tramo, [[u[0] - corte, u[1] - corte] for u in usados if u[1] > corte], aprendido)
+            clips = momentos(subir_a_gemini(liviano), camp, (n - len(hechos)) + (4 if camp.get("espanol") else 0), tramo, [[u[0] - corte, u[1] - corte] for u in usados if u[1] > corte], aprendido)
             for c in clips:
                 c["inicio"] += corte; c["fin"] += corte; c["golpes"] = [float(g) + corte for g in c.get("golpes", []) if isinstance(g, (int, float))]
+            if camp.get("espanol"):  # de los candidatos, fuera los que casi no se ven
+                luces = [(brillo(origen, c["inicio"], c["fin"]), c) for c in clips]
+                for (l, neg), c in luces:
+                    log(f"💡 {c.get('titulo', '')[:60]}: luz {l:.0f}, a oscuras {neg:.0%}")
+                clips = [c for (l, neg), c in luces if l >= 58 and neg <= .15][:n - len(hechos)]
             if not clips:
                 log("No encontré momentos nuevos en", origen.name)
                 continue
