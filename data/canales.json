@@ -346,7 +346,13 @@
       "referencias": [
         "https://www.tiktok.com/@barkoblox",
         "https://www.tiktok.com/@mr.dark813"
-      ]
+      ],
+      "yt_slot": 4,
+      "youtube": {
+        "id": "UCSMZWXiR7V4aJXBzshXvf6w",
+        "nombre": "El archivo de Guss",
+        "foto": "https://yt3.ggpht.com/4HWyMBwVMWU7PVWDJeM0oPHS3ojZ0bk6jJL46lBl3RzRD9ByEDAxRNSYKtTtUiEEQzZVO4DukQ=s88-c-k-c0x00ffffff-no-rj"
+      }
     }
   ]
 }
