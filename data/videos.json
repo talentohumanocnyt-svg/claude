@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-010736",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "The revelation of the dragon lands",
+      "fecha": "2027-01-02T01:07:36.420395Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-010736/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-010736/miniatura.jpg",
+      "descripcion": "She finally learns what she is seeking is closer than she thinks as an ancient weapon is passed down. Sintel © Blender Foundation | durian.blender.org | CC BY 3.0. Would you embark on this quest?\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "#SintelAnimation",
+        "#DragonQuest",
+        "#FantasyCinema",
+        "#BlenderFoundation",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 27.0,
+      "idea": "clip-jzw8zsv-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "historia",
+      "gancho": "You are closer than you know...",
+      "tramo": [
+        753.0,
+        780.0
+      ],
+      "por_que": "A mysterious lore revelation and visual transition into the ancient tree and dragon lands, creating intense narrative curiosity."
+    },
+    {
       "tag": "clips-virales-es1-20270102-010718",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
