@@ -773,6 +773,12 @@ def subir_pendientes(tags, canal_destino=""):
         if not reg or not c:
             log("No encontré el video o su canal:", tag)
             continue
+        subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], capture_output=True)  # por si otra corrida lo acaba de subir
+        fresco = next((v for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if v.get("tag") == tag), {})
+        if (fresco.get("youtube") or {}).get("url"):
+            log("Ya está en YouTube, no lo subo otra vez:", fresco["youtube"]["url"])
+            hechos += 1
+            continue
         if not youtube.conectado(c):
             actualizar_video(tag, {"youtube": {"error": "El canal no está conectado a YouTube"}})
             continue

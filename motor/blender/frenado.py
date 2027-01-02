@@ -107,7 +107,7 @@ def poner_toma(s, i, u, tl):
         y = Y_VE - 3.5 * (1 - u)
         s.carro(y); s.persona(4.7 - 2.6 * suave(u * 1.05), 0.75 * u * 2)
         s.mirar((-0.9 + 0.2 * u, Y_CRUCE + 5.6 - 0.5 * u, 1.35), (1.45, Y_CRUCE - 1.6, 1.1), 23)
-        meta['marca'] = s.proyectar((XC, y + 2.2, 0.9)); meta['deslumbre'] = 0.28
+        meta['marca'] = s.proyectar((XC, y + 2.2, 0.9)); meta['deslumbre'] = 0.1
     elif toma == 'pov':
         y = Y_VE + V50 * 0.45 * u
         s.carro(y); s.persona(2.1 - 0.55 * u, 1.5 + 0.5 * u)
@@ -138,7 +138,7 @@ def poner_toma(s, i, u, tl):
         y = Y_VE + recorrido(V30, 3)
         s.carro(y - 1.2); s.persona(2.0 - 3.0 * u, 2.2 + 1.4 * u)
         s.mirar((-3.0 + 0.5 * u, Y_CRUCE + 5.2, 1.5), (1.4, Y_CRUCE - 2.4, 0.95), 25)
-        meta['deslumbre'] = 0.2
+        meta['deslumbre'] = 0.04
     return meta
 
 

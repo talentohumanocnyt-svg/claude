@@ -18,5 +18,5 @@ FRENADO = [
     dict(toma='pov', texto='Tu cerebro tarda un segundo en mandar el pie al freno.', titulo='1 SEGUNDO'),
     dict(toma='reaccion', texto='En ese segundo ya recorriste catorce metros. Y todavía no has frenado.', etiqueta='14 m SIN FRENAR'),
     dict(toma='compara', texto='Pero a treinta, en esos mismos catorce metros, ya estarías detenido.', etiqueta='A 30: YA PARÓ', titulo2='A 30 = 13 m|A 50 = 28 m'),
-    dict(toma='final', texto='Por eso en el barrio se va a treinta.', titulo='EN EL BARRIO, A 30.'),
+    dict(toma='final', texto='Por eso en el barrio se va a treinta.', titulo='EN EL BARRIO|A 30'),
 ]

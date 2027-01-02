@@ -69,7 +69,8 @@ def escribir(txt, u_letras):
 def etiqueta(dr, txt, f, x, y, w, h, color=(255, 255, 255), alfa=255, punto=None):
     tw = dr.textlength(txt, font=f)
     pad = 14
-    bx = min(max(12, x - tw / 2 - pad), w - tw - 2 * pad - 12)
+    m = w * 0.07  # el montaje final recorta un poco los bordes
+    bx = min(max(m, x - tw / 2 - pad), w - tw - 2 * pad - m)
     by = min(max(12, y), h - f.size - 2 * pad - 12)
     dr.rounded_rectangle((bx, by, bx + tw + 2 * pad, by + f.size + 2 * pad), 10, fill=(8, 10, 18, int(alfa * 0.78)))
     dr.text((bx + pad, by + pad - 2), txt, font=f, fill=(*color, alfa))
