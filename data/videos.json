@@ -1,6 +1,46 @@
 {
   "videos": [
     {
+      "tag": "nutrizevita-es1-20270102-021316",
+      "canal": "nutrizevita-es1",
+      "canal_nombre": "Nutrizevita",
+      "titulo": "El truco del arroz frío para no elevar tu glucosa",
+      "fecha": "2027-01-02T02:13:16.718270Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270102-021316/el-truco-del-arroz-frio-para-no-elevar-t.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270102-021316/miniatura.jpg",
+      "descripcion": "El truco del arroz frío para no disparar tu glucosa. Enfriar el arroz cocinado en el refrigerador cambia su estructura a almidón resistente, reduciendo su impacto en la sangre. ¿Tú sabías este truco o siempre lo comes recién salido de la olla?\n\nMúsica: \"Movement Proposition\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#nutricionsaludable",
+        "#trucosdecocina",
+        "#glucosa",
+        "#almidonresistente"
+      ],
+      "etiquetas": [
+        "truco arroz frio glucosa",
+        "almidon resistente arroz",
+        "como bajar pico de glucosa arroz",
+        "arroz recalentado glucosa",
+        "nutricion sin dietas raras",
+        "comer carbohidratos sin subir de peso",
+        "arroz frio refrigerador almidon",
+        "consejos de nutricion faciles"
+      ],
+      "comentario_fijado": "¿Tú ya conocías el truco del almidón resistente o siempre lo comes recién hecho?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 29.0,
+      "idea": "20270101-db3733",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "hack_culinario_saludable",
+      "facebook": {
+        "id": "1492544283051881",
+        "url": "https://www.facebook.com/reel/1492544283051881",
+        "subido": "2027-01-02T02:13:29.535507+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T07:00-05:00"
+      }
+    },
+    {
       "tag": "fisica-supervivencia-es1-20270102-020213",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
