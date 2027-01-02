@@ -47,6 +47,19 @@ def bajar_fuente(url, carpeta):
         for doc in r.json().get("response", {}).get("docs", []):
             meta = requests.get(f"https://archive.org/metadata/{doc['identifier']}", timeout=60).json()
             mp4 = sorted((f for f in meta.get("files", []) if f.get("name", "").lower().endswith(".mp4")), key=lambda f: -int(f.get("size") or 0))
+            largo = lambda f: sum(float(x) * 60 ** i for i, x in enumerate(reversed(str(f.get("length") or "0").split(":"))))
+            cine = [f for f in mp4 if largo(f) > 2400]
+            if cine:  # película completa: se trae solo un pedazo de 20 min (bajarla entera desde archive.org tarda más de una hora)
+                import random
+                ini = random.randrange(120, int(largo(cine[0]) - 1300), 600)
+                dest = carpeta / f"{re.sub(r'[^A-Za-z0-9]', '', doc['identifier'])[:40]}-{ini}.mp4"
+                u = f"https://archive.org/download/{doc['identifier']}/{requests.utils.quote(cine[0]['name'])}"
+                log(f"🎞 {doc['identifier']}: minutos {ini // 60} a {ini // 60 + 20}")
+                r2 = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(ini), "-t", "1200", "-i", u, "-c:v", "copy", "-c:a", "aac", "-avoid_negative_ts", "make_zero", str(dest)], capture_output=True, text=True, timeout=1500)
+                if r2.returncode == 0 and dest.exists() and dest.stat().st_size > 5_000_000:
+                    return [dest]
+                log("⚠ no bajó ese pedazo:", r2.stderr[-200:]); dest.unlink(missing_ok=True)
+                continue
             if mp4 and int(mp4[0].get("size") or 0) < 1_500_000_000:
                 return bajar_fuente(f"https://archive.org/download/{doc['identifier']}/{requests.utils.quote(mp4[0]['name'])}", carpeta)
         raise RuntimeError("No encontré un video en archive.org con esa búsqueda")
