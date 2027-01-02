@@ -589,7 +589,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7726020165082613766",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2027-01-02T01:45:19.154843Z"
+        "enviado": "2027-01-02T01:45:19.154843Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2027-01-02T01:45:19.155716+00:00"
     },
@@ -1689,7 +1690,20 @@
         6,
         35
       ],
-      "por_que": "Resuelve directamente el rumor viral más grande sobre Elon Musk y Boxabl, generando alta retención y curiosidad inmediata."
+      "por_que": "Resuelve directamente el rumor viral más grande sobre Elon Musk y Boxabl, generando alta retención y curiosidad inmediata.",
+      "youtube": {
+        "id": "s75d6HrWzew",
+        "url": "https://youtube.com/shorts/s75d6HrWzew",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-02T14:47:44.223241Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7726221655424485396",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-02T14:47:50.854446Z"
+      },
+      "publicado_en": "2027-01-02T14:47:50.855197+00:00"
     },
     {
       "tag": "clips-virales-es1-20261230-011045",
