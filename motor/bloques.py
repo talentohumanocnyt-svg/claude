@@ -71,6 +71,28 @@ MODELO_REGLA = {"titulo": "SI DIGO UNA MENTIRA SE VA LA LUZ 😭", "texto_gancho
     X("Hoy me preguntaron si ya estoy bien. Y yo dije que sí.", "heroe", "calle", "noche", "general", [_F("sonrisa", "habla", emocion2="triste"), P("tio", "der", "brazos_cruzados", "triste"), P("vecina", "izq", "manos_cintura", "triste")], "heroe", efecto="apagon", enfasis=["sí"])]}
 
 
+MODELO_SILBON = {"titulo": "En este barrio el mototaxi de la noche es El Silbón", "texto_gancho": "", "musica": "divertida", "descripcion": "El espanto más temido de los Llanos consiguió trabajo en el Barrio La Bendición. Y le pusieron una multa.",
+  "hashtags": ["#elsilbon", "#leyendas", "#humorcolombiano", "#animacion", "#mototaxi"], "comentario_fijado": "¿Tú te montarías con El Silbón por mil pesos?",
+  "escenas": [
+    X("En este barrio, el único mototaxi que trabaja de noche es El Silbón.", "heroe", "calle", "noche", "general", [P("silbon", "der", "saluda", "sonrisa"), P("heroe", "izq", "habla", "sonrisa")], "silbon", "MOTOTAXI EL SILBÓN", enfasis=["Silbón"]),
+    X("Al principio la gente corría.", "heroe", "calle", "noche", "dos", [P("vecina", "izq", "se_asusta", "miedo"), P("nino", "der", "corre", "miedo")], "vecina", enfasis=["corría"]),
+    X("Hasta que preguntaron cuánto cobraba.", "heroe", "calle", "noche", "medio", [P("vecina", "centro", "piensa", "picaro")], "vecina", enfasis=["cobraba"]),
+    X("Mil pesos. Y el saco de huesos va en las piernas.", "silbon", "calle", "noche", "contrapicado", [P("silbon", "centro", "habla", "sonrisa")], "silbon", enfasis=["huesos"]),
+    X("El problema es el silbido. Si se oye cerquita, es que está lejos.", "heroe", "calle", "noche", "primer_plano", [P("heroe", "centro", "habla", "sonrisa")], "heroe", enfasis=["lejos"]),
+    X("Y si se oye lejos, ya está en la puerta.", "heroe", "sala", "noche", "dos", [P("tio", "izq", "sentado", "feliz", "sorpresa"), P("silbon", "der", "saluda", "sonrisa", mira="izq")], "silbon", enfasis=["puerta"]),
+    X("¡Yo lo oí lejísimos y me metí a bañar!", "tio", "calle", "dia", "medio", [P("tio", "centro", "se_asusta", "rabia")], "tio", enfasis=["bañar"]),
+    X("Una noche lo paró la policía.", "heroe", "calle", "noche", "dos", [P("policia", "izq", "senala", "rabia", mira="der"), P("silbon", "der", "quieto", "miedo", mira="izq")], "policia", enfasis=["policía"]),
+    X("Papeles, caballero.", "policia", "calle", "noche", "contrapicado", [P("policia", "centro", "manos_cintura", "rabia")], "policia", enfasis=["Papeles"]),
+    X("Señor agente, yo estoy muerto hace doscientos años.", "silbon", "calle", "noche", "primer_plano", [P("silbon", "centro", "habla", "miedo")], "silbon", enfasis=["muerto"]),
+    X("Entonces tiene la licencia vencida.", "policia", "calle", "noche", "primer_plano", [P("policia", "centro", "brazos_cruzados", "picaro")], "policia", enfasis=["vencida"]),
+    X("Le pusieron la multa. Y el espanto se puso a llorar.", "heroe", "calle", "noche", "aleja", [P("silbon", "der", "llora", "llanto"), P("nino", "izq", "quieto", "triste")], "silbon", "MULTA: 200 AÑOS SIN LICENCIA", efecto="lagrimas", enfasis=["multa"]),
+    X("A mi abuela le dio lástima y lo sentó a comer.", "heroe", "sala", "noche", "dos", [P("abuela", "izq", "muestra", "sonrisa", mano="arepa", mira="der"), P("silbon", "der", "sentado", "triste", mira="izq")], "abuela", enfasis=["lástima"]),
+    X("Come, mijo, que estás en los huesos.", "abuela", "sala", "noche", "primer_plano", [P("abuela", "centro", "habla", "sonrisa")], "abuela", enfasis=["huesos"]),
+    X("Y del susto de esa multa, los demás mototaxis ya no salen. Por eso,", "heroe", "calle", "noche", "general", [P("silbon", "der", "saluda", "sonrisa"), P("heroe", "izq", "habla", "sonrisa")], "silbon", "MOTOTAXI EL SILBÓN", enfasis=["susto"])]}
+for _i, _s in ((1, "susto"), (5, "ding"), (8, "suspenso"), (11, "caja")):
+    MODELO_SILBON["escenas"][_i]["sonido"] = _s
+
+
 REGLAS = {"barrio": """CÓMO ES UNA HISTORIA QUE FUNCIONA (formato BARRIO, comedia)
 - Primera frase, máximo 11 palabras, «En este barrio…» con UNA regla absurda (o un espanto de leyenda con un problema de gente común).
 - Cada escena empeora la anterior por culpa de la solución: problema → alguien lo arregla → el arreglo sale peor. Cero relleno, cero explicaciones.
@@ -90,8 +112,8 @@ REGLAS = {"barrio": """CÓMO ES UNA HISTORIA QUE FUNCIONA (formato BARRIO, comed
 def _prompt(canal, idea):
     formato = idea.get("formato") or "barrio"; narra = idea.get("narra") or "heroe"
     dic = lambda d: "; ".join(f"{k} ({v})" for k, v in d.items())
-    m = MODELO_REGLA if formato == "regla" else MODELO
-    ej = json.dumps({"titulo": m["titulo"], "musica": m.get("musica", "divertida"), "escenas": m["escenas"] if formato == "regla" else m["escenas"][:9] + m["escenas"][-3:]}, ensure_ascii=False)
+    m = MODELO_REGLA if formato == "regla" else MODELO_SILBON
+    ej = json.dumps({"titulo": m["titulo"], "musica": m.get("musica", "divertida"), "escenas": m["escenas"]}, ensure_ascii=False)
     estructura = REGLAS[formato].replace("{narra}", f'"{narra}": {EL.ELENCO[narra]["desc"]}')
     hechas = "; ".join(canal.get("_hechas") or [])
     return f"""Eres guionista y director de una serie animada corta del Caribe colombiano: el «Barrio La Bendición». Contado en serio, en costeño de verdad pero que se entienda en toda Latinoamérica.
@@ -172,17 +194,37 @@ def guion(canal, idea):
         return validar(json.loads(json.dumps(MODELO)))
     if re.search(r"mentira.*se va la luz", str(idea.get("titulo", "")).lower()):
         return validar(json.loads(json.dumps(MODELO_REGLA)))
+    if re.search(r"silb[oó]n.*mototax|mototax.*silb[oó]n", str(idea.get("titulo", "")).lower()):
+        return validar(json.loads(json.dumps(MODELO_SILBON)))
     from . import gemini
     from .util import DATA, leer_json
     canal = {**canal, "_hechas": [i["titulo"] for i in (leer_json(DATA / "ideas" / f"{canal['id']}.json", {"ideas": []}) or {"ideas": []})["ideas"] if i.get("estado") == "hecho"][-40:]}
     narra = idea.get("narra") if idea.get("narra") in EL.ELENCO else "heroe"
     p = _prompt(canal, idea)
-    g = gemini.generar(p, temperatura=1.0)
-    try:  # segunda pasada: un editor exigente aprieta los chistes antes de gastar horas de render
-        g2 = gemini.texto_json(p + "\n\nBORRADOR:\n" + json.dumps(g, ensure_ascii=False) + "\n\nEres el editor más exigente de comedia. Reescribe el borrador completo: quita lo predecible, sube la apuesta en cada escena, afila el remate, comprueba que la última frase empalme con la primera (léelas seguidas) y revisa que la imagen muestre literalmente lo que se dice. Devuelve el JSON completo en el mismo formato.", temperatura=.8)
-        if len(g2.get("escenas", [])) >= 10: g = g2
-    except Exception as e:
-        log("Sin segunda pasada del guion:", str(e)[:120])
+    dic1 = lambda r: next((x for x in r if isinstance(x, dict) and x.get("escenas")), {}) if isinstance(r, list) else (r or {})
+    leer = lambda g: "\n".join(f"{k + 1}. [{(e.get('habla') or narra)}] {e.get('texto')}" + (f" (letrero: {e['toma'].get('letrero')})" if (e.get("toma") or {}).get("letrero") else "") for k, e in enumerate(g.get("escenas") or []))
+    mejor, nota_m = None, -1
+    for intento in range(4):  # render de 2 horas: antes, un editor corrige y un jurado que solo lee la historia le pone nota
+        g = dic1(gemini.generar(p, temperatura=1.0))
+        if len(g.get("escenas") or []) < 8:
+            continue
+        try:
+            g2 = dic1(gemini.generar(p + "\n\nBORRADOR:\n" + json.dumps(g, ensure_ascii=False) + "\n\nEres el editor más exigente de la serie. Reescribe el borrador completo: que cada escena sea consecuencia de la anterior, que cada personaje hable según su oficio, quita lo que no se entienda o no dé risa, afila el remate, comprueba que la última frase empalme con la primera (léelas seguidas) y que la imagen muestre literalmente lo que se dice. Los letreros solo dicen algo que existiría en ese barrio. Devuelve el JSON completo en el mismo formato.", temperatura=.8))
+            if len(g2.get("escenas") or []) >= 10: g = g2
+        except Exception as e:
+            log("Sin segunda pasada del guion:", str(e)[:120])
+        try:
+            r = gemini.generar("Eres un espectador latinoamericano que ve este Short por primera vez, y eres difícil de impresionar. EJEMPLO QUE MERECE 9:\n" + leer(MODELO_REGLA if idea.get("formato") == "regla" else MODELO_SILBON)
+                               + "\n\nHISTORIA A CALIFICAR:\n" + leer(g) + "\n\nPon nota de 0 a 10: ¿se entiende la regla de una?, ¿cada escena es consecuencia de la anterior?, ¿las frases tienen gramática y sentido?, ¿el remate sorprende?, ¿el final empalma con el principio? Si una sola frase no tiene sentido, máximo 5. Responde SOLO JSON {\"nota\": número, \"falla\": \"lo peor, en una frase\"}", temperatura=.2)
+            r = r[0] if isinstance(r, list) else r
+            nota = float(r.get("nota") or 0); log(f"📝 guion {intento + 1}: nota {nota} · {str(r.get('falla'))[:140]}")
+        except Exception as e:
+            log("Sin jurado del guion:", str(e)[:120]); nota = 0
+        if nota > nota_m: mejor, nota_m = g, nota
+        if nota >= 8: break
+    if nota_m < 7:
+        raise RuntimeError(f"Ningún guion del Barrio pasó el filtro de calidad (mejor nota {nota_m}); no gasto el render")
+    g = mejor
     return validar(g, narra)
 
 

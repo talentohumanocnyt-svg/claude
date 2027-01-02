@@ -29,7 +29,8 @@
       "estado": "pendiente",
       "puntaje": 98,
       "creada": "2027-01-02T01:00:00Z",
-      "referencia": "idea propia"
+      "referencia": "idea propia",
+      "formato": "barrio"
     },
     {
       "id": "barrio-03",

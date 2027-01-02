@@ -997,6 +997,8 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
     hechos = 0
     borrador = idea_arg.endswith("|borrador")  # se hace y queda en Videos, sin publicarse en ninguna parte
     idea_arg = idea_arg.removesuffix("|borrador")
+    if idea_arg.endswith("|auto"):  # un tema concreto, pero publicado a la siguiente hora libre
+        idea_arg, programar = idea_arg.removesuffix("|auto"), True
     if idea_arg == "auto":  # lo mandó el piloto: tema automático y publicación a la siguiente hora libre del canal
         idea_arg, programar = "", True
     for n in range(cantidad):
