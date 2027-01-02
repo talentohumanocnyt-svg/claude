@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-011934",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Inside the 170,000 Pre-Order Boxabl Casita Layout",
+      "fecha": "2027-01-02T01:19:34.276909Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-011934/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-011934/miniatura.jpg",
+      "descripcion": "Tour the smart quadrant layout of the Boxabl Casita featuring a full queen-size bed. Would you live in this prefab home?\n\n@boxabl",
+      "hashtags": [
+        "#boxabl",
+        "#casita",
+        "#tinyhome",
+        "#prefab",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 45.0,
+      "idea": "clip-lwvh2lk-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Why 170,000 people ordered this folding house",
+      "tramo": [
+        54.0,
+        99.0
+      ],
+      "por_que": "The mention of 170,000 pre-orders provides massive social proof and curiosity, while the interior walkthrough demonstrates that nothing is compromised on size."
+    },
+    {
       "tag": "clips-virales-es1-20270102-010736",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
