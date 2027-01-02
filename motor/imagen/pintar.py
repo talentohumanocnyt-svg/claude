@@ -10,7 +10,11 @@ p = StableDiffusionXLPipeline.from_pretrained("Lykon/dreamshaper-xl-lightning", 
 p.scheduler = DPMSolverSinglestepScheduler.from_config(p.scheduler.config, use_karras_sigmas=True, lower_order_final=True)
 p.vae.to(torch.float32); p.vae.enable_tiling(); p.set_progress_bar_config(disable=True)
 print("modelo listo", round(time.time() - t), "s", flush=True)
+t_ini = time.time()
 for k, x in enumerate(trab):
+    if x.get("extra") and time.time() - t_ini > 45 * 60:  # en un computador lento se queda con la primera opción de cada frase
+        print("imagen: tope de tiempo, sin segundas opciones", flush=True)
+        break
     t = time.time()
     g = torch.Generator("cpu").manual_seed(int(x["semilla"]))
     with torch.inference_mode():

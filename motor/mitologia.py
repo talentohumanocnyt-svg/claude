@@ -68,8 +68,8 @@ def imagenes(g, carpeta, opciones=2):
     """Dos pinturas por frase con el generador propio (gratis, sin cupo, ~75 s cada una); la IA mira las dos y deja la que cuenta la frase."""
     from . import imagen
     esc = g["escenas"]
-    trab = [{"prompt": e["visual"]["prompt_ia"] + PINCEL, "salida": Path(carpeta) / f"mito_{i:02d}_{k}.jpg", "semilla": 900 + i * 13 + k * 501} for i, e in enumerate(esc) for k in range(opciones)]
-    imagen.pintar(trab, carpeta)
+    ruta = lambda i, k: Path(carpeta) / f"mito_{i:02d}_{k}.jpg"
+    imagen.pintar([{"prompt": e["visual"]["prompt_ia"] + PINCEL, "salida": ruta(i, k), "semilla": 900 + i * 13 + k * 501, "extra": k > 0} for k in range(opciones) for i, e in enumerate(esc)], carpeta)
     eleg = [0] * len(esc)
     try:
         from . import gemini
@@ -77,15 +77,15 @@ def imagenes(g, carpeta, opciones=2):
         partes = [{"text": "Para cada frase numerada hay varias pinturas (opción 0, 1…). Elige la que MEJOR muestra lo que dice la frase y a sus personajes, sin errores de anatomía (dos cabezas, manos raras, cabezas cortadas). Responde SOLO JSON: {\"elegidas\":[número de opción por frase, en orden]}"}]
         for i, e in enumerate(esc):
             partes.append({"text": f"FRASE {i}: {e['texto']} (debe verse: {e['visual']['prompt_ia'][:160]})"})
-            for k in range(opciones):
-                b = io.BytesIO(); Image.open(trab[i * opciones + k]["salida"]).convert("RGB").resize((288, 504)).save(b, "JPEG", quality=80)
+            for k in [k for k in range(opciones) if ruta(i, k).exists()]:
+                b = io.BytesIO(); Image.open(ruta(i, k)).convert("RGB").resize((288, 504)).save(b, "JPEG", quality=80)
                 partes += [{"text": f"opción {k}"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]
         r = gemini.generar(partes, json_mode=True, temperatura=0.1)["elegidas"]
         eleg = [int(x) if 0 <= int(x) < opciones else 0 for x in r][:len(esc)] + [0] * (len(esc) - len(r))
         log("🏛 elegidas:", eleg)
     except Exception as e:
         log("Sin selección automática:", str(e)[:120])
-    return [trab[i * opciones + eleg[i]]["salida"] for i in range(len(esc))]
+    return [ruta(i, eleg[i]) if ruta(i, eleg[i]).exists() else ruta(i, 0) for i in range(len(esc))]
 
 
 def _lienzo(ruta, k=1.22):
