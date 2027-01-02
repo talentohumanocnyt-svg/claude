@@ -520,7 +520,7 @@ def publicar(canal, salida, mini, info_path, info):
                 "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma"),
                 "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {}),
                 **({"variante": info["variante"]} if info.get("variante") else {}),
-                **{k: info[k] for k in ("producto", "formula") if info.get(k)}}
+                **{k: info[k] for k in ("producto", "formula", "relevo") if info.get(k)}}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
                   f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
@@ -725,6 +725,8 @@ def a_meta(canal, video, registro, cuando=None):
         return
     redes = [("instagram", meta.subir_instagram)] + ([] if canal.get("fb_pagina") else [("facebook", lambda c, v, r: meta.subir_facebook(c, v, r, cuando))])
     for red, fn in redes:
+        if red == "instagram" and not (canal.get("meta") or {}).get("instagram") and not (canal.get("meta") or {}).get("ig_id"):
+            continue  # la página no tiene Instagram vinculado
         try:
             actualizar_video(registro["tag"], {red: fn(canal, video, registro)})
         except Exception as e:
@@ -867,7 +869,71 @@ def versiones(canal, idea, info, reg):
             log(f"⚠ No salió la versión para {c2.get('nombre')}:", str(e)[:200])
 
 
-def trabajo_canal(canal, idea_arg, cantidad, demo=False):
+COL = datetime.timezone(datetime.timedelta(hours=-5))
+
+
+def _dia_col(fecha_utc):
+    """Día en Colombia de una fecha guardada en UTC (un video de las 9 p. m. cuenta para hoy, no para mañana)."""
+    try:
+        f = datetime.datetime.fromisoformat(str(fecha_utc).replace("Z", "+00:00"))
+        return (f if f.tzinfo else f.replace(tzinfo=datetime.timezone.utc)).astimezone(COL).date()
+    except ValueError:
+        return None
+
+
+def _programados(canal, vids):
+    """Horas futuras en las que este canal ya tiene un video programado (YouTube o Facebook)."""
+    ahora, out = datetime.datetime.now(COL), {}
+    for v in vids:
+        if v.get("canal") != canal["id"]:
+            continue
+        for red in ("youtube", "facebook"):
+            p = (v.get(red) or {}).get("publica") if isinstance(v.get(red), dict) else None
+            try:
+                h = datetime.datetime.fromisoformat(str(p).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            h = (h if h.tzinfo else h.replace(tzinfo=COL)).astimezone(COL)
+            if h > ahora:
+                out[v["tag"]] = h
+    return out
+
+
+def faltan_hoy(canal, vids):
+    """Cuántos videos le faltan hoy al piloto automático: los del día menos los ya hechos (o los ya programados para las próximas 24 h)."""
+    ahora = datetime.datetime.now(COL)
+    meta_dia = int(canal.get("por_dia") or 1)
+    hechos = sum(1 for v in vids if v.get("canal") == canal["id"] and v.get("formato") != "largo" and _dia_col(v.get("fecha")) == ahora.date())
+    proximos = sum(1 for h in _programados(canal, vids).values() if h <= ahora + datetime.timedelta(hours=24))
+    return max(0, meta_dia - max(hechos, proximos))
+
+
+def hueco_facebook(canal):
+    """Próxima hora libre del canal (sus horas de publicación) para dejar el Reel programado en Facebook."""
+    horas = sorted({x.strip() for x in str(canal.get("yt_horas") or "12:00,19:00").split(",") if re.fullmatch(r"\d{1,2}:\d{2}", x.strip())}) or ["12:00"]
+    ahora = datetime.datetime.now(COL)
+    ocup = {h.strftime("%Y-%m-%d %H:%M") for h in _programados(canal, leer_json(DATA / "videos.json", {"videos": []})["videos"]).values()}
+    for d in range(15):
+        for h in horas:
+            hh, mm = map(int, h.split(":"))
+            m = (ahora + datetime.timedelta(days=d)).replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if m > ahora + datetime.timedelta(minutes=20) and m.strftime("%Y-%m-%d %H:%M") not in ocup:
+                return m
+    return None
+
+
+def relevo_3d(canal, idea):
+    """Física en Blender solo tiene situaciones dirigidas a mano: si el tema no es una de ellas, el video sale con
+    tomas reales y la voz del canal (en vez de repetir siempre la misma animación)."""
+    if canal.get("estilo_visual") != "fisica3d" or canal.get("motor_3d") != "blender":
+        return canal
+    from . import fisica_blender
+    if fisica_blender.elegir(idea, canal):
+        return canal
+    return {**canal, "estilo_visual": "ia", "motor_3d": None, "tema": re.sub(r"\s*en 3D y cámara lenta", "", canal.get("tema", "")), "_relevo": True}
+
+
+def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
     if canal.get("estilo_visual") == "clipper":  # los canales clipper no inventan videos: cortan los de sus campañas
         from . import clipper
         return len(clipper.hacer(canal, "", n=cantidad))
@@ -881,13 +947,16 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False):
                 idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
                 idea["estado"] = "en_produccion"
                 guardar_ideas(canal["id"], d)
-            salida, mini, info_p, info = producir(canal, idea, demo)
+            usa = canal if demo else relevo_3d(canal, idea)
+            salida, mini, info_p, info = producir(usa, idea, demo)
+            if usa.get("_relevo"):
+                info["relevo"] = "tomas reales"
             reg = publicar(canal, salida, mini, info_p, info)
             if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
                 a_youtube(canal, salida, reg)
             a_tiktok(canal, salida, reg)
             if not demo:
-                a_meta(canal, salida, reg)
+                a_meta(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
             if d is not None:
                 idea["estado"] = "hecho"
                 idea["video"] = reg["tag"]
@@ -1205,7 +1274,7 @@ def main():
         return
     if accion == "diario":
         estado = leer_json(DATA / "estado.json", {}) or {}
-        hoy_txt = datetime.date.today().isoformat()
+        hoy_txt = datetime.datetime.now(COL).date().isoformat()  # el día de Colombia, no el de Londres
         for c in todos:  # videos que esperaban hueco en la bandeja de TikTok (máx. 5 borradores sin publicar)
             try:
                 cola_tiktok(c, forzar=True)
@@ -1248,18 +1317,40 @@ def main():
             log("⚠ Facebook:", str(e)[:200])
         hechos_cal = calendario.ejecutar(todos, dias=2)
         con_plan = calendario.canales_con_plan_proximo(todos)
-        hechos_hoy = {v.get("canal") for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if str(v.get("fecha", "")).startswith(hoy_txt)}
-        todos_auto = [c for c in todos if c.get("auto") and c["id"] not in con_plan and c["id"] not in hechos_hoy]
+        videos = lambda: leer_json(DATA / "videos.json", {"videos": []})["videos"]
         total = hechos_cal
-        for c in todos_auto:
+        intentos = estado.get("intentos") or {}
+        if intentos.get("dia") != hoy_txt:
+            intentos = {"dia": hoy_txt}
+        for c in [c for c in todos if c.get("auto") and c["id"] not in con_plan]:
+            falta = faltan_hoy(c, videos())
+            cupo = int(c.get("por_dia") or 1) + 2 - int(intentos.get(c["id"], 0))  # si algo falla, no insiste todo el día
+            falta = min(falta, cupo)
+            sale_solo = c.get("meta_auto") or c.get("tt_auto") or (c.get("yt_publicar") == "auto" and c.get("youtube"))
+            if falta > 0 and not sale_solo and c.get("estilo_visual") != "clipper":  # los apruebas tú: no amontona borradores
+                hace3 = (datetime.datetime.utcnow() - datetime.timedelta(days=3)).isoformat()
+                espera = sum(1 for v in videos() if v.get("canal") == c["id"] and str(v.get("fecha", "")) > hace3
+                             and not any(isinstance(v.get(r), dict) and v[r].get("url") for r in ("youtube", "facebook", "tiktok"))
+                             and (c.get("motor_3d") != "blender" or v.get("relevo")))
+                falta = min(falta, int(c.get("por_dia") or 1) - espera)
+                if falta <= 0:
+                    log(f"✋ {c['nombre']}: {espera} video(s) esperan tu visto bueno; no hago más hasta que los apruebes")
+            if falta <= 0:
+                log(f"✔ {c['nombre']}: al día")
+                continue
+            log(f"➕ {c['nombre']}: faltan {falta} video(s)")
+            intentos[c["id"]] = int(intentos.get(c["id"], 0)) + falta
+            estado["intentos"] = intentos
+            guardar_json(DATA / "estado.json", estado)
             if c.get("estilo_visual") == "clipper":  # canal clipper: clips de su campaña activa
                 from . import clipper
                 try:
-                    total += len(clipper.hacer(c, "", n=int(c.get("por_dia", 3))))
+                    total += len(clipper.hacer(c, "", n=falta))
                 except Exception as e:
                     log("⚠ Clipper", c["nombre"], str(e)[:200])
                 continue
-            total += trabajo_canal(c, "", int(c.get("por_dia", 1)))
+            total += trabajo_canal(c, "", falta, programar=True)
+        git_guardar("🗓 producción del día")
         log(f"Día terminado: {total} video(s)")
         return
     if accion == "subir":

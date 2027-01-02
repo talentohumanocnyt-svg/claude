@@ -447,6 +447,9 @@ def metricas(pag):
             if "error" in r:  # programados como foto: el id es de la foto (sin «shares»); se pide lo que la foto sí tiene
                 r = requests.get(f"{meta.G}/{fb['id']}", timeout=30, params={"access_token": datos["token"], "fields": base + ",link"}).json()
                 if "error" in r:
+                    if not n:
+                        log("Sin reacciones de", pag.get("nombre"), str(r["error"].get("message"))[:160])
+                    p["estado"] = "publicado"  # la hora ya pasó: Facebook lo publicó aunque no deje leer sus reacciones
                     continue
                 r["permalink_url"] = r.get("link")
             p["estado"] = "publicado"
@@ -467,7 +470,7 @@ def metricas(pag):
 
 def diario(estado):
     """Lo llama la producción diaria: métricas + posts del día de cada página automática (una vez al día)."""
-    hoy = datetime.date.today().isoformat()
+    hoy = datetime.datetime.now(COL).date().isoformat()
     hechos = 0
     for pag in paginas():
         if not pag.get("auto") or (estado.get("facebook") or {}).get(pag["id"]) == hoy:

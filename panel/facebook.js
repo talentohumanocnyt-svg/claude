@@ -25,6 +25,8 @@ async function verFacebook() {
   if (!pags.some(p => p.id === pid)) pid = pags[0].id;
   const pag = pags.find(p => p.id === pid);
   const datos = (await leer(`data/facebook/${pid}.json`, { posts: [], receta: {} })).data;
+  // Facebook los publica solo a su hora: si la hora ya pasó, ya salió
+  (datos.posts || []).concat(datos.reels || []).forEach(p => { if (p.estado === 'programado' && p.fb?.publica && new Date(p.fb.publica) <= new Date()) p.estado = 'publicado'; });
   const posts = (datos.posts || []).slice().reverse(), rec = datos.receta || {};
   const pub = posts.filter(p => p.stats), inter = p => (p.stats?.reacciones || 0) + (p.stats?.comentarios || 0) + (p.stats?.compartidos || 0);
   const porTipo = {}; pub.forEach(p => (porTipo[p.tipo || '?'] ||= []).push(inter(p)));
@@ -41,7 +43,7 @@ async function verFacebook() {
       <span class="chip ${ok ? 'v' : ''}">${ok ? '📘 Conectada: ' + esc(pag.meta.pagina || '') : '📘 Sin conectar'}</span>
       ${+pag.reels_por_dia ? `<span class="chip a">🎬 ${pag.reels_por_dia} Reels/día sin voz</span>` : ''}${(() => { const cr = CANALES.find(c => c.fb_pagina === pag.id); return cr ? `<span class="chip a">🎙 Reels con voz: ${esc(cr.nombre)}${cr.auto ? ` · ${cr.por_dia || 1}/día` : ' · manual'}</span>` : (+pag.reels_por_dia ? '' : '<span class="chip">🎬 Sin Reels</span>'); })()}</div>
     ${pag.meta_error ? `<div class="ayuda" style="color:var(--rojo)">⚠ ${esc(pag.meta_error)}</div>` : ''}
-    <div class="ayuda">${posts.length} posts hechos · ${pub.length} con datos · ${borr.length} esperando aprobación</div>
+    <div class="ayuda">${posts.length} posts hechos · <b>${posts.filter(p => p.estado === 'publicado').length} ya publicados</b> (${posts.filter(p => p.estado === 'publicado' && new Date(p.fb?.publica || 0).toDateString() === new Date().toDateString()).length} hoy) · ${borr.length} esperando aprobación</div>
     ${(() => { const prox = posts.filter(p => p.estado === 'programado' && p.fb?.publica && new Date(p.fb.publica) > new Date()).sort((a, b) => new Date(a.fb.publica) - new Date(b.fb.publica)); return prox.length ? `<div style="margin-top:6px">⏰ Próximo post: <b>${esc(fbHora(prox[0].fb.publica))}</b> · ${prox.length} en cola hasta ${esc(fbHora(prox[prox.length - 1].fb.publica))}</div>` : ''; })()}</div>
     <div style="display:flex;flex-direction:column;gap:8px;min-width:250px">
       <div class="fila"><select id="fb-n" style="width:auto">${[5, 10, 20, 30].map(n => `<option ${n === Math.min(30, +pag.por_dia || 30) ? 'selected' : ''}>${n}</option>`).join('')}</select><button class="btn pri" id="fb-hacer" style="flex:1">🖼 Hacer posts ahora</button></div>
@@ -67,7 +69,7 @@ async function verFacebook() {
   const pintar = () => {
     const f = $('#fb-f').value, ls = posts.filter(p => !f || p.estado === f).slice(0, 90);
     $('#fb-posts').innerHTML = ls.length ? ls.map(p => `<div class="post"><a href="${esc(p.imagen)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.imagen)}" alt=""></a><div class="cuerpo">
-      <div class="chips" style="margin:0"><span class="chip ${p.estado === 'publicado' ? 'v' : p.estado === 'programado' ? 'a' : ''}">${p.estado === 'programado' ? '⏰ ' + esc(fbHora(p.fb?.publica)) : esc(p.estado || '')}</span><span class="chip">${esc(p.tipo || '')}</span></div>
+      <div class="chips" style="margin:0"><span class="chip ${p.estado === 'publicado' ? 'v' : p.estado === 'programado' ? 'a' : ''}">${p.estado === 'programado' ? '⏰ ' + esc(fbHora(p.fb?.publica)) : p.estado === 'publicado' ? '✅ publicado ' + esc(fbHora(p.fb?.publica)) : esc(p.estado || '')}</span><span class="chip">${esc(p.tipo || '')}</span></div>
       ${p.stats ? `<div>❤ ${fbNum(p.stats.reacciones)} · 💬 ${fbNum(p.stats.comentarios)} · ↗ ${fbNum(p.stats.compartidos)}</div>` : ''}
       ${p.error ? `<div class="ayuda" style="color:var(--rojo);margin:0">⚠ ${esc(p.error)}</div>` : ''}
       <p>${esc(p.pie || '')}</p>

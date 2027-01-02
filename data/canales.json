@@ -72,7 +72,7 @@
       ],
       "auto": true,
       "por_dia": 3,
-      "yt_horas": "12:30,19:30",
+      "yt_horas": "12:30,16:00,19:30",
       "yt_hora": "12:30",
       "yt_publicar": "auto",
       "yt_visibilidad": "public",
@@ -91,7 +91,8 @@
       },
       "efectos": "ninguno",
       "enfoque": "facebook",
-      "auto_mejora": true
+      "auto_mejora": true,
+      "meta_auto": true
     },
     {
       "id": "atajo-ia-reviews-es1",

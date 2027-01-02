@@ -74,10 +74,10 @@ function pintarCalendario(c) {
   m.innerHTML = `<h1>Calendario · ${esc(c.nombre)}</h1>
     ${c.yt_caido ? avisoConexion() : ''}
     <div class="tarjeta resalta" style="margin:12px 0 14px"><div class="fila" style="justify-content:space-between"><b style="font-size:17px">🤖 Piloto automático</b>
-      <span class="ayuda" style="margin:0">${c.auto ? `Cada día hace ${c.por_dia || 1} short${(c.por_dia || 1) > 1 ? 's' : ''} para las ${hs.join(', ')}${c.yt_publicar === 'auto' && c.youtube ? ' y los programa en YouTube' : ' y espera tu visto bueno'}${c.fb_pagina ? ' · también salen como Reel en tu página' : ''}.` : 'Apagado: solo se hace lo que planees o pidas a mano.'}</span></div>
+      <span class="ayuda" style="margin:0">${c.auto ? `Cada día hace ${c.por_dia || 1} short${(c.por_dia || 1) > 1 ? 's' : ''} para las ${hs.join(', ')}${c.yt_publicar === 'auto' && c.youtube ? ' y los programa en YouTube' : c.meta && c.meta_auto ? ' y los programa en tu página de Facebook' : ' y espera tu visto bueno'}${c.fb_pagina ? ' · también salen como Reel en tu página' : ''}.` : 'Apagado: solo se hace lo que planees o pidas a mano.'}</span></div>
       <div class="dos" style="margin-top:6px">
         <label class="interruptor"><input type="checkbox" id="pil-auto" ${c.auto ? 'checked' : ''}><span></span><div><b>Hacer videos solo todos los días</b></div></label>
-        <label class="interruptor"><input type="checkbox" id="pil-pub" ${c.yt_publicar === 'auto' ? 'checked' : ''}><span></span><div><b>Publicar sin mi aprobación</b><div class="ayuda" style="margin:0">${c.youtube ? 'Suben solos a YouTube a su hora.' : 'Conecta YouTube en el canal.'}</div></div></label></div>
+        <label class="interruptor"><input type="checkbox" id="pil-pub" ${(c.meta && !c.youtube ? c.meta_auto : c.yt_publicar === 'auto') ? 'checked' : ''}><span></span><div><b>Publicar sin mi aprobación</b><div class="ayuda" style="margin:0">${c.youtube ? 'Suben solos a YouTube a su hora.' : c.meta ? 'Salen solos como Reel en tu página, a su hora.' : 'Conecta YouTube o Facebook en el canal.'}</div></div></label></div>
       <div class="dos"><div><label>Shorts por día</label><select id="pil-n">${[1, 2, 3, 4, 5].map(n => `<option ${n === (+c.por_dia || 1) ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
         <div><label>Horas de publicación (Colombia)</label><input type="text" id="pil-h" value="${esc(hs.join(', '))}" placeholder="12:00, 18:00, 21:00"></div></div>
       <label class="interruptor"><input type="checkbox" id="auto-mejora" ${c.auto_mejora ? 'checked' : ''}><span></span><div><b>Mejora automática</b><div class="ayuda" style="margin:0">Cada 2 semanas la IA revisa qué funcionó y ajusta el canal sola.</div></div></label>
@@ -100,7 +100,8 @@ function pintarCalendario(c) {
     const horas = $('#pil-h').value.split(',').map(x => x.trim()).filter(Boolean);
     if (horas.some(x => !/^\d{1,2}:\d{2}$/.test(x))) throw new Error('Escribe las horas así: 12:00, 18:00, 21:00');
     const val = { auto: $('#pil-auto').checked, yt_publicar: $('#pil-pub').checked ? 'auto' : 'manual', por_dia: +$('#pil-n').value, yt_horas: horas.map(x => x.padStart(5, '0')).join(','), auto_mejora: $('#auto-mejora').checked };
-    if (val.yt_publicar === 'auto' && !c.youtube) toast('Ojo: para publicar solo, conecta YouTube en Canales → Editar → Redes.', 7000);
+    if (c.meta && !c.youtube) { val.meta_auto = $('#pil-pub').checked; val.yt_publicar = c.yt_publicar || 'manual'; }
+    if (val.yt_publicar === 'auto' && !c.youtube && !c.meta) toast('Ojo: para publicar solo, conecta YouTube en Canales → Editar → Redes.', 7000);
     const nuevo = await cambiar('data/canales.json', { canales: [] }, x => { const cc = x.canales.find(y => y.id === c.id); if (cc) Object.assign(cc, val); return x; }, `Piloto automático de ${c.nombre}`);
     CANALES = nuevo.canales; Object.assign(c, val);
     toast(val.auto ? `🤖 Piloto activo: ${val.por_dia}/día a las ${val.yt_horas.replaceAll(',', ', ')}` : '✋ Piloto apagado', 6000);

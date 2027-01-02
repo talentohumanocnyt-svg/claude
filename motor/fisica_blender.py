@@ -32,11 +32,13 @@ def _beats(nombre):
 
 
 def elegir(idea, canal):
-    return "deslumbre"
+    """Situación 3D dirigida a mano que corresponde a la idea, o None si todavía no existe."""
+    t = f"{idea.get('titulo', '')} {idea.get('angulo', '')}".lower()
+    return "deslumbre" if any(x in t for x in ("encandil", "luces altas", "deslumbr")) else None
 
 
 def guion(canal, idea):
-    nombre = elegir(idea, canal)
+    nombre = elegir(idea, canal) or "deslumbre"
     p = PLANTILLAS[nombre]
     beats = _beats(nombre)
     escenas = [{"texto": b["texto"], "enfasis": [], "visual": {"tipo": "base"}} for b in beats]

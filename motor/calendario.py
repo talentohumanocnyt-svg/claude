@@ -122,7 +122,7 @@ def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
                                                       "tag": reg["tag"], "titulo": reg["titulo"], "yt_url": yt.get("url"), "error": None})
                     hechos += 1
                     continue
-                salida, mini, info_p, info = M.producir(c, idea)
+                salida, mini, info_p, info = M.producir(M.relevo_3d(c, idea), idea)
                 if h.get("variante"):
                     info["variante"] = f"{h['variante']['campo']}={h['variante']['valor']}"
                 reg = M.publicar(c, salida, mini, info_p, info)

@@ -144,6 +144,8 @@ Responde SOLO JSON:
 "dato":"","enfasis":["1-2 palabras clave exactas del texto"],"sfx":"ninguno|whoosh|boom|pop|riser|ding|suspenso|susto|giro|golpe|dinero|camara|error"}}],
 "musica":"energia|epica|misterio|tension|lofi|divertida (la emoción de la música de fondo)","descripcion":"línea 1: la palabra clave principal + el gancho (es lo que se ve en la vista previa). Luego 1-2 frases de contexto con 2-3 palabras clave naturales. Cierra con una pregunta concreta para comentar. Sin hashtags dentro.","hashtags":["3 a 5 hashtags en el idioma del canal, sin espacios: 1 amplio del nicho, 2 específicos del tema, 1 de formato"],"etiquetas":["8 a 15 palabras o frases de búsqueda, sin #"],"comentario_fijado":"pregunta para fijar en comentarios"{',"estilo":{...}' if estilo_creativo else ''}}}"""
     g = gemini.generar(prompt, json_mode=True, temperatura=0.95)
+    if isinstance(g, list):  # a veces Gemini devuelve el guion dentro de una lista
+        g = next((x for x in g if isinstance(x, dict) and x.get("escenas")), {})
     if not g.get("escenas"):
         raise RuntimeError("El guion vino vacío")
     return g

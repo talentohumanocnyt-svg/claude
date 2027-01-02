@@ -925,6 +925,16 @@ async function guardarPlantilla(c, fn) {
 }
 
 // ================= VIDEOS =================
+// estado del video en la página de Facebook del canal (o botón para publicarlo)
+function chipFB(v) {
+  const c = CANALES.find(c => c.id === v.canal), f = v.facebook;
+  if (f?.url) {
+    const esp = f.publica && new Date(f.publica) > new Date();
+    return `<a class="btn mini" href="${esc(f.url)}" target="_blank" rel="noopener">📘 ${esp ? 'Programado ' + new Date(f.publica).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : 'En Facebook'}</a>`;
+  }
+  if (!c?.meta || v.formato === 'largo') return '';
+  return `<button class="btn mini pri" data-fb="${esc(v.tag)}" title="${f?.error ? esc(f.error) : ''}">📘 ${f?.error ? 'Falló: reintentar en' : 'Publicar en'} ${esc(c.meta.pagina || 'Facebook')}</button>`;
+}
 async function verVideos() {
   const m = $('main');
   VIDEOS = (await leer('data/videos.json', { videos: [] })).data.videos || [];
@@ -943,9 +953,11 @@ async function verVideos() {
         : (CANALES.find(c => c.id === v.canal)?.youtube ? [CANALES.find(c => c.id === v.canal)] : CANALES.filter(c => c.youtube))
             .map(c => `<button class="btn mini pri" data-yt="${esc(v.tag)}" data-c="${c.id}">▶ Subir a ${esc(c.youtube.nombre)}</button>`).join('')}
       ${v.tiktok?.status === 'PUBLISH_COMPLETE' ? '<span class="chip v">📲 Publicado en TikTok</span>' : v.tiktok?.publish_id ? '<span class="chip v" title="Ábrelo desde la notificación en tu bandeja de TikTok y publícalo">📲 En tu bandeja de TikTok</span>' : v.tiktok?.en_cola ? '<span class="chip" title="TikTok solo deja 5 borradores sin publicar en 24 h. Se manda solo cuando publiques o descartes los que tienes">⏸ TikTok en espera</span>' : CANALES.find(c => c.id === v.canal)?.tiktok && v.formato !== 'largo' ? `<button class="btn mini" data-tt="${esc(v.tag)}">📲 TikTok</button>` : ''}
+      ${chipFB(v)}
       <button class="btn mini" data-cp="${i}:t">Título</button><button class="btn mini peligro" data-del="${esc(v.tag)}" title="Borrar video">🗑</button><button class="btn mini" data-cp="${i}:d">Descripción</button><button class="btn mini" data-cp="${i}:c">Comentario</button>${v.formato !== 'largo' ? `<button class="btn mini" data-cp="${i}:tk" title="Pie de foto con hashtags para pegar en TikTok">📋 Texto TikTok</button>` : ''}</div></div></div>`).join('')
       : '<div class="vacio">Aún no hay videos. Ve a Producir y dale a «Crear video ahora».</div>';
     $$('[data-yt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'subir', canal: b.dataset.c || '', idea: b.dataset.yt, cantidad: '1' }); toast('▶ Subiendo a YouTube (1-2 min). El botón cambia a «En YouTube» cuando termine.', 7000); }));
+    $$('[data-fb]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'publicar_ya', canal: '', idea: b.dataset.fb + '|facebook', cantidad: '1' }); toast('📘 Publicando el Reel en tu página (1-2 min).', 7000); }));
     $$('[data-tt]').forEach(b => b.onclick = e => conCarga(e.currentTarget, async () => { await lanzar({ accion: 'tiktok', canal: '', idea: b.dataset.tt, cantidad: '1' }); toast('📲 Enviando a tu bandeja de TikTok (1 min). Abre la notificación en TikTok para publicarlo.', 8000); }));
     $$('[data-del]').forEach(b => b.onclick = e => {
       const btn = e.currentTarget;
