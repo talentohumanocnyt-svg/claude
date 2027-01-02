@@ -1,6 +1,43 @@
 {
   "videos": [
     {
+      "tag": "barrio-la-bendicion-es1-20270102-084701",
+      "canal": "barrio-la-bendicion-es1",
+      "canal_nombre": "Barrio La Bendición",
+      "titulo": "En este barrio el que se va la luz primero, pierde",
+      "fecha": "2027-01-02T08:47:01.080347Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-084701/en-este-barrio-el-que-se-va-la-luz-prime.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-084701/miniatura.jpg",
+      "descripcion": "Cada vez que se va la luz en Barrio La Bendición culpan al mismo vecino, pero llega el técnico y también resulta culpable.\n\nMúsica: \"Life of Riley\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#BarrioLaBendicion",
+        "#Animacion",
+        "#HumorAbsurdo",
+        "#Caribe",
+        "#Comedia"
+      ],
+      "etiquetas": [
+        "BarrioLaBendicion",
+        "Animacion",
+        "HumorAbsurdo",
+        "Caribe",
+        "Comedia"
+      ],
+      "comentario_fijado": "¿A qué vecino culparías tú si se va la luz en tu casa?",
+      "estilo": "Karaoke Viral + Dinámica Viral",
+      "duracion": 35.9,
+      "idea": "barrio-01",
+      "idioma": "es",
+      "formato": "short",
+      "youtube": {
+        "id": "x64z61C0p0o",
+        "url": "https://youtube.com/shorts/x64z61C0p0o",
+        "estado": "programado",
+        "publica": "2027-01-02T19:00:00-05:00",
+        "subido": "2027-01-02T08:47:07.853995Z"
+      }
+    },
+    {
       "tag": "barrio-la-bendicion-es1-20270102-062512",
       "canal": "barrio-la-bendicion-es1",
       "canal_nombre": "Barrio La Bendición",

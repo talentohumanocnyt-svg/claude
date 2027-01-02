@@ -14,10 +14,13 @@
       "id": "barrio-01",
       "titulo": "En este barrio el que se va la luz primero, pierde",
       "angulo": "Cada vez que se va la luz todos culpan al mismo vecino; llega el técnico y también sale culpable",
-      "estado": "pendiente",
+      "estado": "hecho",
       "puntaje": 99,
       "creada": "2027-01-02T01:00:00Z",
-      "referencia": "idea propia"
+      "referencia": "idea propia",
+      "formato": "barrio",
+      "hecha": "2027-01-02T08:47:07.883728Z",
+      "video": "barrio-la-bendicion-es1-20270102-084701"
     },
     {
       "id": "barrio-02",
