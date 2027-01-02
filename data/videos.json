@@ -1520,7 +1520,20 @@
         23,
         53
       ],
-      "por_que": "Resalta datos concretos y métricas exactas del tamaño de la vivienda que sorprenden a los espectadores interesados en casas prefabricadas."
+      "por_que": "Resalta datos concretos y métricas exactas del tamaño de la vivienda que sorprenden a los espectadores interesados en casas prefabricadas.",
+      "youtube": {
+        "id": "mooVWLJ3cX8",
+        "url": "https://youtube.com/shorts/mooVWLJ3cX8",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-02T15:04:41.638440Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7726226428803221510",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-02T15:04:47.501342Z"
+      },
+      "publicado_en": "2027-01-02T15:04:47.502190+00:00"
     },
     {
       "tag": "crece-en-youtube-20261230-080905",
@@ -1701,7 +1714,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7726221655424485396",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2027-01-02T14:47:50.854446Z"
+        "enviado": "2027-01-02T14:47:50.854446Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2027-01-02T14:47:50.855197+00:00"
     },
