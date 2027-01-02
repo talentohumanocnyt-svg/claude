@@ -3,7 +3,7 @@
 let CAL = {}, CAL_MES = null;
 const ESTADOS = {
   planeado: ['Planeado', '#5ab0ff'], produciendo: ['Produciendo', '#FFE14D'], listo: ['Listo · falta tu visto bueno', '#ff9f43'],
-  programado: ['Programado en YouTube', '#b98cff'], publicado: ['Publicado', '#7CFF4F'], error: ['Error', '#ff4d5e'],
+  programado: ['Programado', '#b98cff'], publicado: ['Publicado', '#7CFF4F'], error: ['Error', '#ff4d5e'],
 };
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -12,6 +12,8 @@ const hoyCO = () => { const d = new Date(Date.now() - 5 * 3600e3); return d.toIS
 const sumarDias = (f, n) => { const d = new Date(f + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
 const uid = () => Math.random().toString(36).slice(2, 9);
 const fechaPub = v => { const f = v.youtube?.publica || v.youtube?.subido || v.fecha; if (!f) return null; return new Date(new Date(f).getTime() - 5 * 3600e3).toISOString().slice(0, 10); };
+// Reels que el piloto dejó en la página de Facebook (programados o ya publicados)
+const fechaFB = v => { const f = v.facebook?.url && (v.facebook.publica || v.facebook.subido); return f ? new Date(new Date(f).getTime() - 5 * 3600e3).toISOString() : ''; };
 const dc = cid => (CAL[cid] ||= { plan: [], ciclos: [], lecciones: [] });
 
 function horasDe(c) {
@@ -67,6 +69,7 @@ function pintarCalendario(c) {
       ${huecos.map(h => { const v = VIDEOS.find(x => x.tag === h.tag); const e = ESTADOS[h.estado] || ESTADOS.planeado;
         return `<div class="cal-h" data-h="${h.id}" style="--c:${e[1]}"><b>${h.tipo === 'largo' ? '🎞 ' : h.tipo === 'derivado' ? '✂ ' : ''}${esc(h.hora)}</b> ${esc((h.titulo || (h.tipo === 'largo' ? 'Video largo' : 'Idea automática')).slice(0, 42))}${v?.youtube?.stats ? `<i>👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</i>` : ''}</div>`; }).join('')}
       ${sueltos.map(v => `<a class="cal-h" style="--c:${ESTADOS.publicado[1]}" href="${esc(v.youtube.url)}" target="_blank" rel="noopener"><b>✔</b> ${esc(v.titulo.slice(0, 42))}${v.youtube.stats ? `<i>👁 ${v.youtube.stats.vistas.toLocaleString('es-CO')}</i>` : ''}</a>`).join('')}
+      ${VIDEOS.filter(v => v.canal === c.id && !v.youtube?.id && fechaFB(v).slice(0, 10) === f && !tagsPlan.has(v.tag)).sort((x, y) => fechaFB(x).localeCompare(fechaFB(y))).map(v => { const esp = new Date(v.facebook.publica || 0) > new Date(); return `<a class="cal-h" style="--c:${ESTADOS[esp ? 'programado' : 'publicado'][1]}" href="${esc(v.facebook.url)}" target="_blank" rel="noopener"><b>📘 ${esp ? '⏰' : '✔'} ${fechaFB(v).slice(11, 16)}</b> ${esc(v.titulo.slice(0, 42))}</a>`; }).join('')}
     </div>`;
   }
   const hs = horasDe(c), manana = sumarDias(hoy, 1);
@@ -133,7 +136,7 @@ function pintarCalendario(c) {
 async function pintarLista(c) {
   const d = dc(c.id), hoy = hoyCO(), el = $('#cal-lista');
   const futuros = d.plan.filter(h => h.fecha >= hoy && h.estado !== 'publicado').sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  if (!futuros.length) { el.innerHTML = '<div class="sub">No hay nada planeado. Toca «Planear».</div>'; return; }
+  if (!futuros.length) { el.innerHTML = `<div class="sub">${c.auto ? 'El piloto elige los temas solo. Si quieres decidir tú qué sale, toca «Planear».' : 'No hay nada planeado. Toca «Planear».'}</div>`; return; }
   const ideas = (await leer(`data/ideas/${c.id}.json`, { ideas: [] })).data.ideas;
   const pend = ideas.filter(i => (i.estado || 'pendiente') === 'pendiente');
   const dia = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
