@@ -303,8 +303,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
                 sub["pos"] = 0.70
         except Exception as e:
             traceback.print_exc()
-            log("⚠ El estilo 3D de física falló; uso imágenes reales:", str(e)[:200])
-            anim = None
+            raise RuntimeError("Falló el 3D de Física: " + str(e)[:250])  # nunca sale con fotos ni imágenes de IA
     if estilo == "bloques3d" and not vis_base:  # si el render falla se detiene y avisa: nunca sale con fotos de archivo
         from . import bloques
         anim = bloques.generar(g, escenas_t, palabras, carpeta, canal)
@@ -520,7 +519,7 @@ def publicar(canal, salida, mini, info_path, info):
                 "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma"),
                 "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {}),
                 **({"variante": info["variante"]} if info.get("variante") else {}),
-                **{k: info[k] for k in ("producto", "formula", "relevo") if info.get(k)}}
+                **{k: info[k] for k in ("producto", "formula") if info.get(k)}}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
                   f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
@@ -839,6 +838,15 @@ def elegir_idea(canal, idea_arg):
                  "creada": datetime.datetime.utcnow().isoformat() + "Z", "puntaje": 100, "referencia": "idea propia"}
         d["ideas"].append(nueva)
         return nueva, d
+    if solo_3d(canal):
+        from . import fisica_blender
+        n = situacion_3d_nueva(canal, d)
+        if not n:
+            raise RuntimeError("No quedan situaciones 3D nuevas en este canal")
+        p = fisica_blender.PLANTILLAS[n]
+        nueva = {"id": "3d-" + n, "titulo": p["titulo"], "angulo": p["titulo"], "plantilla_3d": n, "estado": "pendiente", "puntaje": 100}
+        d["ideas"].append(nueva)
+        return nueva, d
     pend = [i for i in d["ideas"] if i.get("estado", "pendiente") == "pendiente"]
     if not pend:
         d = hacer_radar(canal)
@@ -922,15 +930,16 @@ def hueco_facebook(canal):
     return None
 
 
-def relevo_3d(canal, idea):
-    """Física en Blender solo tiene situaciones dirigidas a mano: si el tema no es una de ellas, el video sale con
-    tomas reales y la voz del canal (en vez de repetir siempre la misma animación)."""
-    if canal.get("estilo_visual") != "fisica3d" or canal.get("motor_3d") != "blender":
-        return canal
-    from . import fisica_blender
-    if fisica_blender.elegir(idea, canal):
-        return canal
-    return {**canal, "estilo_visual": "ia", "motor_3d": None, "tema": re.sub(r"\s*en 3D y cámara lenta", "", canal.get("tema", "")), "_relevo": True}
+def solo_3d(canal):
+    """Física al Límite: SOLO videos 3D dirigidos a mano (decisión de Diego). Nunca imágenes de archivo ni de IA."""
+    return canal.get("estilo_visual") == "fisica3d" and canal.get("motor_3d") == "blender"
+
+
+def situacion_3d_nueva(canal, d):
+    """Primera situación 3D que este canal todavía no ha hecho (como idea lista), o None."""
+    from . import fisica_blender as F
+    hechas = {F.elegir(i, canal) for i in d["ideas"] if i.get("estado") == "hecho" and F.elegir(i, canal)}
+    return next((n for n in F.PLANTILLAS if n not in hechas), None)
 
 
 def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
@@ -947,10 +956,7 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
                 idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
                 idea["estado"] = "en_produccion"
                 guardar_ideas(canal["id"], d)
-            usa = canal if demo else relevo_3d(canal, idea)
-            salida, mini, info_p, info = producir(usa, idea, demo)
-            if usa.get("_relevo"):
-                info["relevo"] = "tomas reales"
+            salida, mini, info_p, info = producir(canal, idea, demo)
             reg = publicar(canal, salida, mini, info_p, info)
             if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
                 a_youtube(canal, salida, reg)
@@ -1212,6 +1218,25 @@ def main():
         if not hechos:
             sys.exit(1)
         return
+    if accion == "retirar":  # idea: "tag1,tag2|facebook" o "|youtube": quita lo programado que todavía no ha salido
+        tags, _, red = idea_arg.partition("|")
+        vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
+        todos_c = {x["id"]: x for x in todos}
+        for tag in [t for t in tags.split(",") if t]:
+            reg = next((v for v in vids if v.get("tag") == tag), None)
+            c, p = todos_c.get((reg or {}).get("canal")), ((reg or {}).get(red) or {})
+            if not c or not p.get("id") or not p.get("publica") or datetime.datetime.fromisoformat(p["publica"]) <= datetime.datetime.now(COL):
+                log("No está programado:", tag); continue
+            if red == "facebook":
+                from . import meta
+                meta.quitar(c, p["id"])
+                actualizar_video(tag, {"facebook": {"estado": "retirado"}})
+            else:
+                youtube.desprogramar(c, p["id"])
+                actualizar_video(tag, {"youtube": {**p, "estado": "private", "publica": None}})
+            log("✋ Retirado:", reg["titulo"])
+        git_guardar("✋ programación retirada")
+        return
     if accion == "publicar_ya":  # idea: "tag1,tag2|youtube,instagram,facebook,tiktok"
         from . import clipper
         tags, _, redes = idea_arg.partition("|")
@@ -1326,15 +1351,27 @@ def main():
             falta = faltan_hoy(c, videos())
             cupo = int(c.get("por_dia") or 1) + 2 - int(intentos.get(c["id"], 0))  # si algo falla, no insiste todo el día
             falta = min(falta, cupo)
+            if falta > 0 and solo_3d(c):  # cada render tarda ~2 h: uno por corrida, y solo si hay una situación nueva
+                n3 = situacion_3d_nueva(c, ideas_de(c["id"]))
+                falta = 1 if n3 else 0
+                if not n3:
+                    log(f"🧊 {c['nombre']}: no quedan situaciones 3D nuevas; no repito ni relleno con otra cosa")
             sale_solo = c.get("meta_auto") or c.get("tt_auto") or (c.get("yt_publicar") == "auto" and c.get("youtube"))
             if falta > 0 and not sale_solo and c.get("estilo_visual") != "clipper":  # los apruebas tú: no amontona borradores
                 hace3 = (datetime.datetime.utcnow() - datetime.timedelta(days=3)).isoformat()
                 espera = sum(1 for v in videos() if v.get("canal") == c["id"] and str(v.get("fecha", "")) > hace3
                              and not any(isinstance(v.get(r), dict) and v[r].get("url") for r in ("youtube", "facebook", "tiktok"))
-                             and (c.get("motor_3d") != "blender" or v.get("relevo")))
+                             )
                 falta = min(falta, int(c.get("por_dia") or 1) - espera)
                 if falta <= 0:
                     log(f"✋ {c['nombre']}: {espera} video(s) esperan tu visto bueno; no hago más hasta que los apruebes")
+            if falta > 0 and solo_3d(c) and os.environ.get("GITHUB_ACTIONS"):  # va por su propio carril para no frenar a los demás canales
+                intentos[c["id"]] = int(intentos.get(c["id"], 0)) + 1
+                estado["intentos"] = intentos
+                guardar_json(DATA / "estado.json", estado)
+                subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/actions/workflows/fabrica.yml/dispatches", "-f", "ref=main",
+                                "-f", "inputs[accion]=producir", "-f", f"inputs[canal]={c['id']}", "-f", "inputs[idea]=", "-f", "inputs[cantidad]=1"])
+                continue
             if falta <= 0:
                 log(f"✔ {c['nombre']}: al día")
                 continue

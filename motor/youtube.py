@@ -167,3 +167,12 @@ def analitica(canal, ids, desde="2025-01-01"):
                                "seg_vistos": round(float(d.get("averageViewDuration", 0)), 1),
                                "subs": int(d.get("subscribersGained", 0)), "compartidos": int(d.get("shares", 0))}
     return out
+
+
+def desprogramar(canal, video_id):
+    """Deja en privado, sin fecha, un video que estaba programado (no lo borra)."""
+    h = {"Authorization": f"Bearer {_token(canal)}"}
+    r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=status", headers=h, timeout=30, json={"id": video_id, "status": {
+        "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}})
+    if r.status_code != 200:
+        raise RuntimeError(f"YouTube no dejó quitar la programación ({r.status_code}): {r.text[:200]}")

@@ -33,12 +33,16 @@ def _beats(nombre):
 
 def elegir(idea, canal):
     """Situación 3D dirigida a mano que corresponde a la idea, o None si todavía no existe."""
+    if idea.get('plantilla_3d') in PLANTILLAS:
+        return idea['plantilla_3d']
     t = f"{idea.get('titulo', '')} {idea.get('angulo', '')}".lower()
     return "deslumbre" if any(x in t for x in ("encandil", "luces altas", "deslumbr")) else None
 
 
 def guion(canal, idea):
-    nombre = elegir(idea, canal) or "deslumbre"
+    nombre = elegir(idea, canal)
+    if not nombre:
+        raise RuntimeError("Esa situación todavía no existe en 3D; este canal no usa fotos ni imágenes de IA")
     p = PLANTILLAS[nombre]
     beats = _beats(nombre)
     escenas = [{"texto": b["texto"], "enfasis": [], "visual": {"tipo": "base"}} for b in beats]

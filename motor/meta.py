@@ -153,3 +153,9 @@ def estadisticas(canal, ig_ids=(), fb_ids=()):
         except Exception as e:
             log("Sin datos de Facebook para", i, str(e)[:80])
     return out
+
+
+def quitar(canal, video_id):
+    """Borra de la página un Reel programado que todavía no ha salido."""
+    d = _datos(canal["id"])
+    _ok(requests.delete(f"{G}/{video_id}", params={"access_token": d["token"]}, timeout=60), "quitar el Reel programado")
