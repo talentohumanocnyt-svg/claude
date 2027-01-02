@@ -109,6 +109,10 @@ REGLAS = {"barrio": """CÓMO ES UNA HISTORIA QUE FUNCIONA (formato BARRIO, comed
 - titulo: TODO EN MAYÚSCULAS, en primera persona, 3 a 7 palabras, termina en 😭 (ej. «NO PUEDO PEDIR PERDÓN 😭»)."""}
 
 
+# dónde empieza (y cierra) cada video: rota para que no salgan todos en la calle de noche
+SITIOS = [("tienda", "dia"), ("pico", "noche"), ("sala", "dia"), ("puesto", "dia"), ("calle", "dia"), ("sala", "noche"), ("tienda", "noche")]
+
+
 def _prompt(canal, idea):
     formato = idea.get("formato") or "barrio"; narra = idea.get("narra") or "heroe"
     dic = lambda d: "; ".join(f"{k} ({v})" for k, v in d.items())
@@ -116,6 +120,7 @@ def _prompt(canal, idea):
     ej = json.dumps({"titulo": m["titulo"], "musica": m.get("musica", "divertida"), "escenas": m["escenas"]}, ensure_ascii=False)
     estructura = REGLAS[formato].replace("{narra}", f'"{narra}": {EL.ELENCO[narra]["desc"]}')
     hechas = "; ".join(canal.get("_hechas") or [])
+    sitio, hora = SITIOS[len(canal.get("_hechas") or []) % len(SITIOS)]
     return f"""Eres guionista y director de una serie animada corta del Caribe colombiano: el «Barrio La Bendición». Contado en serio, en costeño de verdad pero que se entienda en toda Latinoamérica.
 IDEA: {idea.get('titulo')} — {idea.get('angulo', '')}
 CANAL: {canal.get('tema')}. {canal.get('notas', '')}
@@ -123,6 +128,7 @@ YA SE HICIERON (no repitas ni la idea ni el remate): {hechas}
 
 {estructura}
 - FINAL EN BUCLE, OBLIGATORIO: el video se repite solo. La última escena queda en el mismo set, hora, cámara y personajes de la primera, y su última frase empalma con la primera frase como si siguiera la conversación (o la regla se vuelve a cumplir). Sin despedidas, sin «sígueme», sin preguntarle nada al público: la pregunta va en comentario_fijado.
+- ESCENARIOS: la primera y la última escena son en set "{sitio}", hora "{hora}" (ajusta la idea a ese lugar; el ejemplo de abajo pasa en otro, no lo imites en eso). En el video salen mínimo 3 sets distintos, con cambios de día y noche, y nunca más de 3 escenas seguidas en el mismo lugar.
 - narra = {narra}: en las escenas narradas, habla = "{narra}".
 - Lo que se dice pasa LITERALMENTE en pantalla. Detalles locales concretos (fritos, picó, abanico, fiado, se fue la luz, chancleta). Números exactos dan risa.
 - Sin groserías, sin marcas, sin personas reales ni equipos, sin burlas por raza, pobreza, cuerpo o acento. Sin armas ni sangre. Nada copiado de otros creadores.
