@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-012146",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Touring the Kitchen & Living Space in Boxabl",
+      "fecha": "2027-01-02T01:21:46.232787Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-012146/clip-3.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-012146/miniatura.jpg",
+      "descripcion": "Explore the front living room and kitchen setup in the Boxabl Casita with quartz counters and twin sinks. Could you cook in this kitchen?\n\n@boxabl",
+      "hashtags": [
+        "#boxabl",
+        "#casita",
+        "#kitchentour",
+        "#tinyhometour",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 50.0,
+      "idea": "clip-lwvh2lk-3",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "Full kitchen and living room in Boxabl",
+      "tramo": [
+        172.0,
+        222.0
+      ],
+      "por_que": "Walks through the front entrance quadrant showing the couch, closet, and full kitchen with quartz counters, answering viewers' doubts about living functionality."
+    },
+    {
       "tag": "clips-virales-es1-20270102-012019",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
