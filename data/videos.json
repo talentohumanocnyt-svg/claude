@@ -31,7 +31,20 @@
         172.0,
         222.0
       ],
-      "por_que": "Walks through the front entrance quadrant showing the couch, closet, and full kitchen with quartz counters, answering viewers' doubts about living functionality."
+      "por_que": "Walks through the front entrance quadrant showing the couch, closet, and full kitchen with quartz counters, answering viewers' doubts about living functionality.",
+      "youtube": {
+        "id": "JozN0aXBSK4",
+        "url": "https://youtube.com/shorts/JozN0aXBSK4",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-02T01:24:32.580643Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7726014325101611029",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-02T01:24:37.965583Z"
+      },
+      "publicado_en": "2027-01-02T01:24:37.966404+00:00"
     },
     {
       "tag": "clips-virales-es1-20270102-012019",
@@ -534,7 +547,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7725665943658596359",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2027-01-01T02:51:56.146142Z"
+        "enviado": "2027-01-01T02:51:56.146142Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2027-01-01T02:51:56.146881+00:00"
     },
