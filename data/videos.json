@@ -1,6 +1,43 @@
 {
   "videos": [
     {
+      "tag": "barrio-la-bendicion-es1-20270102-153020",
+      "canal": "barrio-la-bendicion-es1",
+      "canal_nombre": "Barrio La Bendición",
+      "titulo": "En este barrio el mototaxi de la noche es El Silbón",
+      "fecha": "2027-01-02T15:30:20.107266Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-153020/en-este-barrio-el-mototaxi-de-la-noche-e.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-153020/miniatura.jpg",
+      "descripcion": "El espanto más temido de los Llanos consiguió trabajo en el Barrio La Bendición. Y le pusieron una multa.\n\nMúsica: \"The Builder\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#elsilbon",
+        "#leyendas",
+        "#humorcolombiano",
+        "#animacion",
+        "#mototaxi"
+      ],
+      "etiquetas": [
+        "elsilbon",
+        "leyendas",
+        "humorcolombiano",
+        "animacion",
+        "mototaxi"
+      ],
+      "comentario_fijado": "¿Tú te montarías con El Silbón por mil pesos?",
+      "estilo": "Karaoke Viral + Dinámica Viral",
+      "duracion": 40.8,
+      "idea": "barrio-02",
+      "idioma": "es",
+      "formato": "short",
+      "youtube": {
+        "id": "3A_Tllm7apc",
+        "url": "https://youtube.com/shorts/3A_Tllm7apc",
+        "estado": "programado",
+        "publica": "2027-01-02T19:00:00-05:00",
+        "subido": "2027-01-02T15:30:26.340663Z"
+      }
+    },
+    {
       "tag": "el-archivo-de-gust-yl1-20270102-094106",
       "canal": "el-archivo-de-gust-yl1",
       "canal_nombre": "El archivo de gust",

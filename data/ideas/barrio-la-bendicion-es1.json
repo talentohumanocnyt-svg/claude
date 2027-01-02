@@ -26,11 +26,13 @@
       "id": "barrio-02",
       "titulo": "El Silbón consiguió trabajo de mototaxista",
       "angulo": "Silba para avisar que llegó, los pasajeros salen corriendo y es el que más rápido llega a todas partes",
-      "estado": "pendiente",
+      "estado": "hecho",
       "puntaje": 98,
       "creada": "2027-01-02T01:00:00Z",
       "referencia": "idea propia",
-      "formato": "barrio"
+      "formato": "barrio",
+      "hecha": "2027-01-02T15:30:26.371316Z",
+      "video": "barrio-la-bendicion-es1-20270102-153020"
     },
     {
       "id": "barrio-03",
