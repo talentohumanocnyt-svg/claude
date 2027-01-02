@@ -323,9 +323,10 @@ def cuadro(w, i, t):
     if dur > 2.7 and otra:
         if t >= corte: cm, tc, dc, sg = otra, t - corte, dur - corte, -sg
         else: dc = corte
+        if t >= corte and L and otra == "primer_plano": visible(L, False)  # de cerca el letrero saldría cortado
     u = tc / max(.1, dc); k = .6 * (1 - (1 - min(1, tc / .8)) ** 3) + .4 * u
     alto = fz + 2.35 * fs; xs = [q[0] for q in puntos] or [fx]; mx = (min(xs) + max(xs)) / 2; anc = max(xs) - min(xs)
-    if cm == "letrero" and L: pos, mira, len_ = Vector((ox + sg * .5 * (1 - k), ly - (6.4 if not inter else 6.0) + .7 * k, lz - .5)), Vector((ox, ly, lz - .25)), 30
+    if cm == "letrero" and L: pos, mira, len_ = Vector((ox + sg * .5 * (1 - k), ly - (7.5 if not inter else 7.2) + .5 * k, lz - .5)), Vector((ox, ly, lz - .25)), 30
     elif cm == "primer_plano": pos, mira, len_ = Vector((fx + sg * (.75 - .35 * k), fy - 3.75 + .55 * k, alto - .1)), Vector((fx, fy, alto - .12)), 34
     elif cm == "contrapicado": pos, mira, len_ = Vector((fx + sg * (.9 - .5 * k), fy - 4.9 + .5 * k, .55)), Vector((fx, fy, fz + 2.0 * fs)), 27
     elif cm == "lateral": a = r(sg * (38 - 52 * k)); D = 6.0; pos, mira, len_ = Vector((mx + D * S(a), fy - D * C(a), 2.5)), Vector((mx, fy, fz * .5 + 1.85 * fs)), 29
