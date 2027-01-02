@@ -1,6 +1,41 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-010718",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Playful rooftop chase with a baby dragon",
+      "fecha": "2027-01-02T01:07:18.406388Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-010718/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-010718/miniatura.jpg",
+      "descripcion": "Chasing chickens through crowded alleys and parkour over rooftops with a mischievous baby dragon. Sintel © Blender Foundation | durian.blender.org | CC BY 3.0. How agile is your pet?\n\nSintel © Blender Foundation | durian.blender.org | CC BY 3.0",
+      "hashtags": [
+        "#Sintel",
+        "#CuteDragon",
+        "#AnimationShort",
+        "#Blender",
+        "#movieclips",
+        "#animation",
+        "#shortfilm",
+        "#sintel"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 36.0,
+      "idea": "clip-jzw8zsv-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "jzw8zsv",
+      "tipo_momento": "historia",
+      "gancho": "When your pet dragon causes pure chaos",
+      "tramo": [
+        408.0,
+        444.0
+      ],
+      "por_que": "Fast-paced, playful parkour and humorous mischief with Scales that immediately engages viewers with dynamic animation and charm."
+    },
+    {
       "tag": "clips-virales-es1-20270102-010634",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
