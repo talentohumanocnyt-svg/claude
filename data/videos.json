@@ -1,6 +1,39 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-012019",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Huge 8-Foot Shower Inside the Boxabl Casita",
+      "fecha": "2027-01-02T01:20:19.954828Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-012019/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-012019/miniatura.jpg",
+      "descripcion": "Check out the full-sized bathroom and massive 8-foot ceiling shower inside the Boxabl Casita. Did you expect a tiny home shower to feel this spacious?\n\n@boxabl",
+      "hashtags": [
+        "#boxabl",
+        "#tinyhouse",
+        "#casita",
+        "#bathroomdesign",
+        "#tinyhome",
+        "#foldablehome"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 26.0,
+      "idea": "clip-lwvh2lk-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "lwvh2lk",
+      "tipo_momento": "dato",
+      "gancho": "An 8-foot shower in a folding house?",
+      "tramo": [
+        145.0,
+        171.0
+      ],
+      "por_que": "People assume tiny folding homes have cramped bathrooms; showing a 6'2 person standing comfortably in an 8ft shower immediately surprises viewers."
+    },
+    {
       "tag": "clips-virales-es1-20270102-011934",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
