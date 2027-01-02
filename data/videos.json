@@ -60,7 +60,14 @@
       "duracion": 38.6,
       "idea": "barrio-00",
       "idioma": "es",
-      "formato": "short"
+      "formato": "short",
+      "youtube": {
+        "id": "uID-s_Xdfe8",
+        "url": "https://youtube.com/shorts/uID-s_Xdfe8",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-02T02:46:47.136014Z"
+      }
     },
     {
       "tag": "nutrizevita-es1-20270102-021737",
