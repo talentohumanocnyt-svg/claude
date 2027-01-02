@@ -397,7 +397,18 @@
         "nombre": "GussClips",
         "foto": "https://yt3.ggpht.com/_xIDIMBns9D9OM1wOvSTU4qBlZTH5tVoK-tdNrsRGX7K3daAUGIXzyUi9poONeczWYFqWEk=s88-c-k-c0x00ffffff-no-rj"
       },
-      "buscar_formulas": false
+      "buscar_formulas": false,
+      "meta": {
+        "pagina": "Barrio La Bendición",
+        "pagina_id": "1578655035326947",
+        "foto": "data/fotos/barrio-la-bendicion-es1.jpg",
+        "instagram": "",
+        "conectado": "2027-01-02",
+        "otras_paginas": [
+          "Física al Límite",
+          "Nutrizevita"
+        ]
+      }
     }
   ]
 }
