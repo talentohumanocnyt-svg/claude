@@ -697,7 +697,13 @@
         348.0,
         378.0
       ],
-      "por_que": "A deeply emotional and tender moment showing the rescue and care of the baby dragon, highlighting pure cinematic animation and connection."
+      "por_que": "A deeply emotional and tender moment showing the rescue and care of the baby dragon, highlighting pure cinematic animation and connection.",
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7726230676311296021",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-02T15:21:56.433514Z"
+      },
+      "publicado_en": "2027-01-02T15:21:56.434083+00:00"
     },
     {
       "tag": "el-archivo-de-gust-yl1-20270101-175210",
@@ -1531,7 +1537,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7726226428803221510",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2027-01-02T15:04:47.501342Z"
+        "enviado": "2027-01-02T15:04:47.501342Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2027-01-02T15:04:47.502190+00:00"
     },
