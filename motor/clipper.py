@@ -85,7 +85,56 @@ def aprendizaje(cid, camp_id=None):
             + "Mejores:\n" + "\n".join(map(linea, vids[:5])) + "\nPeores:\n" + "\n".join(map(linea, vids[-3:])))
 
 
+# ---------- español encima de un video en inglés ----------
+def traducir(palabras, a, b):
+    """Subtítulos en español: junta lo que dicen en frases, las traduce con sentido y reparte las palabras en el mismo tiempo."""
+    ps = [p for p in palabras if a <= p["s"] < b]
+    frases, cur = [], []
+    for p in ps:
+        if cur and (p["s"] - cur[-1]["e"] > .55 or re.search(r"[.!?]$", cur[-1]["w"]) or len(cur) >= 11):
+            frases.append(cur); cur = []
+        cur.append(p)
+    if cur:
+        frases.append(cur)
+    if not frases:
+        return []
+    r = gemini.generar("Traduce al español latino neutro estos subtítulos de una escena de película, en orden. Natural y corto, como lo diría un doblaje; corrige lo que el reconocimiento de voz oyó mal por contexto. "
+                       "Responde SOLO JSON {\"t\": [una traducción por cada frase, misma cantidad]}\n" + json.dumps([" ".join(p["w"] for p in f) for f in frases], ensure_ascii=False), temperatura=.3)
+    t = r if isinstance(r, list) else r.get("t", [])
+    if len(t) != len(frases):
+        raise RuntimeError("la traducción no calzó con las frases")
+    out = []
+    for f, x in zip(frases, t):
+        w = str(x).split(); ini, fin = f[0]["s"], max(f[-1]["e"], f[0]["s"] + .22 * len(w))
+        for k, q in enumerate(w):
+            out.append({"w": q, "s": ini + (fin - ini) * k / len(w), "e": ini + (fin - ini) * (k + 1) / len(w), "escena": 0, "enfasis": False})
+    for p, q in zip(out, out[1:]):
+        p["e"] = min(p["e"], max(p["s"] + .05, q["s"]))
+    return out
+
+
+def narrar(clip, carpeta, k):
+    """La voz de Diego abre la escena (contexto) y la cierra (comentario): lo que la hace nuestra y no una copia."""
+    from . import voz
+    ref = voz.referencia_de("diego", carpeta); out = []
+    for j, campo in enumerate(("narracion", "cierre")):
+        txt = str(clip.get(campo) or "").strip()
+        if txt:
+            audio, pals = voz.sintetizar_natural(txt, "es", "es-CO-GonzaloNeural", "+0%", carpeta, 900 + k * 10 + j, ref, 0, .55, 3.0)
+            out.append((audio, pals))
+        else:
+            out.append(None)
+    return out
+
+
 # ---------- elegir momentos ----------
+EXTRA = """ESTE CANAL CUENTA ESCENAS DE PELÍCULAS EN ESPAÑOL. Además:
+- narracion: lo que dice el narrador al empezar, encima de la escena: 10 a 18 palabras que ponen el contexto y la tensión (quiénes son, qué está en juego), sin contar el final.
+- cierre: 6 a 14 palabras al terminar: un dato real y comprobado de la película, o una opinión concreta con pregunta. Si no estás seguro del dato, usa opinión.
+- elige escenas que se entiendan con poco diálogo y mucha tensión, sorpresa o humor. Nada de gore ni desnudos.
+- el gancho, título y descripción en español latino. En la descripción di el nombre de la película y el año."""
+
+
 def momentos(archivo, camp, n, dur, ya_usados, aprendido):
     idioma = camp.get("idioma") or "es"
     prompt = f"""Eres el mejor clipper de TikTok/Reels/Shorts: cortas momentos de streams, podcasts y entrevistas que hacen millones de vistas.
@@ -103,7 +152,8 @@ Para cada uno indica:
 - tipo_momento: una palabra (historia, polémica, humor, reacción, consejo, dato, emoción, pelea);
 - golpes: segundos absolutos de las frases o reacciones más fuertes (para zoom);
 - subtitulos_quemados: true si el video original YA trae subtítulos o texto escrito en pantalla (así no se ponen dos subtítulos encima).
-Responde SOLO JSON: {{"clips":[{{"inicio":12.5,"fin":44.0,"foco_x":0.5,"encuadre":"recorte","gancho":"","tipo_momento":"","golpes":[20.1],
+{EXTRA if camp.get("espanol") else ""}
+Responde SOLO JSON: {{"clips":[{{{'"narracion":"","cierre":"",' if camp.get("espanol") else ""}"inicio":12.5,"fin":44.0,"foco_x":0.5,"encuadre":"recorte","gancho":"","tipo_momento":"","golpes":[20.1],
 "subtitulos_quemados":false,"titulo":"40-70 caracteres en {idioma}","descripcion":"1-2 frases + pregunta","hashtags":["3-5"],"por_que":"por qué va a funcionar"}}]}}"""
     res = gemini.generar([{"file_data": {"mime_type": "video/mp4", "file_uri": archivo["uri"]}}, {"text": prompt}], json_mode=True, temperatura=0.4)
     out = []
@@ -146,6 +196,9 @@ def _logo(url, carpeta):
 
 def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
     a, b = clip["inicio"], clip["fin"]
+    voces = narrar(clip, carpeta, k) if camp.get("espanol") else [None, None]
+    if voces[1]:  # deja espacio para el comentario final sobre los últimos segundos de la escena
+        b = min(b + len(voces[1][0]) / SR * .6, duracion(origen)); clip["fin"] = b
     dur = b - a
     pl = plantillas()
     sub = dict(pl["subtitulos"].get((canal.get("plantilla") or {}).get("subtitulos", "pro"), pl["subtitulos"]["pro"]))
@@ -175,11 +228,29 @@ def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{a:.2f}", "-t", f"{dur:.2f}", "-i", str(origen), "-vn", "-ac", "1", "-ar", str(SR), str(wav)])
     from .voz import decodificar
     audio = decodificar(wav)
+    if camp.get("espanol"):
+        import numpy as np
+        pico = max(1e-3, float(np.sqrt((audio ** 2).mean()))); audio = np.array(audio * min(4, .11 / pico), dtype=np.float32)  # películas viejas: volumen parejo
+        nar = []
+        for v, t0 in ((voces[0], .15), (voces[1], dur - (len(voces[1][0]) / SR if voces[1] else 0) - .15)):
+            if not v:
+                continue
+            i0, n_ = int(max(0, t0) * SR), len(v[0]); n_ = min(n_, len(audio) - i0)
+            m = np.ones(len(audio), np.float32); r_ = int(.15 * SR); m[i0:i0 + n_] = .16
+            m = np.convolve(m, np.ones(r_, np.float32) / r_, "same")
+            audio = audio * m; audio[i0:i0 + n_] += v[0][:n_] * (.17 / max(1e-3, float(np.sqrt((v[0] ** 2).mean()))))
+            nar.append((t0, t0 + n_ / SR, v[1]))
+        audio = np.clip(audio, -.97, .97)
     eventos = [(0.0, "boom", 0.35)] + [(g, "golpe" if q % 2 == 0 else "pop", 0.4) for q, g in enumerate(golpes)]
     mezcla = sonido.mezclar(audio, eventos, None, 0, Path(carpeta) / f"cl_{k}_mix.wav", tono="serio", semilla=k + 7)  # sin música: cero problemas de derechos
     palabras = [] if quemados else [{**p, "s": p["s"] - a, "e": p["e"] - a} for p in palabras_todas if a <= p["s"] < b]
+    if camp.get("espanol"):
+        esp = [{**p, "s": p["s"] - a, "e": p["e"] - a} for p in traducir(palabras_todas, a, b)] if not quemados else []
+        for t0, t1, pals in nar:  # mientras habla el narrador se lee al narrador
+            esp = [p for p in esp if p["e"] <= t0 or p["s"] >= t1] + [{"w": p["w"], "s": p["s"] + t0, "e": p["e"] + t0, "escena": 1, "enfasis": False} for p in pals]
+        palabras = sorted(esp, key=lambda p: p["s"])
     ed["titulo_fijo"] = clip.get("gancho", "")
-    ass = subtitulos.generar(palabras, sub, "", dur, ed, Path(carpeta) / f"cl_{k}.ass", camp.get("idioma") or canal.get("idioma", "es"))
+    ass = subtitulos.generar(palabras, sub, "", dur, ed, Path(carpeta) / f"cl_{k}.ass", "es" if camp.get("espanol") else camp.get("idioma") or canal.get("idioma", "es"))
     salida = Path(carpeta) / f"clip-{k + 1}.mp4"
     edicion.final(base, mezcla, ass, ed, salida, dur, carpeta, golpes=golpes, zona=0.72)
     mini = edicion.miniatura(salida, Path(carpeta) / f"cl_{k}_mini.jpg", min(1.0, dur / 2))
@@ -194,6 +265,9 @@ def hacer(canal, camp_id, n=5):
     if not camp:
         raise RuntimeError("El canal no tiene campañas: agrega una en la página Clipper")
     fuentes = [f for f in camp.get("fuentes", []) if f.strip()]
+    if camp.get("espanol"):  # cada vez empieza por otra película
+        import random
+        random.shuffle(fuentes)
     if not fuentes:
         raise RuntimeError("La campaña no tiene enlace del video original")
     carpeta = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fabrica" / f"clips-{uuid.uuid4().hex[:6]}"
@@ -215,17 +289,26 @@ def hacer(canal, camp_id, n=5):
             usados = datos["usados"].get(clave, [])
             dur = duracion(origen)
             liviano = origen.with_name("liviano.mp4")
-            run(["ffmpeg", "-y", "-v", "error", "-i", str(origen), "-vf", "scale=-2:360,fps=8", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31",
+            corte = 0.0
+            if dur > 1700:
+                import random
+                zonas = [z for z in range(90, int(dur) - 900, 1100) if sum(1 for u in usados if z <= u[0] < z + 1300) < 4] or [90]
+                corte = float(random.choice(zonas))
+            tramo = min(1320.0, dur - corte) if corte else dur
+            run(["ffmpeg", "-y", "-v", "error", "-ss", str(corte), "-t", str(tramo), "-i", str(origen), "-vf", "scale=-2:360,fps=8", "-c:v", "libx264", "-preset", "veryfast", "-crf", "31",
                  "-c:a", "aac", "-b:a", "48k", "-ac", "1", str(liviano)])
             log(f"✂ La IA está viendo «{origen.name}» ({dur / 60:.1f} min)…")
-            clips = momentos(subir_a_gemini(liviano), camp, n - len(hechos), dur, usados, aprendido)
+            clips = momentos(subir_a_gemini(liviano), camp, n - len(hechos), tramo, [[u[0] - corte, u[1] - corte] for u in usados if u[1] > corte], aprendido)
+            for c in clips:
+                c["inicio"] += corte; c["fin"] += corte; c["golpes"] = [float(g) + corte for g in c.get("golpes", []) if isinstance(g, (int, float))]
             if not clips:
                 log("No encontré momentos nuevos en", origen.name)
                 continue
             wav = origen.with_name("voz.wav")
-            run(["ffmpeg", "-y", "-v", "error", "-i", str(origen), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
+            run(["ffmpeg", "-y", "-v", "error", "-ss", str(corte), "-t", str(tramo), "-i", str(origen), "-vn", "-ac", "1", "-ar", "16000", str(wav)])
             try:
                 palabras = transcribir(wav, camp.get("idioma") or canal.get("idioma", "es"))
+                palabras = [{**p, "s": p["s"] + corte, "e": p["e"] + corte} for p in palabras]
             except Exception as e:
                 log("Sin subtítulos:", str(e)[:150])
                 palabras = []

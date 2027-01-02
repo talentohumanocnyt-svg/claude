@@ -109,6 +109,31 @@
       "min_seg": 20,
       "max_seg": 59,
       "activa": true
+    },
+    {
+      "id": "cine-es",
+      "nombre": "Cine de culto en español (dominio público)",
+      "enlace": "https://archive.org/details/feature_films",
+      "fuentes": [
+        "archive:title:(\"Night of the Living Dead\") AND year:1968",
+        "archive:title:(\"House on Haunted Hill\") AND year:1959",
+        "archive:title:(\"Carnival of Souls\") AND year:1962"
+      ],
+      "brief": "Contenido para HACER CRECER la cuenta. Escenas de películas de culto libres de derechos, contadas en español.",
+      "hashtags": [
+        "#peliculas",
+        "#cinedeculto",
+        "#terror"
+      ],
+      "mencion": "Película de dominio público, vía Internet Archive.",
+      "logo": "",
+      "idioma": "en",
+      "espanol": true,
+      "cpm": {},
+      "tope": {},
+      "min_seg": 25,
+      "max_seg": 50,
+      "activa": true
     }
   ],
   "usados": {
