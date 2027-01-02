@@ -80,7 +80,9 @@
       "puntaje": 100,
       "formato": "regla",
       "narra": "heroe",
-      "estado": "pendiente"
+      "estado": "hecho",
+      "hecha": "2027-01-02T06:25:16.753518Z",
+      "video": "barrio-la-bendicion-es1-20270102-062512"
     }
   ]
 }

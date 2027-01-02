@@ -1,6 +1,36 @@
 {
   "videos": [
     {
+      "tag": "barrio-la-bendicion-es1-20270102-062512",
+      "canal": "barrio-la-bendicion-es1",
+      "canal_nombre": "Barrio La Bendición",
+      "titulo": "SI DIGO UNA MENTIRA SE VA LA LUZ 😭",
+      "fecha": "2027-01-02T06:25:12.266830Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-062512/si-digo-una-mentira-se-va-la-luz.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-062512/miniatura.jpg",
+      "descripcion": "En el Barrio La Bendición todos saben cuándo miente Tití. Menos esta vez.\n\nMúsica: \"Dream Culture\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#historias",
+        "#animacion",
+        "#costeño",
+        "#abuela",
+        "#cuentos"
+      ],
+      "etiquetas": [
+        "historias",
+        "animacion",
+        "costeño",
+        "abuela",
+        "cuentos"
+      ],
+      "comentario_fijado": "¿Qué le habrías dicho tú a la abuela?",
+      "estilo": "Karaoke Viral + Dinámica Viral",
+      "duracion": 50.9,
+      "idea": "regla-00",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20270102-054146",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
