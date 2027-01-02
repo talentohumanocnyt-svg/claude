@@ -1361,6 +1361,9 @@ def main():
     if accion == "diario":
         estado = leer_json(DATA / "estado.json", {}) or {}
         hoy_txt = datetime.datetime.now(COL).date().isoformat()  # el día de Colombia, no el de Londres
+        estado["ult_diario"] = hoy_txt
+        guardar_json(DATA / "estado.json", estado)
+        git_guardar("🗓 arranca el día")
         for c in todos:  # videos que esperaban hueco en la bandeja de TikTok (máx. 5 borradores sin publicar)
             try:
                 cola_tiktok(c, forzar=True)

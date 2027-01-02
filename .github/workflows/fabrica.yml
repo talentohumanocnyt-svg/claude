@@ -87,3 +87,13 @@ jobs:
           git config user.name "Fábrica de Shorts"
           git config user.email "fabrica@users.noreply.github.com"
           python -m motor.main
+      - name: Arrancar el día si el reloj de GitHub se durmió
+        if: always() && github.event_name != 'schedule' && inputs.accion != 'diario'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch -q origin main || exit 0
+          ult=$(git show origin/main:data/estado.json | python3 -c "import json,sys;print(json.load(sys.stdin).get('ult_diario',''))")
+          if [ "$ult" != "$(TZ=America/Bogota date +%F)" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/fabrica.yml/dispatches" -f ref=main -f "inputs[accion]=diario" -f "inputs[canal]=" -f "inputs[idea]=" -f "inputs[cantidad]=1" || true
+          fi

@@ -228,7 +228,17 @@ async function cargarTodo() {
   CONFIG = (await leer('data/config.json', {})).data || {};
   if (!CANALES.find(c => c.id === activo) && CANALES[0]) activo = CANALES[0].id;
   pintarSelector();
+  arrancarDia();
   cargarIdentidades().then(n => { pintarSelector(); if (n && ['canales', 'producir'].includes(vistaActual) && !$('.capa-modal')) irA(vistaActual); });
+}
+// el reloj de GitHub a veces se duerme horas: al abrir el panel, si hoy no ha arrancado la producción, se arranca
+async function arrancarDia() {
+  try {
+    const hoy = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+    if (!cfg.token || !CANALES.some(c => c.auto) || LS.get('dia-arrancado') === hoy) return;
+    if ((await leer('data/estado.json', {})).data.ult_diario !== hoy) { await lanzar({ accion: 'diario', canal: '', idea: '', cantidad: '1' }); toast('🗓 Arranqué la producción de hoy.', 6000); }
+    LS.set('dia-arrancado', hoy);
+  } catch (e) { /* la próxima vez */ }
 }
 // cada canal con su color, para no confundirlos en ninguna pantalla
 function colorHash(id) { let h = 0; for (const ch of String(id || '')) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 75% 58%)`; }
