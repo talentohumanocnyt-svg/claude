@@ -73,8 +73,8 @@
       "youtube": {
         "id": "x64z61C0p0o",
         "url": "https://youtube.com/shorts/x64z61C0p0o",
-        "estado": "programado",
-        "publica": "2027-01-02T19:00:00-05:00",
+        "estado": "private",
+        "publica": null,
         "subido": "2027-01-02T08:47:07.853995Z"
       }
     },
