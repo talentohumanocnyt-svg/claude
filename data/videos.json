@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-162137",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Descubren el siniestro motivo de su invitación mortal",
+      "fecha": "2027-01-02T16:21:37.552361Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-162137/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-162137/miniatura.jpg",
+      "descripcion": "Los invitados descubren que ninguno se conoce entre sí. ¿Lograrán sobrevivir a la noche?\n\nPelícula de dominio público, vía Internet Archive.",
+      "hashtags": [
+        "#cineDeCulto",
+        "#TerrorClasico",
+        "#HouseOnHauntedHill",
+        "#VincentPrice",
+        "#peliculas",
+        "#cinedeculto",
+        "#terror"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 36.9,
+      "idea": "clip-cine-es-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "cine-es",
+      "tipo_momento": "historia",
+      "gancho": "Nadie sospecha el terror que se avecina",
+      "tramo": [
+        275.0,
+        311.9
+      ],
+      "por_que": "Presenta a todos los personajes reunidos con excelente iluminación y plantea la premisa principal de manera intrigante."
+    },
+    {
       "tag": "clips-virales-es1-20270102-160418",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
