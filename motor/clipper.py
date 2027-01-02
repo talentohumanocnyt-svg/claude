@@ -150,9 +150,11 @@ def brillo(origen, a, b):
 # ---------- elegir momentos ----------
 EXTRA = """ESTE CANAL CUENTA ESCENAS DE PELÍCULAS EN ESPAÑOL. Además:
 - narracion: lo que dice el narrador al empezar, encima de la escena: 10 a 18 palabras que ponen el contexto y la tensión (quiénes son, qué está en juego), sin contar el final.
-- cierre: 6 a 14 palabras al terminar: un dato real y comprobado de la película, o una opinión concreta con pregunta. Si no estás seguro del dato, usa opinión.
+- cierre: 6 a 14 palabras al terminar: una reacción corta a lo que se acaba de ver, con una pregunta al público («¿Tú te habrías quedado en esa casa?»). Prohibido dar datos de la película o decir que revolucionó, inspiró o fue la primera en algo.
 - elige escenas BIEN ILUMINADAS donde se vean las caras y pase algo: un susto, una pelea, un giro, una persecución, una respuesta graciosa. Prohibidas las escenas casi negras, de siluetas, o donde la gente está quieta sin que pase nada. Nada de gore ni desnudos ni acoso.
 - empieza cuando la acción ya arrancó y termina justo en el golpe de la escena.
+- el gancho dice lo concreto que pasa en la escena («La lámpara casi le cae encima»), no frases vagas («el terror que se avecina»), y nunca promete algo falso («en vivo», «real»).
+- evita escenas de presentaciones o de gente sentada conversando: tiene que PASAR algo que se vea.
 - el gancho, título y descripción en español latino. En la descripción di el nombre de la película y el año."""
 
 
@@ -231,7 +233,7 @@ def editar(origen, clip, canal, camp, carpeta, k, palabras_todas, logo):
     golpes = [g - a for g in clip.get("golpes", []) if a <= g <= b]
     zoom = "+".join(f"0.10*max(0,1-abs(t-{g:.2f})/0.35)" for g in golpes) or "0"
     base = Path(carpeta) / f"cl_{k}_base.mp4"
-    if clip.get("encuadre") == "marco":  # video completo al centro sobre su propio fondo desenfocado
+    if clip.get("encuadre") == "marco" and not camp.get("espanol"):  # video completo al centro sobre su propio fondo desenfocado
         vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,eq=brightness=-0.12[f];"
               f"[b]scale={W}:-2[v];[f][v]overlay=0:(H-h)/2-{int(H * 0.04)},"
               f"scale=w='2*trunc({W}*(1+{zoom})/2)':h='2*trunc({H}*(1+{zoom})/2)':eval=frame,crop={W}:{H},fps={FPS},format=yuv420p")
