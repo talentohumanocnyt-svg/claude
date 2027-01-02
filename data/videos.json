@@ -30,7 +30,14 @@
       "duracion": 30.2,
       "idea": "libre-dd67a9",
       "idioma": "es",
-      "formato": "short"
+      "formato": "short",
+      "youtube": {
+        "id": "9PUSTEgg86o",
+        "url": "https://youtube.com/shorts/9PUSTEgg86o",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-02T03:01:52.210780Z"
+      }
     },
     {
       "tag": "barrio-la-bendicion-es1-20270102-022439",
