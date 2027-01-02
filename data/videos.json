@@ -42,7 +42,8 @@
       "tiktok": {
         "publish_id": "v_inbox_file~v2.7726014325101611029",
         "estado": "en tu bandeja de TikTok",
-        "enviado": "2027-01-02T01:24:37.965583Z"
+        "enviado": "2027-01-02T01:24:37.965583Z",
+        "status": "SEND_TO_USER_INBOX"
       },
       "publicado_en": "2027-01-02T01:24:37.966404+00:00"
     },
@@ -109,7 +110,20 @@
         54.0,
         99.0
       ],
-      "por_que": "The mention of 170,000 pre-orders provides massive social proof and curiosity, while the interior walkthrough demonstrates that nothing is compromised on size."
+      "por_que": "The mention of 170,000 pre-orders provides massive social proof and curiosity, while the interior walkthrough demonstrates that nothing is compromised on size.",
+      "youtube": {
+        "id": "TrXfbg4bqJ4",
+        "url": "https://youtube.com/shorts/TrXfbg4bqJ4",
+        "estado": "public",
+        "publica": null,
+        "subido": "2027-01-02T01:45:13.437088Z"
+      },
+      "tiktok": {
+        "publish_id": "v_inbox_file~v2.7726020165082613766",
+        "estado": "en tu bandeja de TikTok",
+        "enviado": "2027-01-02T01:45:19.154843Z"
+      },
+      "publicado_en": "2027-01-02T01:45:19.155716+00:00"
     },
     {
       "tag": "clips-virales-es1-20270102-010736",
