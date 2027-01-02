@@ -1,6 +1,36 @@
 {
   "videos": [
     {
+      "tag": "barrio-la-bendicion-es1-20270102-022439",
+      "canal": "barrio-la-bendicion-es1",
+      "canal_nombre": "Barrio La Bendición",
+      "titulo": "En este barrio hasta La Llorona debe en la tienda",
+      "fecha": "2027-01-02T02:24:39.899800Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-022439/en-este-barrio-hasta-la-llorona-debe-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/barrio-la-bendicion-es1-20270102-022439/miniatura.jpg",
+      "descripcion": "La Llorona se apareció a las tres de la mañana… y salió debiendo. Historias del Barrio La Bendición.",
+      "hashtags": [
+        "#costeño",
+        "#humor",
+        "#lallorona",
+        "#historias",
+        "#animacion"
+      ],
+      "etiquetas": [
+        "costeño",
+        "humor",
+        "lallorona",
+        "historias",
+        "animacion"
+      ],
+      "comentario_fijado": "¿Y tú a quién le debes? Cuenta aquí sin pena.",
+      "estilo": "Karaoke Viral + Dinámica Viral",
+      "duracion": 38.6,
+      "idea": "barrio-00",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "nutrizevita-es1-20270102-021737",
       "canal": "nutrizevita-es1",
       "canal_nombre": "Nutrizevita",

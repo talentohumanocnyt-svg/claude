@@ -4,10 +4,11 @@
       "id": "barrio-00",
       "titulo": "En este barrio hasta La Llorona debe en la tienda",
       "angulo": "La Llorona pide empanadas fiadas y termina de cantante para pagar",
-      "estado": "pendiente",
+      "estado": "hecho",
       "puntaje": 100,
       "creada": "2027-01-02T01:00:00Z",
-      "referencia": "idea propia"
+      "referencia": "idea propia",
+      "video": "barrio-la-bendicion-es1-20270102-022439"
     },
     {
       "id": "barrio-01",
