@@ -1,5 +1,5 @@
 {
-  "metricas": "2027-01-01",
+  "metricas": "2027-01-02",
   "referentes": {
     "el-archivo-de-gust-yl1": "2026-12-31",
     "atajo-ia-es1": "2026-12-24",
@@ -7,7 +7,8 @@
     "clips-virales-es1": "2026-12-27",
     "ki-abkurzung-de1": "2026-12-28",
     "crece-en-youtube": "2026-12-28",
-    "fisica-supervivencia-es1": "2027-01-01"
+    "fisica-supervivencia-es1": "2027-01-01",
+    "nutrizevita-es1": "2027-01-02"
   },
   "facebook": {
     "nutrizevita-tlt": "2027-01-01",
@@ -16,7 +17,9 @@
   "referencias": {
     "crece-en-youtube": "2026-12-28",
     "el-archivo-de-gust-yl1": "2027-01-01",
-    "fisica-supervivencia-es1": "2027-01-01"
+    "fisica-supervivencia-es1": "2027-01-01",
+    "nutrizevita-es1": "2027-01-02",
+    "barrio-la-bendicion-es1": "2027-01-02"
   },
   "intentos": {
     "dia": "2027-01-01",

@@ -1,0 +1,16 @@
+{
+  "canales": [
+    {
+      "url": "https://www.facebook.com/SomosRecetasCaseras/reels/",
+      "error": "No pude leer los videos de ese canal de YouTube"
+    },
+    {
+      "url": "https://www.facebook.com/CocinandoRicoOficial/reels/",
+      "error": "No pude leer los videos de ese canal de YouTube"
+    },
+    {
+      "url": "https://www.facebook.com/paulinacocina.net/reels/",
+      "error": "No pude leer los videos de ese canal de YouTube"
+    }
+  ]
+}

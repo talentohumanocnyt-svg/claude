@@ -1,0 +1,144 @@
+{
+  "formulas": [
+    {
+      "nombre": "Vlog caótico de la rutina diaria con humor y stickers",
+      "idioma_original": "en",
+      "tema_original": "school morning as a mentally ill teen",
+      "duracion_s": 44,
+      "por_que_funciona": [
+        "Uso masivo de memes, stickers y efectos visuales rápidos que mantienen la atención alta cada segundo.",
+        "Identificación emocional con el público adolescente a través del humor autocrítico y la exageración realista.",
+        "Ritmo frenético con marcas de tiempo (timeline) que organizan la narrativa como una misión de supervivencia."
+      ],
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "School morning as a mentally ill teen",
+        "plantilla": "[Situación cotidiana pesada] as a [tipo de persona/identidad]"
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Despertar dramático y llorando en la cama",
+          "texto_pantalla": "School morning as a mentally ill teen",
+          "visual": "Primer plano en cama, llorando, luego salto en el tiempo"
+        },
+        {
+          "seg": "2-5",
+          "que_pasa": "Lavado de cara con limpiador facial",
+          "texto_pantalla": "7:00 Get up\nwakey wakey\nMe & twinnn",
+          "visual": "Baño, peinándose y aplicándose espuma en la cara"
+        },
+        {
+          "seg": "10-18",
+          "que_pasa": "Estrés con la tarea frente al portátil",
+          "texto_pantalla": "7:15\nHW stress\nI FORGOR 💀\nCoping tool\nLOCK IN TIME 😤",
+          "visual": "Escritorio con ordenador, agarrándose la cabeza, aplicando parches de ojos"
+        },
+        {
+          "seg": "20-23",
+          "que_pasa": "Desayuno aesthetic y rápido",
+          "texto_pantalla": "Breakfastttt\nAND SHE ATE THE WHOLE LOT",
+          "visual": "Cocina, comiendo huevos cocidos, tostadas y cereal"
+        },
+        {
+          "seg": "28-33",
+          "que_pasa": "Aplicación exagerada de protector solar en el coche",
+          "texto_pantalla": "8:15\nSunscreen before we leave\nHello?\nI feel good now! 👍",
+          "visual": "Dentro del coche, cara blanca de crema solar, luego limpia"
+        },
+        {
+          "seg": "34-44",
+          "que_pasa": "Llegada a casa, limpieza rápida y bloqueo de estudio",
+          "texto_pantalla": "10:45 Come home\nClean depression room\n11:30 Lock in again\nMaybe I'll be an academic weapon one day",
+          "visual": "Habitación, ordenando la cama, encendiendo vela, estudiando con portátil"
+        }
+      ],
+      "ritmo": "Cambios visuales cada 2-4 segundos combinados con stickers flotantes, transiciones y efectos de fuego/explosión.",
+      "textos_pantalla": "Texto blanco central con borde negro o sobre fondo transparente, tipografía sans-serif limpia, acompañado de stickers de memes cambiantes.",
+      "voz": "Sin voz hablada, solo efectos de sonido de memes y música de fondo.",
+      "musica_sonidos": "Música lo-fi chill mezclada con efectos de sonido de comedia (risas, golpes, gritos de meme).",
+      "cierre": "Termina con la protagonista estudiando junto a una vela con tono esperanzador/irónico.",
+      "cta": "",
+      "para_ugc": "Ideal para mostrar productos de skincare o cuidado personal (limpiador, parches de ojos, protector solar) integrados de forma orgánica y humorística en la rutina.",
+      "adaptacion": "Crea un minivlog de 30-45 segundos con marcas de hora irreales o exageradas ('Lunes en mi universidad siendo un desastre'), usando muchos stickers de memes en tendencia y transiciones rápidas para mantener la retención al máximo.",
+      "id": "b4f799",
+      "url": "https://www.youtube.com/shorts/7dg-Fk5eII8",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "Barely survived my school morning 🤠👍💔… #dayinmylife #minivlog",
+      "vistas": 14891193,
+      "canal_origen": "Ruby Xu"
+    },
+    {
+      "nombre": "skit cómico familiar + receta express",
+      "idioma_original": "hi",
+      "tema_original": "echar de menos a un profesor y hacer idli sambhar casero",
+      "duracion_s": 59,
+      "por_que_funciona": [
+        "Combina un mini drama cómico con una receta rápida muy visual.",
+        "Dinámica de personajes entrañable con una niña y una pareja joven.",
+        "Giro inesperado de la ropa occidental a trajes tradicionales para cocinar."
+      ],
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "nhi teacher ka dekh lo nhi to padha lo",
+        "plantilla": "¿Y si [situación graciosa sobre alguien]?"
+      },
+      "estructura": [
+        {
+          "seg": "0-4",
+          "que_pasa": "La niña pide ver o tener a su profesora, el hombre con tablet se sorprende",
+          "texto_pantalla": "",
+          "visual": "plano medio con la niña y el chico en el sofá"
+        },
+        {
+          "seg": "5-15",
+          "que_pasa": "Aparece la chica vestida de doctora y discuten de broma sobre la comida",
+          "texto_pantalla": "",
+          "visual": "plano de la chica sentada en el sillón"
+        },
+        {
+          "seg": "16-25",
+          "que_pasa": "La niña dice que prefiere la comida de la profesora y menciona el idli sambhar",
+          "texto_pantalla": "IDLI SAMBHAR, Wo Bhi Muzse Acha , Kbhi nhi !!",
+          "visual": "intercambio de planos entre la niña y la chica"
+        },
+        {
+          "seg": "26-30",
+          "que_pasa": "La chica aparece en sari y le da un veshti tradicional al chico",
+          "texto_pantalla": "",
+          "visual": "plano en la cocina, cambio de ropa cómico"
+        },
+        {
+          "seg": "31-50",
+          "que_pasa": "Preparación rápida y dinámica del sambhar y los idlis con ayuda mutua",
+          "texto_pantalla": "",
+          "visual": "planos cenitales y detalle de corte de verduras y cocinado"
+        },
+        {
+          "seg": "51-59",
+          "que_pasa": "Todos prueban el plato juntos y la niña aprueba el resultado final",
+          "texto_pantalla": "",
+          "visual": "plano familiar comiendo en el sofá muy felices"
+        }
+      ],
+      "ritmo": "Rápido al inicio con cortes de diálogo cada 2-4 segundos; dinámico en la parte de cocina con cortes a ritmo de la música.",
+      "textos_pantalla": "Subtítulos en blanco y amarillo con palabras clave resaltadas en negrita o color secundario.",
+      "voz": "Tono divertido, conversacional y expresivo, en primera persona (interacción familiar).",
+      "musica_sonidos": "Música alegre y pegadiza de fondo con efectos de sonido de transición.",
+      "cierre": "Comiendo el plato preparado con una sonrisa y complicidad familiar.",
+      "cta": "",
+      "para_ugc": "Muestra la preparación de un plato o producto de forma lúdica involucrando a familiares.",
+      "adaptacion": "Muestra una discusión divertida sobre un plato o antojo típico en tu país, cámbiate de ropa con un corte rápido y cocina la receta de forma ultra dinámica.",
+      "id": "70d627",
+      "url": "https://www.youtube.com/shorts/NwBOnijs14o",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "Day 58/100 Missing Teacher 🥲😍 #shorts #indore #food #recipe #karanindore #babu #funny #lifestyle",
+      "vistas": 11910674,
+      "canal_origen": "Karan Rajput"
+    }
+  ]
+}

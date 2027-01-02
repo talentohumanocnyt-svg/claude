@@ -1,0 +1,362 @@
+{
+  "formulas": [
+    {
+      "nombre": "Historia absurda con jerga regional y caos en Roblox",
+      "idioma_original": "es",
+      "tema_original": "Historias animadas de Roblox con humor costeño y exageraciones",
+      "duracion_s": 105,
+      "por_que_funciona": [
+        "Uso de jerga regional exagerada y repetitiva ('me vale mondá') que genera humor y memes instantáneos.",
+        "Ritmo frenético con destrucción, caos y personajes absurdos que impide que el espectador se aburra.",
+        "Narrativa en primera persona con un protagonista pasivo que termina desatando el caos sin querer."
+      ],
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "En este pueblo todos saben decir una sola cosa",
+        "plantilla": "En [lugar/comunidad] todos solo saben [hacer/decir algo extremo]"
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Presentación del pueblo y el latiguillo musicalizado.",
+          "texto_pantalla": "BARRIO DE ARRIBA",
+          "visual": "Plano general de personajes bailando en Roblox"
+        },
+        {
+          "seg": "3-30",
+          "que_pasa": "El protagonista tiene hambre, sale por una empanada y el presidente visita el pueblo en medio de disturbios.",
+          "texto_pantalla": "HOSPITAL",
+          "visual": "Personajes tirando piedras, quemando llantas y policías corriendo"
+        },
+        {
+          "seg": "30-70",
+          "que_pasa": "El presidente intenta detener a los ladrones, le tiran piedras, rompen la ventana de la vecina y esta culpa al presidente.",
+          "texto_pantalla": "ESTADO / VECINA",
+          "visual": "Presidente noqueado, peleas con rodillos de pelo y cacerías"
+        },
+        {
+          "seg": "70-105",
+          "que_pasa": "Guerra campal entre pueblo, policía y presidente, con un final de bucle comiendo empanada.",
+          "texto_pantalla": "EN VIVO",
+          "visual": "Caos total, lluvia de piedras, policías caídos y el protagonista comiendo tranquilo"
+        }
+      ],
+      "ritmo": "Cambio de plano dinámico cada 1-2 segundos con zoom ins y movimientos de cámara rápidos, acompañado de música alegre que contrasta con la violencia cómica.",
+      "textos_pantalla": "Subtítulos automáticos grandes y dinámicos palabra por palabra en el centro inferior con colores llamativos (blanco/amarillo).",
+      "voz": "Narración en primera persona con tono cómico, informal y expresivo, imitando a un cuentero costeño.",
+      "musica_sonidos": "Música caribeña bailable de fondo mezclada con efectos de sonido de golpes, cristales rotos y explosiones.",
+      "cierre": "Bucle narrativo donde el protagonista vuelve a iniciar el ciclo de comer empanada mientras el pueblo sigue destruyéndose.",
+      "cta": "Si llegaste hasta aquí, comenta tú...",
+      "para_ugc": "Adaptable para promocionar comida o apps mostrando al protagonista usándolas mientras todo el entorno colapsa de forma cómica.",
+      "adaptacion": "Cambia el escenario (ej. una oficina o una universidad) y usa un latiguillo cultural exagerado de otra región o país para mantener el humor absurdo.",
+      "id": "e57ee3",
+      "url": "https://www.tiktok.com/@barkoblox/video/7724157805116116246",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "En este pueblo pero costeño 🗣️🗣️ #AROOMBEASIE #historiasderoblox #cos...",
+      "vistas": 2000000,
+      "canal_origen": "@barkoblox",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "La odisea de conseguir un imposible (Meme narrativo)",
+      "idioma_original": "es",
+      "tema_original": "intentar comprar comida a un vendedor ambulante escurridizo que resulta ser el dueño del pueblo",
+      "duracion_s": 107,
+      "por_que_funciona": [
+        "Narrativa tipo aventura/misión imposible con obstáculos absurdos y crescent tension.",
+        "Plot twist final inesperado que da sentido cómico a toda la frustración previa.",
+        "Humor costumbrista y local con animaciones muy expresivas en Roblox."
+      ],
+      "gancho": {
+        "tipo": "afirmación polémica",
+        "texto_original": "En este pueblo todos necesitan plata menos el vale del peto",
+        "plantilla": "En este [LUGAR] todos [SITUACIÓN], menos [EXCEPCIÓN ABSURDA]"
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Presentación del problema con el vendedor de peto",
+          "texto_pantalla": "En este pueblo... menos el vale del peto",
+          "visual": "Avatar con traje de rana en entorno urbano Roblox"
+        },
+        {
+          "seg": "3-15",
+          "que_pasa": "Explicación de la regla imposible para comprarle",
+          "texto_pantalla": "Tienes que esperarlo cuando falten 3 cuadras",
+          "visual": "Gráficos de las reglas y carretas en movimiento"
+        },
+        {
+          "seg": "15-50",
+          "que_pasa": "Intentos fallidos durante 3 semanas",
+          "texto_pantalla": "Llevo 3 semanas intentando",
+          "visual": "Calendario marcado, persecuciones frustradas"
+        },
+        {
+          "seg": "50-108",
+          "que_pasa": "Compra de moto a crédito, persecución y el giro final",
+          "texto_pantalla": "Saqué una moto a crédito",
+          "visual": "Concesionario, persecución en moto, revelación en la oficina"
+        }
+      ],
+      "ritmo": "Cambio de plano dinámico cada 2-4 segundos con zoom ins y movimientos de cámara rápidos acorde al relato rápido.",
+      "textos_pantalla": "Subtítulos automáticos dinámicos palabra por palabra, grandes, en negrita con borde negro, resaltando la palabra clave.",
+      "voz": "Tono narrativo de comedia urbana, narración en primera persona, ritmo acelerado y expresivo.",
+      "musica_sonidos": "Efectos de sonido de agua salpicando, motos acelerando, música de tensión estilo película de acción.",
+      "cierre": "Broma final donde el vendedor dice que vende motos y el peto será mañana, dejando un pequeño bucle de frustración.",
+      "cta": "",
+      "para_ugc": "Para UGC de servicios: sustituir la 'comida imposible de comprar' por un 'servicio/producto que siempre se agota' o 'intentar contactar con servicio al cliente'.",
+      "adaptacion": "Mantén el formato de diario de frustración exagerada en animación o gameplay. Cuenta una historia con un obstáculo absurdo que escale en tres fases (intento básico -> inversión tonta -> descubrimiento del plot twist).",
+      "id": "1bc485",
+      "url": "https://www.tiktok.com/@barkoblox/video/7725934070080851222",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "Siempre son así vale #AROOMBEASIE",
+      "vistas": 1100000,
+      "canal_origen": "@barkoblox",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "«Novia monstruo extrema + retos imposibles»",
+      "idioma_original": "en",
+      "tema_original": "Relación cómica e imposible con una leyenda de terror (La Llorona) que pide favores absurdamente extremos",
+      "duracion_s": 70,
+      "por_que_funciona": [
+        "Absurdez extrema y escalada cómica de situaciones imposibles (mover el Everest, lanzar la Luna).",
+        "Ritmo frenético sin un solo segundo de respiro, combinando animación 3D de Roblox con humor negro.",
+        "Premisa romántica retorcida que genera intriga sobre si el protagonista logrará sobrevivir al amor."
+      ],
+      "gancho": {
+        "tipo": "POV",
+        "texto_original": "Your girlfriend La Llorona asks if you'd take a bullet for her...",
+        "plantilla": "Your girlfriend [monstruo/personaje] asks if you'd [acción extrema] for her..."
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "La Llorona le apunta con un arma y el protagonista se pone chaleco antibalas, pero ella llora y destruye todo.",
+          "texto_pantalla": "LA LLORONA / YOU'D TAKE A BULLET FOR HER / UNFORTUNATELY SHE PULLS OUT A FUCKING DESERT EAGLE",
+          "visual": "Animación 3D estilo Roblox en una mansión nocturna"
+        },
+        {
+          "seg": "3-15",
+          "que_pasa": "El protagonista despierta en el hospital, ella le pide que reciba un misil y destruye el edificio.",
+          "texto_pantalla": "3 DAYS LATER IN THE HOSPITAL / UNFORTUNATELY A FEMALE NURSE WALKS IN / FIRES THE FUCKING MISSILE",
+          "visual": "Escena de hospital con cama ortopédica y explosión"
+        },
+        {
+          "seg": "15-35",
+          "que_pasa": "Tras recuperarse, ella le pide mover montañas y él traslada el Everest al patio trasero.",
+          "texto_pantalla": "6 MONTHS LATER / MOUNTAINS / 17 EXCAVATORS / MOUNT EVEREST TO HER BACKYARD",
+          "visual": "Paisaje nevado con maquinaria pesada y excavadoras"
+        },
+        {
+          "seg": "35-55",
+          "que_pasa": "Ella pide la Luna, contratan mineros para robarla, pero la lanzan por accidente hacia la Tierra. El prota hace press de pierna gigante para regresarla.",
+          "texto_pantalla": "SHE WANTS THE MOON / ARMY OF MINIONS / HURTLING TOWARDS EARTH / HEAVIEST FUCKING LEG PRESS",
+          "visual": "Espacio exterior, la Luna, ciudad futurista y animación de press de pierna cósmico"
+        },
+        {
+          "seg": "55-70",
+          "que_pasa": "El protagonista le pregunta si por fin probó su amor. Ella responde que lo habría hecho por cualquiera. El prota se desmaya.",
+          "texto_pantalla": "PHYSICAL THERAPIST / DIRECTLY INTO LA LLORONA'S EYES / PROVEN YOUR LOVE / YOU WOULD'VE DONE THAT FOR ANYBODY",
+          "visual": "Encuentro final bajo la luna con música triste y gag final de agua"
+        }
+      ],
+      "ritmo": "Cambio de plano y escenario cada 2 a 4 segundos con efectos de sonido de explosiones o golpes constantes.",
+      "textos_pantalla": "Subtítulos automáticos dinámicos palabra por palabra con énfasis en mayúsculas para las groserías y conceptos clave.",
+      "voz": "Tono narrativo cómico y serio a la vez, voz en off masculina en segunda persona, ritmo rápido y enérgico.",
+      "musica_sonidos": "Efectos de sonido exagerados de disparos, explosiones, gritos, lloridos y música de fondo dramática.",
+      "cierre": "Cliffhanger cómico donde el protagonista se desmorona tras la respuesta fría de la novia.",
+      "cta": "",
+      "para_ugc": "",
+      "adaptacion": "Reemplaza a 'La Llorona' por otro monstruo o figura meme en español (ej. 'Tu novia la 3 de la mañana' o 'Tu novia la tóxica') y haz que sus peticiones de amor sean cada vez más ridículas y destructivas.",
+      "id": "dd5c66",
+      "url": "https://www.tiktok.com/@mr.dark813/video/7723323535166278943",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "Do you even love me? 👰🏻‍♀️🖤 #lallorona #roblox #scarystories #horrortok ",
+      "vistas": 6100000,
+      "canal_origen": "@mr.dark813",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "cita romántica desastrosa en bucle",
+      "idioma_original": "en",
+      "tema_original": "relaciones y terror humorístico con avatares de Roblox",
+      "duracion_s": 70,
+      "por_que_funciona": "Usa un formato de narrativa en cadena donde cada solución empeora el problema de forma absurda, generando bucle y alta retención.",
+      "gancho": {
+        "tipo": "pregunta",
+        "texto_original": "Your girlfriend La Llorona asks if you think the waitress is pretty...",
+        "plantilla": "Tu [personaje o pareja] te pregunta [situación incómoda o absurda], así que tú dices [respuesta errónea]"
+      },
+      "estructura": [
+        {
+          "seg": "0-5",
+          "que_pasa": "La novia pregunta por la mesera y empieza el malentendido",
+          "texto_pantalla": "GIRL/FRIEND",
+          "visual": "avatar femenino tenebroso y chico cenando"
+        },
+        {
+          "seg": "5-20",
+          "que_pasa": "Intenta esconderse del menú y cambiarse de sitio frente al espejo",
+          "texto_pantalla": "WAITRESS / MENU / WALL",
+          "visual": "cambios de plano y reacciones exageradas"
+        },
+        {
+          "seg": "20-45",
+          "que_pasa": "Se rompe el espejo, construyen muros, cae queso infinito",
+          "texto_pantalla": "CHOOSE / CHEESE",
+          "visual": "animaciones rápidas de construcción y desastre"
+        },
+        {
+          "seg": "45-60",
+          "que_pasa": "Van al fondo del océano, lloran y vuelven al restaurante",
+          "texto_pantalla": "WATER / HARD / RESTAURANT",
+          "visual": "escenario submarino con burbujas"
+        },
+        {
+          "seg": "60-70",
+          "que_pasa": "Pagan la cuenta absurda, ella sonríe y al final lo vuelve a hundir",
+          "texto_pantalla": "CHECK / PUNBCHES",
+          "visual": "recibo gigante y golpe final"
+        }
+      ],
+      "ritmo": "Cambio de plano y acción cada 2-4 segundos con humor rápido y escalada de caos",
+      "textos_pantalla": "Subtítulos grandes, centrados, estilo meme de TikTok con palabras clave resaltadas en amarillo",
+      "voz": "Narración en segunda persona, tono rápido, cinematográfico y divertido",
+      "musica_sonidos": "Efectos de sonido de comedia, golpes, burbujas y música dramática de fondo",
+      "cierre": "Cliffhanger donde vuelve a empezar el ciclo de ser golpeado",
+      "cta": "",
+      "para_ugc": "",
+      "adaptacion": "Mantiene el mismo formato de animación y escalada de problemas con otra pareja de personajes populares o monstruos, traduciendo el guion al español con modismos locales.",
+      "id": "d36b20",
+      "url": "https://www.tiktok.com/@mr.dark813/video/7724563195247070495",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "la llorona hates your waiter 👰🏻‍♀️😭 #lallorona #roblox #relationships...",
+      "vistas": 1800000,
+      "canal_origen": "@mr.dark813",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "El viaje del perdedor al paraíso engañoso",
+      "idioma_original": "es",
+      "tema_original": "Competencia de gordura en una granja de cerdos hacia el paraíso",
+      "duracion_s": 147,
+      "por_que_funciona": "Genera alta retención mediante un arco narrativo claro de superación y sacrificio, misterio sobre el destino real ('el paraíso'), y empatía con el protagonista que lucha por acompañar a su amigo.",
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "En este pueblo, el más gordo se gana un viaje al paraíso",
+        "plantilla": "En [lugar], el que [acción extrema] se gana [premio deseado]"
+      },
+      "estructura": [
+        {
+          "seg": "0-3",
+          "que_pasa": "Presentación de la regla del pueblo y la báscula",
+          "texto_pantalla": "pueblo",
+          "visual": "Plano general de báscula y personajes"
+        },
+        {
+          "seg": "3-15",
+          "que_pasa": "El protagonista no puede engordar mientras los demás se van al paraíso",
+          "texto_pantalla": "paraíso",
+          "visual": "Escenas rápidas de alimentación y camiones"
+        },
+        {
+          "seg": "15-45",
+          "que_pasa": "Esfuerzo extremo del protagonista para subir de peso y su amistad con Pancho",
+          "texto_pantalla": "cerditos",
+          "visual": "Mesas llenas de comida, báscula fallando"
+        },
+        {
+          "seg": "45-90",
+          "que_pasa": "Descubre la verdad del camión (fábrica de jamón) y decide ir por Pancho",
+          "texto_pantalla": "corona",
+          "visual": "Interior oscuro con coronas y revelación"
+        },
+        {
+          "seg": "90-147",
+          "que_pasa": "Logra ganar peso, rescata a Pancho y terminan juntos en la granja",
+          "texto_pantalla": "fábrica de jamón",
+          "visual": "Escenas emotivas finales y cierre de la historia"
+        }
+      ],
+      "ritmo": "Cambio de plano visual cada 2-4 segundos con acción constante y aceleración en momentos de tensión",
+      "textos_pantalla": "Subtítulos grandes en negrita con palabras clave resaltadas en color amarillo para mantener la atención visual",
+      "voz": "Tono narrativo emotivo, velocidad constante, en primera persona (1ª), con carga dramática",
+      "musica_sonidos": "Música ambiental de granja con efectos de sonido exagerados (comer, saltar, motores)",
+      "cierre": "Cierre con resolución emocional y moraleja sobre la amistad",
+      "cta": "",
+      "para_ugc": "",
+      "adaptacion": "Usa una narrativa animada o de videojuego con un arco de sacrificio personal y un giro argumental inesperado a mitad del video",
+      "id": "26b8f7",
+      "url": "https://www.youtube.com/shorts/uV9l9ee69xM",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "YA NO COMAS 😭",
+      "vistas": 25653513,
+      "canal_origen": "Custerk Blox",
+      "origen": "referencia"
+    },
+    {
+      "nombre": "El más fuerte según una regla absurda + evolución y giro emocional",
+      "idioma_original": "es",
+      "tema_original": "Superhéroe con regla de fuerza condicional y misterio familiar",
+      "duracion_s": 125,
+      "por_que_funciona": [
+        "La regla bizarra crea curiosidad instantánea sobre cómo se resolverán los conflictos.",
+        "Estructura narrativa clara de progresión: enemigo menor, desafío grande, torre imposible y revelación emocional.",
+        "Alto valor estético y dinamismo en Roblox con cambios constantes de escenario y escala."
+      ],
+      "gancho": {
+        "tipo": "resultado primero",
+        "texto_original": "En este pueblo, mientras mis pies toquen la tierra, soy la persona más fuerte del mundo, pero si alguien me levanta un solo centímetro, pierdo toda mi fuerza.",
+        "plantilla": "En [contexto], mientras [regla física absurda], soy [superpoder extremo], pero si [condición de debilidad], [consecuencia catastrófica]."
+      },
+      "estructura": [
+        {
+          "seg": "0-2",
+          "que_pasa": "Presentación de la regla y demostración de fuerza sosteniendo rocas gigantes",
+          "texto_pantalla": "pueblo",
+          "visual": "Avatar musculoso flotando en el aire y cayendo al suelo"
+        },
+        {
+          "seg": "20-45",
+          "que_pasa": "Llegada del antagonista gigante 'el campeón' que reta al protagonista",
+          "texto_pantalla": "pueblo / campeón",
+          "visual": "Hombre gigante destruyendo murallas del pueblo"
+        },
+        {
+          "seg": "45-125",
+          "que_pasa": "Ascenso a la torre de 300 escalones, derrota temporal, revelación de la madre y desenlace emocional",
+          "texto_pantalla": "escalones / torre / hermana",
+          "visual": "Escenas nocturnas en torre alta y cementerio con efectos espirituales"
+        }
+      ],
+      "ritmo": "Cambio visual cada 2-4 segundos con cortes dinámicos de acción, zoom in y desplazamientos de cámara rápidos.",
+      "textos_pantalla": "Subtítulos centrados palabra por palabra en minúsculas con palabras clave resaltadas en color blanco o amarillo sobre fondo translúcido.",
+      "voz": "Tono narrativo épico pero relajado, velocidad constante, primera persona, alta carga emocional.",
+      "musica_sonidos": "Música orquestal épica de fantasía con efectos de pisadas pesadas, golpes y sonidos mágicos.",
+      "cierre": "Cierre emocional con abrazo fantasmagórico y demostración final de que el poder venía del amor materno.",
+      "cta": "",
+      "para_ugc": "Se puede adaptar mostrando una limitación absurda de un producto que se rompe al cambiar de entorno.",
+      "adaptacion": "Cambiar Roblox por otra temática de fantasía o animación 3D manteniendo la regla imposible de superar y el giro dramático final con un familiar.",
+      "id": "5a52d7",
+      "url": "https://www.youtube.com/shorts/gr30t3QonS4",
+      "activo": true,
+      "fecha": "2027-01-02",
+      "usos": 0,
+      "titulo": "SOY EL MAS FUERTE 😱",
+      "vistas": 24254326,
+      "canal_origen": "Custerk Blox",
+      "origen": "referencia"
+    }
+  ]
+}
