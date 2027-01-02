@@ -212,6 +212,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     elif canal.get("estilo_visual") == "bloques3d":
         from . import bloques
         g = bloques.guion(canal, idea)
+    elif canal.get("estilo_visual") == "mitologia":
+        from . import mitologia
+        g = mitologia.guion(canal, idea)
     else:
         g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
     G.pulir_metadatos(g, canal.get("idioma", "es"))
@@ -307,6 +310,12 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     if estilo == "bloques3d" and not vis_base:  # si el render falla se detiene y avisa: nunca sale con fotos de archivo
         from . import bloques
         anim = bloques.generar(g, escenas_t, palabras, carpeta, canal)
+    if estilo == "mitologia" and not vis_base:
+        from . import mitologia
+        anim = mitologia.generar(g, escenas_t, carpeta, canal)
+        ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=True, sacudida_gancho=False, contraste=1.05, saturacion=1.1, calidez=0.0,
+                  cabeceras=[(escenas_t[i][0], max(2.2, escenas_t[i][1]), e["cabecera"]) for i, e in enumerate(g["escenas"]) if e.get("cabecera")])
+        sub.update(modo="neon", fuente="Lilita One", mayus=True, caja=False, tam=92, golpes=False, subrayado=False, pos=0.72)
     if estilo == "bloques3d":
         ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=False, sacudida_gancho=False, contraste=1.0, saturacion=1.06, calidez=0.0)
         if not canal.get("plantilla", {}).get("usar_guardado"):
@@ -426,7 +435,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             if t_d < total - 1:
                 datos.append((t_d, min(2.4, escenas_t[i][1] + 0.6), dt))
                 eventos.append((t_d, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
-    if estilo in ("devo", "fisica3d", "bloques3d") and anim:  # las tarjetas/textos del estilo ya muestran los datos: sin recuadros amarillos encima
+    if estilo in ("devo", "fisica3d", "bloques3d", "mitologia") and anim:  # las tarjetas/textos del estilo ya muestran los datos: sin recuadros amarillos encima
         datos = []
     ed["datos"] = datos
     # videos largos: tarjeta de capítulo (documental) con subida + golpe al entrar
@@ -939,7 +948,7 @@ def situacion_3d_nueva(canal, d):
     """Primera situación 3D que este canal todavía no ha hecho (como idea lista), o None."""
     from . import fisica_blender as F
     hechas = {F.elegir(i, canal) for i in d["ideas"] if i.get("estado") == "hecho" and F.elegir(i, canal)}
-    return next((n for n in F.PLANTILLAS if n not in hechas), None)
+    return next((n for n, p in F.PLANTILLAS.items() if n not in hechas and p.get("aprobada")), None)
 
 
 def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
@@ -947,22 +956,32 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
         from . import clipper
         return len(clipper.hacer(canal, "", n=cantidad))
     hechos = 0
+    borrador = idea_arg.endswith("|borrador")  # se hace y queda en Videos, sin publicarse en ninguna parte
+    idea_arg = idea_arg.removesuffix("|borrador")
     for n in range(cantidad):
         try:
             if demo:
                 idea, d = canal.get("_idea_demo") or {"id": "demo", "titulo": "Un misterio real de la historia que nadie ha podido explicar",
                            "angulo": "Cuenta un misterio histórico real, poco conocido y sorprendente, con datos concretos"}, None
             else:
-                idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
+                if solo_3d(canal) and idea_arg.startswith("3d-"):
+                    from . import fisica_blender as F3
+                    d = ideas_de(canal["id"]); k3 = idea_arg[3:]
+                    d["ideas"] = [i for i in d["ideas"] if i.get("id") != idea_arg]
+                    idea = {"id": idea_arg, "titulo": F3.PLANTILLAS[k3]["titulo"], "angulo": "", "plantilla_3d": k3, "estado": "pendiente", "puntaje": 100}
+                    d["ideas"].append(idea)
+                else:
+                    idea, d = elegir_idea(canal, idea_arg if n == 0 else "")
                 idea["estado"] = "en_produccion"
                 guardar_ideas(canal["id"], d)
             salida, mini, info_p, info = producir(canal, idea, demo)
             reg = publicar(canal, salida, mini, info_p, info)
-            if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
-                a_youtube(canal, salida, reg)
-            a_tiktok(canal, salida, reg)
-            if not demo:
-                a_meta(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
+            if not borrador:
+                if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
+                    a_youtube(canal, salida, reg)
+                a_tiktok(canal, salida, reg)
+                if not demo:
+                    a_meta(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
             if d is not None:
                 idea["estado"] = "hecho"
                 idea["video"] = reg["tag"]

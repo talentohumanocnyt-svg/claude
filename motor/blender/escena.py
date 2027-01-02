@@ -314,6 +314,8 @@ def importar_carro(nombre, color, fuerza_luz=1.0, altas=False):
                 o.data.materials[i] = mat_emision(nombre + '_faro', (1.0, 0.97, 0.9), 250 if altas else 30)
             if m.name.startswith('Ferrari_Yellow') or m.name.startswith('_0098_DodgerBlue'):
                 o.data.materials[i] = mat_simple(nombre + '_sinlogo', (0.03, 0.03, 0.03), 0.5)
+            if m.name.startswith('metal_chrome'):  # incluye el emblema de la marca: queda oscuro, sin logo visible
+                o.data.materials[i] = mat_simple(nombre + '_sinlogo', (0.03, 0.03, 0.03), 0.5)
             if m.name.startswith('Taillight_Glass'):
                 o.data.materials[i] = mat_simple(nombre + '_stop', (0.3, 0.0, 0.0), 0.2, 0, (1, 0.02, 0.01), 3)
     faros = []

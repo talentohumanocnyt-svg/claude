@@ -8,9 +8,9 @@
         "creativa": false,
         "usar_guardado": false
       },
-      "yt_publicar": "auto",
+      "yt_publicar": "manual",
       "yt_visibilidad": "public",
-      "duracion": 50,
+      "duracion": 45,
       "estrategia": "replicar",
       "visual": "ia",
       "por_dia": 2,
@@ -36,7 +36,7 @@
       },
       "yt_horas": "11:00,20:00",
       "auto_mejora": true,
-      "estilo_visual": "ia",
+      "estilo_visual": "mitologia",
       "referencias": [
         "https://www.youtube.com/shorts/muchw6M5r2w",
         "https://www.youtube.com/shorts/sTO80j-tjnw",

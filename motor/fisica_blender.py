@@ -21,6 +21,16 @@ PLANTILLAS = {
         "descripcion": "De noche, las luces altas de un carro que viene de frente te dejan casi ciego unos segundos. A 60 km/h recorres 17 metros por segundo. Qué hacer para no atropellar a nadie. #educacion #seguridadvial #fisica",
         "hashtags": ["#seguridadvial", "#fisica", "#manejo", "#noche", "#shorts"],
         "comentario_fijado": "¿A ti te ha pasado? Cuéntame en qué ciudad.",
+        "aprobada": True,
+    },
+    "frenado": {
+        "modulo": "frenado",
+        "titulo": "Por qué a 50 no alcanzas a frenar (y a 30 sí)",
+        "texto_gancho": "NO *ALCANZAS.*",
+        "descripcion": "A 50 km/h recorres 14 metros antes de tocar el freno. A 30, en esos mismos 14 metros, ya estás detenido. Cálculo con 1 segundo de reacción y pavimento seco. #educacion #seguridadvial #fisica",
+        "hashtags": ["#seguridadvial", "#fisica", "#manejo", "#velocidad", "#shorts"],
+        "comentario_fijado": "¿En tu barrio respetan los 30? Dime de dónde eres.",
+        "aprobada": False,  # el piloto solo usa las que Diego ya aprobó
     },
 }
 
@@ -35,6 +45,8 @@ def elegir(idea, canal):
     """Situación 3D dirigida a mano que corresponde a la idea, o None si todavía no existe."""
     if idea.get('plantilla_3d') in PLANTILLAS:
         return idea['plantilla_3d']
+    if "no alcanzas a frenar" in str(idea.get("titulo", "")).lower():
+        return "frenado"
     t = f"{idea.get('titulo', '')} {idea.get('angulo', '')}".lower()
     return "deslumbre" if any(x in t for x in ("encandil", "luces altas", "deslumbr")) else None
 

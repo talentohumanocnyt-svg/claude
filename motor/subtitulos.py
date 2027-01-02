@@ -181,6 +181,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             t_css = ajustar(txt(p["w"]), fuente, tam * (1.18 if enf(p) else 1), MAXW)
             fs = r"\fs%d" % fs_ass(fuente, t_css) if t_css != tam else ""
             ev.append((1, ini, fin, "Sub", rf"{{{_pos(e, x, y)}{rot}{fs}\c{c}}}{txt(p['w'])}"))
+    elif modo == "neon":
+        from . import mitologia
+        ev += mitologia.eventos_neon(palabras, fuente, tam, y, 900, ancho, hex_ass, _limpia, fs_ass)
     elif modo == "bloque":
         grupos = _grupos(palabras, int(e.get("palabras", 7)), 38,
                          lambda t: ancho(txt(t), fuente, tam) / 1640)
@@ -292,6 +295,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         fsd = rf"\fs{fs_ass(fuente, tam_d)}" if tam_d < int(tam_g * 0.74) else ""
         yd = int(H * (0.2 if HORIZONTAL else 0.17))
         ev.append((3, t0, min(dur_total, t0 + dur), "Dato", rf"{{\pos({x},{yd}){fsd}\frz-2\fscx40\fscy40\t(0,120,\fscx108\fscy108)\t(120,200,\fscx100\fscy100)\fad(0,180)}}{_limpia(dato).upper()}"))
+
+    # Encabezado de cada punto de la lista («1. CRONOS») sobre un resplandor rojo
+    for t0, dur, cab_ in edicion.get("cabeceras", []):
+        ct = _limpia(cab_).upper()
+        tam_c = ajustar(ct, fuente, 84, 880)
+        b_ = rf"\q2\an5\pos({W // 2},{int(H * 0.085)})\fs{fs_ass(fuente, tam_c)}\fscx60\fscy60\t(0,140,\fscx104\fscy104)\t(140,210,\fscx100\fscy100)\fad(0,200)\shad0"
+        ev.append((3, t0, t0 + dur, "Sub", rf"{{{b_}\1a&HFF&\3c&H0000E0&\3a&H20&\bord24\blur20}}{ct}"))
+        ev.append((4, t0, t0 + dur, "Sub", rf"{{{b_}\1c&H00FFFFFF&\3c&H00101010&\bord6\blur1}}{ct}"))
 
     # Título fijo arriba durante todo el video (clips: el gancho no se va)
     if edicion.get("titulo_fijo"):
