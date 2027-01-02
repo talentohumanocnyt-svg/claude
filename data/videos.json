@@ -1,6 +1,47 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20270102-094106",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Top 3 peores castigos de Zeus en la mitología griega",
+      "fecha": "2027-01-02T09:41:06.996290Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270102-094106/top-3-peores-castigos-de-zeus-en-la-mito.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270102-094106/miniatura.jpg",
+      "descripcion": "Prometeo, Tántalo e Ixión desafiaron la autoridad del Olimpo y recibieron condenas eternas peores que la muerte. ¿Cuál fue el castigo más cruel de Zeus?\n\nMúsica: \"Curse of the Scarab\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#mitologíagriega",
+        "#zeus",
+        "#prometeo",
+        "#tantalo",
+        "#ixion"
+      ],
+      "etiquetas": [
+        "mitologia griega",
+        "castigos de zeus",
+        "prometeo mito",
+        "tantalo mito",
+        "ixion mitologia",
+        "mitos griegos",
+        "dioses del olimpo",
+        "top 3 mitologia"
+      ],
+      "comentario_fijado": "¿Cuál de estos tres castigos crees que fue el más cruel de Zeus?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 39.5,
+      "idea": "20270102-7c10c0",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "878f66",
+      "youtube": {
+        "id": "9Fu5LgCpVpI",
+        "url": "https://youtube.com/shorts/9Fu5LgCpVpI",
+        "estado": "programado",
+        "publica": "2027-01-02T20:00:00-05:00",
+        "subido": "2027-01-02T09:41:24.332337Z"
+      }
+    },
+    {
       "tag": "barrio-la-bendicion-es1-20270102-084701",
       "canal": "barrio-la-bendicion-es1",
       "canal_nombre": "Barrio La Bendición",
