@@ -1,6 +1,35 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20270102-054146",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Por qué a 50 no alcanzas a frenar (y a 30 sí)",
+      "fecha": "2027-01-02T05:41:46.714292Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20270102-054146/por-que-a-50-no-alcanzas-a-frenar-y-a-30.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20270102-054146/miniatura.jpg",
+      "descripcion": "A 50 km/h recorres 14 metros antes de tocar el freno. A 30, en esos mismos 14 metros, ya estás detenido. Cálculo con 1 segundo de reacción y pavimento seco.\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#seguridadvial",
+        "#fisica",
+        "#manejo",
+        "#velocidad"
+      ],
+      "etiquetas": [
+        "seguridadvial",
+        "fisica",
+        "manejo",
+        "velocidad"
+      ],
+      "comentario_fijado": "¿En tu barrio respetan los 30? Dime de dónde eres.",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 21.7,
+      "idea": "3d-frenado",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "015fc2"
+    },
+    {
       "tag": "fisica-supervivencia-es1-20270102-035824",
       "canal": "fisica-supervivencia-es1",
       "canal_nombre": "Física al Límite",
