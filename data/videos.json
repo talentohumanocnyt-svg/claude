@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-160418",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Rechazó al vecino en el último segundo | Carnival of Souls (1962)",
+      "fecha": "2027-01-02T16:04:18.677553Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-160418/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-160418/miniatura.jpg",
+      "descripcion": "El insistente vecino intenta aprovecharse de Mary en el pasillo durante 'Carnival of Souls' (1962). ¿Qué hubieras hecho en su lugar?\n\nPelícula de dominio público, vía Internet Archive.",
+      "hashtags": [
+        "#CineDeCulto",
+        "#CarnivalOfSouls",
+        "#Suspenso",
+        "#CineClasico",
+        "#peliculas",
+        "#cinedeculto",
+        "#terror"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 39.4,
+      "idea": "clip-cine-es-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "cine-es",
+      "tipo_momento": "historia",
+      "gancho": "Intentó pasarse de listo y esto pasó",
+      "tramo": [
+        1162.0,
+        1201.4
+      ],
+      "por_que": "Es un momento de alta tensión realista e incómoda que culmina en un portazo satisfactorio, ideal para generar comentarios y debate entre los espectadores."
+    },
+    {
       "tag": "clips-virales-es1-20270102-155951",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
