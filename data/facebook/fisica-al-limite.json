@@ -3,7 +3,7 @@
     {
       "id": "270101-50b2c3",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "dato de supervivencia",
       "plantilla": "franja",
@@ -22,7 +22,7 @@
     {
       "id": "270101-fd5053",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "qué le pasa a tu cuerpo",
       "plantilla": "dato",
@@ -41,7 +41,7 @@
     {
       "id": "270101-103774",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "física cotidiana",
       "plantilla": "frase",
@@ -60,7 +60,7 @@
     {
       "id": "270101-77f328",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "dato de supervivencia",
       "plantilla": "sobre",
@@ -79,7 +79,7 @@
     {
       "id": "270101-63b33a",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "pregunta al público",
       "plantilla": "sobre",
@@ -98,7 +98,7 @@
     {
       "id": "270101-245d34",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "qué le pasa a tu cuerpo",
       "plantilla": "dato",
@@ -117,7 +117,7 @@
     {
       "id": "270101-40b8ba",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "dato de supervivencia",
       "plantilla": "franja",
@@ -136,7 +136,7 @@
     {
       "id": "270101-637c07",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "física cotidiana",
       "plantilla": "frase",
@@ -155,7 +155,7 @@
     {
       "id": "270101-1a5857",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "pregunta al público",
       "plantilla": "franja",
@@ -174,7 +174,7 @@
     {
       "id": "270101-2057bf",
       "fecha": "2027-01-01T12:34-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "meme educativo",
       "plantilla": "meme",
@@ -188,6 +188,196 @@
         "id": "122133806295369989",
         "foto": "122133806295369989",
         "publica": "2027-01-01T21:09-05:00"
+      }
+    },
+    {
+      "id": "270102-951f38",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "dato de supervivencia",
+      "plantilla": "frase",
+      "titulo": "¡PELIGRO EN LA MONTAÑA!",
+      "texto": "SI TE SORPRENDE UNA TORMENTA ELÉCTRICA: No te acuestes plano en el suelo. Cierra los pies y ponte en cuclillas para minimizar tu área de contacto.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ El suelo húmedo conduce la electricidad a gran distancia tras un impacto cercano.\n💡 Reducir tu altura y tocar el suelo con la menor superficie posible salva tu vida.\n\n¿Sabías esta postura de seguridad? ¡Etiqueta a un amigo montañista!\n\n#FisicaAlLimite #Supervivencia",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-951f38.jpg",
+      "fb": {
+        "id": "122133862911369989",
+        "foto": "122133862911369989",
+        "publica": "2027-01-02T07:28-05:00"
+      }
+    },
+    {
+      "id": "270102-0680b3",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "dato de supervivencia",
+      "plantilla": "frase",
+      "titulo": "ATRAPADO EN UN INCENDIO",
+      "texto": "SI EL HUMO LLENA TU CASA: Gatea lo más cerca posible del suelo. El aire frío y limpio se acumula en los primeros 30 centímetros.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ El monóxido de carbono es letal y asciende rápidamente por convección térmica.\n💡 Mantenerse a nivel del suelo te da oxígeno vital y visibilidad para escapar.\n\n¿Conocías este truco de bomberos? Comenta abajo.\n\n#FisicaAlLimite #DatosQueSalvanVidas",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-0680b3.jpg",
+      "fb": {
+        "id": "122133862959369989",
+        "foto": "122133862959369989",
+        "publica": "2027-01-02T08:58-05:00"
+      }
+    },
+    {
+      "id": "270102-53e8f1",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "qué le pasa a tu cuerpo",
+      "plantilla": "dato",
+      "titulo": "EFECTO EXTREMO",
+      "texto": "QUÉ SUCEDE SI BEBES AGUA DE MAR: La alta concentración de sal roba el agua de tus células por ósmosis, acelerando la deshidratación y causando delirio.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ Tus riñones necesitan más agua para expulsar ese exceso de sal de la que absorbes.\n💡 Beber agua salada acelera el fallo orgánico en cuestión de horas.\n\n¿Alguna vez imaginaste este proceso celular? ¡Compártelo!\n\n#FisicaAlLimite #CienciaCuriosa",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-53e8f1.jpg",
+      "fb": {
+        "id": "122133863007369989",
+        "foto": "122133863007369989",
+        "publica": "2027-01-02T10:00-05:00"
+      }
+    },
+    {
+      "id": "270102-27b30c",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "qué le pasa a tu cuerpo",
+      "plantilla": "dato",
+      "titulo": "FRÍO EXTREMO",
+      "texto": "QUÉ LE PASA A TU SANGRE CON HIPOTERMIA: Los vasos sanguíneos periféricos se contraen para proteger tus órganos vitales, congelando tus extremidades primero.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ El cuerpo prioriza el núcleo (cerebro y corazón) sacrificando manos y pies.\n💡 Este mecanismo de defensa evita el colapso térmico generalizado.\n\n¿Sabías cómo reacciona tu anatomía al frío? Déjanos tu opinión.\n\n#FisicaAlLimite #FisicaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-27b30c.jpg",
+      "fb": {
+        "id": "122133863055369989",
+        "foto": "122133863055369989",
+        "publica": "2027-01-02T11:32-05:00"
+      }
+    },
+    {
+      "id": "270102-048ccf",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "física cotidiana",
+      "plantilla": "frase",
+      "titulo": "MISTERIOS COTIDIANOS",
+      "texto": "POR QUÉ EL HIELO FLOTA: El agua al congelarse expande su red cristalina, haciendo que sea un 9% menos densa que en estado líquido.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ Si el hielo fuera más denso que el agua, los lagos se congelarían desde el fondo.\n💡 Esta anomalía térmica permite la vida acuática durante todo el invierno.\n\n¿Conocías esta propiedad única del agua? Etiqueta a un curioso.\n\n#FisicaAlLimite #FisicaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-048ccf.jpg",
+      "fb": {
+        "id": "122133863103369989",
+        "foto": "122133863103369989",
+        "publica": "2027-01-02T13:17-05:00"
+      }
+    },
+    {
+      "id": "270102-f6285a",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "física cotidiana",
+      "plantilla": "frase",
+      "titulo": "EFECTO FÍSICO",
+      "texto": "POR QUÉ EL CIELO SE VE ROJO EN EL ATARDECER: La luz recorre una capa mayor de atmósfera, dispersando las ondas azules y dejando pasar solo las rojas.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ Este fenómeno óptico se llama Dispersión de Rayleigh y afecta a los fotones.\n💡 Los colores con mayor longitud de onda dominan cuando el sol está bajo.\n\n¿Cuál es tu atardecer favorito? Cuéntanos en los comentarios.\n\n#FisicaAlLimite #AprendeEnFacebook",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-f6285a.jpg",
+      "fb": {
+        "id": "122133863193369989",
+        "foto": "122133863193369989",
+        "publica": "2027-01-02T14:59-05:00"
+      }
+    },
+    {
+      "id": "270102-a7baa0",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "pregunta al público",
+      "plantilla": "frase",
+      "titulo": "DUELO DE SUPERVIVENCIA",
+      "texto": "¿QUÉ HACES SI UN OSO GRIZZLY TE ATACA POR SORPRESA? Opción A: Correr a toda velocidad. Opción B: Hacerte el muerto boca abajo cubriendo tu cuello.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ La física del movimiento animal supera cualquier velocidad humana en distancias cortas.\n💡 Hacerte el muerto reduce la amenaza percibida por el depredador.\n\n¿Cuál eliges tú para salvarte? ¡Vota en los comentarios!\n\n#FisicaAlLimite #Supervivencia",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-a7baa0.jpg",
+      "fb": {
+        "id": "122133863241369989",
+        "foto": "122133863241369989",
+        "publica": "2027-01-02T16:18-05:00"
+      }
+    },
+    {
+      "id": "270102-633eaf",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "pregunta al público",
+      "plantilla": "frase",
+      "titulo": "DECISIÓN RÁPIDA",
+      "texto": "¿CÓMO CRUZA UN RÍO CON CORRIENTE FUERZA MEDIA? Opción A: Caminar solo usando un bastón de apoyo. Opción B: Cruzar en grupo formando una cadena humana.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "⚠️ La presión hidrodinámica del agua derriba con facilidad a una sola persona.\n💡 Distribuir la fuerza y sumar peso en equipo evita que la corriente te arrastre.\n\n¿Qué opción pondrías a prueba? ¡Comenta tu estrategia!\n\n#FisicaAlLimite #DatosQueSalvanVidas",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-633eaf.jpg",
+      "fb": {
+        "id": "122133863289369989",
+        "foto": "122133863289369989",
+        "publica": "2027-01-02T17:49-05:00"
+      }
+    },
+    {
+      "id": "270102-d1e737",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "meme educativo",
+      "plantilla": "meme",
+      "titulo": "HUMOR FÍSICO",
+      "texto": "",
+      "arriba": "YO: Tomando una curva cerrada a velocidad normal.",
+      "abajo": "LA FUERZA CENTRÍFUGA Y EL CAFÉ EN EL PORTAVASOS:",
+      "pie": "⚠️ La inercia quiere mantener tu café viajando en línea recta hacia la guantera.\n💡 Las leyes de Newton no perdonan ningún exceso de confianza al conducir.\n\n¿A quién le pasa esto todas las mañanas? ¡Etiquétalo!\n\n#FisicaAlLimite #CienciaCuriosa",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-d1e737.jpg",
+      "fb": {
+        "id": "122133863337369989",
+        "foto": "122133863337369989",
+        "publica": "2027-01-02T19:00-05:00"
+      }
+    },
+    {
+      "id": "270102-374045",
+      "fecha": "2027-01-02T02:00-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "meme educativo",
+      "plantilla": "meme",
+      "titulo": "GRAVEDAD PURA",
+      "texto": "",
+      "arriba": "YO: Poniendo el teléfono en la orilla de la mesa con cuidado.",
+      "abajo": "LA GRAVEDAD Y LA Fricción:",
+      "pie": "⚠️ El centro de masa superó el punto de apoyo en milésimas de segundo.\n💡 La física de la caída libre siempre gana la batalla contra la precaución.\n\n¿Cuántas pantallas has roto así? Déjanos tu triste historia.\n\n#FisicaAlLimite #FisicaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-fisica-al-limite-202701/270102-374045.jpg",
+      "fb": {
+        "id": "122133863385369989",
+        "foto": "122133863385369989",
+        "publica": "2027-01-02T20:34-05:00"
       }
     }
   ],

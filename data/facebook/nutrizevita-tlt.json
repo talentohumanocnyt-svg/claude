@@ -3,7 +3,7 @@
     {
       "id": "261227-c0ed3c",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -22,7 +22,7 @@
     {
       "id": "261227-55710e",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -41,7 +41,7 @@
     {
       "id": "261227-bd95fa",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -60,7 +60,7 @@
     {
       "id": "261227-742c32",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -79,7 +79,7 @@
     {
       "id": "261227-9fd9b7",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -98,7 +98,7 @@
     {
       "id": "261227-122cdc",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -117,7 +117,7 @@
     {
       "id": "261227-c024a1",
       "fecha": "2026-12-27T12:04-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -136,7 +136,7 @@
     {
       "id": "261227-a375eb",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -155,7 +155,7 @@
     {
       "id": "261227-0924bc",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -174,7 +174,7 @@
     {
       "id": "261227-9056c0",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -193,7 +193,7 @@
     {
       "id": "261227-288c6f",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -212,7 +212,7 @@
     {
       "id": "261227-6bb327",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -231,7 +231,7 @@
     {
       "id": "261227-c0f8d8",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -250,7 +250,7 @@
     {
       "id": "261227-2b7e16",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -269,7 +269,7 @@
     {
       "id": "261227-f54901",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -288,7 +288,7 @@
     {
       "id": "261227-7fbc7b",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -307,7 +307,7 @@
     {
       "id": "261227-326a71",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -326,7 +326,7 @@
     {
       "id": "261227-0e81c4",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -345,7 +345,7 @@
     {
       "id": "261227-200f55",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -364,7 +364,7 @@
     {
       "id": "261227-f5fcb4",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -383,7 +383,7 @@
     {
       "id": "261227-c1a5a5",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -402,7 +402,7 @@
     {
       "id": "261227-c80bd2",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -421,7 +421,7 @@
     {
       "id": "261227-eaeec4",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -440,7 +440,7 @@
     {
       "id": "261227-45f896",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -459,7 +459,7 @@
     {
       "id": "261227-755470",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -478,7 +478,7 @@
     {
       "id": "261227-a4f8f2",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -497,7 +497,7 @@
     {
       "id": "261227-5c2db2",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -516,7 +516,7 @@
     {
       "id": "261227-51a9a7",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -535,7 +535,7 @@
     {
       "id": "261227-b499b3",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -554,7 +554,7 @@
     {
       "id": "261227-17763c",
       "fecha": "2026-12-27T12:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -573,7 +573,7 @@
     {
       "id": "261228-1f479f",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -592,7 +592,7 @@
     {
       "id": "261228-30c28b",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -611,7 +611,7 @@
     {
       "id": "261228-b77bdc",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -630,7 +630,7 @@
     {
       "id": "261228-233d87",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -649,7 +649,7 @@
     {
       "id": "261228-103ff6",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -668,7 +668,7 @@
     {
       "id": "261228-6f5be5",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -687,7 +687,7 @@
     {
       "id": "261228-ab79c1",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -706,7 +706,7 @@
     {
       "id": "261228-bdebdf",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -725,7 +725,7 @@
     {
       "id": "261228-49f1c8",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -744,7 +744,7 @@
     {
       "id": "261228-d66ca9",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -763,7 +763,7 @@
     {
       "id": "261228-a4b711",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -782,7 +782,7 @@
     {
       "id": "261228-5143bd",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -801,7 +801,7 @@
     {
       "id": "261228-10e4c1",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -820,7 +820,7 @@
     {
       "id": "261228-c4ac60",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -839,7 +839,7 @@
     {
       "id": "261228-1aef9f",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -858,7 +858,7 @@
     {
       "id": "261228-789e80",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -877,7 +877,7 @@
     {
       "id": "261228-befbae",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "frase",
@@ -896,7 +896,7 @@
     {
       "id": "261228-8652ed",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -915,7 +915,7 @@
     {
       "id": "261228-3ac764",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "frase",
@@ -934,7 +934,7 @@
     {
       "id": "261228-19544e",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -953,7 +953,7 @@
     {
       "id": "261228-49d456",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -972,7 +972,7 @@
     {
       "id": "261228-91ea05",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "frase",
@@ -991,7 +991,7 @@
     {
       "id": "261228-e84614",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1010,7 +1010,7 @@
     {
       "id": "261228-9b60bf",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "frase",
@@ -1029,7 +1029,7 @@
     {
       "id": "261228-f842d4",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1048,7 +1048,7 @@
     {
       "id": "261228-0aec07",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "frase",
@@ -1067,7 +1067,7 @@
     {
       "id": "261228-8e9814",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1086,7 +1086,7 @@
     {
       "id": "261228-bead15",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "frase",
@@ -1105,7 +1105,7 @@
     {
       "id": "261228-36629c",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1124,7 +1124,7 @@
     {
       "id": "261228-005613",
       "fecha": "2026-12-28T04:05-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1143,7 +1143,7 @@
     {
       "id": "261229-f5fbdd",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -1162,7 +1162,7 @@
     {
       "id": "261229-57f925",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -1181,7 +1181,7 @@
     {
       "id": "261229-432797",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1200,7 +1200,7 @@
     {
       "id": "261229-ddfab5",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -1219,7 +1219,7 @@
     {
       "id": "261229-d430aa",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1238,7 +1238,7 @@
     {
       "id": "261229-468023",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -1257,7 +1257,7 @@
     {
       "id": "261229-bb9d1c",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -1276,7 +1276,7 @@
     {
       "id": "261229-1e9ac7",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "franja",
@@ -1295,7 +1295,7 @@
     {
       "id": "261229-498993",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -1314,7 +1314,7 @@
     {
       "id": "261229-e5a8c5",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -1333,7 +1333,7 @@
     {
       "id": "261229-8fa9db",
       "fecha": "2026-12-29T06:44-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -1352,7 +1352,7 @@
     {
       "id": "261229-39c3e5",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1371,7 +1371,7 @@
     {
       "id": "261229-edc0bc",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -1390,7 +1390,7 @@
     {
       "id": "261229-61e052",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1409,7 +1409,7 @@
     {
       "id": "261229-71dd5b",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -1428,7 +1428,7 @@
     {
       "id": "261229-3d86c8",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1447,7 +1447,7 @@
     {
       "id": "261229-8b9cf9",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -1466,7 +1466,7 @@
     {
       "id": "261229-43d61e",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1485,7 +1485,7 @@
     {
       "id": "261229-30c237",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -1504,7 +1504,7 @@
     {
       "id": "261229-71c877",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1523,7 +1523,7 @@
     {
       "id": "261229-5d12d4",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1542,7 +1542,7 @@
     {
       "id": "261229-b948ea",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -1561,7 +1561,7 @@
     {
       "id": "261229-29fc4c",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1580,7 +1580,7 @@
     {
       "id": "261229-41401b",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -1599,7 +1599,7 @@
     {
       "id": "261229-16e980",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1618,7 +1618,7 @@
     {
       "id": "261229-08589e",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1637,7 +1637,7 @@
     {
       "id": "261229-3993dd",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -1656,7 +1656,7 @@
     {
       "id": "261229-163abe",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -1675,7 +1675,7 @@
     {
       "id": "261229-525616",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -1694,7 +1694,7 @@
     {
       "id": "261229-c330f1",
       "fecha": "2026-12-29T06:45-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1713,7 +1713,7 @@
     {
       "id": "261230-d8e8ae",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1732,7 +1732,7 @@
     {
       "id": "261230-b683e8",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "dato",
@@ -1751,7 +1751,7 @@
     {
       "id": "261230-f702ea",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "franja",
@@ -1770,7 +1770,7 @@
     {
       "id": "261230-1ad8f2",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "sobre",
@@ -1789,7 +1789,7 @@
     {
       "id": "261230-bac9ce",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1808,7 +1808,7 @@
     {
       "id": "261230-b31586",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1827,7 +1827,7 @@
     {
       "id": "261230-c6f416",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "dato",
@@ -1846,7 +1846,7 @@
     {
       "id": "261230-a30f9d",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "franja",
@@ -1865,7 +1865,7 @@
     {
       "id": "261230-8937cd",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "sobre",
@@ -1884,7 +1884,7 @@
     {
       "id": "261230-ba174d",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1903,7 +1903,7 @@
     {
       "id": "261230-ea718b",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "dato",
@@ -1922,7 +1922,7 @@
     {
       "id": "261230-5b84e3",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "franja",
@@ -1941,7 +1941,7 @@
     {
       "id": "261230-5a957c",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "sobre",
@@ -1960,7 +1960,7 @@
     {
       "id": "261230-9efc7f",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -1979,7 +1979,7 @@
     {
       "id": "261230-ecd7bc",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -1998,7 +1998,7 @@
     {
       "id": "261230-9c55de",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "franja",
@@ -2017,7 +2017,7 @@
     {
       "id": "261230-e75f43",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2036,7 +2036,7 @@
     {
       "id": "261230-3d5072",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2055,7 +2055,7 @@
     {
       "id": "261230-b81ff5",
       "fecha": "2026-12-29T19:53-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -2074,7 +2074,7 @@
     {
       "id": "261230-36f18b",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2093,7 +2093,7 @@
     {
       "id": "261230-ae00bb",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2112,7 +2112,7 @@
     {
       "id": "261230-f8a449",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2131,7 +2131,7 @@
     {
       "id": "261230-58cd0a",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2150,7 +2150,7 @@
     {
       "id": "261230-00b233",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -2169,7 +2169,7 @@
     {
       "id": "261230-87362d",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2188,7 +2188,7 @@
     {
       "id": "261230-1167c6",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2207,7 +2207,7 @@
     {
       "id": "261230-4a64bb",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2226,7 +2226,7 @@
     {
       "id": "261230-2abafc",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -2245,7 +2245,7 @@
     {
       "id": "261230-8f553b",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2264,7 +2264,7 @@
     {
       "id": "261230-8f11a2",
       "fecha": "2026-12-29T19:54-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2283,7 +2283,7 @@
     {
       "id": "261231-b8aefb",
       "fecha": "2026-12-30T22:22-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2302,7 +2302,7 @@
     {
       "id": "261231-e95b92",
       "fecha": "2026-12-30T22:22-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2321,7 +2321,7 @@
     {
       "id": "261231-5b7a70",
       "fecha": "2026-12-30T22:22-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2340,7 +2340,7 @@
     {
       "id": "261231-ff93b5",
       "fecha": "2026-12-30T22:22-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "sobre",
@@ -2359,7 +2359,7 @@
     {
       "id": "261231-8286ff",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2378,7 +2378,7 @@
     {
       "id": "261231-fc11e4",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2397,7 +2397,7 @@
     {
       "id": "261231-857d38",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2416,7 +2416,7 @@
     {
       "id": "261231-2272ee",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2435,7 +2435,7 @@
     {
       "id": "261231-1c8912",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "sobre",
@@ -2454,7 +2454,7 @@
     {
       "id": "261231-9c17ef",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2473,7 +2473,7 @@
     {
       "id": "261231-0edcfb",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2492,7 +2492,7 @@
     {
       "id": "261231-388b09",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2511,7 +2511,7 @@
     {
       "id": "261231-ae398a",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2530,7 +2530,7 @@
     {
       "id": "261231-93e896",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "sobre",
@@ -2549,7 +2549,7 @@
     {
       "id": "261231-e9acc4",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2568,7 +2568,7 @@
     {
       "id": "261231-1423b7",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -2587,7 +2587,7 @@
     {
       "id": "261231-e5afcb",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "franja",
@@ -2606,7 +2606,7 @@
     {
       "id": "261231-e003ca",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2625,7 +2625,7 @@
     {
       "id": "261231-c19076",
       "fecha": "2026-12-30T22:23-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -2644,7 +2644,7 @@
     {
       "id": "261231-c881cd",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2663,7 +2663,7 @@
     {
       "id": "261231-d33daf",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -2682,7 +2682,7 @@
     {
       "id": "261231-ef6412",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "franja",
@@ -2701,7 +2701,7 @@
     {
       "id": "261231-1028fc",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2720,7 +2720,7 @@
     {
       "id": "261231-87bf59",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -2739,7 +2739,7 @@
     {
       "id": "261231-da0eb0",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2758,7 +2758,7 @@
     {
       "id": "261231-dcb995",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -2777,7 +2777,7 @@
     {
       "id": "261231-6827fc",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "franja",
@@ -2796,7 +2796,7 @@
     {
       "id": "261231-ed18e6",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -2815,7 +2815,7 @@
     {
       "id": "261231-d5c174",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -2834,7 +2834,7 @@
     {
       "id": "261231-22ff66",
       "fecha": "2026-12-30T22:24-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2853,7 +2853,7 @@
     {
       "id": "270101-2c5788",
       "fecha": "2027-01-01T03:46-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2872,7 +2872,7 @@
     {
       "id": "270101-e1beb5",
       "fecha": "2027-01-01T03:46-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2891,7 +2891,7 @@
     {
       "id": "270101-6cca54",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "franja",
@@ -2910,7 +2910,7 @@
     {
       "id": "270101-ad21a4",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "dato",
@@ -2929,7 +2929,7 @@
     {
       "id": "270101-c4abe6",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -2948,7 +2948,7 @@
     {
       "id": "270101-ea201e",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -2967,7 +2967,7 @@
     {
       "id": "270101-f17caf",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -2986,7 +2986,7 @@
     {
       "id": "270101-3cfa28",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -3005,7 +3005,7 @@
     {
       "id": "270101-cfc4db",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -3024,7 +3024,7 @@
     {
       "id": "270101-d4648f",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -3043,7 +3043,7 @@
     {
       "id": "270101-f09dbc",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "sobre",
@@ -3062,7 +3062,7 @@
     {
       "id": "270101-534a2e",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "franja",
@@ -3081,7 +3081,7 @@
     {
       "id": "270101-11933e",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "dato",
@@ -3100,7 +3100,7 @@
     {
       "id": "270101-3356df",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "frase",
@@ -3119,7 +3119,7 @@
     {
       "id": "270101-77c1f5",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -3138,7 +3138,7 @@
     {
       "id": "270101-8fbdd6",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -3157,7 +3157,7 @@
     {
       "id": "270101-13091d",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "frase",
@@ -3176,7 +3176,7 @@
     {
       "id": "270101-ca366a",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -3195,7 +3195,7 @@
     {
       "id": "270101-9eb3f6",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -3214,7 +3214,7 @@
     {
       "id": "270101-cdfe31",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -3233,7 +3233,7 @@
     {
       "id": "270101-314d8d",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Receta rápida en lista",
       "plantilla": "frase",
@@ -3252,7 +3252,7 @@
     {
       "id": "270101-aeddd4",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -3271,7 +3271,7 @@
     {
       "id": "270101-f27e00",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -3290,7 +3290,7 @@
     {
       "id": "270101-c91d4a",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -3309,7 +3309,7 @@
     {
       "id": "270101-6606bb",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -3328,7 +3328,7 @@
     {
       "id": "270101-c89286",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Receta rápida en lista",
       "plantilla": "frase",
@@ -3347,7 +3347,7 @@
     {
       "id": "270101-d98afc",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Dato curioso o Mito",
       "plantilla": "dato",
@@ -3366,7 +3366,7 @@
     {
       "id": "270101-d00622",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "Pexels",
       "tipo": "Reemplazo saludable (Antes/Después)",
       "plantilla": "franja",
@@ -3385,7 +3385,7 @@
     {
       "id": "270101-15e72e",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Pregunta al público",
       "plantilla": "sobre",
@@ -3404,7 +3404,7 @@
     {
       "id": "270101-f47d03",
       "fecha": "2027-01-01T03:47-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "credito": "IA",
       "tipo": "Meme o Frase situacional",
       "plantilla": "meme",
@@ -3418,6 +3418,576 @@
         "id": "122156370735017970",
         "foto": "122156370735017970",
         "publica": "2027-01-01T22:27-05:00"
+      }
+    },
+    {
+      "id": "270102-2131de",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "¿Cuál prefieres?",
+      "texto": "¿Brócoli al vapor o coliflor rostizada?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Con cuál de estos dos vegetales acompañas mejor tus almuerzos semanales? Déjanos tu opinión en los comentarios.\n\n#Nutrizevita #RecetasSaludables #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-2131de.jpg",
+      "fb": {
+        "id": "122156445255017970",
+        "foto": "122156445255017970",
+        "publica": "2027-01-02T06:00-05:00"
+      }
+    },
+    {
+      "id": "270102-8132e4",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "SNACK EXPRESS",
+      "texto": "1 plátano, 1 cda de mantequilla de maní y pizca de canela",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Disfruta de este bocadillo lleno de energía en menos de 3 minutos. Guárdalo para prepararlo hoy mismo.\n\n#VidaSaludable #NutricionPractica #Nutrizevita",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-8132e4.jpg",
+      "fb": {
+        "id": "122156445309017970",
+        "foto": "122156445309017970",
+        "publica": "2027-01-02T06:34-05:00"
+      }
+    },
+    {
+      "id": "270102-f2ec54",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "DATO NUTRICIONAL",
+      "texto": "Las espinacas cocidas concentran más minerales que las crudas al reducir su volumen por agua.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Incluir vegetales cocidos en tus platos es una excelente forma de sumar nutrientes. ¿Cómo las prefieres? Cuéntanos.\n\n#Nutrizevita #HabitosSaludables #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-f2ec54.jpg",
+      "fb": {
+        "id": "122156445357017970",
+        "foto": "122156445357017970",
+        "publica": "2027-01-02T07:13-05:00"
+      }
+    },
+    {
+      "id": "270102-48c5f7",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "CAMBIA ESTO",
+      "texto": "Refresco azucarado vs. Agua con rodajas de pepino y menta",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Hidratarte sin azúcares añadidos mejora tu bienestar diario. Comparte este tip con alguien que deba saberlo.\n\n#Nutrizevita #VidaSaludable #RecetasSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-48c5f7.jpg",
+      "fb": {
+        "id": "122156445405017970",
+        "foto": "122156445405017970",
+        "publica": "2027-01-02T07:51-05:00"
+      }
+    },
+    {
+      "id": "270102-9bab23",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "Cosas de la cocina",
+      "texto": "",
+      "arriba": "Yo comprando vegetales frescos para toda la semana",
+      "abajo": "Mi refrigerador una semana después viendo una hoja triste",
+      "pie": "¿Te ha pasado algo similar al intentar comer más sano? Etiqueta a tu amistad más despistada en la cocina.\n\n#CocinaFacil #Nutrizevita #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-9bab23.jpg",
+      "fb": {
+        "id": "122156445453017970",
+        "foto": "122156445453017970",
+        "publica": "2027-01-02T08:23-05:00"
+      }
+    },
+    {
+      "id": "270102-8fb8da",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "Elige tu bebida",
+      "texto": "¿Té verde o café negro por las mañanas?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Comenta qué bebida eliges para activar tus mañanas y empezar con toda la energía.\n\n#Nutrizevita #VidaSaludable #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-8fb8da.jpg",
+      "fb": {
+        "id": "122156445519017970",
+        "foto": "122156445519017970",
+        "publica": "2027-01-02T08:59-05:00"
+      }
+    },
+    {
+      "id": "270102-ab7f43",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "TOSTADA MATUTINA",
+      "texto": "Pan integral, queso requesón, rodajas de rábano y pizca de sal",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Una opción crujiente, ligera y muy fácil de armar para arrancar el día. Guárdala para tu próximo desayuno.\n\n#Nutrizevita #RecetasSaludables #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-ab7f43.jpg",
+      "fb": {
+        "id": "122156445567017970",
+        "foto": "122156445567017970",
+        "publica": "2027-01-02T09:24-05:00"
+      }
+    },
+    {
+      "id": "270102-bb6c5c",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "REALIDAD NUTRICIONAL",
+      "texto": "La avena integral contiene fibra soluble betaglucano, que ayuda a cuidar tu salud cardiovascular.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Incluir este cereal en tus desayunos es un hábito excelente. ¿Sueles consumirla seguido?\n\n#Nutrizevita #HabitosSaludables #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-bb6c5c.jpg",
+      "fb": {
+        "id": "122156445615017970",
+        "foto": "122156445615017970",
+        "publica": "2027-01-02T10:00-05:00"
+      }
+    },
+    {
+      "id": "270102-0aa786",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "MEJOR OPCIÓN",
+      "texto": "Arroz blanco refinado vs. Arroz integral con mayor aporte de fibra",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Pequeños cambios en tus carbohidratos generan grandes beneficios digestivos. Comenta si ya haces este cambio.\n\n#Nutrizevita #NutricionPractica #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-0aa786.jpg",
+      "fb": {
+        "id": "122156445663017970",
+        "foto": "122156445663017970",
+        "publica": "2027-01-02T10:40-05:00"
+      }
+    },
+    {
+      "id": "270102-280597",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "Realidades de la dieta",
+      "texto": "",
+      "arriba": "Yo diciendo que solo comeré un cuadrito de chocolate amargo",
+      "abajo": "Mi cerebro pidiéndome terminar toda la barra",
+      "pie": "¿A quién más le cuesta detenerse con el chocolate? Cuéntanos tu experiencia en los comentarios.\n\n#Nutrizevita #ComidaSana #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-280597.jpg",
+      "fb": {
+        "id": "122156445723017970",
+        "foto": "122156445723017970",
+        "publica": "2027-01-02T11:11-05:00"
+      }
+    },
+    {
+      "id": "270102-a0fd90",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "Tu cocina ideal",
+      "texto": "¿Prefieres cocinar el domingo para toda la semana o preparar todo al momento?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Comparte tu método favorito de organización culinaria para inspirar a otros miembros de la comunidad.\n\n#Nutrizevita #CocinaFacil #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-a0fd90.jpg",
+      "fb": {
+        "id": "122156445771017970",
+        "foto": "122156445771017970",
+        "publica": "2027-01-02T11:50-05:00"
+      }
+    },
+    {
+      "id": "270102-5fbeec",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "BOWL FRESCO",
+      "texto": "Garbanzos cocidos, pepino en cubos, tomate cherry y jugo de limón",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Una ensalada exprés repleta de proteína vegetal y frescura. Compártela con alguien que ame comer rico y sano.\n\n#Nutrizevita #RecetasSaludables #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-5fbeec.jpg",
+      "fb": {
+        "id": "122156445825017970",
+        "foto": "122156445825017970",
+        "publica": "2027-01-02T12:15-05:00"
+      }
+    },
+    {
+      "id": "270102-07402f",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "SABÍAS QUE...",
+      "texto": "Las nueces son uno de los frutos secos con mayor contenido de ácidos grasos omega-3 de origen vegetal.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Un pequeño puñado al día aporta grandes beneficios a tu organismo. ¿Las consumes regularmente?\n\n#Nutrizevita #HabitosSaludables #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-07402f.jpg",
+      "fb": {
+        "id": "122156445897017970",
+        "foto": "122156445897017970",
+        "publica": "2027-01-02T12:59-05:00"
+      }
+    },
+    {
+      "id": "270102-f3cb2c",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "INTERCAMBIO FIT",
+      "texto": "Harina de trigo refinada vs. Harina de avena casera para tus preparaciones",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Hornea tus postres favoritos con más fibra y nutrientes. Guarda esta idea para tu próxima receta.\n\n#Nutrizevita #RecetasSaludables #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-f3cb2c.jpg",
+      "fb": {
+        "id": "122156445951017970",
+        "foto": "122156445951017970",
+        "publica": "2027-01-02T13:27-05:00"
+      }
+    },
+    {
+      "id": "270102-a18ac4",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "Momentos saludables",
+      "texto": "",
+      "arriba": "Cuando por fin decides tomar los dos litros de agua diarios recomendados",
+      "abajo": "Tú yendo al baño cada diez minutos",
+      "pie": "¿Identificadísima o identificadísimo con esta situación? Etiqueta a tu compañera de hidratación.\n\n#Nutrizevita #VidaSaludable #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-a18ac4.jpg",
+      "fb": {
+        "id": "122156446005017970",
+        "foto": "122156446005017970",
+        "publica": "2027-01-02T13:57-05:00"
+      }
+    },
+    {
+      "id": "270102-06f982",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "¿Cuál prefieres?",
+      "texto": "¿Avena caliente o smoothie bowl frío para desayunar?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "¿Qué te apetece más por las mañanas? Cuéntanos en los comentarios cómo prefieres empezar tu día. #Nutrizevita #RecetasSaludables #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-06f982.jpg",
+      "fb": {
+        "id": "122156446059017970",
+        "foto": "122156446059017970",
+        "publica": "2027-01-02T14:33-05:00"
+      }
+    },
+    {
+      "id": "270102-fe4c05",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "SNACK EXPRESS",
+      "texto": "Manzana, mantequilla de almendras y canela en polvo",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Un snack delicioso listo en segundos que te aporta energía limpia. Guárdate esta idea para tu próxima merienda y compártela. #Nutrizevita #ComidaSana #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-fe4c05.jpg",
+      "fb": {
+        "id": "122156446119017970",
+        "foto": "122156446119017970",
+        "publica": "2027-01-02T15:09-05:00"
+      }
+    },
+    {
+      "id": "270102-d27c1b",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "DATO NUTRICIONAL",
+      "texto": "El brócoli cocido al vapor conserva mejor su vitamina C que hervido.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Cocinar bien tus vegetales maximiza sus nutrientes. ¿Cómo sueles preparar el brócoli en casa? ¡Déjanos tu comentario! #Nutrizevita #NutricionPractica #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-d27c1b.jpg",
+      "fb": {
+        "id": "122156446185017970",
+        "foto": "122156446185017970",
+        "publica": "2027-01-02T15:40-05:00"
+      }
+    },
+    {
+      "id": "270102-28c8e2",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "INTERCAMBIO FIT",
+      "texto": "Refresco azucarado vs. Agua con rodajas de pepino y menta",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Hidrátate sin azúcares añadidos dándole un toque natural a tu agua diaria. Etiqueta a alguien que necesite este cambio. #Nutrizevita #VidaSaludable #RecetasSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-28c8e2.jpg",
+      "fb": {
+        "id": "122156446239017970",
+        "foto": "122156446239017970",
+        "publica": "2027-01-02T16:21-05:00"
+      }
+    },
+    {
+      "id": "270102-ae2a20",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "DEBATE SALUDABLE",
+      "texto": "¿Cenas temprano a las 7 PM o prefieres cenar más tarde?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Los horarios de las comidas generan opiniones divididas. Cuéntanos a qué hora sueles cenar tú y por qué. #Nutrizevita #HabitosSaludables #NutricionPractica",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-ae2a20.jpg",
+      "fb": {
+        "id": "122156446305017970",
+        "foto": "122156446305017970",
+        "publica": "2027-01-02T16:56-05:00"
+      }
+    },
+    {
+      "id": "270102-1d1e58",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "TOSTADA RÁPIDA",
+      "texto": "Pan integral, aguacate, huevo cocido y semillas de sésamo",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Empieza el día con grasas saludables y proteína de calidad. Guarda esta receta exprés y etiquétanos si la preparas. #Nutrizevita #CocinaFacil #RecetasSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-1d1e58.jpg",
+      "fb": {
+        "id": "122156446359017970",
+        "foto": "122156446359017970",
+        "publica": "2027-01-02T17:30-05:00"
+      }
+    },
+    {
+      "id": "270102-d7de38",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "MITO VS REALIDAD",
+      "texto": "MITO: Las espinacas crudas tienen más hierro. REALIDAD: Cocidas se absorben mejor.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "La ciencia nos muestra cómo aprovechar mejor los nutrientes de nuestros alimentos. Comparte este dato con un amigo. #Nutrizevita #NutricionPractica #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-d7de38.jpg",
+      "fb": {
+        "id": "122156446425017970",
+        "foto": "122156446425017970",
+        "publica": "2027-01-02T18:04-05:00"
+      }
+    },
+    {
+      "id": "270102-a8dc73",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "CAMBIA TU SNACK",
+      "texto": "Papas fritas de bolsa vs. Chips de camote horneadas caseras",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Disfruta de un snack crujiente y lleno de antioxidantes sin aceites refinados. ¿Te animas a prepararlas? Coméntanos abajo. #Nutrizevita #ComidaSana #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-a8dc73.jpg",
+      "fb": {
+        "id": "122156446509017970",
+        "foto": "122156446509017970",
+        "publica": "2027-01-02T18:37-05:00"
+      }
+    },
+    {
+      "id": "270102-13d870",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "HUMOR SANO",
+      "texto": "",
+      "arriba": "Yo diciendo que solo comeré un cuadrito de chocolate amargo",
+      "abajo": "Yo comiéndome la barra entera mientras veo una serie",
+      "pie": "¿A quién más le pasa con el chocolate 85% cacao? Identifícate en los comentarios y etiqueta a tu compinche dulcero. #Nutrizevita #HabitosSaludables #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-13d870.jpg",
+      "fb": {
+        "id": "122156446587017970",
+        "foto": "122156446587017970",
+        "publica": "2027-01-02T19:10-05:00"
+      }
+    },
+    {
+      "id": "270102-ed4458",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "COCINA EN CASA",
+      "texto": "¿Prefieres cocinar el domingo para toda la semana o cocinar diario?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "La organización en la cocina nos salva la vida. Cuéntanos cuál es tu método favorito para comer saludable. #Nutrizevita #CocinaFacil #RecetasSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-ed4458.jpg",
+      "fb": {
+        "id": "122156446647017970",
+        "foto": "122156446647017970",
+        "publica": "2027-01-02T19:37-05:00"
+      }
+    },
+    {
+      "id": "270102-2e915e",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Receta rápida en lista",
+      "plantilla": "sobre",
+      "titulo": "ENSALADA FRESCA",
+      "texto": "Garbanzos cocidos, pepino, tomate cherry y vinagreta de limón",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Una comida completa, llena de fibra y frescura en menos de 5 minutos. Dale a 'compartir' si te gustan las recetas fáciles. #Nutrizevita #RecetasSaludables #ComidaSana",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-2e915e.jpg",
+      "fb": {
+        "id": "122156446701017970",
+        "foto": "122156446701017970",
+        "publica": "2027-01-02T20:16-05:00"
+      }
+    },
+    {
+      "id": "270102-14292f",
+      "fecha": "2027-01-02T01:54-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Dato curioso o Mito",
+      "plantilla": "dato",
+      "titulo": "SABÍAS QUE...",
+      "texto": "Las nueces son el único fruto seco con una fuente significativa de omega-3.",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Incluir un puñado de nueces al día cuida la salud de tu corazón. ¿Las consumes regularmente? ¡Comenta tu respuesta! #Nutrizevita #NutricionPractica #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-14292f.jpg",
+      "fb": {
+        "id": "122156446755017970",
+        "foto": "122156446755017970",
+        "publica": "2027-01-02T20:52-05:00"
+      }
+    },
+    {
+      "id": "270102-304b80",
+      "fecha": "2027-01-02T01:55-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Reemplazo saludable (Antes/Después)",
+      "plantilla": "franja",
+      "titulo": "NUEVO HÁBITO",
+      "texto": "Harina de trigo refinada vs. Harina de avena casera",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Triturar copos de avena te da una alternativa llena de fibra para tus preparaciones. Guarda este tip y pruébalo hoy. #Nutrizevita #HabitosSaludables #CocinaFacil",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-304b80.jpg",
+      "fb": {
+        "id": "122156446809017970",
+        "foto": "122156446809017970",
+        "publica": "2027-01-02T21:23-05:00"
+      }
+    },
+    {
+      "id": "270102-9b94d9",
+      "fecha": "2027-01-02T01:55-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Meme o Frase situacional",
+      "plantilla": "meme",
+      "titulo": "COSAS DE LA VIDA",
+      "texto": "",
+      "arriba": "Mi refrigerador con verduras frescas listo para cocinar sano",
+      "abajo": "Yo pidiendo comida a domicilio un martes por la noche",
+      "pie": "A veces la pereza gana, ¡pero mañana volvemos al plan! Cuéntanos si te ha pasado esta semana. #Nutrizevita #RecetasSaludables #VidaSaludable",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-9b94d9.jpg",
+      "fb": {
+        "id": "122156446893017970",
+        "foto": "122156446893017970",
+        "publica": "2027-01-02T21:58-05:00"
+      }
+    },
+    {
+      "id": "270102-780c72",
+      "fecha": "2027-01-02T01:55-05:00",
+      "estado": "programado",
+      "credito": "Pexels",
+      "tipo": "Pregunta al público",
+      "plantilla": "frase",
+      "titulo": "EL GRAN DILEMA",
+      "texto": "¿Té verde o café negro por las mañanas para activarte?",
+      "arriba": "",
+      "abajo": "",
+      "pie": "Ambos tienen grandes beneficios, pero ¿cuál es tu fiel compañero matutino? Déjanos tu favorito en los comentarios. #Nutrizevita #NutricionPractica #HabitosSaludables",
+      "imagen": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-780c72.jpg",
+      "fb": {
+        "id": "122156446947017970",
+        "foto": "122156446947017970",
+        "publica": "2027-01-02T22:34-05:00"
       }
     }
   ],
@@ -3676,7 +4246,7 @@
     {
       "id": "270101-r318be",
       "fecha": "2027-01-01T03:51-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "titulo": "Pizza crujiente en 10 minutos",
       "pie": "¡Cena rápida, saludable y sin complicaciones! 🍕✨\n\nIngredientes:\n- 1 taza de harina de avena o trigo integral\n- 3/4 taza de yogur griego natural\n- 3 cucharadas de salsa de tomate casera\n- 50g de queso mozzarella rallado bajo en grasa\n- Orégano seco y rodajas de tomate cherry\n\nPreparación:\n1. En un bowl, integra la harina con el yogur hasta tener una masa maleable.\n2. Extiende en una sartén ligeramente aceitada a fuego medio-bajo.\n3. Cocina 3 minutos por lado, agrega el tomate, queso y orégano.\n4. Tapa durante 4-5 minutos hasta que el queso se derrita por completo.\n\n¿Qué ingrediente no puede faltar en tu pizza ideal?\n\nMúsica: \"Bossa Antigua\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
       "hashtags": [
@@ -3707,7 +4277,7 @@
     {
       "id": "270101-r200ef",
       "fecha": "2027-01-01T03:57-05:00",
-      "estado": "programado",
+      "estado": "publicado",
       "titulo": "Bocados helados de yogur y chocolate",
       "pie": "El snack anti-antojo definitivo para tener siempre listo en el congelador 🫐🍫\n\nIngredientes:\n- 1 taza de arándanos frescos (o fresas picadas)\n- 3 cucharadas colmadas de yogur griego natural\n- 1 cucharadita de miel (opcional)\n- 80g de chocolate negro 70% derretido\n\nPreparación:\n1. Mezcla los arándanos con el yogur griego y la miel.\n2. Coloca montoncitos sobre una bandeja con papel manteca.\n3. Lleva al congelador por 1 hora.\n4. Baña cada montoncito en chocolate negro fundido y vuelve a congelar 10 minutos para que endurezca la cobertura.\n\n¿Prefieres prepararlo con arándanos o con fresas?\n\nMúsica: \"Dreamer\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
       "hashtags": [
@@ -3733,6 +4303,99 @@
         "subido": "2027-01-01T08:57:52.734021+00:00",
         "estado": "programado",
         "publica": "2027-01-01T17:07-05:00"
+      }
+    },
+    {
+      "id": "270102-r0f1f2",
+      "fecha": "2027-01-02T01:57-05:00",
+      "estado": "programado",
+      "titulo": "Pan plano de sartén saludable",
+      "pie": "¿Cansada del pan tradicional? Este pan plano de sartén solo necesita 2 ingredientes: 1 taza de yogur griego y 1 taza de harina integral (con una pizca de sal). Amasa, estira y cocina a fuego medio en una sartén caliente sin aceite, 3 minutos por lado hasta que dore. ¡Perfecto para acompañar tus comidas o armar wraps! 🌯 ¿Con qué lo rellenarías hoy?\n\nMúsica: \"Chill Wave\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#Nutrizevita",
+        "#RecetasSaludables",
+        "#PanSaludable",
+        "#CocinaFacil",
+        "#VidaSaludable"
+      ],
+      "pasos": [
+        "Mezcla 1 taza de yogur griego",
+        "Añade 1 taza de harina integral",
+        "Agrega una pizca de sal",
+        "Amasa con las manos hasta integrar",
+        "Estira la masa con rodillo",
+        "Corta en círculos medianos",
+        "Dora 3 minutos por cada lado"
+      ],
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-r0f1f2.mp4",
+      "fb": {
+        "id": "2722805581481337",
+        "url": "https://www.facebook.com/reel/2722805581481337",
+        "subido": "2027-01-02T06:59:58.287328+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T06:19-05:00"
+      }
+    },
+    {
+      "id": "270102-r754e5",
+      "fecha": "2027-01-02T01:58-05:00",
+      "estado": "programado",
+      "titulo": "Pudin de chía con cacao",
+      "pie": "Prepara tu desayuno la noche anterior con este pudin de chía y cacao. Ingredientes: 3 cdas de chía, 1 taza de leche de almendras, 1 cdita de cacao en polvo y miel al gusto. Mezcla todo en un frasco, lleva a la nevera toda la noche y por la mañana decora con rodajas de plátano. 🍫 Desayuno listo sin esfuerzo. ¿Prefieres desayunos dulces o salados?\n\nMúsica: \"Pixel Peeker Polka - faster\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#Nutrizevita",
+        "#DesayunoSaludable",
+        "#ComidaSana",
+        "#RecetasRapidas",
+        "#HabitosSaludables"
+      ],
+      "pasos": [
+        "Coloca 3 cucharadas de semillas de chía",
+        "Vierte 1 taza de leche vegetal",
+        "Añade 1 cucharadita de cacao puro",
+        "Endulza con un poco de miel",
+        "Remueve muy bien con cuchara",
+        "Refrigera por al menos 4 horas",
+        "Decora con trozos de plátano"
+      ],
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-r754e5.mp4",
+      "fb": {
+        "id": "1888094745838908",
+        "url": "https://www.facebook.com/reel/1888094745838908",
+        "subido": "2027-01-02T07:00:05.388255+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T12:01-05:00"
+      }
+    },
+    {
+      "id": "270102-r77457",
+      "fecha": "2027-01-02T01:59-05:00",
+      "estado": "programado",
+      "titulo": "Chips crujientes de boniato",
+      "pie": "Snack crujiente y saludable en minutos: chips de boniato al horno. 🍠 Pela y corta un boniato en rodajas finas, condiméntalo con 1 cdita de aceite de oliva, pimentón dulce y sal. Hornea a 180°C durante 20 minutos hasta que estén dorados y crujientes. ¡Ideal para picar entre horas sin culpa! ¿Con qué salsa los acompañarías?\n\nMúsica: \"Monkeys Spinning Monkeys\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#Nutrizevita",
+        "#SnackSaludable",
+        "#NutricionPractica",
+        "#RecetasSaludables",
+        "#ComidaSana"
+      ],
+      "pasos": [
+        "Lava y pela un boniato grande",
+        "Corta en rodajas muy finas",
+        "Coloca las rodajas en un bol",
+        "Añade una cucharadita de aceite de oliva",
+        "Espolvorea pimentón dulce y sal",
+        "Distribuye en una bandeja de horno",
+        "Hornea a 180°C por 20 minutos"
+      ],
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fb-nutrizevita-tlt-202701/270102-r77457.mp4",
+      "fb": {
+        "id": "1921732685921299",
+        "url": "https://www.facebook.com/reel/1921732685921299",
+        "subido": "2027-01-02T07:00:12.074155+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T17:45-05:00"
       }
     }
   ]
