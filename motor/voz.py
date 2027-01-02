@@ -18,10 +18,12 @@ def decodificar(path):
 
 async def _edge(texto, voz, velocidad, mp3):
     import edge_tts
+    voz, _, tono = voz.partition("|")  # «es-CO-GonzaloNeural|+12Hz» = voz con otro tono (personajes)
+    ex = {"pitch": tono} if tono else {}
     try:
-        com = edge_tts.Communicate(texto, voz, rate=velocidad, boundary="WordBoundary")
+        com = edge_tts.Communicate(texto, voz, rate=velocidad, boundary="WordBoundary", **ex)
     except TypeError:
-        com = edge_tts.Communicate(texto, voz, rate=velocidad)
+        com = edge_tts.Communicate(texto, voz, rate=velocidad, **ex)
     palabras = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():

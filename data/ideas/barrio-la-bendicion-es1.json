@@ -1,0 +1,76 @@
+{
+  "ideas": [
+    {
+      "id": "barrio-00",
+      "titulo": "En este barrio hasta La Llorona debe en la tienda",
+      "angulo": "La Llorona pide empanadas fiadas y termina de cantante para pagar",
+      "estado": "pendiente",
+      "puntaje": 100,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-01",
+      "titulo": "En este barrio el que se va la luz primero, pierde",
+      "angulo": "Cada vez que se va la luz todos culpan al mismo vecino; llega el técnico y también sale culpable",
+      "estado": "pendiente",
+      "puntaje": 99,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-02",
+      "titulo": "El Silbón consiguió trabajo de mototaxista",
+      "angulo": "Silba para avisar que llegó, los pasajeros salen corriendo y es el que más rápido llega a todas partes",
+      "estado": "pendiente",
+      "puntaje": 98,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-03",
+      "titulo": "En este barrio la chancleta es la policía",
+      "angulo": "La Abuela Tomasa resuelve cualquier delito con una chancleta que nunca falla; el agente Pacheco le pide asesoría",
+      "estado": "pendiente",
+      "puntaje": 97,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-04",
+      "titulo": "El Hombre Caimán quiere entrar gratis a la piscina",
+      "angulo": "Dice que es clasificado como mascota; el barrio vota y todo empeora",
+      "estado": "pendiente",
+      "puntaje": 96,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-05",
+      "titulo": "En este barrio nadie dice que no sabe",
+      "angulo": "Un forastero pregunta una dirección y cada vecino lo manda más lejos con total seguridad",
+      "estado": "pendiente",
+      "puntaje": 95,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-06",
+      "titulo": "La Llorona no deja dormir y la demandó el picó",
+      "angulo": "Concurso de volumen entre el llanto y el picó del Tío Chepe",
+      "estado": "pendiente",
+      "puntaje": 94,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    },
+    {
+      "id": "barrio-07",
+      "titulo": "En este barrio todo se arregla con una sopa",
+      "angulo": "Corazón roto, hueso roto, techo roto: la Abuela hace sopa; un día se rompe la olla",
+      "estado": "pendiente",
+      "puntaje": 93,
+      "creada": "2027-01-02T01:00:00Z",
+      "referencia": "idea propia"
+    }
+  ]
+}

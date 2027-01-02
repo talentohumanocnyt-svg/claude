@@ -5,3 +5,5 @@ node_modules/
 assets/sfx/
 motor/anim/_tmp/
 motor/blender/mpfb.zip
+motor/blender/bloques/tex/
+__pycache__/

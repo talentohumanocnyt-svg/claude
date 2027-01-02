@@ -302,6 +302,51 @@
           "Física al Límite"
         ]
       }
+    },
+    {
+      "id": "barrio-la-bendicion-es1",
+      "nombre": "Barrio La Bendición",
+      "enfoque": "video",
+      "idioma": "es",
+      "estilo_visual": "bloques3d",
+      "visual": "auto",
+      "tema": "historias animadas de humor absurdo en un barrio del Caribe colombiano: «En este barrio…» con una regla absurda que se sale de control, y espantos de leyenda (La Llorona, el Silbón, el Hombre Caimán, la Patasola) con problemas de gente común",
+      "publico": "hispanohablantes de 13 a 35 años, primero Caribe colombiano y luego toda Latinoamérica",
+      "notas": "Serio contando lo absurdo. Personajes fijos: Tití (protagonista), el Tío Chepe, la Seño Carmen, el Compadre, la Abuela Tomasa, Yeison, Yurleidis, el agente Pacheco. Sin groserías, sin marcas ni equipos.",
+      "plantilla": {
+        "subtitulos": "karaoke",
+        "edicion": "dinamica",
+        "creativa": false,
+        "usar_guardado": false
+      },
+      "duracion": 55,
+      "estrategia": "creativa",
+      "velocidad": "+12%",
+      "voz": "es-CO-GonzaloNeural",
+      "musica": "ninguna",
+      "efectos": "ninguno",
+      "bucle": false,
+      "usar_formulas": false,
+      "render_ancho": 540,
+      "render_alto": 960,
+      "render_muestras": 8,
+      "cta": "",
+      "repertorio": "",
+      "auto": false,
+      "por_dia": 1,
+      "yt_publicar": "manual",
+      "yt_visibilidad": "public",
+      "yt_hora": "18:00",
+      "yt_horas": "18:00",
+      "meta_auto": false,
+      "tt_auto": false,
+      "auto_mejora": false,
+      "clones": [],
+      "color": "#12B5B0",
+      "referencias": [
+        "https://www.tiktok.com/@barkoblox",
+        "https://www.tiktok.com/@mr.dark813"
+      ]
     }
   ]
 }

@@ -51,15 +51,22 @@ def _correr(cmd, **kw):
     return r.stdout
 
 
-def _asegurar_blender():
-    """Python 3.11 + bpy 5.0.1 + extensión MPFB (personas). Unos 2 minutos la primera vez en el runner."""
-    if PY.exists() and (AQUI / "mpfb.zip").exists():
+def asegurar_bpy():
+    """Blender como módulo de Python (3.11 + bpy 5.0.1). Lo comparten Física al Límite y el Barrio 3D."""
+    if PY.exists():
         return
-    log("🧱 Instalando Blender (bpy) y MPFB…")
+    log("🧱 Instalando Blender (bpy)…")
     _correr("sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 > /dev/null || true")
     _correr([sys.executable, "-m", "pip", "install", "-q", "uv"])
     _correr(["uv", "venv", "-q", "-p", "3.11", str(VENV)])
     _correr(["uv", "pip", "install", "-q", "--python", str(PY), "bpy==5.0.1", "numpy"], timeout=1800)
+
+
+def _asegurar_blender():
+    """Blender + extensión MPFB (personas). Unos 2 minutos la primera vez en el runner."""
+    asegurar_bpy()
+    if (AQUI / "mpfb.zip").exists():
+        return
     tmp = Path("/tmp/mpfb2")
     if not tmp.exists():
         _correr(["git", "clone", "-q", "https://github.com/makehumancommunity/mpfb2", str(tmp)])

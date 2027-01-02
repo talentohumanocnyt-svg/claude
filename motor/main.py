@@ -209,6 +209,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     elif canal.get("estilo_visual") == "fisica3d" and canal.get("motor_3d") == "blender":
         from . import fisica_blender
         g = fisica_blender.guion(canal, idea)  # situación dirigida a mano: narración y tomas fijas, cifras calculadas
+    elif canal.get("estilo_visual") == "bloques3d":
+        from . import bloques
+        g = bloques.guion(canal, idea)
     else:
         g = G.guion(canal, idea, estilo_creativo=canal.get("plantilla", {}).get("creativa", False), repertorio=nombres_rep)
     G.pulir_metadatos(g, canal.get("idioma", "es"))
@@ -242,7 +245,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
                 log("⚠ La voz natural falló; sigo con la normal:", str(e)[:200])
                 ref_natural, audio = None, None
         if audio is None:
-            audio, pals = voz.sintetizar(esc["texto"], idioma, voz_id, velocidad, carpeta, i)
+            v_, tono_, vel_ = esc.get("_voz") or (voz_id, "", velocidad)  # en el Barrio 3D cada personaje tiene su voz
+            audio, pals = voz.sintetizar(esc["texto"], idioma, f"{v_}|{tono_}" if tono_ else v_, vel_, carpeta, i)
         enf = {_norm(w) for frase in esc.get("enfasis", []) for w in str(frase).split()}
         for p in pals:
             palabras.append({"w": p["w"], "s": t + p["s"], "e": t + p["e"], "escena": i, "enfasis": _norm(p["w"]) in enf})
@@ -301,6 +305,13 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             traceback.print_exc()
             log("⚠ El estilo 3D de física falló; uso imágenes reales:", str(e)[:200])
             anim = None
+    if estilo == "bloques3d" and not vis_base:  # si el render falla se detiene y avisa: nunca sale con fotos de archivo
+        from . import bloques
+        anim = bloques.generar(g, escenas_t, palabras, carpeta, canal)
+    if estilo == "bloques3d":
+        ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=False, sacudida_gancho=False, contraste=1.0, saturacion=1.06, calidez=0.0)
+        if not canal.get("plantilla", {}).get("usar_guardado"):
+            sub.update(modo="karaoke", fuente="Poppins ExtraBold", mayus=False, caja=False, color="#FFFFFF", resalte="#FFD43B", borde="#101014", grosor=9, sombra=3, palabras=3, tam=82, golpes=False, subrayado=False, anim="pop", rotar=False, pos=0.755)
     plan, por_frase = [], {}
     max_largo = 5.5 if HORIZONTAL else 2.6  # en shorts la imagen cambia cada ~2 s (como los virales)
     for i, esc in enumerate(g["escenas"]):
@@ -416,7 +427,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             if t_d < total - 1:
                 datos.append((t_d, min(2.4, escenas_t[i][1] + 0.6), dt))
                 eventos.append((t_d, "camara" if re.search(r"foto|cámara|camera|bild|imagen", esc["texto"].lower()) else "pop", 0.4))
-    if estilo in ("devo", "fisica3d") and anim:  # las tarjetas/textos del estilo ya muestran los datos: sin recuadros amarillos encima
+    if estilo in ("devo", "fisica3d", "bloques3d") and anim:  # las tarjetas/textos del estilo ya muestran los datos: sin recuadros amarillos encima
         datos = []
     ed["datos"] = datos
     # videos largos: tarjeta de capítulo (documental) con subida + golpe al entrar
