@@ -1300,6 +1300,25 @@ def main():
             log("✋ Retirado:", reg["titulo"])
         git_guardar("✋ programación retirada")
         return
+    if accion == "retocar":  # idea: "tag|segundo final|LÍNEA 1/LÍNEA 2": cambia el letrero de un clip ya hecho y corta el final (el original se conserva)
+        tag, fin, letrero = (idea_arg.split("|") + ["", ""])[:3]
+        reg = next(v for v in leer_json(DATA / "videos.json", {"videos": []})["videos"] if v.get("tag") == tag)
+        TMP.mkdir(parents=True, exist_ok=True)
+        ori, sal = TMP / "retocar.mp4", TMP / "retocado.mp4"
+        ori.write_bytes(__import__("requests").get(reg["video"], timeout=600).content)
+        fin = float(fin or reg["duracion"]); vf = []
+        if letrero:
+            lineas = [x.strip() for x in letrero.split("/")][:2]
+            vf.append("drawbox=x=86:y=162:w=908:h=172:color=white:t=fill")
+            for i, x in enumerate(lineas):
+                (TMP / f"letrero{i}.txt").write_text(x, encoding="utf-8")
+                vf.append(f"drawtext=fontfile={(Path(__file__).parent.parent / 'assets/fonts/ArchivoBlack-Regular.ttf')}:textfile={TMP / f'letrero{i}.txt'}:fontsize={min(64, int(1250 / max(1, len(x))))}:fontcolor=black:x=(w-tw)/2:y={(180 + 74 * i) if len(lineas) > 1 else 217}")
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(ori), "-t", f"{fin:.2f}", "-vf", ",".join(vf) or "null", "-af", f"afade=t=out:st={max(0, fin - .35):.2f}:d=0.35", "-c:v", "libx264", "-crf", "19",
+             "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(sal)])
+        run(["gh", "release", "upload", tag, str(sal), "--clobber", "--repo", REPO])
+        actualizar_video(tag, {"video": f"https://github.com/{REPO}/releases/download/{tag}/retocado.mp4", "duracion": round(fin, 1)})
+        git_guardar(f"✏ Retocado: {reg['titulo']}")
+        return
     if accion == "publicar_ya":  # idea: "tag1,tag2|youtube,instagram,facebook,tiktok"
         from . import clipper
         tags, _, redes = idea_arg.partition("|")
