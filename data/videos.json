@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-162509",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "Una fuerza maligna se manifiesta y destroza la habitación",
+      "fecha": "2027-01-02T16:25:09.056226Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-162509/clip-2.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-162509/miniatura.jpg",
+      "descripcion": "Las puertas se cierran solas y la lámpara cae destrozándose. ¿Qué harías en su lugar?\n\nPelícula de dominio público, vía Internet Archive.",
+      "hashtags": [
+        "#CineDeTerror",
+        "#MomentosDeTerror",
+        "#EscenasIconicas",
+        "#ClasicosCine",
+        "#peliculas",
+        "#cinedeculto",
+        "#terror"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 31.3,
+      "idea": "clip-cine-es-2",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "cine-es",
+      "tipo_momento": "pelea",
+      "gancho": "Atrapados por una fuerza sobrenatural en vivo",
+      "tramo": [
+        330.0,
+        361.3
+      ],
+      "por_que": "Gran golpe de impacto visual y sonoro con el portazo y la caída del candelabro, muy dinámico para redes sociales."
+    },
+    {
       "tag": "clips-virales-es1-20270102-162137",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
