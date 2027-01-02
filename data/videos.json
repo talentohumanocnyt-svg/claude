@@ -1,6 +1,44 @@
 {
   "videos": [
     {
+      "tag": "nutrizevita-es1-20270102-021737",
+      "canal": "nutrizevita-es1",
+      "canal_nombre": "Nutrizevita",
+      "titulo": "Jugo natural de caja: cuánta azúcar oculta tiene realmente",
+      "fecha": "2027-01-02T02:17:37.234994Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270102-021737/jugo-natural-de-caja-cuanta-azucar-ocult.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270102-021737/miniatura.jpg",
+      "descripcion": "Jugo natural de caja y su azúcar oculta comparada con una gaseosa. Descubre por qué los jugos envasados no sacian igual que comer la fruta entera y cómo afectan tu salud sin darte cuenta. ¿Tú cuántos vasos de estos le das a tu familia?\n\nMúsica: \"Volatile Reaction\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#nutricion",
+        "#azucaroculta",
+        "#jugonatural",
+        "#nutrizevita"
+      ],
+      "etiquetas": [
+        "azucar oculta en alimentos",
+        "jugo de caja vs gaseosa",
+        "mitos de la nutricion",
+        "comer saludable sin dieta",
+        "nutricion para mama",
+        "alimentos que parecen sanos"
+      ],
+      "comentario_fijado": "¿Te sorprendió la cantidad de azúcar que tiene este jugo? Déjalo en los comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 13.7,
+      "idea": "20270101-9dd345",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "comparacion_impacto_visual",
+      "facebook": {
+        "id": "1876038973445795",
+        "url": "https://www.facebook.com/reel/1876038973445795",
+        "subido": "2027-01-02T02:17:46.204949+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T17:00-05:00"
+      }
+    },
+    {
       "tag": "nutrizevita-es1-20270102-021553",
       "canal": "nutrizevita-es1",
       "canal_nombre": "Nutrizevita",
