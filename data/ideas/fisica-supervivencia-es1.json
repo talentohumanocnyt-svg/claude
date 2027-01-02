@@ -210,6 +210,15 @@
       "estado": "archivada",
       "creada": "2027-01-02T01:45:04.505584Z",
       "fuentes": []
+    },
+    {
+      "id": "3d-frenado",
+      "titulo": "Por qué a 50 no alcanzas a frenar (y a 30 sí)",
+      "angulo": "",
+      "plantilla_3d": "frenado",
+      "estado": "hecho",
+      "puntaje": 100,
+      "video": "fisica-supervivencia-es1-20270102-035824"
     }
   ]
 }
