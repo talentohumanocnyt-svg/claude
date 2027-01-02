@@ -1,6 +1,38 @@
 {
   "videos": [
     {
+      "tag": "el-archivo-de-gust-yl1-20270102-024420",
+      "canal": "el-archivo-de-gust-yl1",
+      "canal_nombre": "El archivo de gust",
+      "titulo": "Top 3 traiciones por amor más crueles de la mitología griega",
+      "fecha": "2027-01-02T02:44:20.567595Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270102-024420/top-3-traiciones-por-amor-mas-crueles-de.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/el-archivo-de-gust-yl1-20270102-024420/miniatura.jpg",
+      "descripcion": "Ariadna, Medea y Clitemnestra: tres traiciones de la mitología griega que terminaron muy mal. ¿Cuál te parece la peor?\n\nMúsica: \"Killers\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#mitologíagriega",
+        "#medea",
+        "#ariadna",
+        "#agamenon",
+        "#historia"
+      ],
+      "etiquetas": [
+        "mitologia griega",
+        "traiciones mitologia griega",
+        "medea y jason",
+        "teseo y ariadna",
+        "clitemnestra y agamenon",
+        "mitos griegos",
+        "top 3 mitologia"
+      ],
+      "comentario_fijado": "¿Cuál fue la peor: Teseo, Jasón o Agamenón?",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 30.2,
+      "idea": "libre-dd67a9",
+      "idioma": "es",
+      "formato": "short"
+    },
+    {
       "tag": "barrio-la-bendicion-es1-20270102-022439",
       "canal": "barrio-la-bendicion-es1",
       "canal_nombre": "Barrio La Bendición",
