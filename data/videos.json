@@ -171,7 +171,15 @@
         "estado": "programado",
         "publica": "2027-01-02T19:00:00-05:00",
         "subido": "2027-01-02T15:30:26.340663Z"
-      }
+      },
+      "facebook": {
+        "id": "4091967047774278",
+        "url": "https://www.facebook.com/reel/4091967047774278",
+        "subido": "2027-01-02T17:50:31.309602+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T19:00-05:00"
+      },
+      "publicado_en": "2027-01-02T17:50:31.310900+00:00"
     },
     {
       "tag": "el-archivo-de-gust-yl1-20270102-094106",
