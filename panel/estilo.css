@@ -397,3 +397,13 @@ main{max-width:1180px;padding:28px 28px 90px}
 .es-acciones{display:flex;flex-direction:column;gap:8px}
 .es-bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 @media(max-width:860px){.estudio{grid-template-columns:1fr}.es-vista{position:static;order:-1}.es-vista #es-tel{max-width:230px}}
+
+/* estado de cada video por red */
+.estados{display:flex;flex-direction:column;gap:5px}
+.est{display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 10px;border-radius:9px;background:var(--panel2);border-left:3px solid var(--e);color:var(--suave);text-decoration:none}
+.est span{flex:1;min-width:0}.est b{color:var(--e);font-size:11px;letter-spacing:.03em}.est small{color:var(--tenue);font-size:11px;white-space:nowrap}
+.est.activo{--e:#3ddc84}.est.programado{--e:#5fb4ff}.est.borrador{--e:#ffb84d}.est.error{--e:#ff5d6c}
+.filtros-est{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.filtros-est button{font:inherit;font-size:13px;font-weight:600;min-height:38px;padding:7px 14px;border-radius:99px;border:1px solid var(--linea);background:var(--panel2);color:var(--suave);cursor:pointer}
+.filtros-est button.sel{background:var(--canal);color:var(--canal-txt);border-color:transparent}.filtros-est i{font-style:normal;opacity:.7;margin-left:3px}
+.mas-video summary{cursor:pointer;font-size:12px;color:var(--suave);padding:8px 0;list-style:none}.mas-video[open] summary{margin-bottom:4px}

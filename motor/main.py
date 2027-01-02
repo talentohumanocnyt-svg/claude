@@ -687,12 +687,16 @@ def _hueco_tiktok(canal):
     return tiktok.LIMITE - n
 
 
-def a_tiktok(canal, video, registro):
+def a_tiktok(canal, video, registro, cuando=None):
     """Si el canal tiene «enviar a TikTok automáticamente», manda el video a la bandeja de borradores,
     sin pasar nunca de 5 borradores sin publicar en 24 h (si está llena, el video queda en espera y se manda después)."""
     if not canal.get("tt_auto") or registro.get("formato") == "largo":
         return
     try:
+        from . import buffer
+        if buffer.conectado(canal):  # publica solo y en público
+            actualizar_video(registro["tag"], {"tiktok": buffer.publicar(canal, registro, cuando, youtube.realista_ia(canal, registro))})
+            return
         from . import tiktok
         if not tiktok.conectado(canal):
             return
@@ -709,8 +713,8 @@ def a_tiktok(canal, video, registro):
 
 def cola_tiktok(canal, forzar=False):
     """Manda a TikTok los videos que quedaron en espera (los más viejos primero, de la última semana) si ya hay hueco."""
-    from . import tiktok
-    if not (forzar or canal.get("tt_auto")) or not tiktok.conectado(canal):
+    from . import tiktok, buffer
+    if buffer.conectado(canal) or not (forzar or canal.get("tt_auto")) or not tiktok.conectado(canal):
         return
     vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
     hace7 = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).isoformat()
@@ -1020,11 +1024,12 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
             salida, mini, info_p, info = producir(canal, idea, demo)
             reg = publicar(canal, salida, mini, info_p, info)
             if not borrador:
+                cuando = hueco_facebook(canal) if programar else None  # la misma hora en todas las redes
                 if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
-                    a_youtube(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
-                a_tiktok(canal, salida, reg)
+                    a_youtube(canal, salida, reg, cuando=cuando)
                 if not demo:
-                    a_meta(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
+                    a_tiktok(canal, salida, reg, cuando=cuando)
+                    a_meta(canal, salida, reg, cuando=cuando)
             if d is not None:
                 idea["estado"] = "hecho"
                 idea["hecha"] = datetime.datetime.utcnow().isoformat() + "Z"
@@ -1163,6 +1168,14 @@ def main():
             log("⚠", str(e)[:300]); sys.exit(1)
         return
     from . import calendario
+    if accion == "buffer_conectar":
+        from . import buffer
+        d = leer_json(DATA / "canales.json", {"canales": []})
+        cs = buffer.conectar(d["canales"])
+        guardar_json(DATA / "canales.json", d)
+        git_guardar("📲 TikTok automático conectado")
+        log("📲 Cuentas de TikTok en Buffer:", [x["nombre"] for x in cs], "· canales:", [c["nombre"] for c in d["canales"] if c.get("buffer_tt")])
+        return
     if accion in ("tiktok_conectar", "tiktok"):
         from . import tiktok
         if accion == "tiktok_conectar":
@@ -1182,6 +1195,14 @@ def main():
             reg = next((v for v in vids if v.get("tag") == tag), None)
             c = todos_c.get(cid or (reg or {}).get("canal"))
             if not reg or not c:
+                continue
+            from . import buffer
+            if buffer.conectado(c):
+                try:
+                    actualizar_video(tag, {"tiktok": buffer.publicar(c, reg, None, youtube.realista_ia(c, reg))})
+                except Exception as e:
+                    actualizar_video(tag, {"tiktok": {"error": str(e)[:300]}})
+                git_guardar(f"📲 TikTok: {reg['titulo']}")
                 continue
             destino = TMP / f"{tag}.mp4"
             destino.parent.mkdir(parents=True, exist_ok=True)
@@ -1322,6 +1343,8 @@ def main():
     if accion == "publicar_ya":  # idea: "tag1,tag2|youtube,instagram,facebook,tiktok"
         from . import clipper
         tags, _, redes = idea_arg.partition("|")
+        redes, _, hora_ = redes.partition("@")
+        cuando_ = datetime.datetime.fromisoformat(hora_).replace(tzinfo=COL) if hora_ else None
         redes = [r for r in redes.split(",") if r] or ["youtube", "instagram", "facebook", "tiktok"]
         vids = leer_json(DATA / "videos.json", {"videos": []})["videos"]
         todos_c = {x["id"]: x for x in todos}
@@ -1333,7 +1356,7 @@ def main():
             destino = TMP / f"{tag}.mp4"
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_bytes(__import__("requests").get(reg["video"], timeout=600).content)
-            clipper.publicar_ya(c, reg, destino, redes)
+            clipper.publicar_ya(c, reg, destino, redes, cuando_)
             git_guardar(f"🚀 Publicado: {reg['titulo']}")
         return
     if accion == "gameplay":
@@ -1385,6 +1408,13 @@ def main():
         estado["ult_diario"] = hoy_txt
         guardar_json(DATA / "estado.json", estado)
         git_guardar("🗓 arranca el día")
+        if os.environ.get("BUFFER_API_KEY"):
+            try:
+                from . import buffer
+                for tag_, tk_ in buffer.revisar(leer_json(DATA / "videos.json", {"videos": []})["videos"]).items():
+                    actualizar_video(tag_, {"tiktok": tk_})
+            except Exception as e:
+                log("⚠ Buffer:", str(e)[:150])
         for c in todos:  # videos que esperaban hueco en la bandeja de TikTok (máx. 5 borradores sin publicar)
             try:
                 cola_tiktok(c, forzar=True)

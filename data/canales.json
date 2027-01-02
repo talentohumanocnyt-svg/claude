@@ -381,7 +381,7 @@
       "yt_visibilidad": "public",
       "yt_hora": "12:00",
       "yt_horas": "12:00,19:00",
-      "meta_auto": false,
+      "meta_auto": true,
       "tt_auto": false,
       "auto_mejora": false,
       "clones": [],

@@ -129,7 +129,7 @@ def ejecutar(canales, solo="", dias=1, hueco="", tope_min=230):
                 idea["estado"], idea["video"] = "hecho", reg["tag"]
                 M.guardar_ideas(c["id"], datos)
                 cambios = {"estado": "listo", "tag": reg["tag"], "titulo": info["titulo"], "idea": idea.get("id"), "error": None}
-                M.a_tiktok(c, salida, reg)
+                M.a_tiktok(c, salida, reg, cuando=momento(h))
                 M.a_meta(c, salida, reg, cuando=momento(h))
                 if c.get("yt_publicar") == "auto" and youtube.conectado(c):
                     yt = M.a_youtube(c, salida, reg, cuando=momento(h))

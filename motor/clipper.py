@@ -376,19 +376,21 @@ def hacer(canal, camp_id, n=5):
     return hechos
 
 
-def publicar_ya(canal, reg, video, redes):
+def publicar_ya(canal, reg, video, redes, cuando=None):
     """Publica el clip AHORA en las redes elegidas y guarda los enlaces (para mandarlos a la campaña en menos de 30 min)."""
-    from . import main as M, youtube, meta, tiktok
+    from . import main as M, youtube, meta, tiktok, buffer
     info = {"titulo": reg["titulo"], "descripcion": reg.get("descripcion", ""), "hashtags": reg.get("hashtags", [])}
     hechos = {}
     for red in redes:
         try:
             if red == "youtube" and youtube.conectado(canal):
-                hechos["youtube"] = youtube.subir(canal, video, reg, set(), cuando=datetime.datetime.now(youtube.COLOMBIA))
+                hechos["youtube"] = youtube.subir(canal, video, reg, set(), cuando=cuando or datetime.datetime.now(youtube.COLOMBIA))
             elif red == "instagram" and meta.conectado(canal):
                 hechos["instagram"] = meta.subir_instagram(canal, video, info)
             elif red == "facebook" and meta.conectado(canal):
-                hechos["facebook"] = meta.subir_facebook(canal, video, info)
+                hechos["facebook"] = meta.subir_facebook(canal, video, info, cuando)
+            elif red == "tiktok" and buffer.conectado(canal):
+                hechos["tiktok"] = buffer.publicar(canal, reg, cuando, youtube.realista_ia(canal, reg))
             elif red == "tiktok" and tiktok.conectado(canal):
                 M.cola_tiktok(canal, forzar=True)
                 if M._hueco_tiktok(canal) <= 0:  # máx. 5 borradores sin publicar en 24 h: queda en espera y sale después
