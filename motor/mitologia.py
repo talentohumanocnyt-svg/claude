@@ -62,21 +62,22 @@ Responde SOLO el JSON con las mismas claves del ejemplo."""
 
 
 def imagenes(g, carpeta):
-    from . import visuales
-    import time
-    out = []
+    """Una pintura por frase. Primero el cupo gratis de Cloudflare; si se acabó, el generador propio (sin límite)."""
+    from . import visuales, imagen
+    out, faltan, hay_cupo = [], [], True
     for i, e in enumerate(g["escenas"]):
-        dest = Path(carpeta) / f"mito_{i:02d}.jpg"
-        r = None
-        for k in range(4):
-            r = visuales._cloudflare(LOOK + e["visual"]["prompt_ia"], dest, 100 + i * 7 + k) or visuales._gemini_imagen(LOOK + e["visual"]["prompt_ia"], dest)
-            if r:
-                break
-            time.sleep(8 * (k + 1))
+        dest = Path(carpeta) / f"mito_{i:02d}.jpg"; pr = e["visual"]["prompt_ia"]
+        r = visuales._cloudflare(LOOK + pr, dest, 100 + i) if hay_cupo else None
         if not r:
-            raise RuntimeError("No hay cupo de imágenes de IA hoy; este canal no usa fotos de archivo")
+            hay_cupo = False
+            # SDXL lee ~75 palabras: primero lo que pasa, después el look
+            faltan.append({"prompt": pr + ", epic cinematic fantasy painting, ancient Greek mythology, dramatic volumetric light, teal and orange, highly detailed, masterpiece", "salida": dest, "semilla": 4100 + i * 13})
         out.append(dest)
-        log(f"🏛 imagen {i + 1}/{len(g['escenas'])}")
+    if faltan:
+        if len(faltan) < len(out):  # todas con el mismo pincel
+            faltan = [{"prompt": e["visual"]["prompt_ia"] + ", epic cinematic fantasy painting, ancient Greek mythology, dramatic volumetric light, teal and orange, highly detailed, masterpiece", "salida": out[i], "semilla": 4100 + i * 13} for i, e in enumerate(g["escenas"])]
+        imagen.pintar(faltan, carpeta)
+    log(f"🏛 {len(out)} pinturas listas")
     return out
 
 
@@ -122,6 +123,10 @@ def _cuadro(im, u, modo):
 
 def generar(g, escenas_t, carpeta, canal, rutas=None):
     rutas = rutas or imagenes(g, carpeta)
+    import shutil
+    galeria = Path('/tmp/pinturas'); galeria.mkdir(exist_ok=True)
+    for r in rutas:
+        shutil.copy(r, galeria)
     ims = [_lienzo(r) for r in rutas]
     brasas = Brasas(7)
     clips, prev, t_abs = [], None, 0.0

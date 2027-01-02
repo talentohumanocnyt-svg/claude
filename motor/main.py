@@ -187,7 +187,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             log(f"🛍 Producto: {prod.get('nombre')} ({len(prod.get('medios', []))} archivos reales)")
 
     # fórmula viral a copiar (aprendida de videos que ya explotaron)
-    if not g_base and canal.get("usar_formulas", True):
+    if not g_base and canal.get("usar_formulas", True) and canal.get("estilo_visual") != "mitologia":
         from . import referentes
         try:
             f = referentes.elegir(canal, idea.get("formula"))
