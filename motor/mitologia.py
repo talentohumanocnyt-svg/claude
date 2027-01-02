@@ -21,17 +21,17 @@ MODELO = {"titulo": "Top 3 traiciones por amor más crueles de la mitología gri
   "etiquetas": ["mitologia griega", "traiciones mitologia griega", "medea y jason", "teseo y ariadna", "clitemnestra y agamenon", "mitos griegos", "top 3 mitologia"],
   "comentario_fijado": "¿Cuál fue la peor: Teseo, Jasón o Agamenón?", "texto_gancho": "",
   "escenas": [
-    E("Top tres traiciones por amor más crueles de la mitología griega.", "a beautiful Greek princess in a dark palace holding a bloodied crown, tears in her eyes, a warrior king walking away behind her into fog, candles, cold blue light"),
-    E("Ariadna traicionó a su propio padre para salvar a Teseo del laberinto.", "Greek princess Ariadne giving a glowing golden ball of thread to the young hero Theseus at the torchlit stone entrance of a giant labyrinth", "1. TESEO Y ARIADNA"),
-    E("Le dio el hilo con el que pudo escapar del Minotauro.", "young hero Theseus with a sword following a glowing golden thread through a dark stone labyrinth, the huge shadow of the Minotaur with horns behind him"),
-    E("Y él la abandonó dormida en la isla de Naxos.", "a Greek princess waking alone on a rocky beach at dawn, in the distance an ancient Greek ship with black sails leaving over the sea, wide melancholic shot"),
-    E("Medea engañó a su familia y le entregó a Jasón el vellocino de oro.", "sorceress Medea with dark hair and green glowing magic handing a radiant golden fleece to the warrior Jason, a sleeping giant serpent coiled around an oak tree at night", "2. JASÓN Y MEDEA"),
-    E("Años después, él la dejó para casarse con una princesa.", "Jason in a white royal tunic at a luminous wedding with a blonde princess, in the dark foreground Medea watches from behind a column, face full of rage"),
-    E("Medea le mandó un vestido de regalo. Estaba envenenado.", "a cursed golden wedding dress laid on a marble altar, wisps of green poison smoke and embers rising from the fabric, dark temple, ominous light"),
-    E("Agamenón sacrificó a su hija para que el viento lo llevara a Troya.", "Greek king Agamemnon in bronze armor standing grim before a stone altar by the stormy sea, a girl in a white dress with flower crown facing him, a thousand ships waiting behind", "3. CLITEMNESTRA Y AGAMENÓN"),
-    E("Diez años después volvió como un héroe.", "king Agamemnon returning victorious on a chariot, walking on a long crimson carpet toward a colossal Mycenaean palace at sunset, crowd cheering"),
-    E("Su esposa lo recibió con una sonrisa, y esa misma noche se vengó.", "queen Clytemnestra with a cold smile on a dark palace staircase, hiding a dagger behind her back, red light, torches, long shadow on the wall"),
-    E("¿Cuál de las tres te parece la peor?", "three ancient Greek women side by side, a princess with golden thread, a dark sorceress with green fire, a queen with a crown, staring at the viewer, thunderstorm sky")]}
+    E("Top tres traiciones por amor más crueles de la mitología griega.", "portrait of a heartbroken Greek princess with long dark hair, one tear on her cheek, a warrior walking away in the misty background, dark palace, candlelight"),
+    E("Ariadna traicionó a su propio padre para salvar a Teseo del laberinto.", "a young man in a white tunic and a dark-haired princess in a red dress face to face, she puts a glowing golden thread in his hands, stone labyrinth entrance with torches", "1. TESEO Y ARIADNA"),
+    E("Le dio el hilo con el que pudo escapar del Minotauro.", "the Minotaur, monstrous man with a huge bull head and horns, roaring in a dark stone labyrinth, a small warrior with a sword in front of him seen from behind"),
+    E("Y él la abandonó dormida en la isla de Naxos.", "a dark-haired princess in a red dress sitting alone on a beach seen from behind, looking at an ancient Greek sailing ship leaving at sunset"),
+    E("Medea engañó a su familia y le entregó a Jasón el vellocino de oro.", "a muscular bearded warrior in bronze armor holding a shining golden ram fleece in both hands, a dark-haired sorceress in a green dress beside him, night forest", "2. JASÓN Y MEDEA"),
+    E("Años después, él la dejó para casarse con una princesa.", "wedding of a bearded warrior in bronze armor and a blonde bride in a white dress holding hands in a bright temple, flowers, golden light"),
+    E("Medea le mandó un vestido de regalo. Estaba envenenado.", "furious sorceress with dark hair and green dress holding a golden dress with both hands, green poison smoke rising from it, dark temple"),
+    E("Agamenón sacrificó a su hija para que el viento lo llevara a Troya.", "old Greek king with gray beard, golden crown and bronze armor, grim face, standing by a stone altar in front of a stormy sea full of warships", "3. CLITEMNESTRA Y AGAMENÓN"),
+    E("Diez años después volvió como un héroe.", "old Greek king with gray beard and bronze armor riding a chariot with two horses, crowd cheering, huge palace at sunset"),
+    E("Su esposa lo recibió con una sonrisa, y esa misma noche se vengó.", "Greek queen with a golden crown and a red dress smiling coldly, holding a dagger behind her back, dark palace stairs, torches"),
+    E("¿Cuál de las tres te parece la peor?", "three Greek women side by side looking at the viewer, one in a red dress, one in a green dress, one with a golden crown, thunderstorm sky")]}
 
 
 def guion(canal, idea):
@@ -48,7 +48,7 @@ REGLAS
 - 10 a 12 escenas de 7 a 15 palabras. Total 95-120 palabras. Cada punto es una historia completa: qué hizo, qué pasó, y el golpe final.
 - Fiel a las fuentes clásicas (Homero, Hesíodo, Ovidio, los trágicos). Si hay versiones distintas usa la más conocida. No inventes datos.
 - Sin relleno («prepárate», «increíble», «lo que pasó después te sorprenderá»). Frases cortas que se entienden de oído. La última escena es una pregunta concreta para comentar.
-- prompt_ia en inglés: UNA escena concreta que muestra literalmente lo que se dice, con personaje, acción, lugar y luz. Nombra rasgos del personaje y repítelos igual en sus escenas. Sin desnudos, sin sangre explícita, sin texto en la imagen.
+- prompt_ia en inglés, 20 a 32 palabras, como los del ejemplo: PRIMERO quién se ve (descrito por rasgos, pelo y color de ropa; el pintor no conoce los nombres), luego qué hace, al final lugar y luz. Máximo 2 personajes principales, sin acciones complicadas. Repite los mismos rasgos del personaje en todas sus escenas. El que se nombra tiene que verse. Sin desnudos, sin sangre, sin texto.
 - titulo: 40-65 caracteres. hashtags: #mitologíagriega (o la mitología que sea) y los nombres de los personajes.
 Responde SOLO el JSON con las mismas claves del ejemplo."""
     g = gemini.generar(p, json_mode=True, temperatura=0.8)
@@ -61,24 +61,31 @@ Responde SOLO el JSON con las mismas claves del ejemplo."""
     return g
 
 
-def imagenes(g, carpeta):
-    """Una pintura por frase. Primero el cupo gratis de Cloudflare; si se acabó, el generador propio (sin límite)."""
-    from . import visuales, imagen
-    out, faltan, hay_cupo = [], [], True
-    for i, e in enumerate(g["escenas"]):
-        dest = Path(carpeta) / f"mito_{i:02d}.jpg"; pr = e["visual"]["prompt_ia"]
-        r = visuales._cloudflare(LOOK + pr, dest, 100 + i) if hay_cupo else None
-        if not r:
-            hay_cupo = False
-            # SDXL lee ~75 palabras: primero lo que pasa, después el look
-            faltan.append({"prompt": pr + ", epic cinematic fantasy painting, ancient Greek mythology, dramatic volumetric light, teal and orange, highly detailed, masterpiece", "salida": dest, "semilla": 4100 + i * 13})
-        out.append(dest)
-    if faltan:
-        if len(faltan) < len(out):  # todas con el mismo pincel
-            faltan = [{"prompt": e["visual"]["prompt_ia"] + ", epic cinematic fantasy painting, ancient Greek mythology, dramatic volumetric light, teal and orange, highly detailed, masterpiece", "salida": out[i], "semilla": 4100 + i * 13} for i, e in enumerate(g["escenas"])]
-        imagen.pintar(faltan, carpeta)
-    log(f"🏛 {len(out)} pinturas listas")
-    return out
+PINCEL = ", epic cinematic fantasy painting, ancient Greek mythology, dramatic light, vivid colors, bright rim light, highly detailed face, head and shoulders fully visible"
+
+
+def imagenes(g, carpeta, opciones=2):
+    """Dos pinturas por frase con el generador propio (gratis, sin cupo, ~75 s cada una); la IA mira las dos y deja la que cuenta la frase."""
+    from . import imagen
+    esc = g["escenas"]
+    trab = [{"prompt": e["visual"]["prompt_ia"] + PINCEL, "salida": Path(carpeta) / f"mito_{i:02d}_{k}.jpg", "semilla": 900 + i * 13 + k * 501} for i, e in enumerate(esc) for k in range(opciones)]
+    imagen.pintar(trab, carpeta)
+    eleg = [0] * len(esc)
+    try:
+        from . import gemini
+        import base64, io
+        partes = [{"text": "Para cada frase numerada hay varias pinturas (opción 0, 1…). Elige la que MEJOR muestra lo que dice la frase y a sus personajes, sin errores de anatomía (dos cabezas, manos raras, cabezas cortadas). Responde SOLO JSON: {\"elegidas\":[número de opción por frase, en orden]}"}]
+        for i, e in enumerate(esc):
+            partes.append({"text": f"FRASE {i}: {e['texto']} (debe verse: {e['visual']['prompt_ia'][:160]})"})
+            for k in range(opciones):
+                b = io.BytesIO(); Image.open(trab[i * opciones + k]["salida"]).convert("RGB").resize((288, 504)).save(b, "JPEG", quality=80)
+                partes += [{"text": f"opción {k}"}, {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(b.getvalue()).decode()}}]
+        r = gemini.generar(partes, json_mode=True, temperatura=0.1)["elegidas"]
+        eleg = [int(x) if 0 <= int(x) < opciones else 0 for x in r][:len(esc)] + [0] * (len(esc) - len(r))
+        log("🏛 elegidas:", eleg)
+    except Exception as e:
+        log("Sin selección automática:", str(e)[:120])
+    return [trab[i * opciones + eleg[i]]["salida"] for i in range(len(esc))]
 
 
 def _lienzo(ruta, k=1.22):
@@ -88,7 +95,9 @@ def _lienzo(ruta, k=1.22):
     im = im.resize((math.ceil(im.width * e), math.ceil(im.height * e)), Image.LANCZOS)
     x, y = (im.width - w) // 2, (im.height - h) // 2
     im = im.crop((x, y, x + w, y + h)).filter(ImageFilter.UnsharpMask(3, 70, 2))
-    return im
+    media = np.asarray(im.convert("L").resize((60, 106))).mean()  # las muy oscuras no se ven en el celular: se aclaran
+    gam = max(.62, min(1.0, math.log(92 / 255) / math.log(max(12, media) / 255)))
+    return im.point([round(255 * (v / 255) ** gam) for v in range(256)] * 3)
 
 
 class Brasas:
@@ -113,11 +122,11 @@ def _cuadro(im, u, modo):
     s = u * .9 + .05
     z = {0: 1 + .17 * s, 1: 1.19 - .17 * s, 2: 1.1, 3: 1.1}[modo]
     cw, ch = w / (1.02 * z), h / (1.02 * z)
-    cx, cy = w / 2, h / 2
+    cx, cy = w / 2, ch / 2 + (h - ch) * .1  # se ancla arriba para no cortar cabezas
     if modo == 2:
         cx += (w - cw) * (.5 - s) * .9
     if modo == 3:
-        cy += (h - ch) * (.5 - s) * .9
+        cy = ch / 2 + (h - ch) * (.1 + .8 * (1 - s))
     return im.transform((W, H), Image.AFFINE, (cw / W, 0, cx - cw / 2, 0, ch / H, cy - ch / 2), Image.BICUBIC)
 
 

@@ -313,7 +313,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
     if estilo == "mitologia" and not vis_base:
         from . import mitologia
         anim = mitologia.generar(g, escenas_t, carpeta, canal)
-        ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=True, sacudida_gancho=False, contraste=1.05, saturacion=1.1, calidez=0.0,
+        ed.update(movimiento="estatico", transicion="corte", trans_dur=0.0, grano=0, vhs=False, rec=False, vineta=False, sacudida_gancho=False, contraste=1.04, saturacion=1.12, calidez=0.0,
                   cabeceras=[(escenas_t[i][0], max(2.2, escenas_t[i][1]), e["cabecera"]) for i, e in enumerate(g["escenas"]) if e.get("cabecera")])
         sub.update(modo="neon", fuente="Lilita One", mayus=True, caja=False, tam=92, golpes=False, subrayado=False, pos=0.72)
     if estilo == "bloques3d":
