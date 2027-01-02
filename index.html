@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fábrica de Shorts</title>
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237CFF4F'/><stop offset='1' stop-color='%2300D1FF'/></linearGradient></defs><rect width='32' height='32' rx='9' fill='url(%23g)'/><path d='M12 9l11 7-11 7z' fill='%2307080c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Anton&family=Archivo+Black&family=Bangers&family=Bebas+Neue&family=Lilita+One&family=Luckiest+Guy&family=Permanent+Marker&family=Poppins:wght@600;800&family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&family=Special+Elite&family=VT323&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside class="lateral">
+  <div class="logo"><i></i><span>Fábrica<small>de Shorts</small></span></div>
+  <button id="cambiar-canal" class="cambiar-canal" aria-label="Cambiar de canal"></button>
+  <select id="selcanal" class="oculto" aria-label="Canal activo"></select>
+  <nav>
+    <button data-v="producir" class="activo"><span class="ic">🏠</span><span>Inicio</span></button>
+    <button data-v="canales"><span class="ic">📺</span><span>Canales</span></button>
+    <button data-v="estudio"><span class="ic">🎛</span><span>Plantillas</span></button>
+    <button data-v="calendario"><span class="ic">📅</span><span>Calendario</span></button>
+    <button data-v="videos"><span class="ic">🎞</span><span>Videos</span></button>
+    <button data-v="ideas"><span class="ic">🧠</span><span>Aprender</span></button>
+    <button data-v="clipper"><span class="ic">✂</span><span>Clipper</span></button>
+    <button data-v="ajustes"><span class="ic">⚙</span><span>Ajustes</span></button>
+  </nav>
+  <div class="lateral-pie"><span id="pill" class="pill"><span class="pt"></span>…</span></div>
+</aside>
+<div class="contenido">
+  <main></main>
+</div>
+<div id="toast"></div>
+<script>window.addEventListener('error', e => { const d = document.getElementById('falla') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'falla' }); d.style.cssText = 'position:fixed;bottom:12px;left:12px;right:12px;background:#3a1010;color:#fff;padding:12px;border-radius:10px;font:14px system-ui;z-index:99'; d.textContent = '⚠ Algo falló al abrir el panel: ' + (e.message || '') + ' — recarga con Ctrl+F5. Si sigue, mándame una captura de este aviso.'; });</script>
+<script src="vendor/sellado.js"></script>
+<script src="vista.js"></script>
+<script src="app.js"></script>
+<script src="calendario.js"></script>
+<script src="clipper.js"></script>
+<script src="facebook.js"></script>
+<script src="estudio.js"></script>
+</body>
+</html>
