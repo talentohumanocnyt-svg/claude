@@ -1,6 +1,47 @@
 {
   "videos": [
     {
+      "tag": "nutrizevita-es1-20270102-021553",
+      "canal": "nutrizevita-es1",
+      "canal_nombre": "Nutrizevita",
+      "titulo": "El engaño del pan integral del supermercado",
+      "fecha": "2027-01-02T02:15:53.914126Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270102-021553/el-engano-del-pan-integral-del-supermerc.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/nutrizevita-es1-20270102-021553/miniatura.jpg",
+      "descripcion": "Pan integral del súper: descubre el engaño detrás de las etiquetas falsas y aprende a identificar el pan 100% real sin caer en trampas de marketing. ¿Tu pan pasa la prueba de la etiqueta?\n\nMúsica: \"Dangerous\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#nutricion",
+        "#panintegral",
+        "#alimentacionsaludable",
+        "#etiquetado",
+        "#mitos"
+      ],
+      "etiquetas": [
+        "pan integral supermercado",
+        "como leer etiquetas",
+        "nutricion sin mentiras",
+        "alimentos engañosos",
+        "nutrizevita",
+        "pan blanco vs integral",
+        "consejos de nutricion",
+        "comida saludable real"
+      ],
+      "comentario_fijado": "¿Qué decía el primer ingrediente del pan que tienes en casa? Te leo en los comentarios.",
+      "estilo": "Editor Pro + Documental Cine",
+      "duracion": 26.9,
+      "idea": "20270101-dc7a5e",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "revelacion_engano",
+      "facebook": {
+        "id": "1538320401491138",
+        "url": "https://www.facebook.com/reel/1538320401491138",
+        "subido": "2027-01-02T02:16:05.488407+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T12:00-05:00"
+      }
+    },
+    {
       "tag": "nutrizevita-es1-20270102-021316",
       "canal": "nutrizevita-es1",
       "canal_nombre": "Nutrizevita",
