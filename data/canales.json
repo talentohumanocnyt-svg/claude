@@ -263,7 +263,47 @@
         "subtitulos": "pro",
         "edicion": "documental",
         "creativa": false,
-        "usar_guardado": false
+        "usar_guardado": true,
+        "estilo_ia": {
+          "nombre": "Editor Pro + Documental Cine",
+          "subtitulos": {
+            "modo": "karaoke",
+            "fuente": "Archivo Black",
+            "tam": 70,
+            "mayus": false,
+            "color": "#ffffff",
+            "resalte": "#ff4d4d",
+            "borde": "#111111",
+            "grosor": 9,
+            "sombra": 0,
+            "palabras": 3,
+            "anim": "pop",
+            "pos": 0.85,
+            "caja": false,
+            "caja_color": "#000000",
+            "caja_opacidad": 0.6,
+            "rotar": false,
+            "subrayado": true,
+            "golpes": true
+          },
+          "edicion": {
+            "ritmo": 4,
+            "movimiento": "kenburns",
+            "transicion": "fade",
+            "trans_dur": 0.45,
+            "contraste": 1.05,
+            "saturacion": 0.88,
+            "calidez": 0.06,
+            "grano": 9,
+            "vineta": true,
+            "vhs": false,
+            "rec": false,
+            "sfx": "suave",
+            "sacudida_gancho": false,
+            "musica": "epica",
+            "musica_vol": 0.22
+          }
+        }
       },
       "duracion": 35,
       "estrategia": "replicar",
