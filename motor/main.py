@@ -238,9 +238,17 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             log("🎙 Voz natural (Chatterbox) activada")
         except Exception as e:
             log("⚠ Sin voz natural, uso la normal:", str(e)[:200])
+    estilo_v = canal.get("estilo_visual")
     for i, esc in enumerate(g["escenas"]):
         audio = None
-        if ref_natural:
+        if esc.get("_natural"):  # personajes del Barrio: voces reales con permiso (Diego y su amiga), cada una con su tono
+            try:
+                nom_, semi_, emo_ = esc["_natural"]
+                audio, pals = voz.sintetizar_natural(esc["texto"], idioma, esc["_voz"][0], esc["_voz"][2], carpeta, i, voz.referencia_de(nom_, carpeta), semi_, emo_, 3.1)
+            except Exception as e:
+                traceback.print_exc()
+                raise RuntimeError("Falló la voz natural del Barrio: " + str(e)[:200])
+        elif ref_natural:
             try:
                 audio, pals = voz.sintetizar_natural(esc["texto"], idioma, voz_id, velocidad, carpeta, i, ref_natural)
             except Exception as e:
@@ -253,7 +261,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
         enf = {_norm(w) for frase in esc.get("enfasis", []) for w in str(frase).split()}
         for p in pals:
             palabras.append({"w": p["w"], "s": t + p["s"], "e": t + p["e"], "escena": i, "enfasis": _norm(p["w"]) in enf})
-        extra = pausa if i < len(g["escenas"]) - 1 else (0.3 if canal.get("bucle", True) else 0.7)
+        extra = pausa if i < len(g["escenas"]) - 1 else (0.06 if estilo_v == "bloques3d" else 0.3 if canal.get("bucle", True) else 0.7)
         d = len(audio) / SR + extra
         pistas.append(np.concatenate([audio, np.zeros(int(extra * SR), dtype=np.float32)]))
         escenas_t.append((t, d))
@@ -419,7 +427,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             import random
             musica = sonido.cargar_audio(random.Random(cid + str(time.time())).choice(rep["musica"]), total + 0.2)
         if musica is None and modo_musica in ("auto", "libre"):
-            musica, credito_musica = sonido.musica_libre(estilo_musica, total + 0.2, carpeta, semilla=int(time.time()))
+            musica, credito_musica = sonido.musica_libre(estilo_musica, total + 0.2, carpeta, semilla=int(time.time()), bucle=estilo == "bloques3d")
         if musica is None:
             musica = sonido.musica(estilo_musica, total + 0.2, semilla=len(idea.get("titulo", "")))
     tono_sfx = canal.get("sfx_tono") or ("chiste" if re.search(r"humor|gracios|comedia|memes|chistes", (canal.get("tema", "") + canal.get("notas", "")).lower()) else "serio")
@@ -468,6 +476,9 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             continue
         limpio_ev.append(e)
     eventos = limpio_ev
+    if estilo == "bloques3d" and canal.get("efectos") != "ninguno":  # solo sonidos que cuentan la historia: nada al azar
+        from . import ambiente
+        eventos = ambiente.eventos(g, escenas_t)
     if canal.get("efectos") == "ninguno":  # canal limpio como su referencia: solo voz y música, sin whooshes ni golpes
         eventos = []
         log("🔇 Sin efectos de sonido (como la referencia)")
@@ -476,6 +487,8 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
         r = repertorio.sonido_para(rep, nombre)
         if r:
             propios[nombre] = voz.decodificar(r)
+    if estilo == "bloques3d" and canal.get("efectos") != "ninguno":
+        propios.update(ambiente.pistas(g, escenas_t, total))
     audio_wav = sonido.mezclar(voz_total, eventos, musica, ed["musica_vol"], carpeta / "mezcla.wav", propios, tono=tono_sfx,
                                semilla=len(g.get("titulo", "")) + int(total * 10))
 
@@ -508,6 +521,7 @@ def producir(canal, idea, demo=False, g_base=None, vis_base=None):
             "estilo": nombre_estilo, "estilo_sub": sub, "estilo_ed": ed, "duracion": round(total, 1),
             "creditos": sorted({t.get("credito", "") for t in tomas if t.get("credito")}),
             "canal": cid, "idea": idea.get("id"), "voz": voz_id, **({"producto": prod["id"]} if prod else {}),
+            **({"narra_voz": "amiga"} if g.get("_narra") == "vecina" else {}),
             **({"formula": idea["formula"]} if idea.get("formula") else {}), **({"tomas_3d": g["_fisica_spec"]} if g.get("_fisica_spec") else {})}
     if prod:
         productos.contar_uso(cid, prod["id"])
@@ -528,7 +542,7 @@ def publicar(canal, salida, mini, info_path, info):
                 "estilo": info["estilo"], "duracion": info["duracion"], "idea": info.get("idea"), "idioma": canal.get("idioma"),
                 "formato": info.get("formato", "short"), **({"largo": info["largo"]} if info.get("largo") else {}),
                 **({"variante": info["variante"]} if info.get("variante") else {}),
-                **{k: info[k] for k in ("producto", "formula") if info.get(k)}}
+                **{k: info[k] for k in ("producto", "formula", "narra_voz") if info.get(k)}}
     if os.environ.get("GITHUB_ACTIONS"):
         cuerpo = (f"**{info['titulo']}**\n\n{info['descripcion']}\n\n{' '.join(info['hashtags'])}\n\n"
                   f"Comentario fijado: {info['comentario_fijado']}\n\nCanal: {canal['nombre']} · Estilo: {info['estilo']}")
@@ -847,6 +861,9 @@ def elegir_idea(canal, idea_arg):
                  "creada": datetime.datetime.utcnow().isoformat() + "Z", "puntaje": 100, "referencia": "idea propia"}
         d["ideas"].append(nueva)
         return nueva, d
+    if canal.get("estilo_visual") == "bloques3d":
+        from . import bloques
+        return bloques.siguiente_idea(canal, d)
     if solo_3d(canal):
         from . import fisica_blender
         n = situacion_3d_nueva(canal, d)
@@ -944,6 +961,22 @@ def solo_3d(canal):
     return canal.get("estilo_visual") == "fisica3d" and canal.get("motor_3d") == "blender"
 
 
+def render_largo(canal):
+    """Canales cuyo video tarda horas (Blender): cada uno va por su propio carril para no frenar a los demás."""
+    return solo_3d(canal) or canal.get("estilo_visual") in ("bloques3d", "mitologia")
+
+
+def produciendo(canal):
+    """Cuántos videos de este canal ya están en la fila o haciéndose ahora mismo."""
+    n = 0
+    for est in ("in_progress", "queued", "pending"):
+        r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/runs?status={est}&per_page=50", "--jq", ".workflow_runs[].display_title"], capture_output=True, text=True)
+        if r.returncode != 0:
+            return 99  # si no se sabe, mejor no duplicar
+        n += sum(1 for t in r.stdout.splitlines() if t.startswith(f"producir {canal['id']} "))
+    return n
+
+
 def situacion_3d_nueva(canal, d):
     """Primera situación 3D que este canal todavía no ha hecho (como idea lista), o None."""
     from . import fisica_blender as F
@@ -958,6 +991,8 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
     hechos = 0
     borrador = idea_arg.endswith("|borrador")  # se hace y queda en Videos, sin publicarse en ninguna parte
     idea_arg = idea_arg.removesuffix("|borrador")
+    if idea_arg == "auto":  # lo mandó el piloto: tema automático y publicación a la siguiente hora libre del canal
+        idea_arg, programar = "", True
     for n in range(cantidad):
         try:
             if demo:
@@ -978,12 +1013,13 @@ def trabajo_canal(canal, idea_arg, cantidad, demo=False, programar=False):
             reg = publicar(canal, salida, mini, info_p, info)
             if not borrador:
                 if not demo and canal.get("yt_publicar") == "auto" and youtube.conectado(canal):
-                    a_youtube(canal, salida, reg)
+                    a_youtube(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
                 a_tiktok(canal, salida, reg)
                 if not demo:
                     a_meta(canal, salida, reg, cuando=hueco_facebook(canal) if programar else None)
             if d is not None:
                 idea["estado"] = "hecho"
+                idea["hecha"] = datetime.datetime.utcnow().isoformat() + "Z"
                 idea["video"] = reg["tag"]
                 guardar_ideas(canal["id"], d)
             git_guardar(f"🎬 {canal['nombre']}: {info['titulo']}")
@@ -1384,12 +1420,15 @@ def main():
                 falta = min(falta, int(c.get("por_dia") or 1) - espera)
                 if falta <= 0:
                     log(f"✋ {c['nombre']}: {espera} video(s) esperan tu visto bueno; no hago más hasta que los apruebes")
-            if falta > 0 and solo_3d(c) and os.environ.get("GITHUB_ACTIONS"):  # va por su propio carril para no frenar a los demás canales
-                intentos[c["id"]] = int(intentos.get(c["id"], 0)) + 1
+            if falta > 0 and render_largo(c) and os.environ.get("GITHUB_ACTIONS"):
+                falta -= produciendo(c)
+                for _ in range(max(0, falta)):
+                    log(f"🚚 {c['nombre']}: mando un video a su carril")
+                    subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/actions/workflows/fabrica.yml/dispatches", "-f", "ref=main",
+                                    "-f", "inputs[accion]=producir", "-f", f"inputs[canal]={c['id']}", "-f", "inputs[idea]=auto", "-f", "inputs[cantidad]=1"])
+                    intentos[c["id"]] = int(intentos.get(c["id"], 0)) + 1
                 estado["intentos"] = intentos
                 guardar_json(DATA / "estado.json", estado)
-                subprocess.run(["gh", "api", "-X", "POST", f"repos/{REPO}/actions/workflows/fabrica.yml/dispatches", "-f", "ref=main",
-                                "-f", "inputs[accion]=producir", "-f", f"inputs[canal]={c['id']}", "-f", "inputs[idea]=", "-f", "inputs[cantidad]=1"])
                 continue
             if falta <= 0:
                 log(f"✔ {c['nombre']}: al día")

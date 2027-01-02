@@ -25,5 +25,9 @@ MIRADAS = ["camara", "izq", "der"]
 MANOS = ["nada", "arepa", "cuaderno", "microfono", "billetes", "celular", "chancleta", "escoba"]
 SETS = {"calle": "la calle del barrio, con loma de casas", "puesto": "la misma calle junto al puesto de fritos", "pico": "la calle junto al picó", "sala": "sala de una casa", "tienda": "dentro de la tienda, con mostrador y estantes"}
 CAMARAS = {"general": "se ve todo", "medio": "de la cintura para arriba", "primer_plano": "la cara", "contrapicado": "desde abajo, heroico", "dos": "dos personas conversando", "lateral": "gira alrededor", "letrero": "el letrero llena la pantalla", "aleja": "empieza cerca y se aleja"}
-EFECTOS = ["ninguno", "lluvia", "confeti", "billetes", "lagrimas", "notas"]
+EFECTOS = ["ninguno", "lluvia", "confeti", "billetes", "lagrimas", "notas", "apagon"]
+SONIDOS = ["", "susto", "golpe", "caja", "giro", "pop", "error", "suspenso", "ding"]
+# voces reales con permiso: (muestra en data/voces, semitonos, energía)
+VOCES = {"heroe": ("diego", 1.2, .62), "tio": ("diego", -3.2, .5), "tendero": ("diego", -1.6, .55), "policia": ("diego", -4.2, .5), "vecino": ("diego", 2.6, .6),
+         "caiman": ("diego", -5.2, .5), "silbon": ("diego", -6, .45), "vecina": ("amiga", 0, .65), "seno": ("amiga", -2.2, .6), "abuela": ("amiga", -3.4, .45), "nino": ("amiga", 3.8, .65), "llorona": ("amiga", 1.2, .8)}
 ESTILOS_LETRERO = ["aviso", "cuaderno", "verde", "fiesta"]

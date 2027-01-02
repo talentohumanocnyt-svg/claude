@@ -102,7 +102,7 @@ def _piper(texto, idioma, wav, carpeta):
 _CB = {}
 
 
-def _chatterbox(texto, idioma, ref, salida):
+def _chatterbox(texto, idioma, ref, salida, emocion=0.5):
     """Chatterbox Multilingual en CPU. La primera vez instala la libreria y baja el modelo (unos minutos)."""
     if "modelo" not in _CB:
         try:
@@ -117,7 +117,7 @@ def _chatterbox(texto, idioma, ref, salida):
     import torch, wave
     m = _CB["modelo"]
     with torch.inference_mode():
-        wav = m.generate(texto, language_id=(idioma or "es")[:2], audio_prompt_path=str(ref), exaggeration=0.5, cfg_weight=0.35)
+        wav = m.generate(texto, language_id=(idioma or "es")[:2], audio_prompt_path=str(ref), exaggeration=emocion, cfg_weight=0.35)
     a = wav.squeeze().cpu().numpy().astype(np.float32)
     pcm = (np.clip(a, -1, 1) * 32767).astype(np.int16)
     with wave.open(str(salida), "wb") as wf:
@@ -201,15 +201,39 @@ def _ritmo(audio, texto, objetivo=2.75, maximo=1.2):
         return audio
 
 
-def sintetizar_natural(texto, idioma, voz, velocidad, carpeta, n, ref):
+def _tono(audio, semitonos):
+    """Cambia el tono (y el cuerpo de la voz) sin cambiar la duración: con una sola persona salen varios personajes."""
+    if abs(semitonos) < 0.1:
+        return audio
+    k = 2 ** (semitonos / 12)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.4f}",
+                        "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], input=audio.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def referencia_de(nombre, carpeta):
+    """Muestra de una voz con permiso guardada en data/voces/<nombre>.mp3."""
+    ref = Path(carpeta) / f"ref_{nombre}.wav"
+    if not ref.exists():
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(Path(__file__).resolve().parent.parent / "data" / "voces" / f"{nombre}.mp3"), "-ac", "1", "-ar", "24000", str(ref)], check=True)
+    return ref
+
+
+def sintetizar_natural(texto, idioma, voz, velocidad, carpeta, n, ref, semitonos=0.0, emocion=0.5, objetivo=2.75):
     """Voz natural con tiempos por palabra: los tiempos salen de edge-tts (mismo texto) escalados a la duracion real."""
     carpeta = Path(carpeta)
     wav = carpeta / f"vozn_{n:02d}.wav"
-    _chatterbox(texto, idioma, ref, wav)
-    audio, _ = _recortar(decodificar(wav))
+    pal = max(1, len(texto.split()))
+    for intento in range(3):  # a veces el modelo se enreda y alarga o se come la frase: se repite
+        _chatterbox(texto, idioma, ref, wav, emocion)
+        audio, _ = _recortar(decodificar(wav))
+        seg = len(audio) / SR
+        if 0.16 * pal + 0.1 < seg < 0.75 * pal + 1.6:
+            break
+        log(f"🎙 repito la frase {n} ({seg:.1f} s para {pal} palabras)")
     if len(audio) < SR * 0.3:
         raise RuntimeError("voz natural vacía")
-    audio = _ritmo(_sin_huecos(audio), texto)
+    audio = _tono(_ritmo(_sin_huecos(audio), texto, objetivo, 1.25), semitonos)
     pals = None
     try:
         mp3 = carpeta / f"voz_{n:02d}.mp3"

@@ -79,13 +79,13 @@ MANO = {"arepa": arepa, "cuaderno": m_cuaderno, "microfono": m_micro, "billetes"
 # ------------------------------------------------------------------ interiores
 SALA, TIENDA = -200.0, -300.0
 def piso(y0, a, b, n=9):
-    box((9, 9, .2), (0, y0, -.11), a, 0, rough=.25)
+    box((9, 15, .2), (0, y0 - 3, -.11), a, 0, rough=.25)
     for i in range(n):
-        for j in range(n):
+        for j in range(-6, n):
             if (i + j) % 2: box((.98, .98, .02), (-4 + i, y0 - 4.5 + j, .0), b, .005, rough=.22)
 def cuarto(y0, pared, zocalo):
-    for x, y, w, d in ((0, y0 + 2.6, 9, .2), (-4.0, y0, .2, 9), (4.0, y0, .2, 9)):
-        box((w, d, 9), (x, y, 4.5), pared, 0, rough=.9); box((w + .04, d + .04, 1.0), (x, y, .5), zocalo, .01, rough=.5)
+    for x, y, w, d in ((0, y0 + 2.6, 9, .2), (-4.0, y0 - 2, .2, 13), (4.0, y0 - 2, .2, 13)):
+        box((w, d, 13), (x, y, 6.5), pared, 0, rough=.9); box((w + .04, d + .04, 1.0), (x, y, .5), zocalo, .01, rough=.5)
     for i in range(16): box((.5, .06, .5), (-3.75 + i * .5, y0 + 2.47, 1.15), "FFFFFF" if i % 2 else zocalo, .01, (0, r(45), 0), rough=.4)
 def sala():
     y = SALA; piso(y, "F3E9D2", "D9534F"); cuarto(y, "F2994A", "1FA3A0")
@@ -145,7 +145,7 @@ class Mundo:
         random.seed(2)
         if any(t["hora"] == "noche" for t in spec["tomas"]):
             a = [ball(random.uniform(.12, .3), (random.uniform(-45, 45), 90, random.uniform(14, 75)), "FFFFFF", emit=6) for _ in range(90)] + [ball(4.2, (11, 88, 44), "FFF6D8", emit=2.2)]; s.estrellas = [unir(a)]
-        s.particulas = s._particulas({t["efecto"] for t in spec["tomas"]})
+        s.particulas = s._particulas({t["efecto"] for t in spec["tomas"] if t["efecto"] != "apagon"})
         K.ajustes(spec["ancho"], spec["alto"], spec["muestras"]); sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 95
         for m in bpy.data.materials:  # focos y bombillos se ven encendidos, pero la luz la ponen las lámparas: menos ruido y más rápido
             m.cycles.emission_sampling = "NONE"

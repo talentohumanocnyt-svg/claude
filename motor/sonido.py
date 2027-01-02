@@ -162,14 +162,14 @@ def sfx(nombre):
             "riser": riser, "ding": ding, "estatica": estatica, "golpe": golpe}.get(nombre, lambda: None)()
 
 
-def musica_libre(estilo, dur, carpeta, semilla=1):
+def musica_libre(estilo, dur, carpeta, semilla=1, bucle=False):
     """Música real con licencia libre (Kevin MacLeod, CC BY 4.0). Devuelve (audio, crédito) o (None, None)."""
     import json, random, urllib.parse, requests
     from .util import RAIZ
     lista = json.loads((RAIZ / "motor" / "musica.json").read_text(encoding="utf-8")).get(estilo) or []
     rr = random.Random(semilla)
     rr.shuffle(lista)
-    for titulo in lista[:3]:
+    for titulo in lista[:7]:
         try:
             url = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/" + urllib.parse.quote(titulo) + ".mp3"
             destino = Path(carpeta) / "musica.mp3"
@@ -184,9 +184,9 @@ def musica_libre(estilo, dur, carpeta, semilla=1):
             if len(a) < n:
                 a = np.tile(a, n // max(1, len(a)) + 1)
             a = a[:n]
-            fi = int(0.4 * SR)
+            fi = int((0.08 if bucle else 0.4) * SR)
             a[:fi] *= np.linspace(0, 1, fi)
-            fo = int(1.5 * SR)
+            fo = int((0.12 if bucle else 1.5) * SR)  # en bucle la música no se apaga: el video vuelve a empezar
             a[-fo:] *= np.linspace(1, 0, fo)
             credito = f'Música: "{titulo}" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0'
             log("Música:", titulo)

@@ -72,6 +72,15 @@
       "puntaje": 93,
       "creada": "2027-01-02T01:00:00Z",
       "referencia": "idea propia"
+    },
+    {
+      "id": "regla-00",
+      "titulo": "SI DIGO UNA MENTIRA SE VA LA LUZ 😭",
+      "angulo": "",
+      "puntaje": 100,
+      "formato": "regla",
+      "narra": "heroe",
+      "estado": "pendiente"
     }
   ]
 }

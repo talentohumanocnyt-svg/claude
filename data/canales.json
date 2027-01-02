@@ -317,11 +317,11 @@
       "efectos": "ninguno",
       "bucle": false,
       "auto": true,
-      "por_dia": 4,
+      "por_dia": 1,
       "yt_publicar": "manual",
       "yt_visibilidad": "public",
-      "yt_hora": "12:00",
-      "yt_horas": "07:00,12:00,17:00,20:30",
+      "yt_hora": "18:30",
+      "yt_horas": "18:30",
       "yt_slot": 1,
       "meta_auto": true,
       "tt_auto": false,
@@ -342,7 +342,9 @@
         "otras_paginas": [
           "Física al Límite"
         ]
-      }
+      },
+      "voz_motor": "natural",
+      "voz_ref": "data/voces/amiga.mp3"
     },
     {
       "id": "barrio-la-bendicion-es1",
@@ -364,21 +366,21 @@
       "estrategia": "creativa",
       "velocidad": "+12%",
       "voz": "es-CO-GonzaloNeural",
-      "musica": "ninguna",
-      "efectos": "ninguno",
-      "bucle": false,
+      "musica": "libre",
+      "efectos": "auto",
+      "bucle": true,
       "usar_formulas": false,
       "render_ancho": 540,
       "render_alto": 960,
       "render_muestras": 8,
       "cta": "",
       "repertorio": "",
-      "auto": false,
-      "por_dia": 1,
-      "yt_publicar": "manual",
+      "auto": true,
+      "por_dia": 2,
+      "yt_publicar": "auto",
       "yt_visibilidad": "public",
-      "yt_hora": "18:00",
-      "yt_horas": "18:00",
+      "yt_hora": "12:00",
+      "yt_horas": "12:00,19:00",
       "meta_auto": false,
       "tt_auto": false,
       "auto_mejora": false,
@@ -386,14 +388,16 @@
       "color": "#12B5B0",
       "referencias": [
         "https://www.tiktok.com/@barkoblox",
-        "https://www.tiktok.com/@mr.dark813"
+        "https://www.tiktok.com/@mr.dark813",
+        "https://www.youtube.com/@CusterkBloxy/shorts"
       ],
       "yt_slot": 4,
       "youtube": {
         "id": "UCRvS83-sTR1mJwYCsVg2mXw",
         "nombre": "GussClips",
         "foto": "https://yt3.ggpht.com/_xIDIMBns9D9OM1wOvSTU4qBlZTH5tVoK-tdNrsRGX7K3daAUGIXzyUi9poONeczWYFqWEk=s88-c-k-c0x00ffffff-no-rj"
-      }
+      },
+      "buscar_formulas": false
     }
   ]
 }

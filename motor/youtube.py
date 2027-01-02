@@ -48,6 +48,12 @@ def _hora_programada(canal, ocupadas):
     return ahora + datetime.timedelta(hours=1)
 
 
+def realista_ia(canal, registro=None):
+    """YouTube pide avisar solo cuando la IA se ve o suena REAL (personas o lugares que parecen grabados, o la voz clonada de otra persona narrando).
+    Animación 3D, muñecos, pinturas de dioses y la voz del propio dueño no lo necesitan."""
+    return canal.get("estilo_visual") in ("ia", "ugc") or (registro or {}).get("narra_voz") == "amiga"
+
+
 def subir(canal, video, registro, ocupadas=(), cuando=None):
     """Sube el video. Devuelve dict con id, url, estado y hora de publicación."""
     token = _token(canal)
@@ -66,7 +72,7 @@ def subir(canal, video, registro, ocupadas=(), cuando=None):
             enlace = f"▶ Historia completa: https://youtu.be/{url}\n\n"
     descripcion = f"{enlace}{registro.get('descripcion', '')}\n\n{hashtags}".strip()[:4900]
     vis = canal.get("yt_visibilidad", "public")
-    status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}
+    status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": realista_ia(canal, registro), "embeddable": True}
     publica_en = None
     if cuando is not None:  # hora fijada por el calendario
         if cuando > datetime.datetime.now(COLOMBIA) + datetime.timedelta(minutes=15):
@@ -173,6 +179,6 @@ def desprogramar(canal, video_id):
     """Deja en privado, sin fecha, un video que estaba programado (no lo borra)."""
     h = {"Authorization": f"Bearer {_token(canal)}"}
     r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=status", headers=h, timeout=30, json={"id": video_id, "status": {
-        "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True}})
+        "privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": realista_ia(canal), "embeddable": True}})
     if r.status_code != 200:
         raise RuntimeError(f"YouTube no dejó quitar la programación ({r.status_code}): {r.text[:200]}")
