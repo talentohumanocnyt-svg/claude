@@ -1,6 +1,47 @@
 {
   "videos": [
     {
+      "tag": "fisica-supervivencia-es1-20270102-020213",
+      "canal": "fisica-supervivencia-es1",
+      "canal_nombre": "Física al Límite",
+      "titulo": "Incendio en casa: la diferencia física entre estar de pie o a gatas",
+      "fecha": "2027-01-02T02:02:13.510663Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20270102-020213/incendio-en-casa-la-diferencia-fisica-en.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/fisica-supervivencia-es1-20270102-020213/miniatura.jpg",
+      "descripcion": "Por qué NUNCA debes ponerte de pie durante un incendio en casa. La física de la estratificación térmica explica la diferencia mortal entre la temperatura del techo y el piso. ¿Conocías este dato de supervivencia?\n\nMúsica: \"Interloper\" de Kevin MacLeod (incompetech.com) · Licencia CC BY 4.0",
+      "hashtags": [
+        "#fisica",
+        "#supervivencia",
+        "#incendio",
+        "#aprendeentiktok"
+      ],
+      "etiquetas": [
+        "incendio en casa",
+        "que hacer en un incendio",
+        "estratificacion termica humo",
+        "fisica de supervivencia",
+        "como escapar de un incendio",
+        "peligros del humo",
+        "temperatura incendio piso techo",
+        "monoxido de carbono fuego"
+      ],
+      "comentario_fijado": "¿Te enseñaron este truco de supervivencia en la escuela o lo estás descubriendo hoy?",
+      "estilo": "Editor Pro + Dinámica Viral",
+      "duracion": 35.9,
+      "idea": "20270102-cb791f",
+      "idioma": "es",
+      "formato": "short",
+      "formula": "015fc2",
+      "relevo": "tomas reales",
+      "facebook": {
+        "id": "1489729682734164",
+        "url": "https://www.facebook.com/reel/1489729682734164",
+        "subido": "2027-01-02T02:02:23.885944+00:00",
+        "estado": "programado",
+        "publica": "2027-01-02T12:30-05:00"
+      }
+    },
+    {
       "tag": "clips-virales-es1-20270102-012146",
       "canal": "clips-virales-es1",
       "canal_nombre": "Clips Virales",
