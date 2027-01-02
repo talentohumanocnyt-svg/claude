@@ -1,6 +1,40 @@
 {
   "videos": [
     {
+      "tag": "clips-virales-es1-20270102-155951",
+      "canal": "clips-virales-es1",
+      "canal_nombre": "Clips Virales",
+      "titulo": "El aterrador trance en el órgano | Carnival of Souls (1962)",
+      "fecha": "2027-01-02T15:59:51.046900Z",
+      "video": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-155951/clip-1.mp4",
+      "miniatura": "https://github.com/talentohumanocnyt-svg/claude/releases/download/clips-virales-es1-20270102-155951/miniatura.jpg",
+      "descripcion": "Mary pierde el control frente al órgano y toca una melodía siniestra que desata la furia del sacerdote en 'Carnival of Souls' (1962). ¿Crees que estaba poseída o delirando?\n\nPelícula de dominio público, vía Internet Archive.",
+      "hashtags": [
+        "#CineDeCulto",
+        "#TerrorClasico",
+        "#CarnivalOfSouls",
+        "#PeliculasDeMiedo",
+        "#peliculas",
+        "#cinedeculto",
+        "#terror"
+      ],
+      "etiquetas": [],
+      "comentario_fijado": "",
+      "estilo": "Clipper",
+      "duracion": 44.6,
+      "idea": "clip-cine-es-1",
+      "idioma": "es",
+      "formato": "clip",
+      "campana": "cine-es",
+      "tipo_momento": "emoción",
+      "gancho": "Poseída por una música macabra",
+      "tramo": [
+        738.0,
+        782.6
+      ],
+      "por_que": "La música disonante de carnaval, el montaje hipnótico con los fantasmas y el estallido final del sacerdote crean un clímax de terror psicológico perfecto para retener a la audiencia."
+    },
+    {
       "tag": "barrio-la-bendicion-es1-20270102-153020",
       "canal": "barrio-la-bendicion-es1",
       "canal_nombre": "Barrio La Bendición",
